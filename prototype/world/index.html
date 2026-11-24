@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astral Bloom — look test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, cozy, storybook. IDEA: a picture-book planet you can hold in two hands.
+   PICTURE: the cottage on its tiny world under the real sky. COLOUR: comes from the hour.
+   TYPE: Baloo 2 + Nunito. LAYOUT: the world fills the screen; a quiet strip of controls at the bottom. */
+:root{--ink:#4a3f5c;--card:rgba(255,251,244,.9);--title:"Baloo 2",ui-rounded,system-ui,sans-serif;--body:"Nunito",ui-rounded,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe3ff;color:var(--ink);font:16px/1.45 var(--body)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #8f6ee0;outline-offset:3px}
+[hidden]{display:none!important}
+canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* Paper grain and a soft vignette make it feel printed rather than rendered */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;mix-blend-mode:multiply;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(60,40,70,.22) 100%)}
+.top{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.badge{pointer-events:auto;background:var(--card);border-radius:18px;padding:8px 14px;box-shadow:0 6px 18px rgba(74,63,92,.15);border:2px solid #fff}
+.badge b{font-family:var(--title);font-size:1.15rem;display:block;line-height:1.1}
+.badge span{font-size:.86rem;opacity:.8}
+.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:min(94vw,620px);
+  background:var(--card);border-radius:22px;padding:10px 14px;border:2px solid #fff;box-shadow:0 10px 28px rgba(74,63,92,.18);display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row label{font-weight:700;font-size:.9rem}
+input[type=range]{flex:1 1 160px;accent-color:#c9a0ff;min-height:32px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #eadff7;background:#fff;cursor:pointer;font-weight:700;font-size:.88rem}
+.chip[aria-pressed="true"]{background:#f1e8ff;border-color:#c9a0ff}
+.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4;background:#fff;border-radius:16px;padding:8px 14px;
+  font-weight:700;box-shadow:0 8px 20px rgba(74,63,92,.18);transition:opacity .4s;max-width:88vw;text-align:center}
+.bubble{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;border-radius:18px;padding:8px 12px;max-width:230px;font-weight:700;font-size:.92rem;
+  box-shadow:0 8px 20px rgba(74,63,92,.18);pointer-events:none}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="A tiny round planet with a cottage, trees, a pond and a small fuzzy creature. Drag to look around, pinch or scroll to zoom."></canvas>
+<div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+
+<div class="top">
+  <div class="badge"><b id="clock">—</b><span id="sky-line">—</span></div>
+  <div class="badge"><b>Look test</b><span>Tap the creature, a tree, a bug</span></div>
+</div>
+
+<div class="dock">
+  <div class="row">
+    <label for="hour">Time of day</label>
+    <input id="hour" type="range" min="0" max="24" step="0.05" aria-valuetext="">
+    <button class="chip" id="now" aria-pressed="true">Now</button>
+  </div>
+  <div class="row" role="group" aria-label="Creature family">
+    <span style="font-weight:700;font-size:.9rem">Creature</span>
+    <button class="chip" data-fam="bond" aria-pressed="true">From the charts</button>
+    <button class="chip" data-fam="fox" aria-pressed="false">Fox-ish</button>
+    <button class="chip" data-fam="bear" aria-pressed="false">Bear-ish</button>
+    <button class="chip" data-fam="bunny" aria-pressed="false">Bunny-ish</button>
+    <button class="chip" data-fam="axolotl" aria-pressed="false">Axolotl-ish</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden aria-live="polite"></div>
+<div class="bubble" id="bubble" hidden></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script src="../hatch/vendor/three-0.149.0.min.js"></script>
+<script src="../hatch/vendor/astronomy-engine-2.1.19.min.js"></script>
+<script src="../hatch/chart.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
