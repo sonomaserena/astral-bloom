@@ -1,44 +1,49 @@
 # Astral Bloom — Production Status
 
 **Checkpoint:** November 24, 2026  
-**Canonical baseline:** Master Archive v1.5  
-**Phase:** Prototype Art Production
+**Canonical baseline:** Master Archive v1.5 (unchanged specifications)  
+**Current handoff:** Master Archive v1.6  
+**Phase:** G6 — Integration & Technical Acceptance
 
 ## Resume here
 
-**04 — AB-MAP-CL-001: The Crimson Labyrinth master map.** Pending. The latest candidate is a square crimson maze but fails the required differentiation of the four districts. Do not use it as the accepted map. Preserve the established Aster, terrain and fountain designs. The next map must follow the accepted terrain geography and fountain reference, with a northwest Heart Orchard, northeast Wild Grove, southwest Moon Pool, southeast Thorn Maze, connected paths and a neutral central junction. See specifications 03 and 06.
+G6.1 — World Asset Integration: resolve the clean square terrain layer, Rosewater Fountain isolation and placement proof, then validate the composed Crimson Labyrinth map and navigation. Preserve all approved creative designs; do not reopen the prototype scope.
 
 ## Registry
 
-Creative acceptance and technical acceptance are distinct. Three asset groups have established designs; technical verification and repository image import remain pending. Aster's internal reference sheet is approved as supporting material, not a sixteenth deliverable. No images are included in this initialization commit.
+All 15 creative groups have owner approval. None is technically integrated. The accepted map is revision 02, and the accepted Aster curious portrait is revision 02; rejected curious revision 01 remains history only.
 
-| Order | Asset ID | Deliverable | Current state |
+| Order | Asset ID | Deliverable | Creative status |
 |---:|---|---|---|
-| 01 | AB-KPR-AST-001 | Aster welcoming portrait | Creatively approved; technical QA/import pending |
-| 02 | AB-FND-WF-001 | Water–Fire terrain foundation | Design approved; technical QA/import pending |
-| 03 | AB-ARC-RWF-001 | Rosewater Fountain | Accepted design; alpha, camera and placement QA/import pending |
-| 04 | AB-MAP-CL-001 | Crimson Labyrinth composed map | Current task; draft rejected for insufficient district differentiation |
-| 05 | AB-BOT-VE-001 | Veneria rose | Planned |
-| 06 | AB-BOT-PL-001 | Plutaria black hellebore | Planned |
-| 07 | AB-BOT-LU-001 | Lunaria silver lily | Planned |
-| 08 | AB-BOT-ME-001 | Mercuria lavender | Planned |
-| 09 | AB-DST-HO-001 | Heart Orchard | Planned |
-| 10 | AB-DST-WG-001 | Wild Grove | Planned |
-| 11 | AB-DST-MP-001 | Moon Pool | Planned |
-| 12 | AB-DST-TM-001 | Thorn Maze | Planned |
-| 13 | AB-KPR-AST-002 | Aster curious expression | Planned |
-| 14 | AB-EMB-CL-001 | Crimson Labyrinth emblem | Planned |
-| 15 | AB-SHR-REV-001 | Garden reveal template | Planned |
+| 01 | AB-KPR-AST-001 | Aster welcoming portrait | Approved |
+| 02 | AB-FND-WF-001 | Water–Fire terrain foundation | Approved |
+| 03 | AB-ARC-RWF-001 | Rosewater Fountain | Approved |
+| 04 | AB-MAP-CL-001 | Crimson Labyrinth composed map | Approved (v02) |
+| 05 | AB-BOT-VE-001 | Veneria rose | Approved |
+| 06 | AB-BOT-PL-001 | Plutaria black hellebore | Approved |
+| 07 | AB-BOT-LU-001 | Lunaria silver lily | Approved |
+| 08 | AB-BOT-ME-001 | Mercuria lavender | Approved |
+| 09 | AB-DST-HO-001 | Heart Orchard | Approved |
+| 10 | AB-DST-WG-001 | Wild Grove | Approved |
+| 11 | AB-DST-MP-001 | Moon Pool | Approved |
+| 12 | AB-DST-TM-001 | Thorn Maze | Approved |
+| 13 | AB-KPR-AST-002 | Aster curious expression | Approved (v02) |
+| 14 | AB-EMB-CL-001 | Crimson Labyrinth emblem | Approved |
+| 15 | AB-SHR-REV-001 | Garden reveal template | Approved |
+
+## Technical handoff
+
+- Archive consolidation: complete locally; 74-file archive includes originals, 13 normalized master candidates, 24 optimized web derivatives, metadata and historical documents.
+- Repository archive transfer: pending binary import.
+- Foundation and fountain layer preparation, measured anchors and occlusion proof: pending.
+- Map geometry, entrance connectivity, navigation, 320 px and marker testing: pending.
+- Specimen and emblem alpha edge QA, emblem monochrome and 32 px check: pending.
+- Portrait continuity/crop and UI tests, export budgets, share privacy and platform testing: pending.
+- Application implementation and deployment: not begun.
+- Remaining 106 planned asset groups: deferred.
+
+See [Master Archive v1.6 index](../00-master-archive-index-v1.6.md) for the detailed technical acceptance blockers and [import instructions](ARCHIVE-IMPORT.md) for the transfer.
 
 ## Production rules
 
-- Preserve canonical IDs and dependency order from 06. One production asset per approval cycle.
-- Use the accepted visual references. Failed candidates do not replace approved work or advance the checkpoint.
-- Verify dimensions, alpha where needed, composition, references, provenance and rights before technical acceptance. Record the actual file revision and checksum at import.
-- Keep the approved art and references separate from rejected candidates. Do not regenerate approved designs merely to initialize the repository.
-- Update this file after each approval or integration. Change canonical specifications only through explicit approved revisions.
-- Art and engineering slices remain separate. No application code, deployment, accounts or paid services are authorized by this initialization.
-
-## Current handoff
-
-The repository setup preserves the seven approved specifications plus the archive index. Import original approved image files in a separate operation, checking which exact outputs received approval. The map remains the next art task; do not skip it or expand the 15-group scope.
+Preserve canonical IDs, approved references and original artwork. Rejected candidates do not replace approved work. Verify dimensions, alpha, composition, provenance, rights and checksums before technical acceptance. Do not change canonical specifications without explicit approval. No application implementation, deployment, accounts or paid services are authorized by this archive transfer.

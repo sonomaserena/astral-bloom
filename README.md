@@ -6,11 +6,11 @@ Astral Bloom is a local-first astrology application that translates the synastry
 
 ## Project status
 
-Pre-production is approved. Prototype art production is underway; application implementation and deployment have not begun. The initial art vertical slice is an explicitly illustrative Crimson Labyrinth with four districts and fifteen asset groups. A separate engineering slice will validate real chart calculations before public personalization.
+Pre-production is approved and all 15 prototype creative deliverable groups have owner approval. G6 — Integration & Technical Acceptance is underway. Application implementation and deployment have not begun. The initial art vertical slice is an explicitly illustrative Crimson Labyrinth with four districts and fifteen asset groups. A separate engineering slice will validate real chart calculations before public personalization.
 
 ## Documentation
 
-The canonical source is Master Archive v1.5, imported as Markdown. Read the [archive index](docs/00-master-archive-index-v1.5.md) for document dependencies and the [production checkpoint](production/PRODUCTION-STATUS.md) for the current task and approval status.
+The seven foundational specifications remain unchanged from Master Archive v1.5. The [v1.6 archive index](00-master-archive-index-v1.6.md) records the creative milestone and technical acceptance blockers. See the [v1.5 archive index](docs/00-master-archive-index-v1.5.md) for document dependencies and the [production checkpoint](production/PRODUCTION-STATUS.md) for the current task and approval status.
 
 ## Development principles
 
@@ -23,8 +23,12 @@ The canonical source is Master Archive v1.5, imported as Markdown. Read the [arc
 ## Repository layout
 
 - `docs/` — canonical project specifications.
-- `assets/approved/` — accepted production artwork after import and verification.
-- `assets/references/` — accepted visual reference material after import.
+- `assets/` — artwork, references, master candidates, web derivatives and manifest; full v1.6 archive transfer pending.
+- `baseline-v1.5/` — historical archive copies; pending archive transfer.
 - `production/` — live production checkpoint.
 
 The application framework, runtime services and deployment will be initialized in later authorized steps. No open-source license is granted by this README.
+
+## Archive transfer
+
+The full Master Archive v1.6 (74 files) is preserved externally as a ZIP. See [import instructions](production/ARCHIVE-IMPORT.md). Do not treat an approved creative design as technically integrated.
