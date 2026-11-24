@@ -7,7 +7,7 @@
 
 ## Resume here
 
-G6.1 — World Asset Integration is in progress. [Technical review 01](world-integration/REVIEW-01.md) records the fountain isolation candidate, measured map markers and the southern entrance geometry blocker. The neutral pixel-aligned foundation, continuous routes and fountain placement/occlusion remain unresolved. Preserve all approved creative designs; do not reopen the prototype scope.
+G6.1 — World Asset Integration: terrain and fountain builds passed; see [review 03](world-integration/REVIEW-03.md). Browser verification now configured for the authored map and independent modular proof. Two obscured physical paths and exact alignment remain unverified; preserve original art.
 
 ## Registry
 
@@ -35,8 +35,8 @@ All 15 creative groups have owner approval. None is technically integrated. The 
 
 - Archive consolidation: complete locally; 74-file archive includes originals, 13 normalized master candidates, 24 optimized web derivatives, metadata and historical documents.
 - Repository archive transfer: complete; all 74 archive files verified.
-- Foundation: blocked on neutral aligned base. Fountain: local transparent candidate tested; repository candidate build configured; camera fit and occlusion pending.
-- Map: 320 px district distinction visually reviewed; measured marker proof created; southern entrance connection blocked, navigation/browser tests pending.
+- Foundation v02: owner-approved and built at 2048 master, 1024/1536 web. Fountain: transparent overlay, contact shadow and 112 KB web derivative built and visually reviewed; exact physical scale and generalized occlusion unverified.
+- Map: 320 px district distinction visually reviewed. New foundation southern entry continuous; authored map retains original gap. Four district interactions and keyboard focus under automated browser verification.
 - Specimen and emblem alpha edge QA, emblem monochrome and 32 px check: pending.
 - Portrait continuity/crop and UI tests, export budgets, share privacy and platform testing: pending.
 - Application implementation and deployment: not begun.

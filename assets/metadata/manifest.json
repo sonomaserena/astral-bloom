@@ -106,9 +106,17 @@
         "assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp",
         "assets/foundation/web/ab_fnd_water-fire_map_v02_1536.webp"
       ],
-      "derivative_status": "1024 export verified 396892 bytes; 1536 export added to build; source and master dimensions verified",
+      "derivative_status": "Both exports built successfully; 1024 meets map budget, 1536 is optional high-resolution",
       "notes": "Original v01 reference retained. New source has continuous southern walkway and empty northwest terrace; 2048 export is resampled, not native detail.",
-      "master_checksum": "5830940baec0f041f29ecd3086336ef72b53b72d1796028c401526ecebd004be"
+      "master_checksum": "f7f2c5b39536cd58e1c78a6c8a7c4948ea77c0e16178d85d8c5b06023609aeed",
+      "master_pixel_dimensions": [
+        2048,
+        2048
+      ],
+      "web_sizes_bytes": {
+        "assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp": 396892,
+        "assets/foundation/web/ab_fnd_water-fire_map_v02_1536.webp": 632214
+      }
     }
   },
   "AB-ARC-RWF-001": {
@@ -147,12 +155,50 @@
       "evidence_feature_ids": null,
       "other_features": "decorative or attribution pending"
     },
-    "QA_results": "Transparent 1024 candidate and light/dark proof verified; placement fits approved terrace. Separate contact-shadow candidate and web optimization under review.",
+    "QA_results": "Light/dark alpha, revised composite and 320px proof visually reviewed; small export 112366 bytes, exact alpha, palette-reduced RGB. No overlap with foreground structures at tested placement; no general occlusion mask or physical scale verified.",
     "approver": "Product owner",
     "approval_date": "2026-11-24",
     "checksum": "61d9100d863cab82b96a8ff98d630271a9a92ef2ab73dcbad60f31c10a09303c",
-    "anchors": null,
-    "web_sizes_bytes": {}
+    "anchors": {
+      "foundation_revision": 2,
+      "contact": [
+        0.263,
+        0.313
+      ],
+      "rect": [
+        0.17,
+        0.135,
+        0.186,
+        0.186
+      ],
+      "shadow": {
+        "rect_xywh": [
+          0.178,
+          0.276,
+          0.184,
+          0.049
+        ],
+        "color": "#49321f",
+        "opacity": 0.32,
+        "blur_normalized": 0.005
+      },
+      "layer_order": [
+        "terrain",
+        "contact-shadow",
+        "fountain",
+        "interface-markers"
+      ],
+      "world_scale": null,
+      "occlusion_mask": null
+    },
+    "web_sizes_bytes": {
+      "assets/architecture/web/ab_arc_rosewater-fountain_map_v01_512.webp": 112366
+    },
+    "master_checksum": "fd97e4b38002224d5dbe5dd43e20d21db165412b851b4564ca2413d10e1c4afe",
+    "master_pixel_dimensions": [
+      1024,
+      1024
+    ]
   },
   "AB-MAP-CL-001": {
     "asset_id": "AB-MAP-CL-001",
