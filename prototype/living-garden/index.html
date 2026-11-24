@@ -295,6 +295,8 @@ body.calm img.scene{transform:none!important}
 <script>
 (() => {
 const A = '../../assets/';
+// Published copies can bundle images in window.ASTRAL_IMG; otherwise load from the repo.
+const R = p => (window.ASTRAL_IMG && window.ASTRAL_IMG[p]) || A + p;
 const D = {
   'heart-orchard': {
     name:'Heart Orchard', landmark:'The Rosewater Fountain', at:[0.265,0.365],
@@ -436,7 +438,7 @@ for(const [id,d] of Object.entries(D)){
   b.innerHTML=`<span class="halo"></span><span class="orbit"></span><span class="ring"></span><span class="glyph" aria-hidden="true">${d.glyph.split(' ')[0]}</span><span class="tag" aria-hidden="true">${d.name}</span>`;
   world.appendChild(b);
   const c=document.createElement('button'); c.className='card'; c.dataset.d=id;
-  c.innerHTML=`<img src="${A}botanical/web/ab_bot_${d.specimen}_specimen_v01_256.webp" alt=""><span><b>${d.name}</b><small>${d.aspect}</small></span>`;
+  c.innerHTML=`<img src="${R(`botanical/web/ab_bot_${d.specimen}_specimen_v01_256.webp`)}" alt=""><span><b>${d.name}</b><small>${d.aspect}</small></span>`;
   $('list').appendChild(c);
   for(const el of [b,c]){
     el.addEventListener('click',()=>open(id,el));
@@ -472,16 +474,16 @@ let origin=null, busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 async function open(id,trigger){
   if(busy)return; busy=true; origin=trigger; const d=D[id];
-  const scene=$('scene'), src=`${A}districts/web/ab_dst_${id}_wanderer_v01_1440.webp`;
+  const scene=$('scene'), src=R(`districts/web/ab_dst_${id}_wanderer_v01_1440.webp`);
   scene.src=src; scene.alt=`${d.name}, seen at eye level: ${d.meaning}`;
   const sw=$('scene-water');
   if(d.water.length){ sw.src=src; sw.hidden=false; sw.style.cssText=`mask-image:${ellipseMask(d.water)};-webkit-mask-image:${ellipseMask(d.water)};mask-size:100% 100%;-webkit-mask-size:100% 100%`; } else sw.hidden=true;
   $('scene-name').textContent=d.name; $('scene-landmark').textContent=d.landmark;
   $('aspect').textContent=`Illustrative aspect: ${d.aspect}`; $('aspect-glyph').textContent=d.glyph;
   $('meaning').textContent=d.meaning;
-  $('keeper-img').src=`${A}characters/web/ab_kpr_aster-${d.keeper==='curious'?'curious_portrait_v02':'welcoming_portrait_v01'}_256.webp`;
+  $('keeper-img').src=R(`characters/web/ab_kpr_aster-${d.keeper==='curious'?'curious_portrait_v02':'welcoming_portrait_v01'}_256.webp`);
   $('keeper-img').alt=d.keeper==='curious'?'Aster, looking intrigued.':'Aster, smiling warmly.';
-  $('specimen-img').src=`${A}botanical/web/ab_bot_${d.specimen}_specimen_v01_512.webp`; $('specimen-img').alt=`Herbarium illustration of ${d.specimenName}.`;
+  $('specimen-img').src=R(`botanical/web/ab_bot_${d.specimen}_specimen_v01_512.webp`); $('specimen-img').alt=`Herbarium illustration of ${d.specimenName}.`;
   $('specimen-name').textContent=d.specimenName; $('specimen-text').textContent=d.specimenText;
   // camera dives toward the district
   world.classList.remove('focusing'); world.classList.add('diving');
