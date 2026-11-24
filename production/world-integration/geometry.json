@@ -133,7 +133,7 @@
     "coordinate_space": "normalized top-left, measured visually on new foundation; candidate",
     "fountain_contact": [
       0.263,
-      0.326
+      0.313
     ],
     "fountain_rect_xywh": [
       0.17,
@@ -169,6 +169,50 @@
     },
     "southern_entry": "continuous stone route visible to compass plaza",
     "alignment": "same broad layout; pixel-level alignment with authored map not established",
-    "other_routes": "pending; markers are not navigation nodes"
+    "other_routes": "NW and NE visually continuous; SW and SE partially obscured; no verified walking graph",
+    "fountain_shadow": {
+      "rect_xywh": [
+        0.178,
+        0.276,
+        0.184,
+        0.049
+      ],
+      "color": "#49321f",
+      "opacity": 0.32,
+      "blur_normalized": 0.005
+    },
+    "route_review": [
+      {
+        "from": "southern-entry",
+        "to": "central-junction",
+        "status": "visually continuous"
+      },
+      {
+        "from": "central-junction",
+        "to": "heart-orchard",
+        "status": "visually continuous"
+      },
+      {
+        "from": "central-junction",
+        "to": "wild-grove",
+        "status": "visually continuous"
+      },
+      {
+        "from": "central-junction",
+        "to": "moon-pool",
+        "status": "partially obscured by tree canopy; physical connection unverified"
+      },
+      {
+        "from": "central-junction",
+        "to": "thorn-maze",
+        "status": "bridge visible; connection behind hedges unverified"
+      }
+    ],
+    "fountain_layer_order": [
+      "terrain",
+      "contact-shadow",
+      "fountain",
+      "interface-markers"
+    ]
   }
 }

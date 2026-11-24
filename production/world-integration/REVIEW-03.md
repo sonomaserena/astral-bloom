@@ -1,0 +1,5 @@
+# G6.1 — technical review 03
+
+Successful first build: 45462948637. Inspected full composite, 320px proof and light/dark alpha proof. Fountain is recognizable, located entirely within the empty terrace, and retains its approved silhouette; contact looked slightly flat. All four districts remain distinct at 320px. Southern entry, NW and NE paths visibly connect. SW canopy and SE hedge conceal segments; no verified physical route graph.
+
+This revision adds independent contact shadow, 1536 foundation web export, and budget-constrained small fountain optimization with exact alpha and a comparison proof. Original artwork is untouched. No botanical map sprites are fabricated: registry section 05 defines those assets as herbarium portraits; authored district scenes remain separate. The original decorated map is preserved and is not claimed to be pixel-aligned to the new foundation. G6.1 stays in review pending actual revised build, browser interaction verification and unresolved route/alignment criteria. The proof supports district selection independently of physical route claims.

@@ -103,10 +103,12 @@
       "approval_date": "2026-11-24",
       "master_path": "assets/foundation/masters/ab_fnd_water-fire_map_v02.png",
       "web_paths": [
-        "assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp"
+        "assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp",
+        "assets/foundation/web/ab_fnd_water-fire_map_v02_1536.webp"
       ],
-      "derivative_status": "pending build",
-      "notes": "Original v01 reference retained. New source has continuous southern walkway and empty northwest terrace; 2048 export is resampled, not native detail."
+      "derivative_status": "1024 export verified 396892 bytes; 1536 export added to build; source and master dimensions verified",
+      "notes": "Original v01 reference retained. New source has continuous southern walkway and empty northwest terrace; 2048 export is resampled, not native detail.",
+      "master_checksum": "5830940baec0f041f29ecd3086336ef72b53b72d1796028c401526ecebd004be"
     }
   },
   "AB-ARC-RWF-001": {
@@ -126,8 +128,10 @@
     "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
     "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
     "original_path": "assets/architecture/originals/ab_arc_rosewater-fountain_map_v01.jpeg",
-    "master_path": null,
-    "web_paths": [],
+    "master_path": "assets/architecture/masters/ab_arc_rosewater-fountain_map_v01.png",
+    "web_paths": [
+      "assets/architecture/web/ab_arc_rosewater-fountain_map_v01_512.webp"
+    ],
     "pixel_dimensions": [
       1254,
       1254
@@ -143,7 +147,7 @@
       "evidence_feature_ids": null,
       "other_features": "decorative or attribution pending"
     },
-    "QA_results": "Reference only: opaque white background; verified alpha, footprint and anchor missing",
+    "QA_results": "Transparent 1024 candidate and light/dark proof verified; placement fits approved terrace. Separate contact-shadow candidate and web optimization under review.",
     "approver": "Product owner",
     "approval_date": "2026-11-24",
     "checksum": "61d9100d863cab82b96a8ff98d630271a9a92ef2ab73dcbad60f31c10a09303c",
