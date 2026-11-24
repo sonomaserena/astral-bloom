@@ -206,16 +206,18 @@ function buildCreature(fam, tintA, tintB) {
   if (tintA) { coat.base = new T.Color(coat.base).lerp(new T.Color(tintA), .22).getStyle(); coat.tip = new T.Color(coat.tip).lerp(new T.Color(tintB || tintA), .15).getStyle(); }
   const root = new T.Group(), rig = new T.Group(); root.add(rig);
   const bodyGeo = S(.55, 40, 30); bodyGeo.scale(fam === 'axolotl' ? .95 : 1, fam === 'bear' ? .92 : 1, fam === 'axolotl' ? 1.15 : 1);
-  const body = furry(bodyGeo, coat.base, coat.tip, fam === 'axolotl' ? .025 : .065); body.position.y = .62; rig.add(body);
-  const belly = mk(S(.36, 24, 16), coat.belly, {line:false}); belly.scale.set(1, .95, .55); belly.position.set(0, .52, .33); rig.add(belly);
+  const furLen = fam === 'axolotl' ? .025 : .065, sz = fam === 'axolotl' ? 1.15 : 1;
+  const front = .55 * sz + furLen * .8; // where the face should sit
+  const body = furry(bodyGeo, coat.base, coat.tip, furLen); body.position.y = .62; rig.add(body);
+  const belly = mk(S(.36, 24, 16), coat.belly, {line:false}); belly.scale.set(1, .95, .55); belly.position.set(0, .52, front - .2); rig.add(belly);
   const dark = toon('#3b2f4a'), white = new T.MeshBasicMaterial({color:'#ffffff'});
   const eyes = [];
   for (const sx of [-1, 1]) {
-    const e = new T.Mesh(S(.075, 16, 12), dark); e.position.set(sx * .18, .72, .5); e.scale.set(1, 1.15, .7); rig.add(e); eyes.push(e);
+    const e = new T.Mesh(S(.08, 16, 12), dark); e.position.set(sx * .18, .72, front - .03); e.scale.set(1, 1.15, .7); rig.add(e); eyes.push(e);
     const hl = new T.Mesh(S(.025, 8, 6), white); hl.position.set(.025, .035, .06); e.add(hl);
-    const blush = new T.Mesh(S(.08, 12, 8), toon('#ff9fb8')); blush.position.set(sx * .3, .6, .44); blush.scale.set(1, .5, .3); blush.lookAt(sx * 2, .6, 3); rig.add(blush);
+    const blush = new T.Mesh(S(.08, 12, 8), toon('#ff9fb8')); blush.position.set(sx * .3, .6, front - .1); blush.scale.set(1, .5, .3); blush.lookAt(sx * 2, .6, 3); rig.add(blush);
   }
-  const nose = mk(S(.045, 10, 8), fam === 'bunny' ? '#ff8fb1' : '#5b4660', {line:false}); nose.position.set(0, .64, .57); rig.add(nose);
+  const nose = mk(S(.045, 10, 8), fam === 'bunny' ? '#ff8fb1' : '#5b4660', {line:false}); nose.position.set(0, .64, front + .01); rig.add(nose);
   const parts = {};
   if (fam === 'fox') {
     for (const sx of [-1, 1]) { const ear = furry(new T.ConeGeometry(.18, .42, 16), coat.base, coat.tip, .03, 8); ear.position.set(sx * .27, 1.18, -.02); ear.rotation.z = -sx * .28; rig.add(ear);
@@ -224,7 +226,7 @@ function buildCreature(fam, tintA, tintB) {
     const tipT = mk(S(.17, 14, 10), '#ffffff', {line:false}); tipT.position.set(0, .85, -1.05); rig.add(tipT);
   } else if (fam === 'bear') {
     for (const sx of [-1, 1]) { const ear = furry(S(.15, 16, 12), coat.base, coat.tip, .04, 8); ear.position.set(sx * .36, 1.1, 0); rig.add(ear); const inner = mk(S(.08, 10, 8), coat.accent, {line:false}); inner.position.set(sx * .36, 1.1, .1); rig.add(inner); }
-    const snout = mk(S(.17, 16, 12), coat.belly, {line:false}); snout.scale.set(1.1, .8, .8); snout.position.set(0, .6, .5); rig.add(snout);
+    const snout = mk(S(.17, 16, 12), coat.belly, {line:false}); snout.scale.set(1.1, .8, .8); snout.position.set(0, .6, front - .06); rig.add(snout);
     const tail = furry(S(.12, 12, 10), coat.base, coat.tip, .05, 8); tail.position.set(0, .4, -.58); rig.add(tail); parts.tail = tail;
   } else if (fam === 'bunny') {
     for (const sx of [-1, 1]) { const ear = furry(new T.CapsuleGeometry(.11, .5, 6, 14), coat.base, coat.tip, .03, 8); ear.position.set(sx * .17, 1.35, -.05); ear.rotation.z = -sx * .18; rig.add(ear); parts['ear' + sx] = ear;
@@ -481,5 +483,5 @@ function tick() {
   requestAnimationFrame(tick);
 }
 setCreature('bond'); resize(); cam.dist = cam.tDist = fitDist(); tick();
-window.__world = {follow:on => { follow = on; if (on) { cam.tDist = 6; cam.tEl = .3; } },setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam, bond, bondFamily, tapCreature:() => { critter.hop(); }};
+window.__world = {faceCamera:() => { walker.wait = 1e9; walker.path = []; const p = critter.root.position.clone(), up = p.clone().normalize(); const to = world.worldToLocal(camera.position.clone()).sub(p); to.sub(up.clone().multiplyScalar(to.dot(up))).normalize(); critter.root.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(new T.Vector3(), to.negate(), up)); },follow:on => { follow = on; if (on) { cam.tDist = 6; cam.tEl = .3; } },setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam, bond, bondFamily, tapCreature:() => { critter.hop(); }};
 })();
