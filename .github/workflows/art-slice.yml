@@ -24,6 +24,7 @@ jobs:
           npm run preview -- --host 127.0.0.1 > /tmp/astral-bloom-vite.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           npm run test:browser
+          node tests/capture-review.cjs
       - name: Preserve dependency lock after successful tests
         run: |
           if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then exit 0; fi
@@ -32,6 +33,12 @@ jobs:
           git add package-lock.json
           git commit -m 'Pin verified Stage A dependency lock'
           git push origin HEAD:stage-a/art-slice
+      - name: Record dependency audit
+        run: npm audit --json > review-screens/dependency-audit.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astral-bloom-visual-review
+          path: review-screens/
       - uses: actions/upload-artifact@v4
         with:
           name: astral-bloom-stage-a-preview
