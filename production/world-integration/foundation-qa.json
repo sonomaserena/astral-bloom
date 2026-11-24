@@ -1,0 +1,21 @@
+{
+  "source": "assets/foundation/originals/ab_fnd_water-fire_map_v02.jpeg",
+  "native_dimensions": [
+    1254,
+    1254
+  ],
+  "master_dimensions": [
+    2048,
+    2048
+  ],
+  "master_resampled": true,
+  "master_sha256": "5830940baec0f041f29ecd3086336ef72b53b72d1796028c401526ecebd004be",
+  "web_bytes": 396892,
+  "fountain_rect_xywh": [
+    0.17,
+    0.135,
+    0.186,
+    0.186
+  ],
+  "status": "candidate; visual contact, shadow, occlusion and other routes pending"
+}
