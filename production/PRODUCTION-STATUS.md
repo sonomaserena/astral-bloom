@@ -9,6 +9,10 @@
 
 G6.1 — World Asset Integration: terrain and fountain builds passed; see [review 03](world-integration/REVIEW-03.md). Browser verification now configured for the authored map and independent modular proof. Two obscured physical paths and exact alignment remain unverified; preserve original art.
 
+## Living garden prototype
+
+`prototype/living-garden/` presents the approved Crimson Labyrinth art as an animated, interactive slice: Aster's welcome, a bloom reveal, water shimmer masked to the painted pools and falls, drifting petals and fireflies, glowing district sigils, a camera dive into each district scene, Aster's field notes, herbarium discoveries and an illustrative Veiling weather layer. All motion is optional (Calm motion toggle and prefers-reduced-motion), the map and district list stay in parity, and browser verification covers 320, 390 and 1440 px plus reduced motion. Original artwork is untouched; aspects remain illustrative. The Heart Orchard sigil sits just below the fountain so the landmark stays visible.
+
 ## Registry
 
 All 15 creative groups have owner approval. None is technically integrated. The accepted map is revision 02, and the accepted Aster curious portrait is revision 02; rejected curious revision 01 remains history only.
