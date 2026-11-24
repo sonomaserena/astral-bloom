@@ -1,0 +1,755 @@
+{
+  "AB-KPR-AST-001": {
+    "asset_id": "AB-KPR-AST-001",
+    "display_name": "Aster welcoming portrait",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/characters/originals/ab_kpr_aster-welcoming_portrait_v01.jpeg",
+    "master_path": "assets/characters/masters/ab_kpr_aster-welcoming_portrait_v01.png",
+    "web_paths": [
+      "assets/characters/web/ab_kpr_aster-welcoming_portrait_v01_256.webp",
+      "assets/characters/web/ab_kpr_aster-welcoming_portrait_v01_512.webp"
+    ],
+    "pixel_dimensions": [
+      1086,
+      1448
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "portrait",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Aster in an embroidered green coat holds a field journal in a rose garden.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "4:5 center crop; UI cutout and avatar check pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "0bd29181aa8b8a6961d5f3bdf79afe1df5292ff44f8e28c358d782df007e53da",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/characters/web/ab_kpr_aster-welcoming_portrait_v01_256.webp": 27332,
+      "assets/characters/web/ab_kpr_aster-welcoming_portrait_v01_512.webp": 85968
+    },
+    "master_pixel_dimensions": [
+      1024,
+      1280
+    ],
+    "master_checksum": "73ecd50fca728a22a7f4242ebf90e898f160405ccef1fa09c20cd239d3ea2d32"
+  },
+  "AB-FND-WF-001": {
+    "asset_id": "AB-FND-WF-001",
+    "display_name": "Water\u2013fire terrain foundation",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/foundation/originals/ab_fnd_water-fire_map_v01.jpeg",
+    "master_path": null,
+    "web_paths": [],
+    "pixel_dimensions": [
+      1536,
+      1024
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "map",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Illustrated overview of terraced gardens with bridges and waterfalls.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Reference only: labeled landscape plate; clean square neutral terrain and alignment proof missing",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "17813f0e8cb4a1e7830a464d4f46c897ce867635d3cc89944de436aded126325",
+    "anchors": null,
+    "web_sizes_bytes": {}
+  },
+  "AB-ARC-RWF-001": {
+    "asset_id": "AB-ARC-RWF-001",
+    "display_name": "Rosewater Fountain",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/architecture/originals/ab_arc_rosewater-fountain_map_v01.jpeg",
+    "master_path": null,
+    "web_paths": [],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "map",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Carved stone fountain with golden flower finial and flowing water.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Reference only: opaque white background; verified alpha, footprint and anchor missing",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "61d9100d863cab82b96a8ff98d630271a9a92ef2ab73dcbad60f31c10a09303c",
+    "anchors": null,
+    "web_sizes_bytes": {}
+  },
+  "AB-MAP-CL-001": {
+    "asset_id": "AB-MAP-CL-001",
+    "display_name": "Crimson Labyrinth map",
+    "revision": 2,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/maps/originals/ab_map_crimson-labyrinth_map_v02.png",
+    "master_path": "assets/maps/masters/ab_map_crimson-labyrinth_map_v02.png",
+    "web_paths": [
+      "assets/maps/web/ab_map_crimson-labyrinth_map_v02_1024.webp",
+      "assets/maps/web/ab_map_crimson-labyrinth_map_v02_1536.webp"
+    ],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "map",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Four garden districts surrounding a compass mosaic plaza.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Flat map; pixel-aligned layers, route continuity and markers pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "15d85f9afa0d378de46ef75a311a3b800dcab5f0526b92b8efb44b65261288aa",
+    "anchors": null,
+    "web_sizes_bytes": {
+      "assets/maps/web/ab_map_crimson-labyrinth_map_v02_1024.webp": 428126,
+      "assets/maps/web/ab_map_crimson-labyrinth_map_v02_1536.webp": 582162
+    },
+    "master_pixel_dimensions": [
+      2048,
+      2048
+    ],
+    "master_checksum": "064b1e74087d6e8651ec2936698088e1314bae5866966de1ca68ad0c4e0797c0"
+  },
+  "AB-BOT-VE-001": {
+    "asset_id": "AB-BOT-VE-001",
+    "display_name": "Veneria",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/botanical/originals/ab_bot_veneria_specimen_v01.png",
+    "master_path": "assets/botanical/masters/ab_bot_veneria_specimen_v01.png",
+    "web_paths": [
+      "assets/botanical/web/ab_bot_veneria_specimen_v01_256.webp",
+      "assets/botanical/web/ab_bot_veneria_specimen_v01_512.webp"
+    ],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": true,
+    "camera": "specimen",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Crimson rose with bud and green leaves.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Alpha present; edge and small-size visual QA pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "801d6153916662aa23af7f9c9a0171d4b2abe876428ff85398b290011ccd23a5",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/botanical/web/ab_bot_veneria_specimen_v01_256.webp": 73764,
+      "assets/botanical/web/ab_bot_veneria_specimen_v01_512.webp": 247300
+    },
+    "master_pixel_dimensions": [
+      1024,
+      1024
+    ],
+    "master_checksum": "fc768b5ff98d58a2b988092e4ce93935ee3632915cbc5415162cf00501eca753"
+  },
+  "AB-BOT-PL-001": {
+    "asset_id": "AB-BOT-PL-001",
+    "display_name": "Plutaria",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/botanical/originals/ab_bot_plutaria_specimen_v01.png",
+    "master_path": "assets/botanical/masters/ab_bot_plutaria_specimen_v01.png",
+    "web_paths": [
+      "assets/botanical/web/ab_bot_plutaria_specimen_v01_256.webp",
+      "assets/botanical/web/ab_bot_plutaria_specimen_v01_512.webp"
+    ],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": true,
+    "camera": "specimen",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Dark plum hellebore flowers with golden stamens and divided leaves.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Alpha present; edge and small-size visual QA pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "eb1ffb83bb7caed887522c1697eef1d18d430d72f765e58a7c5b283d9823c085",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/botanical/web/ab_bot_plutaria_specimen_v01_256.webp": 82256,
+      "assets/botanical/web/ab_bot_plutaria_specimen_v01_512.webp": 279130
+    },
+    "master_pixel_dimensions": [
+      1024,
+      1024
+    ],
+    "master_checksum": "ef428ae259571d2026928dbe2f2eb5a06597b38652bdfc208b5aaacd53b85466"
+  },
+  "AB-BOT-LU-001": {
+    "asset_id": "AB-BOT-LU-001",
+    "display_name": "Lunaria",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/botanical/originals/ab_bot_lunaria_specimen_v01.png",
+    "master_path": "assets/botanical/masters/ab_bot_lunaria_specimen_v01.png",
+    "web_paths": [
+      "assets/botanical/web/ab_bot_lunaria_specimen_v01_256.webp",
+      "assets/botanical/web/ab_bot_lunaria_specimen_v01_512.webp"
+    ],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": true,
+    "camera": "specimen",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Silver-white water lily with a notched green pad.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Alpha present; edge and small-size visual QA pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "ed937461ad1c5b8c6f080d58b202582fa195bb3f3da426a71fb135cea8e5fdc2",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/botanical/web/ab_bot_lunaria_specimen_v01_256.webp": 58494,
+      "assets/botanical/web/ab_bot_lunaria_specimen_v01_512.webp": 207618
+    },
+    "master_pixel_dimensions": [
+      1024,
+      1024
+    ],
+    "master_checksum": "02f86be8663f26d41ccf3ad8b9b8b2303e4dccae1c1062ef9a3e5457ea7e6af5"
+  },
+  "AB-BOT-ME-001": {
+    "asset_id": "AB-BOT-ME-001",
+    "display_name": "Mercuria",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/botanical/originals/ab_bot_mercuria_specimen_v01.png",
+    "master_path": "assets/botanical/masters/ab_bot_mercuria_specimen_v01.png",
+    "web_paths": [
+      "assets/botanical/web/ab_bot_mercuria_specimen_v01_256.webp",
+      "assets/botanical/web/ab_bot_mercuria_specimen_v01_512.webp"
+    ],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": true,
+    "camera": "specimen",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Purple lavender spikes on slender leafy stems.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Alpha present; edge and small-size visual QA pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "ca0521a6c5beffcd0806888304ad7883904d5034a382697507b586373120efdf",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/botanical/web/ab_bot_mercuria_specimen_v01_256.webp": 64414,
+      "assets/botanical/web/ab_bot_mercuria_specimen_v01_512.webp": 231738
+    },
+    "master_pixel_dimensions": [
+      1024,
+      1024
+    ],
+    "master_checksum": "fa88a29fc472e66fa4cd50b4ec2b9b0a52e7769c4af9abb6f7122cde1639ce1b"
+  },
+  "AB-DST-HO-001": {
+    "asset_id": "AB-DST-HO-001",
+    "display_name": "Heart Orchard",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/districts/originals/ab_dst_heart-orchard_wanderer_v01.png",
+    "master_path": "assets/districts/masters/ab_dst_heart-orchard_wanderer_v01.png",
+    "web_paths": [
+      "assets/districts/web/ab_dst_heart-orchard_wanderer_v01_960.webp",
+      "assets/districts/web/ab_dst_heart-orchard_wanderer_v01_1440.webp"
+    ],
+    "pixel_dimensions": [
+      1672,
+      941
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "wanderer",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Rose-covered terrace surrounding the ornate fountain.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": "Venus trine Moon",
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Map-to-scene route verification pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "48715db5b19520563b96f73454e36d0e4f8d868a184e4fe03893abe77de21576",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/districts/web/ab_dst_heart-orchard_wanderer_v01_960.webp": 232748,
+      "assets/districts/web/ab_dst_heart-orchard_wanderer_v01_1440.webp": 303960
+    },
+    "master_pixel_dimensions": [
+      1920,
+      1080
+    ],
+    "master_checksum": "579373dec09057e5319c7856ecbda6611c24dcc7162800c7f46cd0284de02ccf"
+  },
+  "AB-DST-WG-001": {
+    "asset_id": "AB-DST-WG-001",
+    "display_name": "Wild Grove",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/districts/originals/ab_dst_wild-grove_wanderer_v01.png",
+    "master_path": "assets/districts/masters/ab_dst_wild-grove_wanderer_v01.png",
+    "web_paths": [
+      "assets/districts/web/ab_dst_wild-grove_wanderer_v01_960.webp",
+      "assets/districts/web/ab_dst_wild-grove_wanderer_v01_1440.webp"
+    ],
+    "pixel_dimensions": [
+      1672,
+      941
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "wanderer",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Crimson roses and dark hellebores amid interwoven roots.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": "Venus conjunct Pluto",
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Map-to-scene route verification pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "834d67e78268c65f5e178cedc65a53ac25401371afb5e1fcf06cce1dfed5a431",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/districts/web/ab_dst_wild-grove_wanderer_v01_960.webp": 214458,
+      "assets/districts/web/ab_dst_wild-grove_wanderer_v01_1440.webp": 314464
+    },
+    "master_pixel_dimensions": [
+      1920,
+      1080
+    ],
+    "master_checksum": "28fec4d9a5c763e9cba82bb334174cb96b6f7c0e3f780de7db8395fa5bcf79b5"
+  },
+  "AB-DST-MP-001": {
+    "asset_id": "AB-DST-MP-001",
+    "display_name": "Moon Pool",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/districts/originals/ab_dst_moon-pool_wanderer_v01.png",
+    "master_path": "assets/districts/masters/ab_dst_moon-pool_wanderer_v01.png",
+    "web_paths": [
+      "assets/districts/web/ab_dst_moon-pool_wanderer_v01_960.webp",
+      "assets/districts/web/ab_dst_moon-pool_wanderer_v01_1440.webp"
+    ],
+    "pixel_dimensions": [
+      1672,
+      941
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "wanderer",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Reflective lily pool beneath hanging wisteria.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": "Moon trine Neptune",
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Map-to-scene route verification pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "41cb7edae072efdc598ca04cd4524b1beb791fea0f626dddd9dd57608c93c323",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/districts/web/ab_dst_moon-pool_wanderer_v01_960.webp": 233040,
+      "assets/districts/web/ab_dst_moon-pool_wanderer_v01_1440.webp": 304594
+    },
+    "master_pixel_dimensions": [
+      1920,
+      1080
+    ],
+    "master_checksum": "e3b5793b2afbe8a450886428b79430051aec0c1dc9d5d9291d0826f43e1f92e4"
+  },
+  "AB-DST-TM-001": {
+    "asset_id": "AB-DST-TM-001",
+    "display_name": "Thorn Maze",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/districts/originals/ab_dst_thorn-maze_wanderer_v01.png",
+    "master_path": "assets/districts/masters/ab_dst_thorn-maze_wanderer_v01.png",
+    "web_paths": [
+      "assets/districts/web/ab_dst_thorn-maze_wanderer_v01_960.webp",
+      "assets/districts/web/ab_dst_thorn-maze_wanderer_v01_1440.webp"
+    ],
+    "pixel_dimensions": [
+      1672,
+      941
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "wanderer",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Thorn canes and lavender along a navigable hedge maze path.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": "Mars square Mercury",
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Map-to-scene route verification pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "08b5bbfab81f76aaaca5e71958167e23d158ba0086086c3684294b96e8405971",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/districts/web/ab_dst_thorn-maze_wanderer_v01_960.webp": 241170,
+      "assets/districts/web/ab_dst_thorn-maze_wanderer_v01_1440.webp": 314838
+    },
+    "master_pixel_dimensions": [
+      1920,
+      1080
+    ],
+    "master_checksum": "1c857e78cfb93614271fee054db682a52ae7c27475cfef71f041f9031c05dbbe"
+  },
+  "AB-KPR-AST-002": {
+    "asset_id": "AB-KPR-AST-002",
+    "display_name": "Aster curious portrait",
+    "revision": 2,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/characters/originals/ab_kpr_aster-curious_portrait_v02.png",
+    "master_path": "assets/characters/masters/ab_kpr_aster-curious_portrait_v02.png",
+    "web_paths": [
+      "assets/characters/web/ab_kpr_aster-curious_portrait_v02_256.webp",
+      "assets/characters/web/ab_kpr_aster-curious_portrait_v02_512.webp"
+    ],
+    "pixel_dimensions": [
+      1086,
+      1448
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "portrait",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Aster glances upward curiously while holding a field journal.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Matched crop to welcoming portrait; expression alignment and 64px QA pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "f173c26dc6a59bcdbccd702f926eabc92a75605481590bb4ade499a5925a6cf8",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/characters/web/ab_kpr_aster-curious_portrait_v02_256.webp": 27264,
+      "assets/characters/web/ab_kpr_aster-curious_portrait_v02_512.webp": 84456
+    },
+    "master_pixel_dimensions": [
+      1024,
+      1280
+    ],
+    "master_checksum": "24aab7bed2bfe482a8c3d5fed67a3048a6ff284e0c5c7bfb72eb8a77f70fda3f"
+  },
+  "AB-EMB-CL-001": {
+    "asset_id": "AB-EMB-CL-001",
+    "display_name": "Crimson Labyrinth emblem",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "ChatGPT image generation or supplied reference",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/emblems/originals/ab_emb_crimson-labyrinth_emblem_v01.png",
+    "master_path": "assets/emblems/masters/ab_emb_crimson-labyrinth_emblem_v01.png",
+    "web_paths": [
+      "assets/emblems/web/ab_emb_crimson-labyrinth_emblem_v01_128.webp",
+      "assets/emblems/web/ab_emb_crimson-labyrinth_emblem_v01_256.webp"
+    ],
+    "pixel_dimensions": [
+      1254,
+      1254
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": true,
+    "camera": "emblem",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Rose and hellebore entwined around a gold labyrinth motif.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Monochrome variant and 32px legibility pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "b2c9be5628d83c5343abefea06d4d925a2968d1642ee3fdc517aa6124e6f845d",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {
+      "assets/emblems/web/ab_emb_crimson-labyrinth_emblem_v01_128.webp": 26408,
+      "assets/emblems/web/ab_emb_crimson-labyrinth_emblem_v01_256.webp": 83622
+    },
+    "master_pixel_dimensions": [
+      512,
+      512
+    ],
+    "master_checksum": "4440abb7e404263ee745074db7b3b650a1e7fb12e58ad50f0a0bbf89f7fcd2ea"
+  },
+  "AB-SHR-REV-001": {
+    "asset_id": "AB-SHR-REV-001",
+    "display_name": "Garden Reveal template",
+    "revision": 1,
+    "status": "APPROVED (creative); technical acceptance pending",
+    "canon_refs": [
+      "03 v1.0",
+      "06 v1.0",
+      "07 v1.0"
+    ],
+    "brief_revision": "06 v1.0",
+    "prompt_text": null,
+    "reference_asset_ids_and_versions": null,
+    "creator_tool": "Prior share template assembly",
+    "creation_date": "2026-11-24 (conversation date; original creation time not independently verified)",
+    "origin_and_usage_rights": "User supplied or generated in project conversation; commercial terms verification pending",
+    "original_path": "assets/sharing/originals/ab_shr_garden-reveal_share_v01.png",
+    "master_path": "assets/sharing/masters/ab_shr_garden-reveal_share_v01.png",
+    "web_paths": [],
+    "pixel_dimensions": [
+      1080,
+      1920
+    ],
+    "color_space": "Source untagged; derivatives assigned sRGB",
+    "alpha": false,
+    "camera": "share",
+    "lighting": "Approved design; exact lighting alignment pending",
+    "alt_text": "Example garden reveal share card featuring the Crimson Labyrinth.",
+    "demo_or_dynamic_scope": "Fixed authored example; no computed chart claim",
+    "evidence_feature_ids_or_decorative_flag": {
+      "symbolic_demo_aspect": null,
+      "evidence_feature_ids": null,
+      "other_features": "decorative or attribution pending"
+    },
+    "QA_results": "Editable SVG included; actual platform overlay and dynamic wrapping tests pending",
+    "approver": "Product owner",
+    "approval_date": "2026-11-24",
+    "checksum": "d3ed22d19b0bd714e978059a0990fdcb600c40860316cf80d4851882eba1c07f",
+    "anchors": "not applicable",
+    "web_sizes_bytes": {},
+    "master_pixel_dimensions": [
+      1080,
+      1920
+    ],
+    "master_checksum": "d1444aa874acb56576e9ea78557c8ac24f88cb3165dc336b697820ddab68ae30",
+    "editable_source": "assets/sharing/masters/AB-SHR-REV-001-v1.0.svg"
+  }
+}

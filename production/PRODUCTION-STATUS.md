@@ -34,7 +34,7 @@ All 15 creative groups have owner approval. None is technically integrated. The 
 ## Technical handoff
 
 - Archive consolidation: complete locally; 74-file archive includes originals, 13 normalized master candidates, 24 optimized web derivatives, metadata and historical documents.
-- Repository archive transfer: pending binary import.
+- Repository archive transfer: complete; all 74 archive files verified.
 - Foundation and fountain layer preparation, measured anchors and occlusion proof: pending.
 - Map geometry, entrance connectivity, navigation, 320 px and marker testing: pending.
 - Specimen and emblem alpha edge QA, emblem monochrome and 32 px check: pending.

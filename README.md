@@ -23,12 +23,12 @@ The seven foundational specifications remain unchanged from Master Archive v1.5.
 ## Repository layout
 
 - `docs/` — canonical project specifications.
-- `assets/` — artwork, references, master candidates, web derivatives and manifest; full v1.6 archive transfer pending.
-- `baseline-v1.5/` — historical archive copies; pending archive transfer.
+- `assets/` — artwork, references, master candidates, web derivatives and manifest; verified v1.6 archive imported.
+- `baseline-v1.5/` — historical archive copies, imported.
 - `production/` — live production checkpoint.
 
 The application framework, runtime services and deployment will be initialized in later authorized steps. No open-source license is granted by this README.
 
 ## Archive transfer
 
-The full Master Archive v1.6 (74 files) is preserved externally as a ZIP. See [import instructions](production/ARCHIVE-IMPORT.md). Do not treat an approved creative design as technically integrated.
+The full Master Archive v1.6 (74 files) has been imported and verified. See [import instructions](production/ARCHIVE-IMPORT.md). Do not treat an approved creative design as technically integrated.
