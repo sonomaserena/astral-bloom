@@ -26,7 +26,7 @@ The seven foundational specifications remain unchanged from Master Archive v1.5.
 - `assets/` — artwork, references, master candidates, web derivatives and manifest; verified v1.6 archive imported.
 - `baseline-v1.5/` — historical archive copies, imported.
 - `production/` — live production checkpoint.
-- `prototype/living-garden/` — animated, interactive presentation of the approved Crimson Labyrinth slice.
+- `prototype/hatch/` — the hatchling prototype: two charts hatch a creature that lives in a round synastry home.
 
 The application framework, runtime services and deployment will be initialized in later authorized steps. No open-source license is granted by this README.
 
