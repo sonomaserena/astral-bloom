@@ -1,0 +1,86 @@
+{
+  "AB-KPR-AST-001": {
+    "revision": 1,
+    "alt": "Aster in an embroidered green coat holds a field journal in a rose garden.",
+    "source": "assets/characters/web/ab_kpr_aster-welcoming_portrait_v01_256.webp",
+    "large": "assets/characters/web/ab_kpr_aster-welcoming_portrait_v01_512.webp"
+  },
+  "AB-FND-WF-001": {
+    "revision": 2,
+    "alt": "Illustrated overview of terraced gardens with bridges and waterfalls.",
+    "source": "assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp",
+    "large": "assets/foundation/web/ab_fnd_water-fire_map_v02_1536.webp"
+  },
+  "AB-ARC-RWF-001": {
+    "revision": 1,
+    "alt": "Carved stone fountain with golden flower finial and flowing water.",
+    "source": "assets/architecture/web/ab_arc_rosewater-fountain_map_v01_512.webp",
+    "large": "assets/architecture/web/ab_arc_rosewater-fountain_map_v01_512.webp"
+  },
+  "AB-MAP-CL-001": {
+    "revision": 2,
+    "alt": "Four garden districts surrounding a compass mosaic plaza.",
+    "source": "assets/maps/web/ab_map_crimson-labyrinth_map_v02_1024.webp",
+    "large": "assets/maps/web/ab_map_crimson-labyrinth_map_v02_1536.webp"
+  },
+  "AB-BOT-VE-001": {
+    "revision": 1,
+    "alt": "Crimson rose with bud and green leaves.",
+    "source": "assets/botanical/web/ab_bot_veneria_specimen_v01_256.webp",
+    "large": "assets/botanical/web/ab_bot_veneria_specimen_v01_512.webp"
+  },
+  "AB-BOT-PL-001": {
+    "revision": 1,
+    "alt": "Dark plum hellebore flowers with golden stamens and divided leaves.",
+    "source": "assets/botanical/web/ab_bot_plutaria_specimen_v01_256.webp",
+    "large": "assets/botanical/web/ab_bot_plutaria_specimen_v01_512.webp"
+  },
+  "AB-BOT-LU-001": {
+    "revision": 1,
+    "alt": "Silver-white water lily with a notched green pad.",
+    "source": "assets/botanical/web/ab_bot_lunaria_specimen_v01_256.webp",
+    "large": "assets/botanical/web/ab_bot_lunaria_specimen_v01_512.webp"
+  },
+  "AB-BOT-ME-001": {
+    "revision": 1,
+    "alt": "Purple lavender spikes on slender leafy stems.",
+    "source": "assets/botanical/web/ab_bot_mercuria_specimen_v01_256.webp",
+    "large": "assets/botanical/web/ab_bot_mercuria_specimen_v01_512.webp"
+  },
+  "AB-DST-HO-001": {
+    "revision": 1,
+    "alt": "Rose-covered terrace surrounding the ornate fountain.",
+    "source": "assets/districts/web/ab_dst_heart-orchard_wanderer_v01_960.webp",
+    "large": "assets/districts/web/ab_dst_heart-orchard_wanderer_v01_1440.webp"
+  },
+  "AB-DST-WG-001": {
+    "revision": 1,
+    "alt": "Crimson roses and dark hellebores amid interwoven roots.",
+    "source": "assets/districts/web/ab_dst_wild-grove_wanderer_v01_960.webp",
+    "large": "assets/districts/web/ab_dst_wild-grove_wanderer_v01_1440.webp"
+  },
+  "AB-DST-MP-001": {
+    "revision": 1,
+    "alt": "Reflective lily pool beneath hanging wisteria.",
+    "source": "assets/districts/web/ab_dst_moon-pool_wanderer_v01_960.webp",
+    "large": "assets/districts/web/ab_dst_moon-pool_wanderer_v01_1440.webp"
+  },
+  "AB-DST-TM-001": {
+    "revision": 1,
+    "alt": "Thorn canes and lavender along a navigable hedge maze path.",
+    "source": "assets/districts/web/ab_dst_thorn-maze_wanderer_v01_960.webp",
+    "large": "assets/districts/web/ab_dst_thorn-maze_wanderer_v01_1440.webp"
+  },
+  "AB-KPR-AST-002": {
+    "revision": 2,
+    "alt": "Aster glances upward curiously while holding a field journal.",
+    "source": "assets/characters/web/ab_kpr_aster-curious_portrait_v02_256.webp",
+    "large": "assets/characters/web/ab_kpr_aster-curious_portrait_v02_512.webp"
+  },
+  "AB-EMB-CL-001": {
+    "revision": 1,
+    "alt": "Rose and hellebore entwined around a gold labyrinth motif.",
+    "source": "assets/emblems/web/ab_emb_crimson-labyrinth_emblem_v01_128.webp",
+    "large": "assets/emblems/web/ab_emb_crimson-labyrinth_emblem_v01_256.webp"
+  }
+}

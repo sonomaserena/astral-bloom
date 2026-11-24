@@ -1,0 +1,3 @@
+# Stage A — Art slice implementation
+
+Development branch: stage-a/art-slice. Implements invitation, fixed example map, district selection, Aster notes, evidence, four herbarium specimens and local PNG keepsake. No birth input, real calculations, accounts, persistence of personal records, analytics, deployment, or new generated art. The art slice uses the authored map; independent modular fountain demonstration remains in production/world-integration. New scripted notes are draft implementation copy for review. The visual design is an initial responsive implementation using approved assets and tokens, not a final visual acceptance. Browser and build validation pending CI. G6.1 unresolved physical route and exact map alignment remain recorded; no simulated walking.

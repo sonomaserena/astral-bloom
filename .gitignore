@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/art/
+playwright-report/
+test-results/
+*.local
