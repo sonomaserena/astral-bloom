@@ -1,5 +1,6 @@
-/* Astral Bloom — look test.
+/* Astral Bloom — the little world.
    A tiny round planet with a cottage, a garden and a fuzzy creature, lit by the real sun and moon.
+   You walk it, step inside, and find both people's charts furnishing twelve house nooks on two floors.
    Matte storybook shading: stepped light, soft outlines, no shine. */
 (() => {
 'use strict';
@@ -60,6 +61,7 @@ function place(obj, theta, phi, yaw = 0, lift = 0) {
   obj.quaternion.setFromUnitVectors(UP, pos.clone().normalize());
   obj.rotateY(yaw * Math.PI / 180); world.add(obj); return obj;
 }
+let groundMesh;
 { // ground with soft patches of colour baked into the vertices
   const g = new T.SphereGeometry(PR, 96, 64), c = [], tmp = new T.Color();
   const pos = g.attributes.position;
@@ -69,7 +71,7 @@ function place(obj, theta, phi, yaw = 0, lift = 0) {
     tmp.set(n > .55 ? '#a9dc8f' : n < -.6 ? '#8fcf86' : '#9ed78c'); c.push(tmp.r, tmp.g, tmp.b);
   }
   g.setAttribute('color', new T.Float32BufferAttribute(c, 3));
-  const ground = new T.Mesh(g, new T.MeshToonMaterial({vertexColors:true, gradientMap:ramp})); ground.receiveShadow = true; world.add(ground);
+  groundMesh = new T.Mesh(g, new T.MeshToonMaterial({vertexColors:true, gradientMap:ramp})); groundMesh.receiveShadow = true; world.add(groundMesh);
 }
 // winding dirt path from the door
 for (let i = 0; i < 16; i++) {
@@ -255,54 +257,115 @@ function buildCreature(fam, tintA, tintB) {
     }};
 }
 
-/* ---------- The bond (the sample pair from the hatchling prototype) ---------- */
+/* ---------- The bond (the sample pair, until the hatching flow hands over real births) ---------- */
+const NAME_A = 'You', NAME_B = 'Them';
 const sampleA = AB.chart({date:'1994-04-21', time:'08:15', city:{lat:34.05, lon:-118.24, tz:'America/Los_Angeles'}});
 const sampleB = AB.chart({date:'1992-11-03', time:'22:40', city:{lat:40.71, lon:-74.01, tz:'America/New_York'}});
 const syn = AB.synastry(sampleA, sampleB), bond = AB.creature(sampleA, sampleB, syn);
 const bondFamily = FAMILY_OF[bond.element];
 let critter = null, critterFam = 'bond';
 function setCreature(fam) {
-  const pos = critter ? critter.root.position.clone() : null, q = critter ? critter.root.quaternion.clone() : null;
-  if (critter) world.remove(critter.root);
+  const parent = critter ? critter.root.parent : null, pos = critter ? critter.root.position.clone() : null, q = critter ? critter.root.quaternion.clone() : null;
+  if (critter && parent) parent.remove(critter.root);
   const f = fam === 'bond' ? bondFamily : fam;
   critter = buildCreature(f, fam === 'bond' ? bond.eggColors[0] : null, fam === 'bond' ? bond.eggColors[1] : null);
   critter.root.scale.setScalar(1.15);
-  if (pos) { critter.root.position.copy(pos); critter.root.quaternion.copy(q); world.add(critter.root); } else place(critter.root, 15, 188, 180);
-  walker.path = []; walker.wait = .6;
+  if (parent) { critter.root.position.copy(pos); critter.root.quaternion.copy(q); parent.add(critter.root); } else place(critter.root, 16, 196, 180);
+  pal.path = []; pal.wait = .6;
 }
 
-/* ---------- Walking on a sphere ---------- */
-const walker = {path:[], wait:1, heading:new T.Vector3()};
-function stepOnSphere(obj, target, speed, dt) {
-  const p = obj.position.clone().normalize(), q = target.clone().normalize();
-  const ang = p.angleTo(q); if (ang < .01) return true;
-  const axis = new T.Vector3().crossVectors(p, q).normalize(), step = Math.min(ang, speed * dt / PR);
-  const np = p.clone().applyAxisAngle(axis, step);
-  const fwd = np.clone().sub(p).normalize();
-  obj.position.copy(np.multiplyScalar(PR));
-  const up = obj.position.clone().normalize();
-  const m = new T.Matrix4().lookAt(new T.Vector3(), fwd.clone().negate(), up); const tq = new T.Quaternion().setFromRotationMatrix(m);
-  obj.quaternion.slerp(tq, Math.min(1, dt * 8));
-  return false;
+/* ---------- Walking on the little planet ---------- */
+const obstacles = [{p:new T.Vector3(0, PR, 0), r:2.85}, {p:pond.position.clone(), r:2.35}];
+trees.forEach(t => obstacles.push({p:t.position.clone(), r:.95 * t.scale.x}));
+function pushOut(v) { for (const o of obstacles) { const d = v.distanceTo(o.p); if (d < o.r) v.copy(o.p.clone().add(v.clone().sub(o.p).setLength(o.r))); } return v.setLength(PR); }
+function faceAlong(obj, fwd, up, dt) {
+  if (fwd.lengthSq() < 1e-8) return;
+  const m = new T.Matrix4().lookAt(new T.Vector3(), fwd.clone().negate(), up);
+  obj.quaternion.slerp(new T.Quaternion().setFromRotationMatrix(m), Math.min(1, dt * 10));
 }
-function walkTick(t, dt) {
-  let moving = false;
-  if (walker.wait > 0) walker.wait -= dt;
-  else if (!walker.path.length) {
-    // wander to a garden spot, walking around the cottage rather than through it
-    const spots = [[16, 190], [18, 215], [16, 60], [21, 120], [17, 300], [19, 160], [24, 250], [20, 20]];
-    const s = spots[Math.floor(Math.random() * spots.length)], p = critter.root.position.clone().normalize();
-    const curTh = Math.acos(Math.min(1, p.y)) * 180 / Math.PI, curPh = (Math.atan2(p.x, -p.z) * 180 / Math.PI + 360) % 360;
-    let d = ((s[1] - curPh + 540) % 360) - 180; const steps = Math.max(1, Math.ceil(Math.abs(d) / 25));
-    walker.path = [];
-    for (let i = 1; i <= steps; i++) { const k = i / steps; walker.path.push(surf(Math.max(15, curTh + (s[0] - curTh) * k), curPh + d * k)); }
-  } else {
-    if (stepOnSphere(critter.root, walker.path[0], 1.3, dt)) { walker.path.shift(); if (!walker.path.length) walker.wait = 2.5 + Math.random() * 4; }
-    else moving = true;
-    // keep feet on the ground as the up direction changes
-    const up = critter.root.position.clone().normalize(); const cur = new T.Vector3(0, 1, 0).applyQuaternion(critter.root.quaternion);
-    critter.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up));
+function stepSphere(obj, target, speed, dt) { // returns true on arrival
+  const p = obj.position.clone().normalize(), q = target.clone().normalize();
+  const ang = p.angleTo(q); if (ang * PR < .08) return true;
+  const axis = new T.Vector3().crossVectors(p, q).normalize(), step = Math.min(ang, speed * dt / PR);
+  const np = pushOut(p.clone().applyAxisAngle(axis, step).multiplyScalar(PR));
+  const fwd = np.clone().sub(obj.position); const up = np.clone().normalize();
+  fwd.sub(up.clone().multiplyScalar(fwd.dot(up)));
+  const moved = obj.position.distanceTo(np); obj.position.copy(np);
+  faceAlong(obj, fwd, up, dt);
+  return moved < speed * dt * .15; // blocked counts as arrived so nobody grinds against a tree
+}
+function stepPlane(obj, target, speed, dt) {
+  const d = target.clone().sub(obj.position); d.y = 0; if (d.length() < .08) return true;
+  const np = clampInside(obj.position.clone().add(d.clone().setLength(Math.min(d.length(), speed * dt))));
+  const fwd = np.clone().sub(obj.position); const moved = fwd.length(); obj.position.copy(np);
+  faceAlong(obj, fwd, UP, dt);
+  return moved < speed * dt * .15;
+}
+
+/* ---------- You: a little doll-like walker ---------- */
+function makePlayer() {
+  const root = new T.Group(), rig = new T.Group(); root.add(rig);
+  const skin = '#b97a56', sweater = '#c9a0ff', pants = '#6e5a9a', hair = '#3b2a2a';
+  const body = mk(new T.CapsuleGeometry(.27, .26, 8, 16), sweater); body.position.y = .72; rig.add(body);
+  const hem = mk(new T.TorusGeometry(.27, .06, 8, 20), '#b48cf0', {line:false}); hem.rotation.x = Math.PI / 2; hem.position.y = .5; rig.add(hem);
+  const head = new T.Group(); head.position.y = 1.32; rig.add(head);
+  head.add(mk(S(.34, 24, 18), skin));
+  const cap = mk(new T.SphereGeometry(.365, 24, 14, 0, Math.PI * 2, 0, Math.PI * .55), hair); cap.rotation.x = -.25; cap.position.set(0, .02, -.02); head.add(cap);
+  for (const sx of [-1, 1]) { const bun = mk(S(.15, 14, 10), hair); bun.position.set(sx * .27, .26, -.05); head.add(bun); }
+  const clip = mk(new T.OctahedronGeometry(.07), '#ffe27a', {line:false}); clip.position.set(.22, .24, .18); head.add(clip);
+  for (const sx of [-1, 1]) {
+    const e = new T.Mesh(S(.045, 12, 8), toon('#2b2236')); e.position.set(sx * .12, -.01, .31); e.scale.set(1, 1.25, .6); head.add(e);
+    const b = new T.Mesh(S(.06, 10, 8), toon('#ff9fb8')); b.position.set(sx * .2, -.09, .27); b.scale.set(1, .5, .3); head.add(b);
   }
+  const smile = new T.Mesh(new T.TorusGeometry(.04, .012, 6, 12, Math.PI), toon('#5b3b3b')); smile.rotation.z = Math.PI; smile.position.set(0, -.1, .325); head.add(smile);
+  const limbs = {};
+  for (const sx of [-1, 1]) {
+    const leg = new T.Group(); leg.position.set(sx * .13, .5, 0); rig.add(leg);
+    const l = mk(new T.CapsuleGeometry(.09, .22, 4, 10), pants); l.position.y = -.2; leg.add(l);
+    const shoe = mk(S(.1, 10, 8), '#fff1e6'); shoe.scale.set(1, .6, 1.4); shoe.position.set(0, -.42, .04); leg.add(shoe);
+    const arm = new T.Group(); arm.position.set(sx * .33, .9, 0); rig.add(arm);
+    const a = mk(new T.CapsuleGeometry(.075, .24, 4, 10), sweater); a.position.y = -.17; a.rotation.z = sx * .15; arm.add(a);
+    const hand = mk(S(.075, 10, 8), skin, {line:false}); hand.position.set(sx * .04, -.36, 0); arm.add(hand);
+    limbs[sx] = {leg, arm};
+  }
+  root.traverse(o => { o.userData.player = true; });
+  let phase = 0;
+  return {root, head,
+    update(t, dt, moving) {
+      phase += dt * (moving ? 9 : 0);
+      const sw = moving ? Math.sin(phase) * .7 : 0;
+      limbs[-1].leg.rotation.x = sw; limbs[1].leg.rotation.x = -sw; limbs[-1].arm.rotation.x = -sw * .8; limbs[1].arm.rotation.x = sw * .8;
+      rig.position.y = moving ? Math.abs(Math.cos(phase)) * .06 : Math.sin(t * 2) * .01;
+      head.rotation.z = moving ? Math.sin(phase * .5) * .05 : Math.sin(t * .9) * .04;
+    }};
+}
+const player = makePlayer(); player.root.scale.setScalar(1.25);
+const DOOR_OUT = surf(Math.atan2(2.98, PR) * 180 / Math.PI, 180);
+place(player.root, 18, 180, 0);
+const me = {path:[], moving:false, pending:null};
+
+/* ---------- Your companion: wanders, but never strays far from you ---------- */
+const pal = {path:[], wait:1};
+function companionTick(t, dt, insideNow) {
+  let moving = false;
+  const step = insideNow ? stepPlane : stepSphere;
+  const far = critter.root.position.distanceTo(player.root.position);
+  if (far > 4.5 && !pal.chasing) { pal.path = insideNow ? routeIn(critter.root.position, player.root.position) : [player.root.position.clone()]; pal.chasing = true; pal.wait = 0; }
+  if (pal.wait > 0) pal.wait -= dt;
+  else if (!pal.path.length) {
+    const fav = insideNow ? favoriteSpot() : null;
+    if (fav && Math.random() < .5) pal.path = insideNow ? routeIn(critter.root.position, fav) : [fav];
+    else {
+      const base = player.root.position.clone(), up = insideNow ? UP : base.clone().normalize();
+      const side = new T.Vector3(Math.random() - .5, 0, Math.random() - .5); side.sub(up.clone().multiplyScalar(side.dot(up))).setLength(1.4 + Math.random() * 1.8);
+      const dest = base.add(side); pal.path = insideNow ? routeIn(critter.root.position, dest) : [pushOut(dest)];
+    }
+  } else {
+    if (pal.chasing) { if (!insideNow) pal.path[0].copy(player.root.position); if (far < 1.8) { pal.path = []; pal.chasing = false; pal.wait = 1.5 + Math.random() * 2; } }
+    if (pal.path.length && step(critter.root, pal.path[0], pal.chasing ? 3.2 : 1.4, dt)) { pal.path.shift(); pal.chasing = false; pal.wait = 2 + Math.random() * 3.5; }
+    else moving = !!pal.path.length;
+  }
+  if (!insideNow) { const up = critter.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(critter.root.quaternion); critter.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
   critter.update(t, dt, moving);
 }
 
@@ -388,100 +451,365 @@ let followNow = true, scrubHour = 0;
 const hourOf = d => d.getHours() + d.getMinutes() / 60;
 function skyDate() { if (followNow) return new Date(); const d = new Date(); d.setHours(0, 0, 0, 0); return new Date(d.getTime() + scrubHour * 3600e3); }
 $('hour').value = hourOf(new Date());
-$('hour').addEventListener('input', e => { followNow = false; scrubHour = +e.target.value; $('now').setAttribute('aria-pressed', 'false'); });
-$('now').addEventListener('click', () => { followNow = true; $('now').setAttribute('aria-pressed', 'true'); $('hour').value = hourOf(new Date()); });
-document.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-fam]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  critterFam = b.dataset.fam; setCreature(critterFam); say(`Showing the ${b.textContent.toLowerCase()} creature.`);
-}));
+$('hour').addEventListener('input', e => { followNow = false; scrubHour = +e.target.value; $('now').setAttribute('aria-pressed', 'false'); skyTimer = 0; });
+$('now').addEventListener('click', () => { followNow = true; $('now').setAttribute('aria-pressed', 'true'); $('hour').value = hourOf(new Date()); skyTimer = 0; });
+$('family').addEventListener('change', e => { critterFam = e.target.value; setCreature(critterFam); say(`Showing the ${e.target.selectedOptions[0].textContent.toLowerCase()} creature.`); });
 
-/* ---------- Camera: orbit the cottage, zoom from doorstep to whole planet ---------- */
-const cam = {az:-.25, el:.42, dist:15, tAz:-.25, tEl:.42, tDist:15};
-function fitDist() { return camera.aspect < .8 ? 24 : 17.5; }
-const HOME_FOCUS = new T.Vector3(0, PR + 1.2, 0), FOCUS = HOME_FOCUS.clone(); let follow = false;
+/* ---------- Inside the cottage: a round room, twelve alcoves, one for each house ---------- */
+const inside = new T.Scene(); inside.background = new T.Color('#2f2536');
+const R_IN = 7, WALL_H = 3.1;
+const inHemi = new T.HemisphereLight(0xfff1e0, 0x6b5070, .5); inside.add(inHemi);
+const inKey = new T.DirectionalLight(0xffe9d0, .42); inKey.position.set(5, 14, 8); inKey.castShadow = true; inKey.shadow.mapSize.set(2048, 2048);
+Object.assign(inKey.shadow.camera, {left:-10, right:10, top:10, bottom:-10, near:1, far:40}); inKey.shadow.bias = -.002; inside.add(inKey);
+const hearthLight = new T.PointLight(0xffa35c, .55, 9, 2); hearthLight.position.set(0, 1.6, 0); inside.add(hearthLight);
+const polarIn = (r, deg, y = 0) => new T.Vector3(r * Math.cos(deg * Math.PI / 180), y, -r * Math.sin(deg * Math.PI / 180));
+const ROOM_TINTS = ['#ffd3de', '#ffe9b8', '#cdeedc', '#ddd2f7', '#ffd9c4', '#cfe4f7', '#f7d3ea', '#e0efc0', '#ffe2c4', '#c9ebef', '#e9d6fb', '#fbe7a6'];
+const ROOM = [['Front door', 'how each of you shows up'], ['Pantry', 'what you treasure'], ['Mail nook', 'everyday talk'], ['Hearthside', 'home and comfort'], ['Playroom', 'fun and flirting'], ['Workshop', 'routines and care'],
+  ['Window seat for two', 'partnership'], ['Hidden cupboard', 'closeness and sharing'], ['Map corner', 'adventures and big ideas'], ['Balcony nook', 'how you look to the world'], ['Friends’ corner', 'friends and hopes'], ['Dream loft', 'dreams and secrets']];
+const room = new T.Group(), furnish = new T.Group(); inside.add(room, furnish);
+const sectors = [], inWindows = [], signs = [];
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; return t; }
+function textSprite(lines, w = 300, h = 90) {
+  const tex = canvasTex(w, h, (g) => { g.fillStyle = 'rgba(255,248,236,.94)'; g.beginPath(); g.roundRect ? g.roundRect(4, 4, w - 8, h - 8, 22) : g.rect(4, 4, w - 8, h - 8); g.fill();
+    g.strokeStyle = '#d9b48f'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#5b4660'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    lines.forEach((l, i) => { g.font = `${i ? 600 : 700} ${i ? 22 : 30}px Nunito, system-ui, sans-serif`; g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * 30); }); });
+  const s = new T.Sprite(new T.SpriteMaterial({map:tex, transparent:true, depthTest:true})); s.scale.set(w / 150, h / 150, 1); return s;
+}
+{
+  const planks = canvasTex(512, 512, (g, w, h) => { const cols = ['#e8c49a', '#e2bb90', '#edcca4', '#dfb68a']; for (let i = 0; i < 16; i++) { g.fillStyle = cols[i % 4]; g.fillRect(0, i * 32, w, 32); g.fillStyle = 'rgba(120,80,60,.25)'; g.fillRect(0, i * 32, w, 2); const off = (i * 137) % 400; g.fillRect(off, i * 32, 2, 32); g.fillRect((off + 230) % 512, i * 32, 2, 32); } });
+  planks.repeat.set(4, 4);
+  const floor = new T.Mesh(new T.CircleGeometry(R_IN + 1.45, 72), new T.MeshToonMaterial({map:planks, gradientMap:ramp})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.userData.floor = true; room.add(floor);
+  const rugTex = canvasTex(512, 512, (g) => { const cs = ['#f6b8c8', '#f9dfa8', '#c7b6ef', '#b9e2cb', '#f6b8c8']; cs.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(256, 256, 250 - i * 48, 0, 7); g.fill(); }); g.fillStyle = '#fff'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.arc(256 + Math.cos(a) * 200, 256 + Math.sin(a) * 200, 9, 0, 7); g.fill(); } });
+  const rug = new T.Mesh(new T.CircleGeometry(3, 48), new T.MeshToonMaterial({map:rugTex, gradientMap:ramp})); rug.rotation.x = -Math.PI / 2; rug.position.y = .015; rug.receiveShadow = true; rug.userData.floor = true; room.add(rug);
+  // hearth: a stone ring, little logs, flickering flames, a copper hood
+  const ring = mk(new T.TorusGeometry(.85, .24, 10, 28), '#d6cbe0'); ring.rotation.x = Math.PI / 2; ring.position.y = .22; room.add(ring);
+  for (let i = 0; i < 3; i++) { const log = mk(new T.CylinderGeometry(.1, .1, 1, 8), '#9b6b55'); log.rotation.set(Math.PI / 2, i * 1.05, 0); log.position.y = .2; room.add(log); }
+  const flames = [];
+  for (const [x, z, s, c] of [[0, 0, 1, '#ffb347'], [.15, .1, .7, '#ffe27a'], [-.15, -.05, .75, '#ff8a5c']]) { const f = new T.Mesh(new T.ConeGeometry(.22 * s, .7 * s, 10), new T.MeshBasicMaterial({color:c})); f.position.set(x, .45 * s + .2, z); room.add(f); flames.push(f); }
+  room.userData.flames = flames;
+  // the creature's bed by the fire
+  const bed = mk(new T.TorusGeometry(.5, .2, 10, 24), '#fff0f4'); bed.rotation.x = Math.PI / 2; bed.position.set(1.9, .18, 1.0); room.add(bed);
+  const pillow = mk(new T.CylinderGeometry(.48, .48, .1, 24), '#ffd3de', {line:false}); pillow.position.set(1.9, .1, 1.0); room.add(pillow);
+  // walls: pillars at the cusps, an arched alcove for each house
+  const wallM = '#fff1dc', trim = '#e9c9a6';
+  for (let h = 0; h < 12; h++) {
+    const cusp = 180 + 30 * h, a = cusp + 15;
+    const pg = new T.Group(); pg.userData.angle = cusp; room.add(pg); sectors.push(pg);
+    const doorPillar = cusp === 270, stairPillar = cusp === 450 || cusp === 90;
+    const pillar = mk(new T.BoxGeometry(doorPillar ? 1.7 : 1.15, WALL_H, .55), wallM); pillar.position.copy(polarIn(R_IN + .2, cusp, WALL_H / 2)); pillar.rotation.y = (cusp + 90) * Math.PI / 180; pg.add(pillar);
+    const cap = mk(new T.BoxGeometry(doorPillar ? 1.8 : 1.25, .16, .65), trim); cap.position.copy(polarIn(R_IN + .2, cusp, WALL_H)); cap.rotation.y = pillar.rotation.y; pg.add(cap);
+    if (doorPillar) { const arch = new T.Shape(); arch.moveTo(-.5, 0); arch.lineTo(-.5, 1.25); arch.absarc(0, 1.25, .5, Math.PI, 0, true); arch.lineTo(.5, 0); arch.lineTo(-.5, 0);
+      const d = mk(new T.ExtrudeGeometry(arch, {depth:.1, bevelEnabled:true, bevelSize:.025, bevelThickness:.025, bevelSegments:2, curveSegments:16}), '#b98bd9'); d.position.copy(polarIn(R_IN - .1, cusp, 0)); d.rotation.y = (cusp + 90) * Math.PI / 180 + Math.PI; d.userData.doorIn = true; pg.add(d); room.userData.door = d; }
+    const ag = new T.Group(); ag.userData.angle = a; room.add(ag); sectors.push(ag);
+    const back = mk(new T.CylinderGeometry(R_IN + 1.35, R_IN + 1.35, WALL_H, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), wallM, {mat:{side:T.DoubleSide}, line:false}); back.position.y = WALL_H / 2; ag.add(back);
+    const wains = mk(new T.CylinderGeometry(R_IN + 1.3, R_IN + 1.3, .9, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), ROOM_TINTS[h], {mat:{side:T.DoubleSide}, line:false}); wains.position.y = .45; ag.add(wains);
+    for (const s of [-1, 1]) { const side = mk(new T.BoxGeometry(.2, WALL_H, 1.5), wallM); side.position.copy(polarIn(R_IN + .65, a + s * 11.5, WALL_H / 2)); side.rotation.y = (a + s * 11.5 + 90) * Math.PI / 180; ag.add(side); }
+    const archR = R_IN * Math.sin(11 * Math.PI / 180);
+    const archM = mk(new T.TorusGeometry(archR, .1, 8, 24, Math.PI), trim); archM.position.copy(polarIn(R_IN - .02, a, 1.7)); archM.rotation.y = (a + 90) * Math.PI / 180; ag.add(archM);
+    const alcFloor = new T.Mesh(new T.RingGeometry(R_IN - .35, R_IN + 1.3, 16, 1, (a - 11) * Math.PI / 180, 22 * Math.PI / 180), toon(ROOM_TINTS[h])); alcFloor.rotation.x = -Math.PI / 2; alcFloor.position.y = .02; alcFloor.receiveShadow = true; alcFloor.userData.floor = true; ag.add(alcFloor);
+    const glass = new T.Mesh(new T.CircleGeometry(.42, 24), new T.MeshBasicMaterial({color:'#bfe0ff'})); glass.position.copy(polarIn(R_IN + 1.3, a, 2.05)); glass.lookAt(0, 2.05, 0); ag.add(glass); inWindows.push(glass.material);
+    const frame = mk(new T.TorusGeometry(.45, .07, 8, 24), '#ffffff'); frame.position.copy(glass.position); frame.lookAt(0, 2.05, 0); ag.add(frame);
+    const sign = textSprite(['', ROOM[h][0]]); sign.position.copy(polarIn(R_IN - .2, a, WALL_H + .35)); sign.userData.house = h + 1; ag.add(sign); signs.push(sign);
+  }
+  // spiral stairs by the wall at the top of the chart
+  const stairs = new T.Group(); stairs.position.copy(polarIn(R_IN - 1.5, 90)); room.add(stairs); room.userData.stairs = stairs;
+  stairs.add(mk(new T.CylinderGeometry(.1, .1, 3.6, 10), '#c99c86'));
+  stairs.children[0].position.y = 1.8;
+  for (let i = 0; i < 12; i++) { const st = mk(new T.BoxGeometry(1.1, .1, .42), i % 2 ? '#e8c49a' : '#dfb68a'); st.position.set(Math.cos(i * .55) * .58, .25 + i * .27, -Math.sin(i * .55) * .58); st.rotation.y = i * .55; stairs.add(st); }
+  stairs.traverse(o => { o.userData.stairs = true; });
+}
+const STAIRS_SPOT = polarIn(R_IN - 3, 90), DOOR_IN = polarIn(R_IN - 1, 270);
+function routeIn(from, to) {
+  const path = []; const a = from.clone().setY(0), b = clampInside(to.clone());
+  const blockers = [{c:new T.Vector3(), r:1.75}, {c:room.userData.stairs.position.clone().setY(0), r:1.35}];
+  let cur = a;
+  for (const o of blockers) {
+    const ab = b.clone().sub(cur), t0 = Math.max(0, Math.min(1, o.c.clone().sub(cur).dot(ab) / Math.max(1e-6, ab.lengthSq())));
+    const closest = cur.clone().add(ab.clone().multiplyScalar(t0));
+    if (closest.distanceTo(o.c) < o.r && t0 > 0 && t0 < 1) {
+      let side = new T.Vector3(-ab.z, 0, ab.x).normalize(); if (side.dot(closest.clone().sub(o.c)) < 0) side.negate();
+      const wp = clampInside(o.c.clone().add(side.multiplyScalar(o.r + .9))); path.push(wp); cur = wp;
+    }
+  }
+  path.push(b); return path;
+}
+function clampInside(v) {
+  v.y = 0; const r = Math.hypot(v.x, v.z), ang = (Math.atan2(-v.z, v.x) * 180 / Math.PI + 360) % 360;
+  const inAlcove = ((ang - 195 + 720) % 30) < 9 || ((ang - 195 + 720) % 30) > 21;
+  const maxR = inAlcove ? R_IN + .85 : R_IN - .55;
+  if (r > maxR) v.multiplyScalar(maxR / r);
+  if (Math.hypot(v.x, v.z) < 1.45) v.setLength(1.45).setY(0);
+  const s = room.userData.stairs.position; const ds = Math.hypot(v.x - s.x, v.z - s.z); if (ds < 1.05) { const k = 1.05 / ds; v.x = s.x + (v.x - s.x) * k; v.z = s.z + (v.z - s.z) * k; }
+  return v;
+}
+
+/* ---------- Furniture: both people's planets, placed by this floor's owner's houses ---------- */
+const PLANET_NAME = p => p[0].toUpperCase() + p.slice(1);
+function buildItem(planet, coaster) {
+  const g = new T.Group();
+  const P = (geo, c, x, y, z, o = {}) => { const m = mk(geo, c, o); m.position.set(x, y, z); g.add(m); return m; };
+  const glow = (c, x, y, z) => { const m = new T.Mesh(S(.0001), new T.MeshBasicMaterial()); m.position.set(x, y, z); g.add(m); };
+  switch (planet) {
+    case 'sun': P(new T.CylinderGeometry(.2, .26, .1, 20), '#f7d9a8', 0, .05, 0); P(new T.CylinderGeometry(.035, .035, .6, 10), '#e8c48c', 0, .38, 0); P(new T.ConeGeometry(.3, .32, 20, 1, true), '#fff3c9', 0, .78, 0, {mat:{side:T.DoubleSide, emissive:'#ffd23f', emissiveIntensity:.35}}); break;
+    case 'moon': P(new T.BoxGeometry(.34, .18, .34), '#d9d2f5', 0, .09, 0); P(S(.17), '#eef4ff', 0, .36, 0, {mat:{emissive:'#cfe0ff', emissiveIntensity:.6}}); P(S(.13), '#d9d2f5', .08, .41, .07, {line:false}); break;
+    case 'mercury': for (let i = 0; i < 4; i++) { const b = P(new T.BoxGeometry(.44, .06, .32), ['#ffffff', '#fff6d8', '#e9f6ff', '#fff0f4'][i], 0, .04 + i * .065, 0); b.rotation.y = (i - 1.5) * .25; } P(new T.ConeGeometry(.09, .12, 3), '#ff9bb3', .1, .34, 0, {line:false}); break;
+    case 'venus': P(new T.CylinderGeometry(.21, .15, .28, 18), '#f2a7a0', 0, .14, 0); P(new T.CylinderGeometry(.025, .025, .32, 8), '#8cc97a', 0, .42, 0, {line:false}); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; P(S(.08, 12, 8), '#ff8fb1', Math.cos(a) * .11, .62, Math.sin(a) * .11, {line:false}); } P(S(.07, 12, 8), '#fff0a6', 0, .64, 0, {line:false}); break;
+    case 'mars': P(new T.BoxGeometry(.46, .42, .38), '#f08a7e', 0, .21, 0); P(new T.PlaneGeometry(.22, .15), '#ffb347', 0, .22, .192, {line:false, mat:{emissive:'#ff8a2a', emissiveIntensity:.9}}); P(new T.CylinderGeometry(.055, .055, .4, 10), '#a96060', .12, .6, -.08); break;
+    case 'jupiter': { const b = P(S(.38, 24, 16), '#ffd27f', 0, .21, 0); b.scale.set(1.1, .55, 1); P(S(.13, 12, 8), '#ffe9b8', .05, .38, .05, {line:false}); break; }
+    case 'saturn': P(new T.BoxGeometry(.32, .86, .22), '#b99ad8', 0, .43, 0); P(new T.CylinderGeometry(.12, .12, .03, 20), '#fff6e8', 0, .64, .115, {line:false}).rotation.x = Math.PI / 2; P(new T.ConeGeometry(.18, .15, 4), '#a385c9', 0, .93, 0).rotation.y = Math.PI / 4; break;
+    case 'uranus': P(new T.BoxGeometry(.4, .28, .22), '#8fd6cf', 0, .14, 0); P(new T.CylinderGeometry(.014, .014, .34, 6), '#7a7a8f', .11, .45, 0, {line:false}); P(S(.04, 8, 6), '#ff9bb3', .11, .63, 0, {line:false}); P(S(.065, 12, 8), '#fff6d8', -.09, .15, .11, {line:false}); break;
+    case 'neptune': P(new T.CylinderGeometry(.15, .17, .07, 16), '#c9e8f5', 0, .035, 0); P(S(.23, 24, 16), '#bfe6ff', 0, .28, 0, {line:false, mat:{transparent:true, opacity:.5}}); P(S(.055, 10, 8), '#ffa36b', 0, .27, 0, {line:false}); break;
+    case 'pluto': P(new T.BoxGeometry(.52, .06, .42), '#6e5a86', 0, .03, 0); P(new T.TorusGeometry(.05, .016, 8, 14), '#e8c48c', .13, .07, 0, {line:false}).rotation.x = Math.PI / 2; break;
+  }
+  P(new T.CylinderGeometry(.36, .36, .03, 28), coaster, 0, .015, 0, {line:false, cast:false});
+  return g;
+}
+const charts = {A:sampleA, B:sampleB}, names = {A:NAME_A, B:NAME_B};
+let floorOf = 'A', items = [], threads = [];
+const beads = [];
+function furnishFloor(owner) {
+  furnish.clear(); items = []; threads = []; beads.length = 0;
+  const X = charts[owner], other = owner === 'A' ? 'B' : 'A', Y = charts[other];
+  const coat = {A:'#ffc2ad', B:'#d5c4f7'};
+  const byHouse = {};
+  for (const who of [owner, other]) for (const p of AB.PLANETS) { const C = charts[who], house = X.houseOf(C.lon[p]); (byHouse[house] = byHouse[house] || []).push({who, planet:p, house, lon:C.lon[p], name:names[who]}); }
+  const slots = [[R_IN + .6, 0], [R_IN + .45, -6.5], [R_IN + .45, 6.5], [R_IN - .45, -6], [R_IN - .45, 6], [R_IN - .55, 0], [R_IN - 1.4, -4], [R_IN - 1.4, 4]];
+  for (const [house, list] of Object.entries(byHouse)) {
+    const a = 180 + 30 * (house - 1) + 15;
+    list.sort((p, q) => p.lon - q.lon).forEach((it, k) => {
+      const [r, da] = slots[k % slots.length], g = buildItem(it.planet, coat[it.who]); g.scale.setScalar(1.45);
+      g.position.copy(polarIn(r - (k >= slots.length ? .8 : 0), a + da)); g.rotation.y = (a + 90) * Math.PI / 180 + Math.PI;
+      const entry = Object.assign({group:g, index:items.length}, it); g.traverse(o => { o.userData.item = entry.index; });
+      furnish.add(g); items.push(entry);
+    });
+  }
+  // threads for the strongest contacts between you
+  const find = (who, p) => items.find(i => i.who === who && i.planet === p);
+  for (const s of syn.slice(0, 8)) {
+    const ia = find('A', s.a), ib = find('B', s.b); if (!ia || !ib) continue;
+    const pa = ia.group.position.clone().setY(1.25), pb = ib.group.position.clone().setY(1.25);
+    const g = new T.Group(); furnish.add(g);
+    if (s.type === 'square') { // a tangle of yarn across the floor, with the ball in the middle
+      const pts = []; for (let i = 0; i <= 24; i++) { const k = i / 24, p = pa.clone().lerp(pb, k); p.y = .06; p.x += Math.sin(k * 23) * .25; p.z += Math.cos(k * 19) * .25; pts.push(p); }
+      pts[0].copy(ia.group.position).setY(.06); pts[pts.length - 1].copy(ib.group.position).setY(.06);
+      g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 120, .035, 6), toon('#e48aa0')));
+      const ball = mk(S(.24, 16, 12), '#e48aa0'); ball.position.copy(pa.clone().lerp(pb, .5)).setY(.24); g.add(ball);
+    } else {
+      const top = Math.min(WALL_H - .2, 2.9), mid = pa.clone().lerp(pb, .5);
+      const a2 = pa.clone().setY(top), b2 = pb.clone().setY(top); mid.y = s.type === 'opposition' ? top - .05 : top - .55 - pa.distanceTo(pb) * .04;
+      const curve = new T.CatmullRomCurve3([ia.group.position.clone().setY(1.1), a2, mid, b2, ib.group.position.clone().setY(1.1)]);
+      const col = {trine:'#fff4c2', sextile:'#e8f6ff', opposition:'#a9b8e8', conjunction:'#ffb3c8'}[s.type];
+      g.add(new T.Mesh(new T.TubeGeometry(curve, 80, s.type === 'opposition' ? .025 : .02, 6), toon(col)));
+      if (s.type !== 'opposition') { const n = Math.max(6, Math.round(pa.distanceTo(pb) * 2)); for (let i = 1; i < n; i++) { const c = ['#fff0a6', '#ffb3c8', '#bfeee8', '#d9c8ff'][i % 4]; const b = new T.Mesh(S(.075, 10, 8), new T.MeshBasicMaterial({color:c})); b.position.copy(curve.getPoint(i / n)); b.userData.ph = i; g.add(b); beads.push(b); } }
+    }
+    threads.push({s, group:g, a:ia, b:ib});
+  }
+  // signs show house, sign and room on this floor
+  signs.forEach(sp => { const h = sp.userData.house, sign = (X.firstSign + h - 1) % 12; const fresh = textSprite([`${h} · ${AB.SIGN_GLYPH[sign]} ${AB.SIGNS[sign]}`, ROOM[h - 1][0]]); sp.material.map.dispose(); sp.material.map = fresh.material.map; sp.material.needsUpdate = true; });
+  room.userData.door.visible = owner === 'A';
+  $('where').textContent = owner === 'A' ? `${possessive(NAME_A)} floor` : `${possessive(NAME_B)} floor · upstairs`;
+}
+const possessive = n => /^you$/i.test(n) ? 'Your' : /^them$/i.test(n) ? 'Their' : n + "'s";
+const lowerPoss = n => /^you$/i.test(n) ? 'your' : /^them$/i.test(n) ? 'their' : n + "'s";
+function favoriteSpot() {
+  const t = threads[0]; if (!t) return null;
+  return clampInside(t.a.group.position.clone().lerp(t.b.group.position, .5).multiplyScalar(.75));
+}
+
+/* ---------- Cards ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+function card(title, html) { $('info-title').textContent = title; $('info-body').innerHTML = html; $('info').hidden = false; }
+$('info-close').addEventListener('click', () => { $('info').hidden = true; });
+function showItem(it) {
+  const P = AB.PLANET[it.planet], room = ROOM[it.house - 1], floorName = names[floorOf], mine = it.who === floorOf;
+  const sign = AB.SIGNS[Math.floor(it.lon / 30)];
+  const where = mine ? `This is ${lowerPoss(it.name)} own ${P.means}, at home in the ${room[0].toLowerCase()}: the nook for ${room[1]}.`
+    : `${possessive(it.name)} ${P.means} has come to stay in ${lowerPoss(floorName)} ${room[0].toLowerCase()}: the nook for ${room[1]}. It shows where ${/^you$/i.test(it.name) ? 'you touch' : /^them$/i.test(it.name) ? 'they touch' : it.name + ' touches'} that part of ${lowerPoss(floorName)} life.`;
+  const ties = threads.filter(t => t.a === it || t.b === it).map(t => `<li>${esc(AB.aspectLine(t.s, NAME_A, NAME_B))}<small>${esc(PLANET_NAME(t.s.a))} ${esc(t.s.type)} ${esc(PLANET_NAME(t.s.b))}, ${t.s.orb.toFixed(1)}° orb</small></li>`).join('');
+  card(`${possessive(it.name)} ${P.item.replace(/^an? /, '')}`, `<p><span class="tag">${AB.GLYPH[it.planet]} ${esc(PLANET_NAME(it.planet))} ${Math.floor(it.lon % 30)}° ${esc(sign)}</span><span class="tag">House ${it.house}</span></p><p>${esc(where)}</p>${ties ? `<p><b>Threads from here</b></p><ul class="ties">${ties}</ul>` : ''}`);
+}
+
+/* ---------- Where you are, and the button that does the obvious next thing ---------- */
+let active = 'out', fading = 0;
+function fadeThen(fn) { $('fade').classList.add('on'); setTimeout(() => { fn(); setTimeout(() => $('fade').classList.remove('on'), 60); }, reduce ? 0 : 380); }
+function goInside() {
+  fadeThen(() => {
+    active = 'in'; floorOf = 'A'; furnishFloor('A');
+    inside.add(player.root); player.root.position.copy(DOOR_IN); player.root.quaternion.identity(); player.root.rotateY(Math.PI);
+    inside.add(critter.root); critter.root.position.copy(DOOR_IN).add(new T.Vector3(1.1, 0, -.4)); critter.root.quaternion.identity(); critter.root.rotateY(Math.PI);
+    me.path = []; pal.path = []; pal.wait = 1; cam.tAz = cam.az = 0; cam.tEl = cam.el = .88; cam.tDist = cam.dist = inDist(); camFrame.identity(); lastUp.set(0, 1, 0);
+    say(`Inside. ${possessive(NAME_A)} floor. Twelve nooks, one for each house.`);
+  });
+}
+function goOutside() {
+  fadeThen(() => {
+    active = 'out'; $('info').hidden = true;
+    world.add(player.root); player.root.position.copy(pushOut(DOOR_OUT.clone().setLength(PR).add(new T.Vector3(0, 0, .6)))); player.root.quaternion.setFromUnitVectors(UP, player.root.position.clone().normalize());
+    world.add(critter.root); critter.root.position.copy(pushOut(surf(16, 196))); critter.root.quaternion.setFromUnitVectors(UP, critter.root.position.clone().normalize());
+    me.path = []; pal.path = []; cam.tAz = cam.az = 0; cam.tEl = cam.el = .45; cam.tDist = cam.dist = fitDist(); camFrame.identity(); lastUp.set(0, 1, 0);
+    $('where').textContent = 'Outside'; say('Back outside.');
+  });
+}
+function changeFloor() {
+  fadeThen(() => { floorOf = floorOf === 'A' ? 'B' : 'A'; furnishFloor(floorOf); player.root.position.copy(STAIRS_SPOT); critter.root.position.copy(STAIRS_SPOT).add(new T.Vector3(1, 0, .6)); me.path = []; pal.path = []; say(`Now on ${lowerPoss(names[floorOf])} floor.`); });
+}
+function nearby() {
+  const p = player.root.position;
+  if (active === 'out') return p.distanceTo(DOOR_OUT) < 1.6 ? 'in' : null;
+  if (floorOf === 'A' && p.distanceTo(DOOR_IN) < 1.5) return 'out';
+  if (p.distanceTo(STAIRS_SPOT) < 1.9) return floorOf === 'A' ? 'up' : 'down';
+  return null;
+}
+const ACT_LABEL = {in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
+function doAct(kind) { if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
+$('act').addEventListener('click', () => { const k = $('act').dataset.kind; if (k) doAct(k); });
+
+/* ---------- Camera: follows you, and you can turn it around you ---------- */
+const cam = {az:0, el:.45, dist:15, tAz:0, tEl:.45, tDist:15};
+const camFrame = new T.Quaternion(), lastUp = new T.Vector3(0, 1, 0), FOCUS = new T.Vector3(0, PR + 1, 0);
+function inDist() { return camera.aspect < .8 ? 24 : 15.5; }
+function fitDist() { return camera.aspect < .8 ? 15 : 11.5; }
 function updateCamera(dt) {
   const k = reduce ? 1 : Math.min(1, dt * 5);
-  const want = follow ? critter.root.localToWorld(new T.Vector3(0, .8, 0)) : HOME_FOCUS; FOCUS.lerp(want, k * .6);
   cam.az += (cam.tAz - cam.az) * k; cam.el += (cam.tEl - cam.el) * k; cam.dist += (cam.tDist - cam.dist) * k;
-  const look = FOCUS.clone().lerp(new T.Vector3(0, 0, 0), Math.min(1, Math.max(0, (cam.dist - 22) / 30)));
-  camera.position.set(Math.sin(cam.az) * Math.cos(cam.el) * cam.dist, Math.sin(cam.el) * cam.dist, Math.cos(cam.az) * Math.cos(cam.el) * cam.dist).add(look);
-  camera.lookAt(look);
+  let up, want;
+  if (active === 'out') {
+    const pp = player.root.position; up = pp.clone().normalize(); want = pp.clone().add(up.clone().multiplyScalar(1.1));
+    camFrame.premultiply(new T.Quaternion().setFromUnitVectors(lastUp, up)); lastUp.copy(up);
+    want.lerp(new T.Vector3(), Math.min(1, Math.max(0, (cam.dist - 24) / 30)));
+  } else { up = UP; want = player.root.position.clone().multiplyScalar(.35).setY(.6); if (camera.aspect < .8) want.z += 1.2; }
+  FOCUS.lerp(want, reduce ? 1 : Math.min(1, dt * 6));
+  const off = new T.Vector3(Math.sin(cam.az) * Math.cos(cam.el), Math.sin(cam.el), Math.cos(cam.az) * Math.cos(cam.el)).multiplyScalar(cam.dist);
+  if (active === 'out') off.applyQuaternion(camFrame);
+  camera.position.copy(FOCUS).add(off); camera.up.copy(up); camera.lookAt(FOCUS);
 }
-let down = null;
-const pointers = new Map();
-canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); canvas.setPointerCapture(e.pointerId); down = {x:e.clientX, y:e.clientY, moved:0, pinch:pointers.size === 2 ? dist2() : 0}; });
-canvas.addEventListener('pointermove', e => {
-  if (!pointers.has(e.pointerId)) return; const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
-  if (!down) return;
-  if (pointers.size === 2) { const d = dist2(); if (down.pinch) { cam.tDist = Math.min(60, Math.max(7, cam.tDist * down.pinch / d)); } down.pinch = d; down.moved += 20; return; }
-  const dx = e.clientX - prev.x, dy = e.clientY - prev.y; down.moved += Math.abs(dx) + Math.abs(dy);
-  cam.tAz -= dx * .006; cam.tEl = Math.min(1.35, Math.max(.12, cam.tEl + dy * .004));
-});
-function dist2() { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }
-canvas.addEventListener('pointerup', e => {
-  pointers.delete(e.pointerId); if (!down) return; const tap = down.moved < 8; if (!tap && follow && down.moved > 160) { follow = false; cam.tDist = fitDist(); } if (pointers.size === 0) down = null; if (!tap) return; tapAt(e.clientX, e.clientY);
-});
-canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); down = null; });
-canvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = Math.min(60, Math.max(7, cam.tDist * (1 + Math.sign(e.deltaY) * .1))); }, {passive:false});
-addEventListener('keydown', e => {
-  if (e.target.closest('input,button')) return;
-  if (e.key === 'ArrowLeft') cam.tAz += .2; if (e.key === 'ArrowRight') cam.tAz -= .2;
-  if (e.key === 'ArrowUp') cam.tEl = Math.min(1.35, cam.tEl + .1); if (e.key === 'ArrowDown') cam.tEl = Math.max(.12, cam.tEl - .1);
-  if (e.key === '+' || e.key === '=') cam.tDist = Math.max(7, cam.tDist * .9); if (e.key === '-') cam.tDist = Math.min(60, cam.tDist * 1.1);
-});
+// walls on the camera's side duck down, like a dollhouse with the front swung open
+function updateWalls(dt) {
+  const camAng = Math.atan2(-camera.position.z, camera.position.x) * 180 / Math.PI;
+  for (const g of sectors) {
+    const diff = Math.abs(((g.userData.angle - camAng) % 360 + 540) % 360 - 180);
+    const want = diff < 68 ? .08 : 1; g.scale.y += (want - g.scale.y) * Math.min(1, dt * 8);
+    g.children.forEach(c => { if (c.isSprite) c.visible = g.scale.y > .6; });
+  }
+}
 
-/* ---------- Taps ---------- */
+/* ---------- Input: tap to walk or touch, drag to look around ---------- */
 const ray = new T.Raycaster(), fallen = [];
-let bubbleT = 0, toastT = 0;
+let down = null, bubbleT = 0, toastT = 0;
+const pointers = new Map(), keys = new Set();
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; toastT = 3; say(t); }
+function dist2() { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }
+canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); canvas.setPointerCapture(e.pointerId); down = {moved:0, pinch:pointers.size === 2 ? dist2() : 0}; });
+canvas.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return; const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (!down) return;
+  if (pointers.size === 2) { const d = dist2(); if (down.pinch) cam.tDist = zoomClamp(cam.tDist * down.pinch / d); down.pinch = d; down.moved += 20; return; }
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y; down.moved += Math.abs(dx) + Math.abs(dy);
+  cam.tAz -= dx * .006; cam.tEl = Math.min(1.35, Math.max(.15, cam.tEl + dy * .004));
+});
+canvas.addEventListener('pointerup', e => { pointers.delete(e.pointerId); if (!down) return; const tap = down.moved < 8; if (pointers.size === 0) down = null; if (tap) tapAt(e.clientX, e.clientY); });
+canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); down = null; });
+const zoomClamp = d => active === 'out' ? Math.min(60, Math.max(6, d)) : Math.min(30, Math.max(6, d));
+canvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = zoomClamp(cam.tDist * (1 + Math.sign(e.deltaY) * .1)); }, {passive:false});
+addEventListener('keydown', e => {
+  if (e.target.closest('input,select,button')) return;
+  const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) { keys.add(k); e.preventDefault(); }
+  if (k === 'q') cam.tAz += .25; if (k === 'e' && !nearby()) cam.tAz -= .25;
+  if ((k === 'enter' || k === 'e') && nearby()) doAct(nearby());
+  if (k === 'escape') $('info').hidden = true;
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+function keyWalk() {
+  if (!keys.size) return false;
+  const f = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0), r = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+  if (!f && !r) return false;
+  const up = active === 'out' ? player.root.position.clone().normalize() : UP;
+  const fwd = FOCUS.clone().sub(camera.position); fwd.sub(up.clone().multiplyScalar(fwd.dot(up))).normalize();
+  const right = new T.Vector3().crossVectors(fwd, up).normalize();
+  const dest = player.root.position.clone().add(fwd.multiplyScalar(f).add(right.multiplyScalar(r)).setLength(1.2));
+  me.path = [active === 'out' ? pushOut(dest) : clampInside(dest)]; me.pending = null; return true;
+}
 function tapAt(x, y) {
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = [critter.root, ...trees, ...butterflies];
-  const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline);
+  const targets = active === 'out' ? [critter.root, ...trees, ...butterflies, cottage, groundMesh] : [critter.root, furnish, room];
+  const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
-  let o = hit.object; while (o && !trees.includes(o) && !butterflies.includes(o) && o !== critter.root) o = o.parent;
-  if (o === critter.root) {
-    critter.hop(); if (!follow) { follow = true; cam.tDist = 7; cam.tEl = .32; } const q = bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text;
-    $('bubble').textContent = critterFam === 'bond' ? q : 'Hi!'; $('bubble').hidden = false; bubbleT = 3.4; say($('bubble').textContent);
-  } else if (trees.includes(o)) {
-    o.userData.shake = 1;
-    if (o.userData.kind === 'apple' || o.userData.kind === 'blossom') {
-      const f = mk(S(.14, 10, 8), o.userData.kind === 'apple' ? '#ff7d7d' : '#ffd1e0'); const p = o.localToWorld(new T.Vector3(.5, 2.1, .4)); world.worldToLocal(p);
-      f.position.copy(p); world.add(f); fallen.push({m:f, v:0, rest:p.length() > PR ? PR + .12 : PR + .12});
-      toast(o.userData.kind === 'apple' ? 'An apple dropped!' : 'A blossom drifted down.');
-    } else toast('The leaves rustled.');
-  } else if (butterflies.includes(o)) {
-    o.userData.flee = 2.2; toast(`Field journal: ${o.userData.name} butterfly, noted. It fluttered off.`);
+  let o = hit.object; const ud = o.userData;
+  if (ud.creature) { critter.hop(); const q = critterFam === 'bond' ? bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text : 'Hi!'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); return; }
+  if (active === 'out') {
+    while (o && !trees.includes(o) && !butterflies.includes(o) && o !== cottage && o !== groundMesh) o = o.parent;
+    if (trees.includes(o)) { shakeTree(o); return; }
+    if (butterflies.includes(o)) { o.userData.flee = 2.2; toast(`Field journal: ${o.userData.name} butterfly, noted. It fluttered off.`); return; }
+    if (o === cottage) { me.path = [DOOR_OUT.clone()]; me.pending = 'in'; return; }
+    world.worldToLocal(hit.point); me.path = [pushOut(hit.point.clone())]; me.pending = null; return;
   }
+  if (ud.item != null) { showItem(items[ud.item]); return; }
+  if (ud.stairs) { me.path = routeIn(player.root.position, STAIRS_SPOT); me.pending = floorOf === 'A' ? 'up' : 'down'; return; }
+  if (ud.doorIn) { me.path = routeIn(player.root.position, DOOR_IN); me.pending = 'out'; return; }
+  me.path = routeIn(player.root.position, hit.point.clone()); me.pending = null;
+}
+function shakeTree(o) {
+  o.userData.shake = 1;
+  if (o.userData.kind === 'apple' || o.userData.kind === 'blossom') {
+    const f = mk(S(.14, 10, 8), o.userData.kind === 'apple' ? '#ff7d7d' : '#ffd1e0'); const p = o.localToWorld(new T.Vector3(.5, 2.1, .4)); world.worldToLocal(p);
+    f.position.copy(p); world.add(f); fallen.push({m:f, v:0, rest:PR + .12}); toast(o.userData.kind === 'apple' ? 'An apple dropped!' : 'A blossom drifted down.');
+  } else toast('The leaves rustled.');
 }
 
 /* ---------- Loop ---------- */
 const clock = new T.Clock(); let t = 0, skyTimer = 0;
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); cam.tDist = Math.max(cam.tDist, fitDist()); }
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 function tick() {
   const dt = Math.min(clock.getDelta(), .05); t += reduce ? 0 : dt;
-  skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : 0; if (followNow) $('hour').value = hourOf(new Date()); }
-  grassUniform.value = t;
-  walkTick(t, reduce ? 0 : dt);
-  for (const tr of trees) { const s = tr.userData; if (s.shake > 0) { s.shake = Math.max(0, s.shake - dt * 1.5); s.crown.rotation.z = Math.sin(s.shake * 30) * .08 * s.shake; } else s.crown.rotation.z = Math.sin(t * .8 + tr.position.x) * .015; }
-  for (const f of fallen) { const r = f.m.position.length(); if (r > f.rest) { f.v += 9 * dt; f.m.position.setLength(Math.max(f.rest, r - f.v * dt)); } }
-  for (const p of smoke) { p.userData.t = (p.userData.t + dt * .12) % 1; const k = p.userData.t; p.position.copy(cottage.userData.chimneyTop).add(new T.Vector3(Math.sin(k * 6 + t * .3) * .25 + k * .6, k * 2.4, 0)); p.scale.setScalar(.4 + k * 1.3); p.material.opacity = (1 - k) * .75; }
-  const dayish = 1 - night;
-  butterflies.forEach((b, i) => { const u = b.userData; b.visible = dayish > .3;
-    if (u.flee > 0) { u.flee -= dt; u.home[0] += dt * 6; }
-    const th = u.home[0] + Math.sin(t * .5 + u.ph) * 4, ph = u.home[1] + t * 12 + Math.sin(t * .7 + u.ph) * 20;
-    const p = surf(th, ph, 1.2 + Math.sin(t * 2 + u.ph) * .4 + (u.flee > 0 ? (2.2 - u.flee) * 2 : 0)); b.position.copy(p);
-    b.quaternion.setFromUnitVectors(UP, p.clone().normalize()); b.rotateY(-ph * Math.PI / 180);
-    u.wings[0].rotation.y = Math.sin(t * 14 + i) * .9; u.wings[1].rotation.y = -Math.sin(t * 14 + i) * .9;
-    if (u.flee <= 0 && u.home[0] > 40) u.home[0] = 12 + Math.random() * 20; });
-  fireflies.forEach(f => { const u = f.userData; f.visible = night > .3; const p = surf(u.th + Math.sin(t * u.sp + u.o) * 3, u.ph + t * u.sp * 8, u.h + Math.sin(t * u.sp * 2 + u.o) * .3); f.position.copy(p); f.material.opacity = night * (.35 + .65 * Math.abs(Math.sin(t * 1.3 + u.o))); });
+  skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : .1; if (followNow) $('hour').value = hourOf(new Date()); inWindows.forEach(m => m.color.copy(skyU.bottom.value).lerp(skyU.top.value, .4)); inHemi.intensity = .42 + .18 * (1 - night); }
+  // you
+  keyWalk();
+  let moving = false;
+  if (me.path.length) {
+    const arrived = (active === 'out' ? stepSphere : stepPlane)(player.root, me.path[0], 3.4, dt);
+    if (arrived) { me.path.shift(); if (me.pending && !me.path.length) { const k = me.pending; me.pending = null; if (nearby() === k) doAct(k); } } else moving = true;
+  }
+  if (active === 'out') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
+  player.update(t, reduce ? 0 : dt, moving);
+  companionTick(t, reduce ? 0 : dt, active === 'in');
+  const k = nearby(); $('act').hidden = !k; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
+  if (active === 'out') {
+    grassUniform.value = t;
+    for (const tr of trees) { const s = tr.userData; if (s.shake > 0) { s.shake = Math.max(0, s.shake - dt * 1.5); s.crown.rotation.z = Math.sin(s.shake * 30) * .08 * s.shake; } else s.crown.rotation.z = Math.sin(t * .8 + tr.position.x) * .015; }
+    for (const f of fallen) { const r = f.m.position.length(); if (r > f.rest) { f.v += 9 * dt; f.m.position.setLength(Math.max(f.rest, r - f.v * dt)); } }
+    for (const p of smoke) { p.userData.t = (p.userData.t + dt * .12) % 1; const q = p.userData.t; p.position.copy(cottage.userData.chimneyTop).add(new T.Vector3(Math.sin(q * 6 + t * .3) * .25 + q * .6, q * 2.4, 0)); p.scale.setScalar(.4 + q * 1.3); p.material.opacity = (1 - q) * .75; }
+    const dayish = 1 - night;
+    butterflies.forEach((b, i) => { const u = b.userData; b.visible = dayish > .3;
+      if (u.flee > 0) { u.flee -= dt; u.home[0] += dt * 6; }
+      const th = u.home[0] + Math.sin(t * .5 + u.ph) * 4, ph = u.home[1] + t * 12 + Math.sin(t * .7 + u.ph) * 20;
+      const p = surf(th, ph, 1.2 + Math.sin(t * 2 + u.ph) * .4 + (u.flee > 0 ? (2.2 - u.flee) * 2 : 0)); b.position.copy(p);
+      b.quaternion.setFromUnitVectors(UP, p.clone().normalize()); b.rotateY(-ph * Math.PI / 180);
+      u.wings[0].rotation.y = Math.sin(t * 14 + i) * .9; u.wings[1].rotation.y = -Math.sin(t * 14 + i) * .9;
+      if (u.flee <= 0 && u.home[0] > 40) u.home[0] = 12 + Math.random() * 20; });
+    fireflies.forEach(f => { const u = f.userData; f.visible = night > .3; f.position.copy(surf(u.th + Math.sin(t * u.sp + u.o) * 3, u.ph + t * u.sp * 8, u.h + Math.sin(t * u.sp * 2 + u.o) * .3)); f.material.opacity = night * (.35 + .65 * Math.abs(Math.sin(t * 1.3 + u.o))); });
+  } else {
+    room.userData.flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 9 + i * 2) * .15 + Math.sin(t * 23 + i) * .06; });
+    hearthLight.intensity = .55 + Math.sin(t * 11) * .05 + Math.sin(t * 7.3) * .04;
+    beads.forEach(b => { b.material.color.offsetHSL(0, 0, 0); b.scale.setScalar(.85 + .3 * Math.abs(Math.sin(t * 2 + b.userData.ph))); });
+    // warm, indoor light for the fur
+    SUN_DIR.set(.35, 1, .45).normalize(); FUR_LIGHT.value.setRGB(.62, .52, .42); FUR_AMB.value.setRGB(.5, .44, .46);
+  }
   if (bubbleT > 0) { bubbleT -= dt; const h = critter.root.localToWorld(new T.Vector3(0, 1.9, 0)).project(camera); Object.assign($('bubble').style, {left:(h.x * .5 + .5) * innerWidth + 'px', top:(-h.y * .5 + .5) * innerHeight + 'px'}); if (bubbleT <= 0) $('bubble').hidden = true; }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').hidden = true; }
   updateCamera(dt);
-  renderer.render(scene, camera);
+  if (active === 'in') updateWalls(dt);
+  renderer.render(active === 'out' ? scene : inside, camera);
   requestAnimationFrame(tick);
 }
-setCreature('bond'); resize(); cam.dist = cam.tDist = fitDist(); tick();
-window.__world = {faceCamera:() => { walker.wait = 1e9; walker.path = []; const p = critter.root.position.clone(), up = p.clone().normalize(); const to = world.worldToLocal(camera.position.clone()).sub(p); to.sub(up.clone().multiplyScalar(to.dot(up))).normalize(); critter.root.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(new T.Vector3(), to.negate(), up)); },follow:on => { follow = on; if (on) { cam.tDist = 6; cam.tEl = .3; } },setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam, bond, bondFamily, tapCreature:() => { critter.hop(); }};
+setCreature('bond'); resize(); cam.dist = cam.tDist = fitDist(); $('where').textContent = 'Outside';
+tick();
+window.__world = {
+  setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam,
+  get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
+  walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },
+  goToDoor:() => { me.path = active === 'out' ? [DOOR_OUT.clone()] : routeIn(player.root.position, DOOR_IN); me.pending = active === 'out' ? 'in' : 'out'; },
+  goToStairs:() => { me.path = routeIn(player.root.position, STAIRS_SPOT); me.pending = floorOf === 'A' ? 'up' : 'down'; },
+  showFirstItem:() => showItem(items[0]),
+  faceCamera:() => {}
+};
 })();

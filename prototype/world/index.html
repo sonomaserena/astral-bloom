@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Astral Bloom — look test</title>
+<title>Astral Bloom — little world</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
@@ -38,16 +38,27 @@ input[type=range]{flex:1 1 160px;accent-color:#c9a0ff;min-height:32px}
 .bubble{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;border-radius:18px;padding:8px 12px;max-width:230px;font-weight:700;font-size:.92rem;
   box-shadow:0 8px 20px rgba(74,63,92,.18);pointer-events:none}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+select{min-height:40px;border-radius:12px;border:2px solid #eadff7;background:#fff;padding:0 10px;font-weight:700;flex:1 1 160px}
+.act{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;min-height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;
+  font-family:var(--title);font-weight:700;font-size:1.15rem;background:linear-gradient(180deg,#ffd0bf,#ffa48f);color:#4a2b2b;box-shadow:0 5px 0 #e07f6d,0 10px 22px rgba(224,127,109,.35);animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.sheet{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:min(94vw,520px);background:var(--card);backdrop-filter:blur(10px);
+  border-radius:24px;padding:16px 18px;border:2px solid #fff;box-shadow:0 16px 40px rgba(74,63,92,.22);max-height:60vh;overflow:auto}
+.sheet h3{font-family:var(--title);font-size:1.3rem;margin:0 40px 6px 0;line-height:1.15}
+.sheet p{margin:.3em 0}.sheet .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#f4eefc;cursor:pointer;font-size:1.1rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 6px 4px 0;background:#f4eefc}
+.ties{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}.ties li{background:#fff;border-radius:14px;padding:8px 10px;border:2px solid #f2e9fb}.ties small{display:block;opacity:.7;font-size:.8rem}
+.fade{position:fixed;inset:0;z-index:8;background:#fff3e6;opacity:0;pointer-events:none;transition:opacity .38s}.fade.on{opacity:1}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
-<canvas id="world" aria-label="A tiny round planet with a cottage, trees, a pond and a small fuzzy creature. Drag to look around, pinch or scroll to zoom."></canvas>
+<canvas id="world" aria-label="A tiny round planet with a cottage, trees, a pond, your character and a small fuzzy creature. Tap to walk, drag to look around, pinch or scroll to zoom. Arrow keys or W A S D also walk; Enter uses the door or stairs."></canvas>
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 
 <div class="top">
   <div class="badge"><b id="clock">—</b><span id="sky-line">—</span></div>
-  <div class="badge"><b>Look test</b><span>Tap the creature, a tree, a bug</span></div>
+  <div class="badge"><b id="where">Outside</b><span>Tap to walk · drag to look</span></div>
 </div>
 
 <div class="dock">
@@ -56,16 +67,19 @@ input[type=range]{flex:1 1 160px;accent-color:#c9a0ff;min-height:32px}
     <input id="hour" type="range" min="0" max="24" step="0.05" aria-valuetext="">
     <button class="chip" id="now" aria-pressed="true">Now</button>
   </div>
-  <div class="row" role="group" aria-label="Creature family">
-    <span style="font-weight:700;font-size:.9rem">Creature</span>
-    <button class="chip" data-fam="bond" aria-pressed="true">From the charts</button>
-    <button class="chip" data-fam="fox" aria-pressed="false">Fox-ish</button>
-    <button class="chip" data-fam="bear" aria-pressed="false">Bear-ish</button>
-    <button class="chip" data-fam="bunny" aria-pressed="false">Bunny-ish</button>
-    <button class="chip" data-fam="axolotl" aria-pressed="false">Axolotl-ish</button>
+  <div class="row">
+    <label for="family">Creature</label>
+    <select id="family"><option value="bond">From the charts</option><option value="fox">Fox-ish</option><option value="bear">Bear-ish</option><option value="bunny">Bunny-ish</option><option value="axolotl">Axolotl-ish</option></select>
   </div>
 </div>
 
+<button class="act" id="act" hidden></button>
+<div class="sheet" id="info" hidden role="dialog" aria-labelledby="info-title">
+  <button class="close" id="info-close" aria-label="Close">✕</button>
+  <h3 id="info-title"></h3>
+  <div id="info-body"></div>
+</div>
+<div class="fade" id="fade" aria-hidden="true"></div>
 <div class="toast" id="toast" hidden aria-live="polite"></div>
 <div class="bubble" id="bubble" hidden></div>
 <p class="sr-only" id="live" aria-live="polite"></p>

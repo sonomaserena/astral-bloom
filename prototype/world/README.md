@@ -1,11 +1,12 @@
-# Look test
+# The little world
 
-The first step of the cozy-world plan: does it feel comforting, not cheap?
+A tiny round planet you can walk, with a cottage you can step into.
 
-- **A tiny planet.** The cottage sits at the top of a small round world with swaying grass, trees, a pond, flowers, a rope fence and a winding path. Drag to look around, pinch or scroll to zoom out to the whole planet.
-- **Storybook shading.** Matte light in three soft steps, warm outlines, paper grain and a vignette. Nothing is shiny.
-- **The real sky.** The sun and moon sit where they actually are for your time zone's region and the current time, and the moon shows its real phase. Sky colour, light and shadows follow the hour. Windows and the door lantern glow at night. The time slider scrubs through the day.
-- **Fuzzy creatures.** Fur is drawn as layered shells. Four families (fox-ish, bear-ish, bunny-ish, axolotl-ish) show the variety; "From the charts" picks the family from the sample pair's combined elements.
-- **Small life.** Butterflies by day, fireflies by night, chimney smoke. Tap the creature to follow it and hear a quirk, tap a tree to shake it, tap a butterfly to note it in the field journal.
+- **Outside.** Tap anywhere to walk your character across the planet (arrow keys or W A S D work too). Trees, the pond and the cottage are walked around, not through. The creature tags along, wandering near you and hurrying to catch up if you get far ahead. Drag to turn the camera around you; pinch or scroll to zoom out to the whole planet.
+- **The real sky.** Sun and moon sit where they actually are for your time zone's region, with the real moon phase. Light, shadows, sky colour, glowing windows, fireflies and butterflies follow the hour. The time slider scrubs through the day.
+- **Inside.** Walk to the door (or tap the cottage) and go in. The round room has a fire pit at its heart and twelve arched nooks around the wall, one for each house, labelled with its number, sign and room name. Walls on the camera's side dip down like an open dollhouse.
+- **The synastry, furnished.** Both people's planets are furniture in the nooks where they fall in this floor owner's houses. The strongest contacts are strung across the room: fairy lights for trines, sextiles and conjunctions, a taut string for oppositions, and a tangle of yarn with its ball for squares. Tap any piece for the cozy line, the plain meaning, and the degree, sign, house and orb.
+- **Two floors.** Downstairs is the first person's chart. The spiral stairs lead up to the second person's floor, laid out by their houses.
+- **Storybook look.** Matte stepped light, warm outlines, paper grain, shell fur on four creature families.
 
-Shares the chart engine and vendored libraries with `../hatch/`.
+The bond uses the sample pair from `../hatch/` until the hatching flow hands over real births. Shares the chart engine and vendored libraries with `../hatch/`.
