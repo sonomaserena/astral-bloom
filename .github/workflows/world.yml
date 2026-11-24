@@ -5,6 +5,7 @@ on:
     paths:
       - 'prototype/world/**'
       - 'prototype/hatch/chart.js'
+      - 'prototype/world/places.js'
       - 'prototype/hatch/vendor/**'
       - '.github/workflows/world.yml'
   workflow_dispatch:
