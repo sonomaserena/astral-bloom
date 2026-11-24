@@ -49,6 +49,47 @@ select{min-height:40px;border-radius:12px;border:2px solid #eadff7;background:#f
 .tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 6px 4px 0;background:#f4eefc}
 .ties{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}.ties li{background:#fff;border-radius:14px;padding:8px 10px;border:2px solid #f2e9fb}.ties small{display:block;opacity:.7;font-size:.8rem}
 .fade{position:fixed;inset:0;z-index:8;background:#fff3e6;opacity:0;pointer-events:none;transition:opacity .38s}.fade.on{opacity:1}
+.bookbtn{position:fixed;right:12px;top:calc(78px + env(safe-area-inset-top));z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:#fff3df;
+  font-family:var(--title);font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(74,63,92,.15)}
+#entry{position:fixed;inset:0;z-index:9;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,236,242,.9),rgba(232,236,255,.94))}
+body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .bookbtn,body.hatching .dock{display:none}
+.entry-card{max-width:820px;margin:0 auto}
+#entry h1{font-family:var(--title);font-size:clamp(2rem,7vw,3rem);line-height:1.02;text-align:center;margin:4px 0;text-wrap:balance}
+.lede{text-align:center;margin:0 auto 14px;max-width:520px;font-size:1.05rem}
+.pair{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.pair{grid-template-columns:1fr 1fr}}
+.person{background:rgba(255,251,244,.94);border:2px solid #fff;border-radius:22px;padding:14px 16px;margin:0;box-shadow:0 10px 26px rgba(74,63,92,.15)}
+.person legend{font-family:var(--title);font-weight:700;font-size:1.2rem;display:flex;gap:8px;align-items:center;padding:0 6px}
+.dot{width:18px;height:18px;border-radius:50%;display:inline-block}
+#entry label{display:block;font-weight:700;font-size:.88rem;margin:8px 0 3px}
+#entry input[type=text],#entry input[type=date],#entry input[type=time],#entry select{width:100%;min-height:44px;border-radius:12px;border:2px solid #eadff7;background:#fff;padding:6px 10px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#entry .check{display:flex;gap:8px;align-items:center;font-weight:600}
+.go{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0 6px}
+.big{min-height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;font-family:var(--title);font-weight:700;font-size:1.15rem;
+  background:linear-gradient(180deg,#ffd0bf,#ffa48f);color:#4a2b2b;box-shadow:0 5px 0 #e07f6d,0 10px 22px rgba(224,127,109,.35)}
+.link{border:0;background:none;text-decoration:underline;cursor:pointer;font-weight:700;min-height:40px}
+.fine{font-size:.84rem;opacity:.8;text-align:center;max-width:540px;margin:6px auto}
+.hint{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;text-align:center;width:min(92vw,460px);
+  font-family:var(--title);font-weight:700;font-size:1.2rem}
+.hint #hint-text{background:rgba(255,251,244,.92);border:2px solid #fff;border-radius:18px;padding:10px 14px;box-shadow:0 8px 20px rgba(40,30,60,.2)}
+.hint .big{margin-top:10px}
+.meet{z-index:7;max-height:78vh}.meet h2{font-family:var(--title);font-size:1.8rem;margin:0}.meet .sub{margin:0 0 10px}.meet .big{margin-top:12px}
+.discover{position:fixed;left:50%;top:calc(130px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;background:#fff8e8;border:2px solid #f3d38a;border-radius:18px;padding:10px 16px;
+  text-align:center;box-shadow:0 10px 26px rgba(214,170,80,.3);max-width:90vw}
+.discover small{display:block;font-weight:700;color:#b78a2f;letter-spacing:.02em}.discover b{font-family:var(--title);font-size:1.1rem}
+.discover.show{animation:shine .6s cubic-bezier(.2,.9,.3,1.4)}@keyframes shine{from{transform:translate(-50%,-14px) scale(.8);opacity:0}}
+#book{position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(74,63,92,.35);padding:calc(14px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
+.book-inner{position:relative;max-width:760px;margin:0 auto;background:#fffaf0;border-radius:24px;padding:20px 18px;border:2px solid #fff;box-shadow:0 20px 50px rgba(40,30,60,.3);
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(180,150,200,.13) 31px 32px)}
+.book-inner h2{font-family:var(--title);font-size:2rem;margin:0}
+.book-inner .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#f4eefc;cursor:pointer;font-size:1.1rem}
+.bar{height:10px;border-radius:99px;background:#f1e8ff;overflow:hidden;margin:6px 0 14px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#ffb59e,#c9a0ff);border-radius:99px;transition:width .6s}
+#book-pages{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:640px){#book-pages{grid-template-columns:1fr 1fr}}
+.page{background:#fff;border-radius:18px;padding:12px 14px;border:2px solid #f2e6d2;box-shadow:0 3px 0 #f2e6d2}
+.page h3{font-family:var(--title);font-size:1.08rem;margin:0 0 4px;line-height:1.2}.page .cozy{font-weight:700;margin:0 0 6px}.page .plain{margin:0 0 6px}
+.page details summary{cursor:pointer;font-weight:700;color:#8a67c9;min-height:32px}.page details p{margin:4px 0 0;font-size:.92rem}
+.page.locked{background:repeating-linear-gradient(45deg,#fbf6ff 0 10px,#f6efff 10px 20px);border-style:dashed;border-color:#dccdf2;box-shadow:none}
+.page.locked h3{color:#9a8ab5}.page .hint{margin:0;font-size:.92rem;font-style:italic}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -81,12 +122,62 @@ select{min-height:40px;border-radius:12px;border:2px solid #eadff7;background:#f
 </div>
 <div class="fade" id="fade" aria-hidden="true"></div>
 <div class="toast" id="toast" hidden aria-live="polite"></div>
+
+<button class="bookbtn" id="book-btn">Bond book</button>
+
+<section id="entry" hidden aria-labelledby="entry-title">
+  <div class="entry-card">
+    <h1 id="entry-title">What would the two of you hatch?</h1>
+    <p class="lede">Two birth moments meet over a tiny planet, and something small and new comes to life.</p>
+    <form id="births" novalidate>
+      <div class="pair">
+        <fieldset class="person"><legend><span class="dot" style="background:#ffb59e"></span>First person</legend>
+          <label for="a-name">Name</label><input id="a-name" type="text" placeholder="You" maxlength="18" autocomplete="off">
+          <div class="two"><div><label for="a-date">Birth date</label><input id="a-date" type="date" required></div><div><label for="a-time">Birth time</label><input id="a-time" type="time" value="12:00"></div></div>
+          <label class="check"><input type="checkbox" id="a-notime"> I don't know the time</label>
+          <label for="a-city">Born in</label><select id="a-city"></select>
+        </fieldset>
+        <fieldset class="person"><legend><span class="dot" style="background:#c9a0ff"></span>Second person</legend>
+          <label for="b-name">Name</label><input id="b-name" type="text" placeholder="Them" maxlength="18" autocomplete="off">
+          <div class="two"><div><label for="b-date">Birth date</label><input id="b-date" type="date" required></div><div><label for="b-time">Birth time</label><input id="b-time" type="time" value="12:00"></div></div>
+          <label class="check"><input type="checkbox" id="b-notime"> I don't know the time</label>
+          <label for="b-city">Born in</label><select id="b-city"></select>
+        </fieldset>
+      </div>
+      <div class="go"><button class="big" type="submit">Let them meet ✦</button><button class="link" type="button" id="sample">or try a sample couple</button></div>
+      <p class="fine">Everything is calculated and kept on this device; nothing is sent anywhere. Astrology here is for play and reflection, never a verdict on anyone.</p>
+    </form>
+  </div>
+</section>
+
+<div class="hint" id="hatch-hint" hidden aria-live="polite"><div id="hint-text"></div><button class="big" id="warm" hidden>Warm the egg</button></div>
+
+<div class="sheet meet" id="meet" hidden role="dialog" aria-labelledby="meet-name">
+  <h2 id="meet-name"></h2><p class="sub" id="meet-sub"></p>
+  <ul class="ties" id="meet-quirks"></ul>
+  <button class="big" id="meet-go">Welcome home</button>
+</div>
+
+<div class="discover" id="discover" hidden aria-hidden="true"><small>New page in your bond book</small><b id="discover-title"></b></div>
+
+<section id="book" hidden role="dialog" aria-labelledby="book-title">
+  <div class="book-inner">
+    <button class="close" id="book-close" aria-label="Close the bond book">✕</button>
+    <h2 id="book-title">Our bond book</h2>
+    <p class="sub" id="book-count"></p>
+    <div class="bar"><span id="book-progress"></span></div>
+    <ul id="book-pages"></ul>
+    <p class="fine">Pages are found by living here: touch both ends of a thread, meet each other's things where they're visiting, and catch your little one in its favorite spot.</p>
+    <button class="link" id="restart">Start over with new births</button>
+  </div>
+</section>
 <div class="bubble" id="bubble" hidden></div>
 <p class="sr-only" id="live" aria-live="polite"></p>
 
 <script src="../hatch/vendor/three-0.149.0.min.js"></script>
 <script src="../hatch/vendor/astronomy-engine-2.1.19.min.js"></script>
 <script src="../hatch/chart.js"></script>
+<script src="places.js"></script>
 <script src="world.js"></script>
 </body>
 </html>

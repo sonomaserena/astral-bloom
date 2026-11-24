@@ -163,5 +163,5 @@ function creature(A, B, syn) {
   };
 }
 
-root.AstroBloom = {PLANETS, GLYPH, SIGNS, SIGN_GLYPH, PLANET, HOUSE, chart, synastry, creature, aspectLine, poss, localToUTC, signElement};
+root.AstroBloom = {quirk, PLANETS, GLYPH, SIGNS, SIGN_GLYPH, PLANET, HOUSE, chart, synastry, creature, aspectLine, poss, localToUTC, signElement};
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -258,11 +258,7 @@ function buildCreature(fam, tintA, tintB) {
 }
 
 /* ---------- The bond (the sample pair, until the hatching flow hands over real births) ---------- */
-const NAME_A = 'You', NAME_B = 'Them';
-const sampleA = AB.chart({date:'1994-04-21', time:'08:15', city:{lat:34.05, lon:-118.24, tz:'America/Los_Angeles'}});
-const sampleB = AB.chart({date:'1992-11-03', time:'22:40', city:{lat:40.71, lon:-74.01, tz:'America/New_York'}});
-const syn = AB.synastry(sampleA, sampleB), bond = AB.creature(sampleA, sampleB, syn);
-const bondFamily = FAMILY_OF[bond.element];
+let NAME_A = 'You', NAME_B = 'Them', chartA = null, chartB = null, syn = [], bond = null, bondFamily = 'bear';
 let critter = null, critterFam = 'bond';
 function setCreature(fam) {
   const parent = critter ? critter.root.parent : null, pos = critter ? critter.root.position.clone() : null, q = critter ? critter.root.quaternion.clone() : null;
@@ -347,14 +343,16 @@ const me = {path:[], moving:false, pending:null};
 /* ---------- Your companion: wanders, but never strays far from you ---------- */
 const pal = {path:[], wait:1};
 function companionTick(t, dt, insideNow) {
+  if (!critter || !critter.root.parent || active === 'hatch' || active === 'entry') return;
   let moving = false;
   const step = insideNow ? stepPlane : stepSphere;
   const far = critter.root.position.distanceTo(player.root.position);
-  if (far > 4.5 && !pal.chasing) { pal.path = insideNow ? routeIn(critter.root.position, player.root.position) : [player.root.position.clone()]; pal.chasing = true; pal.wait = 0; }
+  if (far > 4.5 && !pal.chasing) { pal.atFav = false; pal.goingFav = false; pal.path = insideNow ? routeIn(critter.root.position, player.root.position) : [player.root.position.clone()]; pal.chasing = true; pal.wait = 0; }
   if (pal.wait > 0) pal.wait -= dt;
   else if (!pal.path.length) {
     const fav = insideNow ? favoriteSpot() : null;
-    if (fav && Math.random() < .5) pal.path = insideNow ? routeIn(critter.root.position, fav) : [fav];
+    pal.atFav = false; pal.goingFav = !!(fav && Math.random() < .5);
+    if (pal.goingFav) pal.path = insideNow ? routeIn(critter.root.position, fav) : [fav];
     else {
       const base = player.root.position.clone(), up = insideNow ? UP : base.clone().normalize();
       const side = new T.Vector3(Math.random() - .5, 0, Math.random() - .5); side.sub(up.clone().multiplyScalar(side.dot(up))).setLength(1.4 + Math.random() * 1.8);
@@ -362,7 +360,7 @@ function companionTick(t, dt, insideNow) {
     }
   } else {
     if (pal.chasing) { if (!insideNow) pal.path[0].copy(player.root.position); if (far < 1.8) { pal.path = []; pal.chasing = false; pal.wait = 1.5 + Math.random() * 2; } }
-    if (pal.path.length && step(critter.root, pal.path[0], pal.chasing ? 3.2 : 1.4, dt)) { pal.path.shift(); pal.chasing = false; pal.wait = 2 + Math.random() * 3.5; }
+    if (pal.path.length && step(critter.root, pal.path[0], pal.chasing ? 3.2 : 1.4, dt)) { pal.path.shift(); if (!pal.path.length) { pal.chasing = false; pal.wait = 2 + Math.random() * 3.5; pal.atFav = pal.goingFav; } }
     else moving = !!pal.path.length;
   }
   if (!insideNow) { const up = critter.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(critter.root.quaternion); critter.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
@@ -453,7 +451,7 @@ function skyDate() { if (followNow) return new Date(); const d = new Date(); d.s
 $('hour').value = hourOf(new Date());
 $('hour').addEventListener('input', e => { followNow = false; scrubHour = +e.target.value; $('now').setAttribute('aria-pressed', 'false'); skyTimer = 0; });
 $('now').addEventListener('click', () => { followNow = true; $('now').setAttribute('aria-pressed', 'true'); $('hour').value = hourOf(new Date()); skyTimer = 0; });
-$('family').addEventListener('change', e => { critterFam = e.target.value; setCreature(critterFam); say(`Showing the ${e.target.selectedOptions[0].textContent.toLowerCase()} creature.`); });
+$('family').addEventListener('change', e => { if (!bond || active === 'hatch' || active === 'entry') return; critterFam = e.target.value; setCreature(critterFam); say(`Showing the ${e.target.selectedOptions[0].textContent.toLowerCase()} creature.`); });
 
 /* ---------- Inside the cottage: a round room, twelve alcoves, one for each house ---------- */
 const inside = new T.Scene(); inside.background = new T.Color('#2f2536');
@@ -564,7 +562,7 @@ function buildItem(planet, coaster) {
   P(new T.CylinderGeometry(.36, .36, .03, 28), coaster, 0, .015, 0, {line:false, cast:false});
   return g;
 }
-const charts = {A:sampleA, B:sampleB}, names = {A:NAME_A, B:NAME_B};
+const charts = {A:null, B:null}, names = {A:'You', B:'Them'};
 let floorOf = 'A', items = [], threads = [];
 const beads = [];
 function furnishFloor(owner) {
@@ -621,6 +619,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '
 function card(title, html) { $('info-title').textContent = title; $('info-body').innerHTML = html; $('info').hidden = false; }
 $('info-close').addEventListener('click', () => { $('info').hidden = true; });
 function showItem(it) {
+  tapped.add(`${it.who}-${it.planet}`);
+  if (it.who !== floorOf) discover(`ov-${it.who}-${it.planet}`);
+  for (const pg of pages) if (pg.kind === 'aspect' && tapped.has(`A-${pg.s.a}`) && tapped.has(`B-${pg.s.b}`)) discover(pg.id);
+  persistBook();
   const P = AB.PLANET[it.planet], room = ROOM[it.house - 1], floorName = names[floorOf], mine = it.who === floorOf;
   const sign = AB.SIGNS[Math.floor(it.lon / 30)];
   const where = mine ? `This is ${lowerPoss(it.name)} own ${P.means}, at home in the ${room[0].toLowerCase()}: the nook for ${room[1]}.`
@@ -630,7 +632,7 @@ function showItem(it) {
 }
 
 /* ---------- Where you are, and the button that does the obvious next thing ---------- */
-let active = 'out', fading = 0;
+let active = 'entry', fading = 0;
 function fadeThen(fn) { $('fade').classList.add('on'); setTimeout(() => { fn(); setTimeout(() => $('fade').classList.remove('on'), 60); }, reduce ? 0 : 380); }
 function goInside() {
   fadeThen(() => {
@@ -654,6 +656,7 @@ function changeFloor() {
   fadeThen(() => { floorOf = floorOf === 'A' ? 'B' : 'A'; furnishFloor(floorOf); player.root.position.copy(STAIRS_SPOT); critter.root.position.copy(STAIRS_SPOT).add(new T.Vector3(1, 0, .6)); me.path = []; pal.path = []; say(`Now on ${lowerPoss(names[floorOf])} floor.`); });
 }
 function nearby() {
+  if (active === 'hatch' || active === 'entry') return null;
   const p = player.root.position;
   if (active === 'out') return p.distanceTo(DOOR_OUT) < 1.6 ? 'in' : null;
   if (floorOf === 'A' && p.distanceTo(DOOR_IN) < 1.5) return 'out';
@@ -673,14 +676,15 @@ function updateCamera(dt) {
   const k = reduce ? 1 : Math.min(1, dt * 5);
   cam.az += (cam.tAz - cam.az) * k; cam.el += (cam.tEl - cam.el) * k; cam.dist += (cam.tDist - cam.dist) * k;
   let up, want;
-  if (active === 'out') {
+  if (active === 'hatch') { up = H ? H.up : UP; want = (H ? H.spot.clone().add(H.up.clone().multiplyScalar(1)) : FOCUS.clone()); camFrame.premultiply(new T.Quaternion().setFromUnitVectors(lastUp, up)); lastUp.copy(up); }
+  else if (active === 'out' || active === 'entry') {
     const pp = player.root.position; up = pp.clone().normalize(); want = pp.clone().add(up.clone().multiplyScalar(1.1));
     camFrame.premultiply(new T.Quaternion().setFromUnitVectors(lastUp, up)); lastUp.copy(up);
     want.lerp(new T.Vector3(), Math.min(1, Math.max(0, (cam.dist - 24) / 30)));
   } else { up = UP; want = player.root.position.clone().multiplyScalar(.35).setY(.6); if (camera.aspect < .8) want.z += 1.2; }
   FOCUS.lerp(want, reduce ? 1 : Math.min(1, dt * 6));
   const off = new T.Vector3(Math.sin(cam.az) * Math.cos(cam.el), Math.sin(cam.el), Math.cos(cam.az) * Math.cos(cam.el)).multiplyScalar(cam.dist);
-  if (active === 'out') off.applyQuaternion(camFrame);
+  if (active !== 'in') off.applyQuaternion(camFrame);
   camera.position.copy(FOCUS).add(off); camera.up.copy(up); camera.lookAt(FOCUS);
 }
 // walls on the camera's side duck down, like a dollhouse with the front swung open
@@ -729,11 +733,14 @@ function keyWalk() {
   me.path = [active === 'out' ? pushOut(dest) : clampInside(dest)]; me.pending = null; return true;
 }
 function tapAt(x, y) {
+  if (active === 'hatch') { warm(); return; }
+  if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
   const targets = active === 'out' ? [critter.root, ...trees, ...butterflies, cottage, groundMesh] : [critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
   let o = hit.object; const ud = o.userData;
+  if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
   if (ud.creature) { critter.hop(); const q = critterFam === 'bond' ? bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text : 'Hi!'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); return; }
   if (active === 'out') {
     while (o && !trees.includes(o) && !butterflies.includes(o) && o !== cottage && o !== groundMesh) o = o.parent;
@@ -755,6 +762,188 @@ function shakeTree(o) {
   } else toast('The leaves rustled.');
 }
 
+/* ---------- Saving on this device only ---------- */
+const STORE = 'astralbloom.world.v1';
+const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; } };
+let saved = load();
+function save() { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) { /* storage can be unavailable; the world still works this visit */ } }
+
+/* ---------- The bond book: every contact and house visit is a page you find by living here ---------- */
+const PERSONAL = ['sun', 'moon', 'mercury', 'venus', 'mars'];
+const ADJ = {sun:'brighter', moon:'softer', mercury:'chattier', venus:'sweeter', mars:'livelier'};
+const LIFE = ['sense of self', 'treasures', 'everyday talk', 'home life', 'fun and romance', 'daily routines', 'partnership', 'closeness', 'adventures', 'public life', 'friendships', 'private dreams'];
+const THREAD = {trine:'Fairy lights', sextile:'Fairy lights', conjunction:'Fairy lights', square:'A tangle of yarn', opposition:'A taut string'};
+const nth = n => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+const isYou = n => /^you$/i.test(n), isThem = n => /^them$/i.test(n);
+const areAround = n => isYou(n) ? "you're" : isThem(n) ? "they're" : n + ' is';
+const deg = l => `${Math.floor(l % 30)}° ${AB.SIGNS[Math.floor(l / 30)]}`;
+let pages = [], found = new Set(), tapped = new Set();
+function buildPages() {
+  pages = [];
+  syn.slice(0, 12).forEach((s, i) => pages.push({id:`asp-${s.a}-${s.type}-${s.b}`, kind:'aspect', s, strongest:i === 0}));
+  for (const who of ['A', 'B']) { const other = who === 'A' ? 'B' : 'A'; for (const p of PERSONAL) pages.push({id:`ov-${who}-${p}`, kind:'overlay', who, other, planet:p, house:charts[other].houseOf(charts[who].lon[p])}); }
+}
+function pageText(pg) {
+  if (pg.kind === 'aspect') {
+    const s = pg.s, q = AB.quirk(s);
+    return {
+      title:`${THREAD[s.type]}: ${PLANET_NAME(s.a)} ${s.type} ${PLANET_NAME(s.b)}`,
+      cozy:`${bond.name} ${q[0].toLowerCase() + q.slice(1)}`,
+      plain:AB.aspectLine(s, NAME_A, NAME_B),
+      detail:`${possessive(NAME_A)} ${PLANET_NAME(s.a)} at ${deg(charts.A.lon[s.a])} and ${lowerPoss(NAME_B)} ${PLANET_NAME(s.b)} at ${deg(charts.B.lon[s.b])} make a ${s.type}, ${s.orb.toFixed(1)}° from exact.${pg.strongest ? ` This is the strongest contact between you, and it's ${bond.name}'s favorite spot.` : ''}`,
+      hint:pg.strongest ? `${bond.name} keeps wandering off to one particular spot indoors. Catch them there.` : `${THREAD[s.type]} tie${s.type === 'square' || s.type === 'opposition' ? 's' : ''} ${lowerPoss(NAME_A)} ${AB.PLANET[s.a].item.replace(/^an? /, '')} to ${lowerPoss(NAME_B)} ${AB.PLANET[s.b].item.replace(/^an? /, '')}. Touch both.`
+    };
+  }
+  const W = names[pg.who], O = names[pg.other], P = AB.PLANET[pg.planet], h = pg.house;
+  return {
+    title:`${possessive(W)} ${P.item.replace(/^an? /, '')} in ${lowerPoss(O)} ${ROOM[h - 1][0].toLowerCase()}`,
+    cozy:`When ${areAround(W)} around, ${lowerPoss(O)} ${LIFE[h - 1]} feels a little ${ADJ[pg.planet]}.`,
+    plain:`${possessive(W)} ${P.means} lands in ${lowerPoss(O)} ${nth(h)} house, the house of ${LIFE[h - 1]}.`,
+    detail:`${PLANET_NAME(pg.planet)} at ${deg(charts[pg.who].lon[pg.planet])} falls in ${lowerPoss(O)} ${nth(h)} whole-sign house${charts[pg.other].timeKnown ? '' : ' (counted from the Sun, since the birth time is unknown)'}.`,
+    hint:`${possessive(W)} ${P.item.replace(/^an? /, '')} is visiting a nook on ${lowerPoss(O)} floor.`
+  };
+}
+function discover(id) {
+  if (!id || found.has(id) || !pages.some(p => p.id === id)) return;
+  found.add(id); persistBook();
+  const pg = pages.find(p => p.id === id), tx = pageText(pg);
+  $('discover-title').textContent = tx.title; $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show');
+  discoverT = 4.2; updateBookButton(); say(`New page in your bond book: ${tx.title}.`);
+}
+let discoverT = 0;
+function persistBook() { if (!saved) return; saved.found = [...found]; saved.tapped = [...tapped]; save(); }
+function updateBookButton() { $('book-btn').textContent = `Bond book · ${found.size}/${pages.length}`; }
+function renderBook() {
+  const list = $('book-pages'); list.innerHTML = '';
+  $('book-progress').style.width = (found.size / pages.length * 100) + '%';
+  $('book-count').textContent = `${found.size} of ${pages.length} pages found`;
+  const order = pages.slice().sort((a, b) => (found.has(b.id) - found.has(a.id)));
+  for (const pg of order) {
+    const tx = pageText(pg), li = document.createElement('li'), open = found.has(pg.id);
+    li.className = 'page' + (open ? '' : ' locked');
+    if (open) {
+      li.innerHTML = '<h3></h3><p class="cozy"></p><p class="plain"></p><details><summary>The astrology</summary><p></p></details>';
+      li.querySelector('h3').textContent = tx.title; li.querySelector('.cozy').textContent = tx.cozy; li.querySelector('.plain').textContent = tx.plain; li.querySelector('details p').textContent = tx.detail;
+    } else { li.innerHTML = '<h3>Still hidden</h3><p class="hint"></p>'; li.querySelector('.hint').textContent = tx.hint; }
+    list.appendChild(li);
+  }
+}
+$('book-btn').addEventListener('click', () => { renderBook(); $('book').hidden = false; $('book-close').focus(); });
+$('book-close').addEventListener('click', () => { $('book').hidden = true; });
+$('restart').addEventListener('click', () => { try { localStorage.removeItem(STORE); } catch (e) {} location.reload(); });
+
+/* ---------- Two births in, everything else follows ---------- */
+const CITIES = window.AB_CITIES;
+for (const sel of ['a-city', 'b-city']) { const s = $(sel); CITIES.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = c[0]; s.appendChild(o); }); }
+$('a-city').value = CITIES.findIndex(c => c[0] === 'San Francisco, CA'); $('b-city').value = CITIES.findIndex(c => c[0] === 'New York, NY');
+for (const p of ['a', 'b']) $(p + '-notime').addEventListener('change', e => { $(p + '-time').disabled = e.target.checked; });
+const SAMPLE = {a:{name:'You', date:'1994-04-21', time:'08:15', city:CITIES.findIndex(c => c[0] === 'Los Angeles, CA')}, b:{name:'Them', date:'1992-11-03', time:'22:40', city:CITIES.findIndex(c => c[0] === 'New York, NY')}};
+const toBirth = p => { const c = CITIES[p.city]; return {name:p.name, date:p.date, time:p.time, city:{name:c[0], lat:c[1], lon:c[2], tz:c[3]}}; };
+function setBond(a, b) {
+  NAME_A = a.name || 'You'; NAME_B = b.name || 'Them';
+  chartA = AB.chart(toBirth(a)); chartB = AB.chart(toBirth(b));
+  syn = AB.synastry(chartA, chartB); bond = AB.creature(chartA, chartB, syn); bondFamily = FAMILY_OF[bond.element];
+  charts.A = chartA; charts.B = chartB; names.A = NAME_A; names.B = NAME_B;
+  buildPages(); updateBookButton();
+}
+function readForm() {
+  const r = p => ({name:($(p + '-name').value || '').trim() || (p === 'a' ? 'You' : 'Them'), date:$(p + '-date').value, time:$(p + '-notime').checked ? '' : $(p + '-time').value, city:+$(p + '-city').value});
+  return {a:r('a'), b:r('b')};
+}
+function begin(pair) {
+  saved = {a:pair.a, b:pair.b, hatched:false, found:[], tapped:[]}; save();
+  found = new Set(); tapped = new Set();
+  setBond(pair.a, pair.b);
+  $('entry').hidden = true; document.body.classList.remove('entering'); startHatchScene();
+}
+$('births').addEventListener('submit', e => { e.preventDefault(); const f = readForm(); if (!f.a.date || !f.b.date) { (f.a.date ? $('b-date') : $('a-date')).focus(); say('Please add both birth dates.'); return; } begin(f); });
+$('sample').addEventListener('click', () => begin(SAMPLE));
+
+/* ---------- Hatching by the door, under the real sky ---------- */
+let H = null;
+function eggTexture(c1, c2) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 5, 0, 7); g.fill(); }
+  return {g, tex:new T.CanvasTexture(c)};
+}
+function startHatchScene() {
+  active = 'hatch'; $('where').textContent = 'A new arrival';
+  if (critter && critter.root.parent) critter.root.parent.remove(critter.root);
+  document.body.classList.add('hatching');
+  const spot = surf(19, 191), up = spot.clone().normalize();
+  world.add(player.root); player.root.position.copy(pushOut(surf(17, 174))); player.root.quaternion.setFromUnitVectors(UP, player.root.position.clone().normalize());
+  faceAlong(player.root, spot.clone().sub(player.root.position), player.root.position.clone().normalize(), 1);
+  const E = eggTexture(bond.eggColors[0], bond.eggColors[1]);
+  const egg = new T.Mesh(S(.5, 32, 24), new T.MeshToonMaterial({map:E.tex, gradientMap:ramp})); egg.castShadow = true; outline(egg, .03); egg.position.y = .65;
+  const eggG = new T.Group(); eggG.add(egg); place(eggG, 19, 191); eggG.scale.setScalar(.001); eggG.visible = false;
+  const e1 = new T.Vector3(1, 0, 0).sub(up.clone().multiplyScalar(up.x)).normalize(), e2 = new T.Vector3().crossVectors(up, e1);
+  const stars = [0, 1].map(i => { const s = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:bond.eggColors[i], transparent:true, depthWrite:false, blending:T.AdditiveBlending})); s.scale.setScalar(2.2); world.add(s); return s; });
+  const flash = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#ffffff', transparent:true, depthWrite:false, blending:T.AdditiveBlending, opacity:0})); flash.position.copy(spot.clone().add(up.clone().multiplyScalar(.9))); world.add(flash);
+  H = {phase:reduce ? 'egg' : 'fall', t:0, taps:0, spot, up, e1, e2, egg, eggG, E, stars, flash, shards:[], trail:[]};
+  if (reduce) { eggG.visible = true; eggG.scale.setScalar(1); stars.forEach(s => { s.visible = false; }); }
+  cam.tDist = cam.dist = camera.aspect < .8 ? 11 : 8.5; cam.tEl = cam.el = .78; cam.tAz = cam.az = -.1; camFrame.identity(); lastUp.set(0, 1, 0);
+  $('hatch-hint').hidden = false; $('hint-text').textContent = reduce ? 'Something is inside. Warm the egg.' : 'Two birth moments, finding each other…'; $('warm').hidden = !reduce;
+  say('Two stars are falling toward the garden.');
+}
+function warm() {
+  if (!H || H.phase !== 'egg') return;
+  H.taps++; H.wobble = 1;
+  const g = H.E.g; g.strokeStyle = 'rgba(90,60,90,.9)'; g.lineWidth = 4; g.beginPath(); let x = 40 + Math.random() * 30, y = 120 + H.taps * 10; g.moveTo(x, y);
+  while (x < 220) { x += 14 + Math.random() * 12; g.lineTo(x, y + (Math.random() - .5) * 34); } g.stroke(); H.E.tex.needsUpdate = true;
+  if (H.taps < 3) { $('hint-text').textContent = ['', 'It wiggled! Keep it warm…', 'Almost… one more.'][H.taps]; say($('hint-text').textContent); return; }
+  H.phase = 'burst'; H.t = 0; $('warm').hidden = true; $('hint-text').textContent = '';
+  H.eggG.visible = false;
+  for (let i = 0; i < 12; i++) {
+    const sh = new T.Mesh(new T.SphereGeometry(.35, 8, 6, 0, 1.2, 0, 1.2), H.egg.material); sh.position.copy(H.spot.clone().add(H.up.clone().multiplyScalar(.7))); sh.castShadow = true;
+    const a = Math.random() * Math.PI * 2; sh.userData.v = H.up.clone().multiplyScalar(3 + Math.random() * 2.5).add(H.e1.clone().multiplyScalar(Math.cos(a) * 2.2)).add(H.e2.clone().multiplyScalar(Math.sin(a) * 2.2));
+    world.add(sh); H.shards.push(sh);
+  }
+  setCreature('bond'); if (critter.root.parent) critter.root.parent.remove(critter.root);
+  place(critter.root, 19, 191, 10); critter.root.scale.setScalar(.001);
+  H.flash.material.opacity = 1; H.flash.scale.setScalar(.5);
+}
+function hatchTick(dt) {
+  const h = H; if (!h) return; h.t += dt;
+  if (h.phase === 'fall') {
+    const k = Math.min(1, h.t / 3.4);
+    h.stars.forEach((s, i) => { const ang = k * k * 9 + i * Math.PI, r = 2.6 * (1 - k), ht = 11 * Math.pow(1 - k, 1.4) + .9;
+      s.position.copy(h.spot).add(h.up.clone().multiplyScalar(ht)).add(h.e1.clone().multiplyScalar(Math.cos(ang) * r)).add(h.e2.clone().multiplyScalar(Math.sin(ang) * r));
+      if (Math.random() < .6) { const tr = new T.Sprite(s.material.clone()); tr.scale.setScalar(.7); tr.position.copy(s.position); tr.userData.life = 1; world.add(tr); h.trail.push(tr); } });
+    if (k >= 1) { h.phase = 'land'; h.t = 0; h.stars.forEach(s => { s.visible = false; }); h.eggG.visible = true; h.flash.material.opacity = 1; }
+  } else if (h.phase === 'land') {
+    const k = Math.min(1, h.t / .7); h.flash.scale.setScalar(.5 + k * 6); h.flash.material.opacity = 1 - k;
+    const c = 1.7, p = Math.min(1, h.t / .6), b = 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); h.eggG.scale.setScalar(Math.max(.001, b));
+    if (k >= 1) { h.phase = 'egg'; $('hint-text').textContent = 'Something is inside. Tap the egg to keep it warm.'; $('warm').hidden = false; say('The stars became an egg. Warm it three times.'); }
+  } else if (h.phase === 'egg') {
+    h.wobble = Math.max(0, (h.wobble || 0) - dt * 1.6);
+    h.egg.rotation.z = Math.sin(t * (2 + h.taps)) * (.04 + h.taps * .03) + Math.sin(t * 30) * h.wobble * .2;
+  } else if (h.phase === 'burst') {
+    const k = Math.min(1, h.t / .6); h.flash.scale.setScalar(.5 + k * 5); h.flash.material.opacity = 1 - k;
+    for (const sh of h.shards) { sh.userData.v.addScaledVector(sh.position.clone().normalize(), -9.8 * dt); sh.position.addScaledVector(sh.userData.v, dt); if (sh.position.length() < PR + .05) { sh.position.setLength(PR + .05); sh.userData.v.multiplyScalar(0); } sh.rotation.x += dt * 5; }
+    const p = Math.min(1, h.t / .7), c = 1.7, b = 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); critter.root.scale.setScalar(Math.max(.001, b * 1.15));
+    critter.update(t, dt, false);
+    if (h.t > .8 && !h.met) { h.met = true; critter.hop(); meet(); }
+  }
+  for (let i = h.trail.length - 1; i >= 0; i--) { const tr = h.trail[i]; tr.userData.life -= dt * 1.5; tr.material.opacity = Math.max(0, tr.userData.life) * .6; if (tr.userData.life <= 0) { world.remove(tr); h.trail.splice(i, 1); } }
+}
+function meet() {
+  $('hatch-hint').hidden = true;
+  $('meet-name').textContent = `Meet ${bond.name}!`;
+  $('meet-sub').textContent = `Hatched from ${lowerPoss(NAME_A)} birth moment and ${isThem(NAME_B) ? 'theirs' : isYou(NAME_B) ? 'yours' : NAME_B + "'s"}. A little ${({fox:'fox-ish', bear:'bear-ish', bunny:'bunny-ish', axolotl:'axolotl-ish'})[bondFamily]} someone. Here's what makes ${bond.name} ${bond.name}:`;
+  const ul = $('meet-quirks'); ul.innerHTML = '';
+  bond.quirks.forEach(q => { const li = document.createElement('li'); li.innerHTML = '<span></span><small></small>'; li.firstChild.textContent = q.text; li.lastChild.textContent = AB.aspectLine(q.aspect, NAME_A, NAME_B); ul.appendChild(li); });
+  $('meet').hidden = false; $('meet').scrollTop = 0; $('meet-go').focus({preventScroll:true}); say(`${bond.name} hatched.`);
+}
+$('warm').addEventListener('click', warm);
+$('meet-go').addEventListener('click', () => {
+  $('meet').hidden = true; saved.hatched = true; save(); document.body.classList.remove('hatching');
+  for (const sh of H.shards) world.remove(sh); world.remove(H.flash); H = null;
+  active = 'out'; $('where').textContent = 'Outside'; cam.tDist = fitDist(); cam.tEl = .45;
+  pal.path = []; pal.wait = 1;
+  toast(`Your bond book is waiting. Explore to find its ${pages.length} pages.`);
+});
+
 /* ---------- Loop ---------- */
 const clock = new T.Clock(); let t = 0, skyTimer = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
@@ -763,17 +952,20 @@ function tick() {
   const dt = Math.min(clock.getDelta(), .05); t += reduce ? 0 : dt;
   skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : .1; if (followNow) $('hour').value = hourOf(new Date()); inWindows.forEach(m => m.color.copy(skyU.bottom.value).lerp(skyU.top.value, .4)); inHemi.intensity = .42 + .18 * (1 - night); }
   // you
-  keyWalk();
+  if (active === 'entry') cam.tAz += dt * .06;
+  if (active === 'hatch') hatchTick(dt);
+  if (active === 'out' || active === 'in') keyWalk();
   let moving = false;
   if (me.path.length) {
     const arrived = (active === 'out' ? stepSphere : stepPlane)(player.root, me.path[0], 3.4, dt);
     if (arrived) { me.path.shift(); if (me.pending && !me.path.length) { const k = me.pending; me.pending = null; if (nearby() === k) doAct(k); } } else moving = true;
   }
-  if (active === 'out') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
+  if (active !== 'in') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
   player.update(t, reduce ? 0 : dt, moving);
   companionTick(t, reduce ? 0 : dt, active === 'in');
   const k = nearby(); $('act').hidden = !k; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
-  if (active === 'out') {
+  if (discoverT > 0) { discoverT -= dt; if (discoverT <= 0) $('discover').hidden = true; }
+  if (active !== 'in') {
     grassUniform.value = t;
     for (const tr of trees) { const s = tr.userData; if (s.shake > 0) { s.shake = Math.max(0, s.shake - dt * 1.5); s.crown.rotation.z = Math.sin(s.shake * 30) * .08 * s.shake; } else s.crown.rotation.z = Math.sin(t * .8 + tr.position.x) * .015; }
     for (const f of fallen) { const r = f.m.position.length(); if (r > f.rest) { f.v += 9 * dt; f.m.position.setLength(Math.max(f.rest, r - f.v * dt)); } }
@@ -798,18 +990,26 @@ function tick() {
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').hidden = true; }
   updateCamera(dt);
   if (active === 'in') updateWalls(dt);
-  renderer.render(active === 'out' ? scene : inside, camera);
+  renderer.render(active === 'in' ? inside : scene, camera);
   requestAnimationFrame(tick);
 }
-setCreature('bond'); resize(); cam.dist = cam.tDist = fitDist(); $('where').textContent = 'Outside';
+resize(); cam.dist = cam.tDist = fitDist();
+if (saved && saved.a && saved.b) {
+  setBond(saved.a, saved.b); found = new Set(saved.found || []); tapped = new Set(saved.tapped || []); updateBookButton();
+  if (saved.hatched) { setCreature('bond'); active = 'out'; $('where').textContent = 'Outside'; $('entry').hidden = true; }
+  else { $('entry').hidden = true; startHatchScene(); }
+} else { active = 'entry'; $('entry').hidden = false; $('where').textContent = 'Welcome'; document.body.classList.add('entering'); }
 tick();
 window.__world = {
   setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam,
-  get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
+  begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
+  get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
+  get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
   walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },
   goToDoor:() => { me.path = active === 'out' ? [DOOR_OUT.clone()] : routeIn(player.root.position, DOOR_IN); me.pending = active === 'out' ? 'in' : 'out'; },
   goToStairs:() => { me.path = routeIn(player.root.position, STAIRS_SPOT); me.pending = floorOf === 'A' ? 'up' : 'down'; },
   showFirstItem:() => showItem(items[0]),
+  touchAll:() => { items.forEach(showItem); $('info').hidden = true; },
   faceCamera:() => {}
 };
 })();
