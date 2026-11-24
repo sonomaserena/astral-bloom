@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>G6.1 | Map marker proof</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4e8d2;color:#26382e;font:16px system-ui,sans-serif}main{max-width:520px;padding:12px;margin:auto}h1{font:600 24px Georgia,serif}p{line-height:1.5}.map{position:relative;width:100%;aspect-ratio:1}.map img{display:block;width:100%;height:100%}.marker{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:2px solid #f6dda4;border-radius:50%;background:#23382e;color:white;font-weight:700;cursor:pointer;box-shadow:0 2px 4px #0007}.marker:focus-visible{outline:3px solid white;outline-offset:3px}.scene{width:100%;height:auto;border-radius:6px}button{font:inherit}.notice{border-left:3px solid #9d6349;padding-left:10px}.key{font-size:14px}</style>
+*{box-sizing:border-box}body{margin:0;background:#f4e8d2;color:#26382e;font:16px system-ui,sans-serif}main{max-width:520px;padding:12px;margin:auto}h1{font:600 24px Georgia,serif}p{line-height:1.5}.map{position:relative;width:100%;aspect-ratio:1}.map img{display:block;width:100%;height:100%}.map img[hidden]{display:none}.marker{z-index:2}.marker{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:2px solid #f6dda4;border-radius:50%;background:#23382e;color:white;font-weight:700;cursor:pointer;box-shadow:0 2px 4px #0007}.marker:focus-visible{outline:3px solid white;outline-offset:3px}.scene{width:100%;height:auto;border-radius:6px}button{font:inherit}.notice{border-left:3px solid #9d6349;padding-left:10px}.key{font-size:14px}</style>
 <main><h1>Crimson Labyrinth — marker proof</h1><p class="notice">Technical review only. Markers preview approved district artwork; they do not represent verified walking routes.</p>
-<div class="map"><img src="../../assets/maps/web/ab_map_crimson-labyrinth_map_v02_1024.webp" alt="Four garden districts surrounding a central compass plaza.">
-<button class="marker" style="left:26.375%;top:23.5%" data-d="heart-orchard" aria-label="Preview Heart Orchard">1</button>
+<div class="map"><img src="../../assets/foundation/originals/ab_fnd_water-fire_map_v02.jpeg" alt="Four garden districts surrounding a central compass plaza.">
+<button class="marker" style="left:26.3%;top:27%" data-d="heart-orchard" aria-label="Preview Heart Orchard">1</button>
 <button class="marker" style="left:78%;top:25%" data-d="wild-grove" aria-label="Preview Wild Grove">2</button>
 <button class="marker" style="left:25%;top:65.5%" data-d="moon-pool" aria-label="Preview Moon Pool">3</button>
-<button class="marker" style="left:78%;top:64%" data-d="thorn-maze" aria-label="Preview Thorn Maze">4</button></div>
+<button class="marker" style="left:78%;top:64%" data-d="thorn-maze" aria-label="Preview Thorn Maze">4</button><img id="fountain" hidden src="../../assets/architecture/masters/ab_arc_rosewater-fountain_map_v01.png" alt="Candidate fountain overlay" style="position:absolute;left:17%;top:13.5%;width:18.6%;height:18.6%;pointer-events:none"></div>
+<p><label><input type="checkbox" onchange="document.getElementById('fountain').hidden=!this.checked"> Preview fountain placement</label></p>
 <p class="key">1 Heart Orchard · 2 Wild Grove · 3 Moon Pool · 4 Thorn Maze</p>
 <h2 id="selected" aria-live="polite">Select a district</h2><img class="scene" id="scene" hidden alt="">
-<p>Southern entrance connection and modular foundation alignment remain unresolved. This is a local QA page, not the application.</p></main>
+<p>Southern entrance is continuous in the approved foundation. Fountain fit, other route adjacency and exact layer alignment remain under review. This is a local QA page, not the application.</p></main>
 <script>
 const scenes={'heart-orchard':'Heart Orchard','wild-grove':'Wild Grove','moon-pool':'Moon Pool','thorn-maze':'Thorn Maze'};
 document.querySelectorAll('.marker').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.d,s=document.getElementById('scene');document.getElementById('selected').textContent=scenes[d];s.src='../../assets/districts/web/ab_dst_'+d+'_wanderer_v01_960.webp';s.alt='Approved ground-level illustration of '+scenes[d];s.hidden=false;}));

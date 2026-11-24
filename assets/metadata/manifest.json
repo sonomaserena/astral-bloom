@@ -53,7 +53,7 @@
   },
   "AB-FND-WF-001": {
     "asset_id": "AB-FND-WF-001",
-    "display_name": "Water\u2013fire terrain foundation",
+    "display_name": "Water–fire terrain foundation",
     "revision": 1,
     "status": "APPROVED (creative); technical acceptance pending",
     "canon_refs": [
@@ -90,7 +90,24 @@
     "approval_date": "2026-11-24",
     "checksum": "17813f0e8cb4a1e7830a464d4f46c897ce867635d3cc89944de436aded126325",
     "anchors": null,
-    "web_sizes_bytes": {}
+    "web_sizes_bytes": {},
+    "production_candidate": {
+      "revision": 2,
+      "original_path": "assets/foundation/originals/ab_fnd_water-fire_map_v02.jpeg",
+      "pixel_dimensions": [
+        1254,
+        1254
+      ],
+      "checksum": "68f4ab890e5451b97dcd007f75c6d637abc5f2f952c5e8c8a33ba010f269856e",
+      "status": "Owner approved for prototype use; technical integration pending",
+      "approval_date": "2026-11-24",
+      "master_path": "assets/foundation/masters/ab_fnd_water-fire_map_v02.png",
+      "web_paths": [
+        "assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp"
+      ],
+      "derivative_status": "pending build",
+      "notes": "Original v01 reference retained. New source has continuous southern walkway and empty northwest terrace; 2048 export is resampled, not native detail."
+    }
   },
   "AB-ARC-RWF-001": {
     "asset_id": "AB-ARC-RWF-001",

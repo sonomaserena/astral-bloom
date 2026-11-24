@@ -79,3 +79,26 @@ result={
 }
 (proof/'fountain-qa.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))
+
+
+# G6.1 revision 02: preserve approved source; export and test an independent composition.
+terrain_source=root/'assets/foundation/originals/ab_fnd_water-fire_map_v02.jpeg'
+terrain_master=root/'assets/foundation/masters/ab_fnd_water-fire_map_v02.png'
+terrain_web=root/'assets/foundation/web/ab_fnd_water-fire_map_v02_1024.webp'
+for path in (terrain_master,terrain_web):
+    path.parent.mkdir(parents=True,exist_ok=True)
+source_bytes=terrain_source.read_bytes()
+assert hashlib.sha256(source_bytes).hexdigest()=='68f4ab890e5451b97dcd007f75c6d637abc5f2f952c5e8c8a33ba010f269856e'
+terrain=Image.open(terrain_source).convert('RGB')
+assert terrain.size==(1254,1254)
+terrain=terrain.resize((2048,2048),Image.Resampling.LANCZOS)
+terrain.save(terrain_master,icc_profile=icc,optimize=True)
+terrain.resize((1024,1024),Image.Resampling.LANCZOS).save(terrain_web,quality=85,method=6,icc_profile=icc)
+# Placement is diagnostic only; no claim of matching physical scale or camera.
+rect=json.loads((proof/'geometry.json').read_text())['foundation']['fountain_rect_xywh']
+x,y,w,h=[round(v*2048) for v in rect]
+composed=terrain.convert('RGBA')
+composed.alpha_composite(cut.resize((w,h),Image.Resampling.LANCZOS),(x,y))
+composed.convert('RGB').resize((1024,1024),Image.Resampling.LANCZOS).save(proof/'foundation-fountain-proof.jpg',quality=92)
+composed.convert('RGB').resize((320,320),Image.Resampling.LANCZOS).save(proof/'foundation-320.png')
+(proof/'foundation-qa.json').write_text(json.dumps({'source':str(terrain_source.relative_to(root)),'native_dimensions':[1254,1254],'master_dimensions':[2048,2048],'master_resampled':True,'master_sha256':hashlib.sha256(terrain_master.read_bytes()).hexdigest(),'web_bytes':terrain_web.stat().st_size,'fountain_rect_xywh':rect,'status':'candidate; visual contact, shadow, occlusion and other routes pending'},indent=2)+'\n')

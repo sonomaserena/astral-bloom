@@ -121,5 +121,54 @@
   ],
   "approved_adjacency": null,
   "foundation_alignment": null,
-  "scope": "Fixed authored illustrative example, not calculated or dynamic; observed markers are not navigation nodes."
+  "scope": "Fixed authored illustrative example, not calculated or dynamic; observed markers are not navigation nodes.",
+  "foundation": {
+    "asset_id": "AB-FND-WF-001",
+    "revision": 2,
+    "source": "assets/foundation/originals/ab_fnd_water-fire_map_v02.jpeg",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "coordinate_space": "normalized top-left, measured visually on new foundation; candidate",
+    "fountain_contact": [
+      0.263,
+      0.326
+    ],
+    "fountain_rect_xywh": [
+      0.17,
+      0.135,
+      0.186,
+      0.186
+    ],
+    "markers": {
+      "heart-orchard": [
+        0.263,
+        0.27
+      ],
+      "wild-grove": [
+        0.78,
+        0.25
+      ],
+      "moon-pool": [
+        0.25,
+        0.655
+      ],
+      "thorn-maze": [
+        0.78,
+        0.64
+      ],
+      "central-junction": [
+        0.5,
+        0.465
+      ],
+      "southern-entry": [
+        0.5,
+        0.944
+      ]
+    },
+    "southern_entry": "continuous stone route visible to compass plaza",
+    "alignment": "same broad layout; pixel-level alignment with authored map not established",
+    "other_routes": "pending; markers are not navigation nodes"
+  }
 }
