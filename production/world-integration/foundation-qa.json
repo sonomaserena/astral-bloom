@@ -9,8 +9,20 @@
     2048
   ],
   "master_resampled": true,
-  "master_sha256": "5830940baec0f041f29ecd3086336ef72b53b72d1796028c401526ecebd004be",
+  "master_sha256": "f7f2c5b39536cd58e1c78a6c8a7c4948ea77c0e16178d85d8c5b06023609aeed",
   "web_bytes": 396892,
+  "web_1536_bytes": 632214,
+  "shadow": {
+    "rect_xywh": [
+      0.178,
+      0.276,
+      0.184,
+      0.049
+    ],
+    "color": "#49321f",
+    "opacity": 0.32,
+    "blur_normalized": 0.005
+  },
   "fountain_rect_xywh": [
     0.17,
     0.135,

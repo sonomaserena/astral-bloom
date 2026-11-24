@@ -11,9 +11,11 @@
     0,
     255
   ],
-  "master_sha256": "10d8d02af648387b6ceef594a3e9d951e1e7d31662e81dca2623c4abd151b6bd",
-  "web_bytes": 287798,
+  "master_sha256": "fd97e4b38002224d5dbe5dd43e20d21db165412b851b4564ca2413d10e1c4afe",
+  "web_bytes": 112366,
   "web_target_bytes": 150000,
+  "original_web_bytes": 287798,
+  "web_variant": "palette-reduced RGB (96 colors), exact alpha, lossless WebP, RGB MAE 4.60",
   "observed_baked_bbox_normalized": [
     0.17,
     0.135,
