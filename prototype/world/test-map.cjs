@@ -30,7 +30,7 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
    for(const m of s.markers){const actual=markers.find(n=>n.id===m.id),v=normalized(m.position);assert(actual);near(actual.x,160+132*dot(v,s.basis.right));near(actual.y,160-132*dot(v,s.basis.up));near(actual.z,dot(v,s.basis.front));assert.equal(actual.visible,actual.z>=-1e-9);}
    assert.deepEqual(s.markers.find(m=>m.id==='player').position,world.player);
    assert.deepEqual(s.markers.find(m=>m.id==='dock').position,world.dock);
-   assert.deepEqual(s.markers.find(m=>m.id==='cottage').position,[0,11.95,0]);
+   assert(s.markers.find(m=>m.id==='cottage').position.every((v,i)=>v===[0,11.95,0][i]),'cottage coordinates must match exactly (signed zero is geographically identical)');
    return s;
   };
   const shot=async name=>{if(process.env.LANDSCAPE_SHOTS){fs.mkdirSync(process.env.LANDSCAPE_SHOTS,{recursive:true});await p.screenshot({path:process.env.LANDSCAPE_SHOTS+'/map-'+label+'-'+name+'.png'});}};
@@ -59,12 +59,12 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
    s=await open();assert(s.markers.find(m=>m.id==='dock').distance<1);await shot('dock');await close();
    // Use the real route and movement loop; sample the equator and far hemisphere.
    const route=await p.evaluate(()=>__world.landscape().route);
-   for(const i of [8,10,12]){
+   for(const i of [7,8,10,12]){
     const q=route[i],theta=Math.acos(q[1]/Math.hypot(...q))*180/Math.PI,phi=Math.atan2(q[0],-q[2])*180/Math.PI;
     await p.evaluate(([t,f])=>__world.walkTo(t,f),[theta,phi]);await wait(p,()=>!__world.landscape().moving,420000);
     const pos=await p.evaluate(()=>__world.landscape());assert(Math.abs(pos.theta-theta)<8);
     s=await open();near(s.markers.find(m=>m.id==='player').x,160);near(s.markers.find(m=>m.id==='player').y,160);
-    if(i===8)await shot('equator');if(i===12){assert(pos.theta>150);assert(!s.markers.find(m=>m.id==='cottage').visible);await shot('far-side');await click('#map-flip');assert((await check()).markers.find(m=>m.id==='cottage').visible);}
+    if(i===7){assert(Math.abs(pos.theta-90)<8);await shot('equator');}if(i===12){assert(pos.theta>150);assert(!s.markers.find(m=>m.id==='cottage').visible);await shot('far-side');await click('#map-flip');assert((await check()).markers.find(m=>m.id==='cottage').visible);}
     await close();
    }
    await p.reload({waitUntil:'commit',timeout:120000});await wait(p,()=>window.__world&&__world.state.active==='out'&&!document.querySelector('#map-btn').hidden);
