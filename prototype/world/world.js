@@ -120,12 +120,12 @@ place(cottage, 0, 0, 0, -.05);
 
 /* ---------- Garden ---------- */
 const trees = [], flowers = [];
-function makeTree(kind) {
+function makeTree(kind, low = false) {
   const g = new T.Group(), trunkC = '#b88a6a';
   const trunk = mk(new T.CylinderGeometry(.18, .3, 1.6, 10), trunkC); trunk.position.y = .8; g.add(trunk);
   const crown = new T.Group(); crown.position.y = 1.7; g.add(crown);
   const col = {blossom:['#ffc2d4', '#ffadc6'], apple:['#9fd38a', '#8cc97a'], round:['#b6e39b', '#a3d98a'], lilac:['#d9c2ff', '#c7acf5']}[kind];
-  for (const [x, y, z, r] of [[0, .5, 0, 1.0], [-.65, .2, .2, .72], [.66, .25, -.15, .75], [.1, .05, .7, .66], [-.1, .95, -.2, .68]]) { const b = mk(S(r, 18, 14), col[Math.round(Math.abs(x * 3)) % 2]); b.position.set(x, y, z); crown.add(b); }
+  for (const [x, y, z, r] of [[0, .5, 0, 1.0], [-.65, .2, .2, .72], [.66, .25, -.15, .75], [.1, .05, .7, .66], [-.1, .95, -.2, .68]]) { const b = mk(S(r, low ? 12 : 18, low ? 9 : 14), col[Math.round(Math.abs(x * 3)) % 2]); b.position.set(x, y, z); crown.add(b); }
   if (kind === 'apple' || kind === 'blossom') for (let i = 0; i < 6; i++) { const a = i * 1.1, f = mk(S(.12, 10, 8), kind === 'apple' ? '#ff7d7d' : '#ffffff', {line:false}); f.position.set(Math.cos(a) * .85, .35 + Math.sin(i * 2) * .35, Math.sin(a) * .85); crown.add(f); }
   g.userData = {crown, kind, shake:0}; return g;
 }
@@ -227,7 +227,7 @@ function canPlantTree(p){
 }
 const distantTreeGeos=new Map();
 function addLandscapeTree(p,kind,scale){
-  const g=makeTree(kind);g.scale.setScalar(scale);g.position.copy(p);g.quaternion.setFromUnitVectors(UP,p.clone().normalize());g.rotateY(landscapeRng()*6.28);
+  const g=makeTree(kind,true);g.scale.setScalar(scale);g.position.copy(p);g.quaternion.setFromUnitVectors(UP,p.clone().normalize());g.rotateY(landscapeRng()*6.28);
   g.traverse(m=>{if(!m.isMesh)return;const key=JSON.stringify([m.geometry.type,m.geometry.parameters]);if(distantTreeGeos.has(key))m.geometry=distantTreeGeos.get(key);else distantTreeGeos.set(key,m.geometry);});
   world.add(g);trees.push(g);
 }
@@ -544,7 +544,13 @@ function companionTick(t, dt, insideNow) {
       const dest = base.add(side); pal.path = insideNow ? routeIn(critter.root.position, dest) : [pushOut(dest)];
     }
   } else {
-    if (pal.chasing) { if (!insideNow) pal.path[0].copy(player.root.position); if (far < 1.8) { pal.path = []; pal.chasing = false; pal.wait = 1.5 + Math.random() * 2; } }
+    if (pal.chasing) { if (!insideNow) {
+      const from=critter.root.position, target=player.root.position;
+      const fromDeck=projectOntoDock(from.clone()), toDeck=projectOntoDock(target.clone());
+      // Follow the bank-side ramp instead of cutting across the water.
+      const viaRamp=(fromDeck!==toDeck)&&from.distanceTo(dockEntrance)>.8;
+      pal.path[0].copy(viaRamp?dockEntrance:target);
+    } if (far < 1.8) { pal.path = []; pal.chasing = false; pal.wait = 1.5 + Math.random() * 2; } }
     if (pal.path.length && step(critter.root, pal.path[0], hab.zoom ? 5 : pal.chasing ? 3.2 : 1.4, dt)) { pal.path.shift(); if (!pal.path.length) { pal.chasing = false; pal.wait = 2 + Math.random() * 3.5; pal.atFav = pal.goingFav; hab.zoom = 0; if (hab.gift) giftDelivered(); } }
     else moving = !!pal.path.length;
   }
@@ -1908,21 +1914,31 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
   landscape:()=>{
-    const p=player.root.position,seen=v=>{
+    const p=player.root.position,seen=(v,checkTrees=false)=>{
       const ndc=v.clone().project(camera);if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||ndc.z< -1||ndc.z>1)return false;
-      const d=v.clone().sub(camera.position),t=Math.max(0,Math.min(1,-camera.position.dot(d)/d.lengthSq()));return camera.position.clone().addScaledVector(d,t).length()>PR-.015;
+      const d=v.clone().sub(camera.position),t=Math.max(0,Math.min(1,-camera.position.dot(d)/d.lengthSq()));
+      if(camera.position.clone().addScaledVector(d,t).length()<=PR-.015)return false;
+      if(checkTrees){const r=new T.Raycaster(camera.position,d.clone().normalize(),0,d.length()-.03);
+        if(r.intersectObjects(trees.filter(o=>o.visible),true).some(h=>!h.object.userData.isOutline&&h.object.visible))return false;}
+      return true;
     };
     return {player:p.toArray(),companion:critter.root.position.toArray(),theta:p.angleTo(UP)*180/Math.PI,moving:me.path.length>0,zoom:cam.dist,
       grass:grassPoints.length,trees:trees.length,localGrass:grassPoints.filter(q=>q.distanceToSquared(p)<9).length,localTrees:trees.filter(q=>q.position.distanceToSquared(p)<49).length,
-      cottageVisible:seen(cottage.position.clone().setLength(PR+4.95)),lanternVisible:seen(dockLamp.getWorldPosition(new T.Vector3())),
+      cottageVisible:seen(cottage.position.clone().setLength(PR+4.95)),lanternVisible:seen(dockLamp.getWorldPosition(new T.Vector3()),true),
       cottageOccluded:(()=>{const d=cottage.position.clone().setLength(PR+4.95).sub(camera.position),u=Math.max(0,Math.min(1,-camera.position.dot(d)/d.lengthSq()));return camera.position.clone().addScaledVector(d,u).length()<PR-.015;})(),
       grassNorth:grassPoints.filter(q=>q.y>=0).length,grassSouth:grassPoints.filter(q=>q.y<0).length,
       treeNorth:trees.filter(q=>q.position.y>=0).length,treeSouth:trees.filter(q=>q.position.y<0).length,
       route:trail.map(q=>q.toArray()),dock:dockStand.toArray(),entrance:dockEntrance.toArray(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
   },
+  landscapeCoverage:()=>{
+    let minimum=Infinity,checked=0;
+    for(let i=0;i<2000;i++){const p=globePoint(i,2000);if(p.distanceTo(cottage.position)<3.3||p.distanceTo(pond.position)<3.3)continue;
+      minimum=Math.min(minimum,grassPoints.filter(q=>q.distanceToSquared(p)<4).length);checked++;}
+    return {minimum,checked};
+  },
   // Read-only projection for browser tests to issue genuine screen taps.
   screenPoint:p=>{const v=new T.Vector3().fromArray(p).project(camera);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight];},
-  aimAt:p=>{const d=new T.Vector3().fromArray(p).sub(player.root.position),u=player.root.position.clone().normalize();d.addScaledVector(u,-d.dot(u)).applyQuaternion(camFrame.clone().invert());const az=Math.atan2(-d.x,-d.z);cam.tAz=cam.az+Math.atan2(Math.sin(az-cam.az),Math.cos(az-cam.az));},
+  aimAt:(p,offset=0)=>{const d=new T.Vector3().fromArray(p).sub(player.root.position),u=player.root.position.clone().normalize();d.addScaledVector(u,-d.dot(u)).applyQuaternion(camFrame.clone().invert());const az=Math.atan2(-d.x,-d.z)+offset;cam.tAz=cam.az+Math.atan2(Math.sin(az-cam.az),Math.cos(az-cam.az));},
   walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },
   goToDock:() => visitDock(false),
   goToDoor:visitDoor,

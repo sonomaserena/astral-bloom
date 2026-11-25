@@ -22,14 +22,14 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   await page.evaluate(()=>{__world.setHour(13);__world.preview('clear');});
   const info=()=>page.evaluate(()=>__world.landscape());
   const shot=async name=>{if(dir){fs.mkdirSync(dir,{recursive:true});await page.screenshot({path:dir+'/'+name+'.png'});}};
-  const aim=async p=>{
-   await page.evaluate(p=>__world.aimAt(p),p);
+  const aim=async(p,offset=0)=>{
+   await page.evaluate(([p,offset])=>__world.aimAt(p,offset),[p,offset]);
    await page.waitForFunction(()=>Math.abs(__world.cam.az-__world.cam.tAz)<.02,{},{timeout:30000});
    await page.waitForTimeout(400);
   };
   const settle=async()=>{await page.waitForFunction(()=>!__world.landscape().moving,{},{timeout:120000});await page.waitForTimeout(350);};
-  const tap=async(p,label,tolerance=.8)=>{
-   await aim(p);
+  const tap=async(p,label,tolerance=.8,offset=0)=>{
+   await aim(p,offset);
    const xy=await page.evaluate(p=>__world.screenPoint(p),p);
    assert(xy[0]>1&&xy[0]<389&&xy[1]>1&&xy[1]<843,label+' target off screen '+xy);
    await page.touchscreen.tap(...xy);await page.waitForTimeout(200);await settle();
@@ -43,7 +43,9 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   const initial=await info(),route=initial.route;
   assert(initial.grassNorth>1700&&initial.grassSouth>1700);
   assert(initial.treeNorth>=15&&initial.treeSouth>=15);
-  console.log('Global coverage',JSON.stringify({grassNorth:initial.grassNorth,grassSouth:initial.grassSouth,treeNorth:initial.treeNorth,treeSouth:initial.treeSouth}));
+  const coverage=await page.evaluate(()=>__world.landscapeCoverage());
+  assert(coverage.checked>1850&&coverage.minimum>=12,'whole-globe sample uncovered '+JSON.stringify(coverage));
+  console.log('Global coverage',JSON.stringify({grassNorth:initial.grassNorth,grassSouth:initial.grassSouth,treeNorth:initial.treeNorth,treeSouth:initial.treeSouth,...coverage}));
   assert.equal((await page.evaluate(()=>__world.sound)).music,false);
   assert.equal((await page.evaluate(()=>__world.sound)).sfx,false);
   await aim([0,12,0]);assert((await info()).cottageVisible);await shot('01-cottage');
@@ -53,7 +55,7 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
    await aim(route[i]);
    const before=await info();
    if(before.lanternVisible){assert(lost,'lantern appeared before the cottage was over the curve');revealed=true;}
-   const q=await tap(route[i],'approach-'+i);
+   const q=await tap(route[i],'approach-'+i,.8,i===1?-.7:0);
    await aim([0,12,0]);
    if((await info()).cottageOccluded)lost=true;
    await aim(route[i+1]);
@@ -63,11 +65,12 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   assert(lost&&revealed,'both horizon events must occur');
   await tap(route[7],'dock-bank',1.8);
   // Tap the dock itself, using its production hit target and walkable deck.
-  if((await page.evaluate(()=>__world.state.near))!=='angler'){
+  if(distance((await info()).player,initial.dock)>.3){
    await aim(initial.dock);const xy=await page.evaluate(p=>__world.screenPoint(p),initial.dock);
    await page.touchscreen.tap(...xy);await page.waitForTimeout(200);await settle();
   }
   assert.equal(await page.evaluate(()=>__world.state.near),'angler');
+  assert(distance((await info()).player,initial.dock)<.65,'must stand on the actual dock');
   await aim([0,12,0]);const dock=await info();assert(dock.cottageOccluded&&!dock.cottageVisible,'cottage must be hidden by the globe from dock');
   await shot('03-dock-looking-home');
   console.log('Dock looking home',JSON.stringify({theta:dock.theta,cottageOccluded:dock.cottageOccluded,grass:dock.localGrass,trees:dock.localTrees}));
@@ -82,7 +85,7 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   }
   assert((await info()).theta<19,'circle home');
   // A second, unmarked heading, using the ordinary keyboard control as well.
-  await tap(surface(29,210),'off-path',1.2);
+  await tap(surface(29,210),'off-path',1.2,-.7);
   await aim(surface(45,205));await page.evaluate(()=>document.activeElement.blur());
   await page.keyboard.down('w');await page.waitForFunction(()=>__world.landscape().theta>35,{},{timeout:60000});await page.keyboard.up('w');await settle();
   const off=await info();assert(off.localGrass>=20);await shot('07-off-path');
