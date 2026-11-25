@@ -1,7 +1,7 @@
 name: Look test verification
 on:
   push:
-    branches: [main]
+    branches: [main, landscape-milestone]
     paths:
       - 'prototype/world/**'
       - 'prototype/hatch/chart.js'
@@ -25,3 +25,4 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
           node prototype/world/test-world.cjs
+          node prototype/world/test-landscape.cjs
