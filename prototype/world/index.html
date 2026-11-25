@@ -33,7 +33,8 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 input[type=range]{flex:1 1 160px;accent-color:#c9a0ff;min-height:32px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #eadff7;background:#fff;cursor:pointer;font-weight:700;font-size:.88rem}
 .chip[aria-pressed="true"]{background:#f1e8ff;border-color:#c9a0ff}
-.toast{position:fixed;left:50%;top:calc(124px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4;background:#fff;border-radius:16px;padding:8px 14px;
+.notes{position:fixed;left:50%;top:calc(124px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,440px);pointer-events:none}
+.toast{background:#fff;border-radius:16px;padding:8px 14px;
   font-weight:700;box-shadow:0 8px 20px rgba(74,63,92,.18);transition:opacity .4s;max-width:88vw;text-align:center}
 .bubble{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;border-radius:18px;padding:8px 12px;max-width:230px;font-weight:700;font-size:.92rem;
   box-shadow:0 8px 20px rgba(74,63,92,.18);pointer-events:none}
@@ -74,10 +75,10 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
 .hint #hint-text{background:rgba(255,251,244,.92);border:2px solid #fff;border-radius:18px;padding:10px 14px;box-shadow:0 8px 20px rgba(40,30,60,.2)}
 .hint .big{margin-top:10px}
 .meet{z-index:7;max-height:78vh}.meet h2{font-family:var(--title);font-size:1.8rem;margin:0}.meet .sub{margin:0 0 10px}.meet .big{margin-top:12px}
-.discover{position:fixed;left:50%;top:calc(176px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;background:#fff8e8;border:2px solid #f3d38a;border-radius:18px;padding:10px 16px;
+.discover{background:#fff8e8;border:2px solid #f3d38a;border-radius:18px;padding:10px 16px;
   text-align:center;box-shadow:0 10px 26px rgba(214,170,80,.3);max-width:90vw}
 .discover small{display:block;font-weight:700;color:#b78a2f;letter-spacing:.02em}.discover b{font-family:var(--title);font-size:1.1rem}
-.discover.show{animation:shine .6s cubic-bezier(.2,.9,.3,1.4)}@keyframes shine{from{transform:translate(-50%,-14px) scale(.8);opacity:0}}
+.discover.show{animation:shine .6s cubic-bezier(.2,.9,.3,1.4)}@keyframes shine{from{transform:translateY(-14px) scale(.8);opacity:0}}
 #book{position:fixed;inset:0;z-index:10;overflow:auto;background:rgba(74,63,92,.35);padding:calc(14px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
 .book-inner{position:relative;max-width:760px;margin:0 auto;background:#fffaf0;border-radius:24px;padding:20px 18px;border:2px solid #fff;box-shadow:0 20px 50px rgba(40,30,60,.3);
   background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(180,150,200,.13) 31px 32px)}
@@ -95,6 +96,14 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-e
 .tabs button[aria-selected="true"]{background:#f1e8ff;border-color:#c9a0ff}
 #journal-pages{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .page.jot h3{font-size:1rem}.page.jot p{margin:0;font-size:.88rem}
+.dock-toggle{justify-self:center;min-height:36px;padding:0 16px;border-radius:999px;border:2px solid #eadff7;background:#fff;font-weight:700;cursor:pointer}
+.dock.collapsed{width:auto;padding:0;background:transparent;border:0;box-shadow:none}.dock.collapsed .row{display:none}.dock.collapsed .dock-toggle{box-shadow:0 6px 16px rgba(74,63,92,.2)}
+.entry-music{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px}
+body.looking .dock,body.looking .bookbtn,body.looking .act,body.looking .notes{display:none}
+.look{z-index:8;max-height:56vh}.look-row{display:grid;grid-template-columns:72px 1fr;gap:6px;align-items:center;margin:6px 0}.look-row span{font-weight:700;font-size:.9rem}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #eadff7;cursor:pointer}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px #8f6ee0}.styles .chip{min-height:34px;padding:0 10px;font-size:.84rem}
+.look .big{margin-top:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -107,7 +116,8 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-e
   <div class="badge"><b id="where">Outside</b><span>Tap to walk</span></div>
 </div>
 
-<div class="dock">
+<div class="dock" id="dock">
+  <button class="dock-toggle" id="dock-toggle" aria-expanded="true" aria-controls="dock">Controls</button>
   <div class="row">
     <label for="hour">Time of day</label>
     <input id="hour" type="range" min="0" max="24" step="0.05" aria-valuetext="">
@@ -116,6 +126,11 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-e
   <div class="row">
     <select id="preview" aria-label="Preview weather or season"><option value="real">Today's real sky</option><optgroup label="Preview weather"><option value="clear">Clear</option><option value="rain">Soft rain</option><option value="blooming">The Blooming</option><option value="breezy">Breeze</option><option value="mist">The Veiling (mist)</option><option value="frost">The Stillness (frost)</option><option value="aurora">Night lights (aurora)</option><option value="rainbow">Rainbow</option></optgroup><optgroup label="Preview season"><option value="s-spring">Spring</option><option value="s-summer">Summer</option><option value="s-autumn">Autumn</option><option value="s-winter">Winter</option></optgroup></select>
     <select id="family" aria-label="Creature"><option value="bond">From the charts</option><option value="fox">Fox-ish</option><option value="bear">Bear-ish</option><option value="bunny">Bunny-ish</option><option value="axolotl">Axolotl-ish</option></select>
+  </div>
+  <div class="row">
+    <button class="chip" id="look-btn">Your look</button>
+    <button class="chip" data-snd="music" aria-pressed="true">Music: on</button>
+    <button class="chip" data-snd="sfx" aria-pressed="true">Sounds: on</button>
   </div>
 </div>
 
@@ -126,12 +141,13 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-e
   <div id="info-body"></div>
 </div>
 <div class="fade" id="fade" aria-hidden="true"></div>
-<div class="toast" id="toast" hidden aria-live="polite"></div>
+
 
 <button class="bookbtn" id="book-btn">Bond book</button>
 
 <section id="entry" hidden aria-labelledby="entry-title">
   <div class="entry-card">
+    <button class="chip entry-music" data-snd="music" aria-pressed="true">Music: on</button>
     <h1 id="entry-title">What would the two of you hatch?</h1>
     <p class="lede">Two birth moments meet over a tiny planet, and something small and new comes to life.</p>
     <form id="births" novalidate>
@@ -155,6 +171,16 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-e
   </div>
 </section>
 
+<div class="sheet look" id="look" hidden role="dialog" aria-labelledby="look-title">
+  <h3 id="look-title">Your look</h3>
+  <p class="sub">Tap to try things on. You can change this any time from the controls.</p>
+  <div class="look-row"><span>Skin</span><div class="swatches" id="look-skin"></div></div>
+  <div class="look-row"><span>Hair</span><div class="swatches styles" id="look-style"></div></div>
+  <div class="look-row"><span>Hair color</span><div class="swatches" id="look-hair"></div></div>
+  <div class="look-row"><span>Sweater</span><div class="swatches" id="look-sweater"></div></div>
+  <button class="big" id="look-done">That's me</button>
+</div>
+
 <div class="hint" id="hatch-hint" hidden aria-live="polite"><div id="hint-text"></div><button class="big" id="warm" hidden>Warm the egg</button></div>
 
 <div class="sheet meet" id="meet" hidden role="dialog" aria-labelledby="meet-name">
@@ -163,7 +189,7 @@ button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-e
   <button class="big" id="meet-go">Welcome home</button>
 </div>
 
-<div class="discover" id="discover" hidden aria-hidden="true"><small>New page in your bond book</small><b id="discover-title"></b></div>
+<div class="notes"><div class="toast" id="toast" hidden aria-live="polite"></div><div class="discover" id="discover" hidden aria-hidden="true"><small>New page in your bond book</small><b id="discover-title"></b></div></div>
 
 <section id="book" hidden role="dialog" aria-labelledby="book-title">
   <div class="book-inner">

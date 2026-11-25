@@ -300,34 +300,52 @@ function stepPlane(obj, target, speed, dt) {
 }
 
 /* ---------- You: a little doll-like walker ---------- */
-function makePlayer() {
+const LOOK = {
+  skin:['#f6d7c3', '#eec1a1', '#dba27c', '#c68a62', '#b07450', '#935c3c', '#74452c', '#55311f'],
+  hair:['#2b1d1a', '#5a3825', '#a0623a', '#e0b66a', '#c9a0ff', '#ff9bb3'],
+  sweater:['#c9a0ff', '#ffb59e', '#9fd6ea', '#b8e6a0', '#fff0a6', '#f59bb5'],
+  style:['buns', 'afro', 'curls', 'crop', 'long']
+};
+const STYLE_NAME = {buns:'Two buns', afro:'Afro puff', curls:'Curls', crop:'Short crop', long:'Long'};
+const DEFAULT_LOOK = {skin:5, hair:0, sweater:0, style:'buns'};
+function makePlayer(look) {
   const root = new T.Group(), rig = new T.Group(); root.add(rig);
-  const skin = '#b97a56', sweater = '#c9a0ff', pants = '#6e5a9a', hair = '#3b2a2a';
-  const body = mk(new T.CapsuleGeometry(.27, .26, 8, 16), sweater); body.position.y = .72; rig.add(body);
-  const hem = mk(new T.TorusGeometry(.27, .06, 8, 20), '#b48cf0', {line:false}); hem.rotation.x = Math.PI / 2; hem.position.y = .5; rig.add(hem);
-  const head = new T.Group(); head.position.y = 1.32; rig.add(head);
-  head.add(mk(S(.34, 24, 18), skin));
-  const cap = mk(new T.SphereGeometry(.365, 24, 14, 0, Math.PI * 2, 0, Math.PI * .55), hair); cap.rotation.x = -.25; cap.position.set(0, .02, -.02); head.add(cap);
-  for (const sx of [-1, 1]) { const bun = mk(S(.15, 14, 10), hair); bun.position.set(sx * .27, .26, -.05); head.add(bun); }
-  const clip = mk(new T.OctahedronGeometry(.07), '#ffe27a', {line:false}); clip.position.set(.22, .24, .18); head.add(clip);
-  for (const sx of [-1, 1]) {
-    const e = new T.Mesh(S(.045, 12, 8), toon('#2b2236')); e.position.set(sx * .12, -.01, .31); e.scale.set(1, 1.25, .6); head.add(e);
-    const b = new T.Mesh(S(.06, 10, 8), toon('#ff9fb8')); b.position.set(sx * .2, -.09, .27); b.scale.set(1, .5, .3); head.add(b);
+  let head = null, limbs = {}, phase = 0;
+  function build(L) {
+    rig.clear(); limbs = {};
+    const skin = LOOK.skin[L.skin], sweater = LOOK.sweater[L.sweater], hair = LOOK.hair[L.hair], pants = '#6e5a9a';
+    const trim = new T.Color(sweater).offsetHSL(0, 0, -.08).getStyle();
+    const body = mk(new T.CapsuleGeometry(.27, .26, 8, 16), sweater); body.position.y = .72; rig.add(body);
+    const hem = mk(new T.TorusGeometry(.27, .06, 8, 20), trim, {line:false}); hem.rotation.x = Math.PI / 2; hem.position.y = .5; rig.add(hem);
+    const collar = mk(new T.TorusGeometry(.15, .05, 8, 18), trim, {line:false}); collar.rotation.x = Math.PI / 2; collar.position.y = 1.0; rig.add(collar);
+    head = new T.Group(); head.position.y = 1.32; rig.add(head);
+    head.add(mk(S(.34, 24, 18), skin));
+    const H = (geo, x, y, z, sc) => { const m = mk(geo, hair); m.position.set(x, y, z); if (sc) m.scale.set(...sc); head.add(m); return m; };
+    if (L.style !== 'afro') { const cap = mk(new T.SphereGeometry(.365, 24, 14, 0, Math.PI * 2, 0, Math.PI * (L.style === 'crop' ? .42 : .55)), hair); cap.rotation.x = -.25; cap.position.set(0, .02, -.02); head.add(cap); }
+    if (L.style === 'buns') { for (const sx of [-1, 1]) H(S(.15, 14, 10), sx * .27, .26, -.05); }
+    else if (L.style === 'afro') { H(S(.47, 24, 18), 0, .25, -.17, [1.02, .95, .92]); }
+    else if (L.style === 'curls') { for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; H(S(.11, 10, 8), Math.cos(a) * .3, .14 + Math.sin(i * 1.7) * .1, Math.sin(a) * .28 - .04); } H(S(.13, 10, 8), 0, .34, 0); }
+    else if (L.style === 'crop') { H(S(.09, 10, 8), .1, .27, .22, [1.6, .6, 1]); }
+    else if (L.style === 'long') { H(new T.CapsuleGeometry(.3, .32, 6, 14), 0, -.18, -.16, [1.05, 1, .55]); for (const sx of [-1, 1]) H(new T.CapsuleGeometry(.09, .3, 4, 10), sx * .3, -.12, .05); }
+    const clip = mk(new T.OctahedronGeometry(.07), '#ffe27a', {line:false}); clip.position.set(.24, L.style === 'afro' ? .42 : .24, L.style === 'afro' ? .3 : .18); head.add(clip);
+    for (const sx of [-1, 1]) {
+      const e = new T.Mesh(S(.045, 12, 8), toon('#2b2236')); e.position.set(sx * .12, -.01, .31); e.scale.set(1, 1.25, .6); head.add(e);
+      const b = new T.Mesh(S(.06, 10, 8), toon(L.skin >= 5 ? '#d9708f' : '#ff9fb8')); b.position.set(sx * .2, -.09, .27); b.scale.set(1, .5, .3); head.add(b);
+    }
+    const smile = new T.Mesh(new T.TorusGeometry(.04, .012, 6, 12, Math.PI), toon('#5b3b3b')); smile.rotation.z = Math.PI; smile.position.set(0, -.1, .325); head.add(smile);
+    for (const sx of [-1, 1]) {
+      const leg = new T.Group(); leg.position.set(sx * .13, .5, 0); rig.add(leg);
+      const l = mk(new T.CapsuleGeometry(.09, .22, 4, 10), pants); l.position.y = -.2; leg.add(l);
+      const shoe = mk(S(.1, 10, 8), '#fff1e6'); shoe.scale.set(1, .6, 1.4); shoe.position.set(0, -.42, .04); leg.add(shoe);
+      const arm = new T.Group(); arm.position.set(sx * .33, .9, 0); rig.add(arm);
+      const a = mk(new T.CapsuleGeometry(.075, .24, 4, 10), sweater); a.position.y = -.17; a.rotation.z = sx * .15; arm.add(a);
+      const hand = mk(S(.075, 10, 8), skin, {line:false}); hand.position.set(sx * .04, -.36, 0); arm.add(hand);
+      limbs[sx] = {leg, arm};
+    }
+    root.traverse(o => { o.userData.player = true; });
   }
-  const smile = new T.Mesh(new T.TorusGeometry(.04, .012, 6, 12, Math.PI), toon('#5b3b3b')); smile.rotation.z = Math.PI; smile.position.set(0, -.1, .325); head.add(smile);
-  const limbs = {};
-  for (const sx of [-1, 1]) {
-    const leg = new T.Group(); leg.position.set(sx * .13, .5, 0); rig.add(leg);
-    const l = mk(new T.CapsuleGeometry(.09, .22, 4, 10), pants); l.position.y = -.2; leg.add(l);
-    const shoe = mk(S(.1, 10, 8), '#fff1e6'); shoe.scale.set(1, .6, 1.4); shoe.position.set(0, -.42, .04); leg.add(shoe);
-    const arm = new T.Group(); arm.position.set(sx * .33, .9, 0); rig.add(arm);
-    const a = mk(new T.CapsuleGeometry(.075, .24, 4, 10), sweater); a.position.y = -.17; a.rotation.z = sx * .15; arm.add(a);
-    const hand = mk(S(.075, 10, 8), skin, {line:false}); hand.position.set(sx * .04, -.36, 0); arm.add(hand);
-    limbs[sx] = {leg, arm};
-  }
-  root.traverse(o => { o.userData.player = true; });
-  let phase = 0;
-  return {root, head,
+  build(look || DEFAULT_LOOK);
+  return {root, get head() { return head; }, setLook:build,
     update(t, dt, moving) {
       phase += dt * (moving ? 9 : 0);
       const sw = moving ? Math.sin(phase) * .7 : 0;
@@ -545,22 +563,89 @@ function clampInside(v) {
 /* ---------- Furniture: both people's planets, placed by this floor's owner's houses ---------- */
 const PLANET_NAME = p => p[0].toUpperCase() + p.slice(1);
 function buildItem(planet, coaster) {
-  const g = new T.Group();
-  const P = (geo, c, x, y, z, o = {}) => { const m = mk(geo, c, o); m.position.set(x, y, z); g.add(m); return m; };
-  const glow = (c, x, y, z) => { const m = new T.Mesh(S(.0001), new T.MeshBasicMaterial()); m.position.set(x, y, z); g.add(m); };
+  const g = new T.Group(), anim = [];
+  const P = (geo, c, x, y, z, o = {}) => { const m = mk(geo, c, o); m.position.set(x, y, z); (o.parent || g).add(m); return m; };
+  const lathe = (pts, seg = 28) => new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), seg);
+  const R = (w, h, d, r = .04) => { const sh = new T.Shape(), x = -w / 2, y = -h / 2; sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+    const geo = new T.ExtrudeGeometry(sh, {depth:d - r * 2, bevelEnabled:true, bevelSize:r * .8, bevelThickness:r, bevelSegments:3, curveSegments:6}); geo.translate(0, 0, -(d - r * 2) / 2); return geo; };
   switch (planet) {
-    case 'sun': P(new T.CylinderGeometry(.2, .26, .1, 20), '#f7d9a8', 0, .05, 0); P(new T.CylinderGeometry(.035, .035, .6, 10), '#e8c48c', 0, .38, 0); P(new T.ConeGeometry(.3, .32, 20, 1, true), '#fff3c9', 0, .78, 0, {mat:{side:T.DoubleSide, emissive:'#ffd23f', emissiveIntensity:.35}}); break;
-    case 'moon': P(new T.BoxGeometry(.34, .18, .34), '#d9d2f5', 0, .09, 0); P(S(.17), '#eef4ff', 0, .36, 0, {mat:{emissive:'#cfe0ff', emissiveIntensity:.6}}); P(S(.13), '#d9d2f5', .08, .41, .07, {line:false}); break;
-    case 'mercury': for (let i = 0; i < 4; i++) { const b = P(new T.BoxGeometry(.44, .06, .32), ['#ffffff', '#fff6d8', '#e9f6ff', '#fff0f4'][i], 0, .04 + i * .065, 0); b.rotation.y = (i - 1.5) * .25; } P(new T.ConeGeometry(.09, .12, 3), '#ff9bb3', .1, .34, 0, {line:false}); break;
-    case 'venus': P(new T.CylinderGeometry(.21, .15, .28, 18), '#f2a7a0', 0, .14, 0); P(new T.CylinderGeometry(.025, .025, .32, 8), '#8cc97a', 0, .42, 0, {line:false}); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; P(S(.08, 12, 8), '#ff8fb1', Math.cos(a) * .11, .62, Math.sin(a) * .11, {line:false}); } P(S(.07, 12, 8), '#fff0a6', 0, .64, 0, {line:false}); break;
-    case 'mars': P(new T.BoxGeometry(.46, .42, .38), '#f08a7e', 0, .21, 0); P(new T.PlaneGeometry(.22, .15), '#ffb347', 0, .22, .192, {line:false, mat:{emissive:'#ff8a2a', emissiveIntensity:.9}}); P(new T.CylinderGeometry(.055, .055, .4, 10), '#a96060', .12, .6, -.08); break;
-    case 'jupiter': { const b = P(S(.38, 24, 16), '#ffd27f', 0, .21, 0); b.scale.set(1.1, .55, 1); P(S(.13, 12, 8), '#ffe9b8', .05, .38, .05, {line:false}); break; }
-    case 'saturn': P(new T.BoxGeometry(.32, .86, .22), '#b99ad8', 0, .43, 0); P(new T.CylinderGeometry(.12, .12, .03, 20), '#fff6e8', 0, .64, .115, {line:false}).rotation.x = Math.PI / 2; P(new T.ConeGeometry(.18, .15, 4), '#a385c9', 0, .93, 0).rotation.y = Math.PI / 4; break;
-    case 'uranus': P(new T.BoxGeometry(.4, .28, .22), '#8fd6cf', 0, .14, 0); P(new T.CylinderGeometry(.014, .014, .34, 6), '#7a7a8f', .11, .45, 0, {line:false}); P(S(.04, 8, 6), '#ff9bb3', .11, .63, 0, {line:false}); P(S(.065, 12, 8), '#fff6d8', -.09, .15, .11, {line:false}); break;
-    case 'neptune': P(new T.CylinderGeometry(.15, .17, .07, 16), '#c9e8f5', 0, .035, 0); P(S(.23, 24, 16), '#bfe6ff', 0, .28, 0, {line:false, mat:{transparent:true, opacity:.5}}); P(S(.055, 10, 8), '#ffa36b', 0, .27, 0, {line:false}); break;
-    case 'pluto': P(new T.BoxGeometry(.52, .06, .42), '#6e5a86', 0, .03, 0); P(new T.TorusGeometry(.05, .016, 8, 14), '#e8c48c', .13, .07, 0, {line:false}).rotation.x = Math.PI / 2; break;
+    case 'sun': { // a pleated lamp with a warm bulb
+      P(lathe([[0, 0], [.22, 0], [.24, .03], [.2, .07], [.07, .09], [0, .09]]), '#f7d9a8', 0, 0, 0);
+      P(new T.CylinderGeometry(.028, .028, .55, 10), '#e8c48c', 0, .36, 0);
+      P(new T.CylinderGeometry(.15, .3, .3, 16, 1, true), '#fff3c9', 0, .74, 0, {mat:{side:T.DoubleSide, emissive:'#ffd23f', emissiveIntensity:.25}});
+      P(new T.TorusGeometry(.3, .022, 6, 28), '#f2b6c6', 0, .59, 0, {line:false}).rotation.x = Math.PI / 2;
+      P(new T.TorusGeometry(.15, .018, 6, 20), '#f2b6c6', 0, .89, 0, {line:false}).rotation.x = Math.PI / 2;
+      const bulb = new T.Mesh(S(.075, 12, 8), new T.MeshToonMaterial({color:'#fff7d6', gradientMap:ramp, emissive:'#ffd86b', emissiveIntensity:.9})); bulb.position.y = .68; g.add(bulb);
+      anim.push(t => { bulb.material.emissiveIntensity = .85 + Math.sin(t * 2.3) * .1; }); break; }
+    case 'moon': { // a crescent nightlight on a little stand
+      P(lathe([[0, 0], [.2, 0], [.2, .06], [.16, .09], [0, .09]]), '#d9d2f5', 0, 0, 0);
+      const cres = new T.Mesh(new T.TorusGeometry(.17, .065, 12, 28, Math.PI * 1.25), new T.MeshToonMaterial({color:'#fbf6e6', gradientMap:ramp, emissive:'#e9eeff', emissiveIntensity:.55})); cres.position.y = .32; cres.rotation.z = Math.PI * .9; outline(cres, .02); g.add(cres);
+      for (const [x, y] of [[.12, .5], [-.16, .42]]) { const st = P(new T.OctahedronGeometry(.045), '#ffe27a', x, y, 0, {line:false}); anim.push(t => { st.rotation.y = t * 1.5; }); }
+      anim.push(t => { cres.material.emissiveIntensity = .5 + Math.sin(t * 1.2) * .12; }); break; }
+    case 'mercury': { // letters tied with ribbon, and a feather quill
+      ['#ffffff', '#fff6d8', '#e9f6ff', '#fff0f4'].forEach((c, i) => { const b = P(R(.44, .05, .32, .015), c, 0, .03 + i * .058, 0); b.rotation.y = (i - 1.5) * .22; });
+      const flap = P(new T.ConeGeometry(.2, .12, 4, 1), '#ffe0ea', 0, .25, .02, {line:false}); flap.rotation.set(Math.PI / 2, Math.PI / 4, 0); flap.scale.set(1, 1, .12);
+      const rib = P(new T.TorusGeometry(.2, .015, 6, 24), '#ff9bb3', 0, .14, 0, {line:false}); rib.scale.set(1.1, 1, .75);
+      const quill = new T.Group(); quill.position.set(.15, .26, -.05); quill.rotation.z = -.9; g.add(quill);
+      P(new T.CapsuleGeometry(.045, .26, 4, 10), '#c9a0ff', 0, .17, 0, {parent:quill}); P(new T.ConeGeometry(.012, .08, 6), '#5b4660', 0, -.02, 0, {line:false, parent:quill}).rotation.x = Math.PI;
+      anim.push(t => { quill.rotation.z = -.9 + Math.sin(t * 1.4) * .05; }); break; }
+    case 'venus': { // a rounded pot with leaves and a tulip
+      P(lathe([[0, 0], [.14, 0], [.2, .05], [.22, .2], [.25, .25], [.25, .29], [.2, .29], [0, .27]]), '#f2a7a0', 0, 0, 0);
+      P(new T.CylinderGeometry(.19, .19, .02, 20), '#8a6252', 0, .27, 0, {line:false});
+      const stem = new T.Group(); stem.position.y = .28; g.add(stem);
+      P(new T.CylinderGeometry(.018, .022, .36, 8), '#7fbf72', 0, .18, 0, {line:false, parent:stem});
+      for (const sx of [-1, 1]) { const leaf = P(S(.09, 12, 8), '#8cc97a', sx * .09, .12, 0, {parent:stem, lw:.015}); leaf.scale.set(.5, 1.6, .25); leaf.rotation.z = -sx * .6; }
+      for (let k = 0; k < 3; k++) { const pe = P(S(.08, 12, 10), '#ff8fb1', Math.cos(k * 2.09) * .045, .42, Math.sin(k * 2.09) * .045, {parent:stem, lw:.015}); pe.scale.set(.75, 1.3, .75); pe.rotation.set(Math.sin(k * 2.09) * .3, 0, -Math.cos(k * 2.09) * .3); }
+      anim.push(t => { stem.rotation.z = Math.sin(t * 1.1) * .06; }); break; }
+    case 'mars': { // a little woodstove on legs, with a kettle
+      P(R(.42, .36, .34, .05), '#f08a7e', 0, .26, 0);
+      for (const [x, z] of [[-.15, -.12], [.15, -.12], [-.15, .12], [.15, .12]]) P(new T.CylinderGeometry(.025, .02, .09, 6), '#a96060', x, .045, z, {line:false});
+      const win = new T.Mesh(new T.CircleGeometry(.09, 20), new T.MeshBasicMaterial({color:'#ffb347'})); win.position.set(0, .26, .176); g.add(win);
+      P(new T.TorusGeometry(.095, .018, 6, 20), '#a96060', 0, .26, .176, {line:false});
+      P(new T.CylinderGeometry(.045, .045, .34, 10), '#a96060', .12, .6, -.08);
+      const kettle = P(S(.09, 14, 10), '#9fd6ea', -.08, .5, .04); kettle.scale.set(1.1, .8, 1.1); P(new T.ConeGeometry(.025, .09, 6), '#9fd6ea', .03, .52, .04, {line:false}).rotation.z = -1.1;
+      anim.push(t => { const f = .7 + Math.sin(t * 9) * .15 + Math.sin(t * 23) * .1; win.material.color.setRGB(1, .55 + f * .2, .2 + f * .1); }); break; }
+    case 'jupiter': { // a big beanbag with a book and a mug
+      const bag = P(S(.36, 26, 18), '#ffd27f', 0, .2, 0); bag.scale.set(1.15, .58, 1.05);
+      P(S(.2, 16, 12), '#ffc85e', -.02, .34, -.12, {line:false}).scale.set(1.2, .5, .7);
+      const book = P(R(.2, .04, .14, .012), '#c9a0ff', .1, .34, .1); book.rotation.y = .4;
+      P(lathe([[0, 0], [.05, 0], [.05, .09], [.045, .09], [0, .01]], 16), '#ffffff', -.2, .3, .14);
+      break; }
+    case 'saturn': { // a grandfather clock whose pendulum swings
+      P(R(.3, .76, .2, .04), '#b99ad8', 0, .42, 0);
+      P(new T.CylinderGeometry(.15, .15, .2, 20, 1, false, 0, Math.PI), '#a385c9', 0, .8, 0).rotation.set(Math.PI / 2, 0, Math.PI / 2);
+      P(new T.CylinderGeometry(.1, .1, .02, 24), '#fff6e8', 0, .64, .105, {line:false}).rotation.x = Math.PI / 2;
+      const hands = new T.Group(); hands.position.set(0, .64, .12); g.add(hands);
+      const hr = P(new T.BoxGeometry(.012, .06, .006), '#5b4660', 0, .03, 0, {line:false, parent:hands}); const mn = P(new T.BoxGeometry(.008, .085, .006), '#5b4660', 0, .042, 0, {line:false, parent:hands});
+      const pend = new T.Group(); pend.position.set(0, .5, .105); g.add(pend);
+      P(new T.CylinderGeometry(.007, .007, .26, 6), '#e8c48c', 0, -.13, 0, {line:false, parent:pend}); P(new T.CylinderGeometry(.045, .045, .015, 16), '#ffd27f', 0, -.27, 0, {line:false, parent:pend}).rotation.x = Math.PI / 2;
+      anim.push(t => { pend.rotation.z = Math.sin(t * 2.6) * .28; hands.rotation.z = -t * .05; mn.rotation.z = -t * .6; }); break; }
+    case 'uranus': { // a rounded retro radio with a wobbly antenna
+      const body = P(new T.CapsuleGeometry(.12, .24, 6, 14), '#8fd6cf', 0, .14, 0); body.rotation.z = Math.PI / 2; body.scale.set(1, 1, .75);
+      for (let r = .03; r < .1; r += .03) P(new T.TorusGeometry(r, .008, 6, 18), '#5a9e98', -.08, .14, .09, {line:false});
+      for (const x of [.1, .16]) P(new T.CylinderGeometry(.025, .025, .03, 12), '#fff6d8', x, .16, .09, {line:false}).rotation.x = Math.PI / 2;
+      const ant = new T.Group(); ant.position.set(.1, .26, -.02); g.add(ant);
+      P(new T.CylinderGeometry(.008, .008, .32, 6), '#7a7a8f', 0, .16, 0, {line:false, parent:ant}); P(S(.03, 8, 6), '#ff9bb3', 0, .33, 0, {line:false, parent:ant});
+      anim.push(t => { ant.rotation.z = Math.sin(t * 3.3) * .12; ant.rotation.x = Math.cos(t * 2.1) * .06; }); break; }
+    case 'neptune': { // a fishbowl with a little orange fish going round
+      P(lathe([[0, 0], [.13, 0], [.15, .03], [0, .03]], 20), '#c9e8f5', 0, 0, 0);
+      const bowl = new T.Mesh(new T.SphereGeometry(.24, 26, 18, 0, Math.PI * 2, .35, Math.PI - .35), new T.MeshToonMaterial({color:'#d9f1ff', gradientMap:ramp, transparent:true, opacity:.35, side:T.DoubleSide})); bowl.position.y = .26; g.add(bowl);
+      const water = new T.Mesh(new T.SphereGeometry(.225, 24, 14, 0, Math.PI * 2, Math.PI * .4, Math.PI * .6), new T.MeshToonMaterial({color:'#8fd0ea', gradientMap:ramp, transparent:true, opacity:.55})); water.position.y = .26; g.add(water);
+      for (let k = 0; k < 5; k++) P(S(.03, 6, 4), ['#e2d6c4', '#c9b8e8', '#ffffff'][k % 3], Math.cos(k * 1.3) * .1, .08, Math.sin(k * 1.3) * .1, {line:false});
+      const swim = new T.Group(); swim.position.y = .22; g.add(swim);
+      const fish = new T.Group(); fish.position.x = .1; swim.add(fish);
+      P(S(.045, 10, 8), '#ffa36b', 0, 0, 0, {line:false, parent:fish}).scale.set(1, .8, 1.4); P(new T.ConeGeometry(.03, .05, 6), '#ffa36b', 0, 0, -.07, {line:false, parent:fish}).rotation.x = -Math.PI / 2;
+      anim.push(t => { swim.rotation.y = t * .9; fish.rotation.z = Math.sin(t * 8) * .2; }); break; }
+    case 'pluto': { // a round cellar hatch with rivets and a glowing seam
+      P(new T.CylinderGeometry(.27, .29, .05, 28), '#6e5a86', 0, .025, 0);
+      const seam = new T.Mesh(new T.TorusGeometry(.27, .012, 6, 32), new T.MeshBasicMaterial({color:'#c9a0ff'})); seam.rotation.x = Math.PI / 2; seam.position.y = .05; g.add(seam);
+      for (let k = 0; k < 8; k++) P(S(.018, 6, 4), '#e8c48c', Math.cos(k * .785) * .21, .055, Math.sin(k * .785) * .21, {line:false});
+      P(new T.TorusGeometry(.055, .016, 8, 16), '#e8c48c', .05, .06, 0, {line:false}).rotation.x = Math.PI / 2;
+      for (const x of [-.1, .02]) P(new T.BoxGeometry(.012, .055, .4), '#5c4a72', x, .028, 0, {line:false});
+      anim.push(t => { seam.material.color.setHSL(.75, .7, .62 + Math.sin(t * 1.6) * .1); }); break; }
   }
   P(new T.CylinderGeometry(.36, .36, .03, 28), coaster, 0, .015, 0, {line:false, cast:false});
+  g.userData.anim = t => { for (const f of anim) f(t); };
   return g;
 }
 const charts = {A:null, B:null}, names = {A:'You', B:'Them'};
@@ -634,7 +719,7 @@ function showItem(it) {
 
 /* ---------- Where you are, and the button that does the obvious next thing ---------- */
 let active = 'entry', fading = 0;
-function fadeThen(fn) { $('fade').classList.add('on'); setTimeout(() => { fn(); setTimeout(() => $('fade').classList.remove('on'), 60); }, reduce ? 0 : 380); }
+function fadeThen(fn) { sfx.door(); $('fade').classList.add('on'); setTimeout(() => { fn(); setTimeout(() => $('fade').classList.remove('on'), 60); }, reduce ? 0 : 380); }
 function goInside() {
   fadeThen(() => {
     active = 'in'; floorOf = 'A'; furnishFloor('A');
@@ -670,6 +755,7 @@ $('act').addEventListener('click', () => { const k = $('act').dataset.kind; if (
 
 /* ---------- Camera: follows you, and you can turn it around you ---------- */
 const cam = {az:0, el:.45, dist:15, tAz:0, tEl:.45, tDist:15};
+let focusOverride = null;
 const camFrame = new T.Quaternion(), lastUp = new T.Vector3(0, 1, 0), FOCUS = new T.Vector3(0, PR + 1, 0);
 function inDist() { return camera.aspect < .8 ? 24 : 15.5; }
 function fitDist() { return camera.aspect < .8 ? 15 : 11.5; }
@@ -683,6 +769,8 @@ function updateCamera(dt) {
     camFrame.premultiply(new T.Quaternion().setFromUnitVectors(lastUp, up)); lastUp.copy(up);
     want.lerp(new T.Vector3(), Math.min(1, Math.max(0, (cam.dist - 24) / 30)));
   } else { up = UP; want = player.root.position.clone().multiplyScalar(.35).setY(.6); if (camera.aspect < .8) want.z += 1.2; }
+  if (lookOpen) want = player.root.position.clone().add((active === 'in' ? UP : player.root.position.clone().normalize()).multiplyScalar(camera.aspect < .8 ? -.35 : .55));
+  if (focusOverride) want = focusOverride.clone();
   FOCUS.lerp(want, reduce ? 1 : Math.min(1, dt * 6));
   const off = new T.Vector3(Math.sin(cam.az) * Math.cos(cam.el), Math.sin(cam.el), Math.cos(cam.az) * Math.cos(cam.el)).multiplyScalar(cam.dist);
   if (active !== 'in') off.applyQuaternion(camFrame);
@@ -734,12 +822,14 @@ function keyWalk() {
   me.path = [active === 'out' ? pushOut(dest) : clampInside(dest)]; me.pending = null; return true;
 }
 function tapAt(x, y) {
+  if (lookOpen) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
   const targets = active === 'out' ? [critter.root, ...ladybugs, frog, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
+  sfx.tap();
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
   if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
@@ -809,7 +899,7 @@ function pageText(pg) {
 }
 function discover(id) {
   if (!id || found.has(id) || !pages.some(p => p.id === id)) return;
-  found.add(id); persistBook();
+  found.add(id); persistBook(); sfx.chime();
   const pg = pages.find(p => p.id === id), tx = pageText(pg);
   $('discover').querySelector('small').textContent = 'New page in your bond book'; $('discover-title').textContent = tx.title; $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show');
   discoverT = 4.2; updateBookButton(); say(`New page in your bond book: ${tx.title}.`);
@@ -858,7 +948,8 @@ function begin(pair) {
   saved = {a:pair.a, b:pair.b, hatched:false, found:[], tapped:[]}; save();
   found = new Set(); tapped = new Set();
   setBond(pair.a, pair.b);
-  $('entry').hidden = true; document.body.classList.remove('entering'); startHatchScene();
+  $('entry').hidden = true; document.body.classList.remove('entering');
+  if (savedLook) { saved.look = savedLook; save(); startHatchScene(); } else openLook(() => startHatchScene());
 }
 $('births').addEventListener('submit', e => { e.preventDefault(); const f = readForm(); if (!f.a.date || !f.b.date) { (f.a.date ? $('b-date') : $('a-date')).focus(); say('Please add both birth dates.'); return; } begin(f); });
 $('sample').addEventListener('click', () => begin(SAMPLE));
@@ -892,11 +983,11 @@ function startHatchScene() {
 }
 function warm() {
   if (!H || H.phase !== 'egg') return;
-  H.taps++; H.wobble = 1;
+  H.taps++; H.wobble = 1; sfx.knock();
   const g = H.E.g; g.strokeStyle = 'rgba(90,60,90,.9)'; g.lineWidth = 4; g.beginPath(); let x = 40 + Math.random() * 30, y = 120 + H.taps * 10; g.moveTo(x, y);
   while (x < 220) { x += 14 + Math.random() * 12; g.lineTo(x, y + (Math.random() - .5) * 34); } g.stroke(); H.E.tex.needsUpdate = true;
   if (H.taps < 3) { $('hint-text').textContent = ['', 'It wiggled! Keep it warm…', 'Almost… one more.'][H.taps]; say($('hint-text').textContent); return; }
-  H.phase = 'burst'; H.t = 0; $('warm').hidden = true; $('hint-text').textContent = '';
+  H.phase = 'burst'; H.t = 0; $('warm').hidden = true; sfx.sparkle(); $('hint-text').textContent = '';
   H.eggG.visible = false;
   for (let i = 0; i < 12; i++) {
     const sh = new T.Mesh(new T.SphereGeometry(.35, 8, 6, 0, 1.2, 0, 1.2), H.egg.material); sh.position.copy(H.spot.clone().add(H.up.clone().multiplyScalar(.7))); sh.castShadow = true;
@@ -941,6 +1032,7 @@ function meet() {
 }
 $('warm').addEventListener('click', warm);
 $('meet-go').addEventListener('click', () => {
+  if (!H) return;
   $('meet').hidden = true; saved.hatched = true; save(); document.body.classList.remove('hatching');
   for (const sh of H.shards) world.remove(sh); world.remove(H.flash); H = null;
   active = 'out'; $('where').textContent = 'Outside'; cam.tDist = fitDist(); cam.tEl = .45;
@@ -1082,7 +1174,7 @@ const JOURNAL = [
 let journal = new Set();
 function note(id) {
   const e = JOURNAL.find(j => j[0] === id); if (!e || journal.has(id)) return;
-  journal.add(id); if (saved) { saved.journal = [...journal]; save(); }
+  journal.add(id); if (saved) { saved.journal = [...journal]; save(); } sfx.chime(true);
   $('discover').querySelector('small').textContent = 'New in your field journal'; $('discover-title').textContent = e[1];
   $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show'); discoverT = 3.6; say(`New in your field journal: ${e[1]}.`);
 }
@@ -1148,6 +1240,143 @@ function livingTick(dt) {
   if (active === 'in') inWindows.forEach(m => { if (w === 'rain' || misty) m.color.lerp(new T.Color('#c9cfe6'), .05); });
 }
 
+/* ---------- Your look ---------- */
+let look = Object.assign({}, DEFAULT_LOOK), lookOpen = false, afterLook = null;
+function renderLookUI() {
+  const row = (id, list, key, label, isStyle) => {
+    const el = $(id); el.innerHTML = '';
+    list.forEach((v, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = isStyle ? 'chip' : 'swatch';
+      const val = isStyle ? v : i; b.setAttribute('aria-pressed', String(look[key] === val));
+      if (isStyle) b.textContent = STYLE_NAME[v]; else { b.style.background = v; b.setAttribute('aria-label', `${label} ${i + 1} of ${list.length}`); }
+      b.addEventListener('click', () => { look[key] = val; player.setLook(look); renderLookUI(); });
+      el.appendChild(b);
+    });
+  };
+  row('look-skin', LOOK.skin, 'skin', 'Skin tone'); row('look-style', LOOK.style, 'style', 'Hairstyle', true);
+  row('look-hair', LOOK.hair, 'hair', 'Hair color'); row('look-sweater', LOOK.sweater, 'sweater', 'Sweater color');
+}
+function openLook(then) {
+  lookOpen = true; afterLook = then || null; if (critter) critter.root.visible = false; renderLookUI(); $('look').hidden = false; document.body.classList.add('looking');
+  cam.tDist = camera.aspect < .8 ? 7.5 : 5.2; cam.tEl = .1; me.path = []; say('Choose how you look. Changes show on your character right away.');
+}
+function closeLook() {
+  lookOpen = false; $('look').hidden = true; if (critter) critter.root.visible = true; document.body.classList.remove('looking');
+  if (saved) { saved.look = Object.assign({}, look); save(); } else { try { localStorage.setItem(STORE + '.look', JSON.stringify(look)); } catch (e) {} }
+  cam.tDist = active === 'in' ? inDist() : fitDist(); cam.tEl = active === 'in' ? .88 : .45;
+  const then = afterLook; afterLook = null; if (then) then();
+}
+$('look-done').addEventListener('click', closeLook);
+$('look-btn').addEventListener('click', () => openLook());
+function faceCameraTick(dt) {
+  if (!lookOpen) return;
+  const up = active === 'in' ? UP : player.root.position.clone().normalize();
+  const to = (active === 'in' ? camera.position.clone() : world.worldToLocal(camera.position.clone())).sub(player.root.position); to.sub(up.clone().multiplyScalar(to.dot(up)));
+  faceAlong(player.root, to, up, dt * .6);
+}
+
+/* ---------- Sound: made softly in the browser, nothing downloaded ---------- */
+const SND_KEY = 'astralbloom.sound.v1';
+const snd = (() => { try { return Object.assign({music:true, sfx:true}, JSON.parse(localStorage.getItem(SND_KEY) || '{}')); } catch (e) { return {music:true, sfx:true}; } })();
+let AC = null, master, sfxBus, musicBus, musicLP, verb;
+function audioInit() {
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+  try { AC = new C(); } catch (e) { return; }
+  master = AC.createGain(); master.gain.value = .75; master.connect(AC.destination);
+  verb = AC.createConvolver(); const len = Math.floor(AC.sampleRate * 3), buf = AC.createBuffer(2, len, AC.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4); }
+  verb.buffer = buf; const wet = AC.createGain(); wet.gain.value = .32; verb.connect(wet); wet.connect(master);
+  sfxBus = AC.createGain(); sfxBus.gain.value = snd.sfx ? .55 : 0; sfxBus.connect(master); sfxBus.connect(verb);
+  musicBus = AC.createGain(); musicBus.gain.value = 0;
+  musicLP = AC.createBiquadFilter(); musicLP.type = 'lowpass'; musicLP.frequency.value = 2400; musicBus.connect(musicLP); musicLP.connect(master); musicLP.connect(verb);
+  setInterval(musicTick, 120);
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, audioInit, {capture:true, passive:true}));
+function env(t0, peak, attack, dur, bus) { const g = AC.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(peak, t0 + attack); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); g.connect(bus); return g; }
+function tone(freq, t0, dur, {type = 'sine', gain = .1, attack = .005, bus = sfxBus, partials = [[1, 1]]} = {}) {
+  const g = env(t0, gain, attack, dur, bus);
+  for (const [m, a] of partials) { const o = AC.createOscillator(); o.type = type; o.frequency.value = freq * m; const ag = AC.createGain(); ag.gain.value = a; o.connect(ag); ag.connect(g); o.start(t0); o.stop(t0 + dur + .05); }
+}
+let noiseBuf = null;
+function noise(t0, dur, freq, q, gain, bus = sfxBus, sweepTo = null) {
+  if (!noiseBuf) { noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const src = AC.createBufferSource(); src.buffer = noiseBuf; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(freq, t0); f.Q.value = q;
+  if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t0 + dur);
+  src.connect(f); f.connect(env(t0, gain, .004, dur, bus)); src.start(t0); src.stop(t0 + dur + .05);
+}
+const ready = () => AC && AC.state === 'running' && snd.sfx;
+const sfx = {
+  tap() { if (!ready()) return; const t0 = AC.currentTime, f = 560 + Math.random() * 90; tone(f, t0, .14, {gain:.09, partials:[[1, 1], [2.6, .22]]}); noise(t0, .025, 1600, 1.2, .03); },
+  step() { if (!ready()) return; noise(AC.currentTime, .05, 900 + Math.random() * 200, 1.5, .02); },
+  type() { if (!ready()) return; const t0 = AC.currentTime; noise(t0, .035, 2200 + Math.random() * 900, 2.2, .04); tone(280 + Math.random() * 50, t0, .06, {gain:.025}); },
+  chime(high) { if (!ready()) return; const t0 = AC.currentTime, base = high ? [1319, 1568, 2093] : [1047, 1319, 1568]; base.forEach((f, i) => tone(f, t0 + i * .1, 1.8, {gain:.055, partials:[[1, 1], [2.76, .25], [5.4, .08]]})); },
+  knock() { if (!ready()) return; const t0 = AC.currentTime; tone(196, t0, .25, {type:'triangle', gain:.12}); noise(t0, .04, 700, 1, .05); },
+  sparkle() { if (!ready()) return; const t0 = AC.currentTime; [1568, 1760, 2093, 2349, 2637, 3136].forEach((f, i) => tone(f, t0 + i * .06, 1.1, {gain:.035, partials:[[1, 1], [3, .15]]})); },
+  door() { if (!ready()) return; const t0 = AC.currentTime; noise(t0, .6, 350, .9, .05, sfxBus, 1300); tone(392, t0 + .05, .5, {type:'triangle', gain:.03}); }
+};
+document.addEventListener('click', e => { if (e.target.closest('button, select, summary, input[type=checkbox]')) sfx.tap(); }, true);
+document.addEventListener('keydown', e => { if (e.target.matches('input[type=text], input[type=date], input[type=time]') && e.key.length === 1 || e.key === 'Backspace') sfx.type(); }, true);
+
+// music: a music-box lullaby for arriving, and a slow garden piece that never quite repeats
+const NOTE = n => 440 * Math.pow(2, (n - 69) / 12);
+const MIDI = {C2:36, D2:38, E2:40, F2:41, G2:43, A2:45, B2:47, C3:48, D3:50, E3:52, F3:53, G3:55, A3:57, Bb3:58, C4:60, D4:62, E4:64, F4:65, G4:67, A4:69, Bb4:70, C5:72, D5:74, E5:76, F5:77, G5:79, A5:81, C6:84, D6:86, E6:88};
+const LULLABY = [ // [note, beats] — an original tune in C
+  ['E5', 1], ['G5', .5], ['A5', .5], ['G5', 1], ['E5', 1], ['D5', 1], ['E5', .5], ['G5', .5], ['C5', 2],
+  ['E5', 1], ['G5', .5], ['A5', .5], ['C6', 1], ['A5', 1], ['G5', 1.5], ['E5', .5], ['D5', 2],
+  ['A4', 1], ['C5', .5], ['D5', .5], ['E5', 1], ['G5', 1], ['A5', 1], ['G5', .5], ['E5', .5], ['D5', 2],
+  ['C5', 1], ['D5', .5], ['E5', .5], ['G5', 1], ['E5', 1], ['D5', 1.5], ['E5', .5], ['C5', 2]];
+const LULL_BASS = ['C3', 'G2', 'A2', 'E2', 'F2', 'C3', 'F2', 'G2', 'C3', 'G2', 'A2', 'E2', 'F2', 'G2', 'C3', 'C3'];
+const DAY_CHORDS = [['F3', 'A3', 'C4', 'E4'], ['D3', 'F3', 'A3', 'C4'], ['Bb3', 'D4', 'F4', 'A4'], ['C3', 'E3', 'G3', 'A3']];
+const NIGHT_CHORDS = [['D3', 'F3', 'A3', 'C4'], ['A2', 'C3', 'E3', 'G3'], ['Bb3', 'D4', 'F4', 'A4'], ['F3', 'A3', 'C4', 'E4']];
+const DAY_PLUCK = ['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'C6'], NIGHT_PLUCK = ['A4', 'C5', 'D5', 'E5', 'G5', 'A5'];
+const mus = {piece:null, next:0, i:0, bar:0, chord:0, chordAt:0, pluckAt:0};
+function musicBox(f, t0, g = .07) { tone(f, t0, 2.4, {gain:g, attack:.003, bus:musicBus, partials:[[1, 1], [3, .16], [4.1, .05]]}); }
+function pad(notes, t0, dur, g = .018) { for (const n of notes) { const o = AC.createOscillator(); o.type = 'triangle'; o.frequency.value = NOTE(MIDI[n]); o.detune.value = (Math.random() - .5) * 8;
+  const gg = AC.createGain(); gg.gain.setValueAtTime(0, t0); gg.gain.linearRampToValueAtTime(g, t0 + 2.2); gg.gain.setValueAtTime(g, t0 + dur - 2.5); gg.gain.linearRampToValueAtTime(0, t0 + dur + .5); o.connect(gg); gg.connect(musicBus); o.start(t0); o.stop(t0 + dur + .6); } }
+function pluck(f, t0, g = .045) { tone(f, t0, 1.3, {gain:g, attack:.004, bus:musicBus, partials:[[1, 1], [4, .12], [9.8, .03]]}); }
+function musicTick() {
+  if (!AC || AC.state !== 'running') return;
+  const want = ['entry', 'hatch'].includes(active) || (lookOpen && !saved?.hatched) ? 'lullaby' : 'garden';
+  const now = AC.currentTime, target = snd.music ? (want === 'lullaby' ? .6 : .5) : 0;
+  if (want !== mus.piece) { musicBus.gain.cancelScheduledValues(now); musicBus.gain.setTargetAtTime(0, now, .4); mus.piece = want; mus.next = now + 1.6; mus.i = 0; mus.pos = 0; mus.chordAt = now + 1.6; mus.pluckAt = now + 3; return; }
+  musicBus.gain.setTargetAtTime(target, now, .8);
+  musicLP.frequency.setTargetAtTime(active === 'in' ? 1500 : night > .6 ? 1800 : 2600, now, 1);
+  const horizon = now + .6;
+  if (mus.piece === 'lullaby') {
+    const beat = 60 / 64;
+    while (mus.next < horizon) {
+      const [n, b] = LULLABY[mus.i % LULLABY.length];
+      if (mus.pos % 2 === 0) pad([LULL_BASS[(mus.pos / 2) % LULL_BASS.length]], mus.next, beat * 2.2, .03);
+      musicBox(NOTE(MIDI[n]), mus.next);
+      mus.next += b * beat; mus.pos += b; mus.i++;
+      if (mus.i % LULLABY.length === 0) { mus.next += beat * 2; mus.pos = 0; }
+    }
+  } else {
+    const nightish = night > .6, chords = nightish ? NIGHT_CHORDS : DAY_CHORDS, len = nightish ? 11 : 9;
+    if (mus.chordAt < horizon) { pad(chords[mus.chord % 4], mus.chordAt, len); mus.chord++; mus.chordAt += len; }
+    if (mus.pluckAt < horizon) {
+      const pool = nightish ? NIGHT_PLUCK : DAY_PLUCK, n = pool[Math.floor(Math.random() * pool.length)];
+      pluck(NOTE(MIDI[n]), mus.pluckAt, nightish ? .03 : .04);
+      if (Math.random() < .3) pluck(NOTE(MIDI[n]) * 1.5, mus.pluckAt + .22, .025);
+      mus.pluckAt += (nightish ? 2.2 : 1.1) + Math.random() * (nightish ? 3 : 2.2);
+    }
+  }
+}
+function setSound(key, on) {
+  snd[key] = on; try { localStorage.setItem(SND_KEY, JSON.stringify(snd)); } catch (e) {}
+  if (AC && key === 'sfx') sfxBus.gain.setTargetAtTime(on ? .55 : 0, AC.currentTime, .1);
+  document.querySelectorAll(`[data-snd="${key}"]`).forEach(b => { b.setAttribute('aria-pressed', String(on)); b.textContent = (key === 'music' ? 'Music: ' : 'Sounds: ') + (on ? 'on' : 'off'); });
+}
+document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', () => { audioInit(); setSound(b.dataset.snd, !snd[b.dataset.snd]); }));
+setSound('music', snd.music); setSound('sfx', snd.sfx);
+
+/* ---------- Controls that fold away, and a tidy stack for messages ---------- */
+function setDock(open) { $('dock').classList.toggle('collapsed', !open); $('dock-toggle').setAttribute('aria-expanded', String(open)); $('dock-toggle').textContent = open ? 'Hide controls' : 'Controls'; }
+$('dock-toggle').addEventListener('click', () => setDock($('dock').classList.contains('collapsed')));
+setDock(innerWidth >= 700);
+new ResizeObserver(() => { $('act').style.bottom = `calc(${$('dock').offsetHeight + 22}px + env(safe-area-inset-bottom))`; }).observe($('dock'));
+
 /* ---------- Loop ---------- */
 const clock = new T.Clock(); let t = 0, skyTimer = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
@@ -1161,7 +1390,8 @@ function tick() {
   // you
   if (active === 'entry') cam.tAz += dt * .06;
   if (active === 'hatch') hatchTick(dt);
-  if (active === 'out' || active === 'in') keyWalk();
+  if ((active === 'out' || active === 'in') && !lookOpen) keyWalk();
+  faceCameraTick(dt);
   let moving = false;
   if (me.path.length) {
     const arrived = (active === 'out' ? stepSphere : stepPlane)(player.root, me.path[0], 3.4, dt);
@@ -1187,6 +1417,7 @@ function tick() {
       if (u.flee <= 0 && u.home[0] > 40) u.home[0] = 12 + Math.random() * 20; });
     fireflies.forEach(f => { const u = f.userData; f.visible = night > .3; f.position.copy(surf(u.th + Math.sin(t * u.sp + u.o) * 3, u.ph + t * u.sp * 8, u.h + Math.sin(t * u.sp * 2 + u.o) * .3)); f.material.opacity = night * (.35 + .65 * Math.abs(Math.sin(t * 1.3 + u.o))); });
   } else {
+    items.forEach(it => it.group.userData.anim && it.group.userData.anim(t));
     room.userData.flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 9 + i * 2) * .15 + Math.sin(t * 23 + i) * .06; });
     hearthLight.intensity = .55 + Math.sin(t * 11) * .05 + Math.sin(t * 7.3) * .04;
     beads.forEach(b => { b.material.color.offsetHSL(0, 0, 0); b.scale.setScalar(.85 + .3 * Math.abs(Math.sin(t * 2 + b.userData.ph))); });
@@ -1201,6 +1432,8 @@ function tick() {
   requestAnimationFrame(tick);
 }
 resize(); cam.dist = cam.tDist = fitDist();
+const savedLook = (saved && saved.look) || (() => { try { return JSON.parse(localStorage.getItem(STORE + '.look') || 'null'); } catch (e) { return null; } })();
+if (savedLook) { look = Object.assign({}, DEFAULT_LOOK, savedLook); player.setLook(look); }
 if (saved && saved.a && saved.b) {
   setBond(saved.a, saved.b); journal = new Set(saved.journal || []); found = new Set(saved.found || []); tapped = new Set(saved.tapped || []); updateBookButton();
   if (saved.hatched) { setCreature('bond'); active = 'out'; $('where').textContent = 'Outside'; $('entry').hidden = true; }
@@ -1210,6 +1443,8 @@ setInterval(computeWeather, 10 * 60e3);
 tick();
 window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value, pos:aurora.position.toArray().map(v=>+v.toFixed(1)), cam:camera.position.toArray().map(v=>+v.toFixed(1)), night, w:weatherNow(), sl:slowNow()}), preview:v => { $('preview').value = v; $('preview').dispatchEvent(new Event('change')); }, get weather() { return {real:weatherReal.day, slow:weatherReal.slow, now:weatherNow(), season:seasonNow(), journal:journal.size}; },
   setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam,
+  focusAt:(x, y, z) => { focusOverride = x == null ? null : new T.Vector3(x, y, z); },
+  openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, toggleDock:() => $('dock-toggle').click(),
   begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },

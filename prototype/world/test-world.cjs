@@ -22,6 +22,14 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.fill('#a-name', 'Serena'); await page.fill('#a-date', '1994-04-21'); await page.fill('#a-time', '08:15');
       await page.fill('#b-name', 'Jules'); await page.fill('#b-date', '1992-11-03'); await page.fill('#b-time', '22:40');
       await page.click('#births button[type=submit]');
+      // your look comes next on a first visit
+      await page.locator('#look').waitFor({ state: 'visible' });
+      await page.locator('#look-skin .swatch').nth(7).click(); await page.locator('#look-style .chip').nth(1).click(); await page.locator('#look-sweater .swatch').nth(2).click();
+      await page.waitForTimeout(w > 400 ? 3500 : 2000); await shot(page, `p-look-${w}`);
+      const lk = await page.evaluate(() => __world.look); assert.equal(lk.skin, 7); assert.equal(lk.style, 'afro');
+      for (const [i, st] of [[0, 'buns'], [2, 'curls'], [3, 'crop'], [4, 'long']]) { await page.locator('#look-style .chip').nth(i).click(); await page.locator('#look-skin .swatch').nth(i).click(); await page.waitForTimeout(w > 400 ? 1800 : 900); if (w < 400) await shot(page, `p-hair-${st}`); }
+      await page.locator('#look-style .chip').nth(1).click(); await page.locator('#look-skin .swatch').nth(6).click();
+      await page.click('#look-done');
       // hatching by the door
       await page.waitForTimeout(1500); await shot(page, `r-stars-${w}`);
       await until(page, () => __world.state.hatchPhase === 'egg');
@@ -52,6 +60,11 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.waitForTimeout(800);
       await page.evaluate(() => __world.showFirstItem()); await page.waitForTimeout(300); await shot(page, `r-discover-${w}`);
       await page.click('#info-close');
+      for (const deg of [165, 225, 285, 345, 45, 105]) { const r = 7.3, x = r * Math.cos(deg * Math.PI / 180), z = -r * Math.sin(deg * Math.PI / 180);
+        await page.evaluate(([x, z, deg]) => { __world.focusAt(x, .7, z); __world.cam.tDist = 4.2; __world.cam.tEl = .42; __world.cam.tAz = (deg + 90 + 180) * Math.PI / 180 * -1 + Math.PI; }, [x, z, deg]); await page.waitForTimeout(w > 400 ? 3500 : 2200); if (w < 400) await shot(page, `p-furn-${deg}`); }
+      await page.evaluate(() => { __world.focusAt(null); __world.cam.tDist = 14; __world.cam.tEl = .88; __world.cam.tAz = 0; });
+      await page.evaluate(() => __world.showFirstItem());
+      await page.click('#info-close');
       await page.evaluate(() => __world.touchAll());
       await page.evaluate(() => __world.goToStairs()); await until(page, () => __world.state.floorOf === 'B');
       await page.evaluate(() => __world.touchAll());
@@ -66,6 +79,13 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       const s2 = await page.evaluate(() => __world.state);
       assert.equal(s2.active, 'out'); assert(!(await page.locator('#entry').isVisible()));
       assert.match(await page.locator('#book-btn').innerText(), new RegExp(`${book.total}/${book.total}`));
+      // the look and the sound settings survive, the controls fold
+      assert.equal((await page.evaluate(() => __world.look)).skin, 6);
+      await page.locator('#dock-toggle').click(); await page.locator('#dock-toggle').click();
+      const musicBtn = page.locator('#dock [data-snd="music"]'); if (!(await musicBtn.isVisible())) await page.locator('#dock-toggle').click();
+      await musicBtn.click(); assert.equal((await page.evaluate(() => __world.sound)).music, false);
+      await musicBtn.click(); assert.equal((await page.evaluate(() => __world.sound)).music, true);
+      await shot(page, `p-dock-${w}`);
       // start over clears it
       await page.click('#book-btn'); await page.click('#restart'); await page.waitForTimeout(1500);
       assert(await page.locator('#entry').isVisible());
