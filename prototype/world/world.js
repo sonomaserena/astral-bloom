@@ -1292,7 +1292,21 @@ function audioInit() {
   musicLP = AC.createBiquadFilter(); musicLP.type = 'lowpass'; musicLP.frequency.value = 2400; musicBus.connect(musicLP); musicLP.connect(master); musicLP.connect(verb);
   setInterval(musicTick, 120);
 }
-['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, audioInit, {capture:true, passive:true}));
+// iPhones mute this kind of sound with the silent switch unless a real <audio> element is playing too,
+// and some browsers only let sound start inside the tap itself, so wake it on every kind of gesture.
+let unlockEl = null;
+function silentWav() { const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], {type:'audio/wav'})); }
+function unlockAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  audioInit();
+  if (AC && AC.state !== 'running') AC.resume().catch(() => {});
+  if (AC && !unlockEl) { try { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.volume = .01; unlockEl.setAttribute('playsinline', ''); unlockEl.play().catch(() => { unlockEl = null; }); } catch (e) {} }
+  if (AC) { const b = AC.createBuffer(1, 1, 22050), src = AC.createBufferSource(); src.buffer = b; src.connect(AC.destination); src.start(0); }
+}
+['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlockAudio, {capture:true, passive:true}));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') AC.resume().catch(() => {}); });
 function env(t0, peak, attack, dur, bus) { const g = AC.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(peak, t0 + attack); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); g.connect(bus); return g; }
 function tone(freq, t0, dur, {type = 'sine', gain = .1, attack = .005, bus = sfxBus, partials = [[1, 1]]} = {}) {
   const g = env(t0, gain, attack, dur, bus);
