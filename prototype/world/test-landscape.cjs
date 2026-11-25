@@ -29,7 +29,31 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   };
   // Long trail walks run slowly on CI machines with no graphics card (a few frames a second), so they get more time.
   const settle=async(ms=120000)=>{await page.waitForFunction(()=>!__world.landscape().moving,{},{timeout:ms});await page.waitForTimeout(350);};
+  // A real screen tap can hit the angler (including the dock's talk hit
+  // target) and open a dialogue on arrival. Cards remain open until dismissed;
+  // never click through one or reuse its earlier time-of-day clue.
+  const cardState=()=>page.evaluate(()=>({open:!document.querySelector('#info').hidden,title:document.querySelector('#info-title').textContent,body:document.querySelector('#info-body').innerText,night:__world.dbg().night,weather:__world.weather.now,near:__world.state.near,lastTap:__world.lastTap}));
+  const closeAnglerCard=async label=>{
+   const card=await cardState();
+   if(!card.open)return;
+   console.log('Encounter card before '+label,JSON.stringify(card));
+   assert.equal(card.title,'The pond angler',label+' unexpected open card');
+   // Verify a real angler clue before closing; do not silently dismiss unrelated cards.
+   assert.match(card.body,/Come back|Little fellow by the pink water lily|rain has company/);
+   await page.locator('#info-close').click();
+   await page.locator('#info').waitFor({state:'hidden'});
+  };
+  const openFreshAngler=async label=>{
+   await closeAnglerCard(label);
+   assert.equal(await page.evaluate(()=>__world.state.near),'angler',label+' must be near the angler');
+   await page.getByRole('button',{name:'Talk to the angler'}).click();
+   await page.locator('#info').waitFor({state:'visible'});
+   const card=await cardState();
+   assert.equal(card.title,'The pond angler');
+   console.log('Fresh encounter '+label,JSON.stringify(card));
+  };
   const tap=async(p,label,tolerance=.8,offset=0)=>{
+   await closeAnglerCard('navigation '+label);
    await aim(p,offset);
    const xy=await page.evaluate(p=>__world.screenPoint(p),p);
    assert(xy[0]>1&&xy[0]<389&&xy[1]>1&&xy[1]<843,label+' target off screen '+xy);
@@ -42,6 +66,7 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
     assert(at[0]>1&&at[0]<389&&at[1]>1&&at[1]<843,label+' retry target off screen '+at);
     await page.touchscreen.tap(...at);await page.waitForTimeout(200);await settle();
     q=await info();const hit=await page.evaluate(()=>__world.lastTap);
+    await closeAnglerCard('navigation '+label+' attempt '+(attempt+1));
     if(distance(unit(q.player),unit(p))<tolerance)break;
     if(hit==='ground'||distance(q.player,before)>.3)break;
     console.log(label+': tap landed on '+hit+', trying again');await page.waitForTimeout(1200);
@@ -86,9 +111,9 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   await aim([0,12,0]);const dock=await info();assert(dock.cottageOccluded&&!dock.cottageVisible,'cottage must be hidden by the globe from dock');
   await shot('03-dock-looking-home');
   console.log('Dock looking home',JSON.stringify({theta:dock.theta,cottageOccluded:dock.cottageOccluded,grass:dock.localGrass,trees:dock.localTrees}));
-  await page.getByRole('button',{name:'Talk to the angler'}).click();
+  await openFreshAngler('daylight');
   assert.match(await page.locator('#info-body').innerText(),/Come back/);
-  assert.equal(await page.locator('#look-by-lily').count(),0);await page.click('#info-close');
+  assert.equal(await page.locator('#look-by-lily').count(),0);await page.click('#info-close');await page.locator('#info').waitFor({state:'hidden'});
   for(let i=8;i<route.length;i++){
    const q=await tap(route[i],'loop-'+i,1.1);
    if(i===8)await shot('04-equator');
@@ -105,21 +130,24 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   // Return via the walking route (the same path the dock tap queues).
   await page.evaluate(()=>__world.goToDock());await settle(420000);
   assert.equal(await page.evaluate(()=>__world.state.near),'angler');
+  await closeAnglerCard('arrival before dusk');
   let twilight=false;
   for(let hour=16;hour<=22;hour+=.25){
    await page.evaluate(hour=>__world.setHour(hour),hour);await page.waitForTimeout(450);
    const n=await page.evaluate(()=>__world.dbg().night);if(n>.3&&n<.95){twilight=true;break;}
   }
   assert(twilight,'find dusk with visible frog');
-  await page.getByRole('button',{name:'Talk to the angler'}).click();
+  await openFreshAngler('dusk');
   assert.match(await page.locator('#info-body').innerText(),/pink water lily/);
   await page.getByRole('button',{name:'Look by the lily pad'}).click();
+  await page.locator('#info').waitFor({state:'hidden'});
   assert.equal(await page.locator('#discover-title').innerText(),'Pond frog');await shot('08-muted-dusk-frog');
   await page.reload();await page.waitForFunction(()=>window.__world&&__world.state.active==='out');
   await page.click('#book-btn');await page.click('#tab-journal');
   assert.equal(await page.getByRole('heading',{name:'Pond frog',exact:true}).count(),1);await page.click('#book-close');
   await page.evaluate(()=>{__world.setHour(13);__world.preview('rain');__world.goToDock();});await settle(420000);
-  await page.getByRole('button',{name:'Talk to the angler'}).click();
+  await page.waitForFunction(()=>__world.weather.now==='rain');
+  await openFreshAngler('rain');
   assert.match(await page.locator('#info-body').innerText(),/rain has company/);
   assert.equal(await page.locator('#look-by-lily').count(),1);
   assert.deepEqual(errors,[]);
