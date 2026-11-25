@@ -10,7 +10,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
   const browser = await chromium.launch({ headless: true, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     for (const [w, h] of (process.env.SIZES || '390x844,1440x900').split(',').map(s => s.split('x').map(Number))) {
-      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: 'America/Los_Angeles' });
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1') && !r.url().endsWith('/api/health')) errors.push(r.status() + ' ' + r.url()); });
@@ -42,6 +42,24 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await until(page, () => __world.state.active === 'out');
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       await page.evaluate(() => __world.setHour(13));
+      if (w < 500) {
+        await page.evaluate(() => { __world.preview('clear'); __world.goToDock(); });
+        await until(page, () => __world.state.near === 'angler' && __world.dbg().night < .3);
+        await page.getByRole('button', {name:'Talk to the angler'}).click();
+        assert.match(await page.locator('#info-body').innerText(), /Come back/);
+        assert.equal(await page.locator('#look-by-lily').count(), 0);
+        await page.click('#info-close');
+        await page.evaluate(() => __world.setHour(22));
+        await until(page, () => __world.dbg().night > .3);
+        await page.getByRole('button', {name:'Talk to the angler'}).click();
+        await page.getByRole('button', {name:'Look by the lily pad'}).click();
+        assert.equal(await page.locator('#discover-title').innerText(), 'Pond frog');
+        await page.reload();
+        await page.click('#book-btn'); await page.click('#tab-journal');
+        assert.equal(await page.getByRole('heading', {name:'Pond frog', exact:true}).count(), 1);
+        await page.click('#book-close');
+        await page.evaluate(() => __world.setHour(13));
+      }
       // the living world: every weather and season, by preview
       const real = await page.evaluate(() => __world.weather);
       console.log(`  today's real garden weather: ${real.real}${real.slow ? ' with ' + real.slow : ''}, ${real.season}`);

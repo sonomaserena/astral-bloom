@@ -123,7 +123,7 @@ function makeTree(kind) {
   if (kind === 'apple' || kind === 'blossom') for (let i = 0; i < 6; i++) { const a = i * 1.1, f = mk(S(.12, 10, 8), kind === 'apple' ? '#ff7d7d' : '#ffffff', {line:false}); f.position.set(Math.cos(a) * .85, .35 + Math.sin(i * 2) * .35, Math.sin(a) * .85); crown.add(f); }
   g.userData = {crown, kind, shake:0}; return g;
 }
-for (const [th, ph, k, s] of [[17, 58, 'blossom', 1.05], [21, 118, 'apple', 1], [24, 300, 'round', 1.15], [16, 250, 'lilac', .9], [31, 20, 'round', 1.2], [34, 200, 'apple', 1.1], [29, 150, 'blossom', .95], [40, 90, 'round', 1.3], [42, 270, 'lilac', 1.1]]) {
+for (const [th, ph, k, s] of [[17, 58, 'blossom', 1.05], [21, 118, 'apple', 1], [24, 300, 'round', 1.15], [16, 250, 'lilac', .9], [31, 20, 'round', 1.2], [46, 222, 'apple', 1.1], [29, 150, 'blossom', .95], [40, 90, 'round', 1.3], [42, 270, 'lilac', 1.1]]) {
   const t = makeTree(k); t.scale.setScalar(s); place(t, th, ph, ph * 1.7); trees.push(t);
 }
 // pond with lily pads
@@ -134,7 +134,61 @@ const pond = new T.Group();
   const lily = mk(S(.1, 10, 8), '#ffd1e0', {line:false}); lily.position.set(.6, .14, .4); pond.add(lily);
   pond.userData.ripples = [];
 }
-place(pond, 19, 205, 0, .01);
+place(pond, 34, 200, 0, .01);
+
+/* The dock runs from the cottage-side bank (positive x) to the lily pads.
+   Its last planks slope down to the curved ground. All dock coordinates are local to the pond. */
+const dock = new T.Group();
+pond.add(dock);
+const dockTop = x => .24 - Math.max(0, x - 2.05) * .51;
+function dockPart(parent, geometry, color, x, y, z) {
+  const part = mk(geometry, color, {line:false});
+  part.position.set(x, y, z);
+  parent.add(part);
+  return part;
+}
+for (let i = 0; i < 12; i++) {
+  const x = .92 + i * .2;
+  const plank = dockPart(dock, new T.BoxGeometry(.194, .10, 1.4),
+    ['#bf9067', '#cf9f72', '#c89970'][i % 3], x, dockTop(x) - .05, .98);
+  if (x > 2.05) plank.rotation.z = -.47;
+}
+for (const x of [1.0, 2.0]) for (const z of [.40, 1.55]) {
+  dockPart(dock, new T.CylinderGeometry(.085, .10, .72, 8), '#83604d', x, -.10, z);
+}
+// A low bench faces the water. The lantern sits on the upstream post.
+dockPart(dock, new T.BoxGeometry(.41, .11, .96), '#876855', 1.49, .65, .78);
+for (const z of [.46, 1.09]) dockPart(dock, new T.BoxGeometry(.20, .39, .10), '#77594a', 1.49, .43, z);
+dockPart(dock, new T.CylinderGeometry(.06, .08, 1.63, 8), '#776055', 2.20, .95, .34);
+dockPart(dock, new T.CylinderGeometry(.20, .17, .10, 8), '#455758', 2.20, 1.77, .34);
+const dockLamp = dockPart(dock, new T.CylinderGeometry(.14, .13, .35, 8), '#ffdf98', 2.20, 1.98, .34);
+dockLamp.material = toon('#ffe3a4', {emissive:'#ffb85e', emissiveIntensity:0});
+nightGlow.push(dockLamp.material);
+const dockLight = new T.PointLight(0xffcc91, 0, 5, 1);
+dockLamp.add(dockLight);
+dockPart(dock, new T.ConeGeometry(.23, .19, 8), '#446463', 2.20, 2.24, .34);
+
+const dockFrameInverse = pond.quaternion.clone().invert();
+const dockLocal = new T.Vector3();
+function projectOntoDock(v) {
+  dockLocal.copy(v).setLength(PR).sub(pond.position).applyQuaternion(dockFrameInverse);
+  // Only the open side of the bench is walkable.
+  if (dockLocal.y < -1 || dockLocal.x < 1.07 || dockLocal.x > 3.22 || dockLocal.z < .83 || dockLocal.z > 1.66) return false;
+  if (dockLocal.x < 1.84 && dockLocal.z < 1.30) return false;
+  // Raise the walker along the planet radius so each step retains its heading.
+  const surface = pond.position.length() + dockLocal.y;
+  const deck = pond.position.length() + dockTop(dockLocal.x);
+  v.setLength(PR * Math.max(1, deck / surface));
+  return true;
+}
+function onPondOrDock(v) {
+  dockLocal.copy(v).sub(pond.position).applyQuaternion(dockFrameInverse);
+  return dockLocal.x ** 2 + dockLocal.z ** 2 < 2.26 ** 2 ||
+    (dockLocal.x >= .70 && dockLocal.x < 3.37 && dockLocal.z > .10 && dockLocal.z < 1.85);
+}
+const dockStand = new T.Vector3(2.05, dockTop(2.05), 1.34).applyQuaternion(pond.quaternion).add(pond.position);
+const dockEntrance = new T.Vector3(3.12, dockTop(3.12), 1.34).applyQuaternion(pond.quaternion).add(pond.position);
+
 // rocks, a fence and flowers
 for (const [th, ph, s] of [[13, 95, .5], [14, 270, .4], [27, 230, .55], [22, 165, .35], [36, 330, .6]]) { const r = mk(new T.DodecahedronGeometry(s, 0), '#d8cfe3'); r.scale.y = .6; place(r, th, ph, ph); }
 for (let i = 0; i < 9; i++) { const p = mk(new T.CylinderGeometry(.08, .09, .7, 8), '#fff6ea'); p.position.y = .35; const cap = mk(S(.1, 10, 8), '#ffd6e0', {line:false}); cap.position.y = .74; const g = new T.Group(); g.add(p, cap); place(g, 26, 70 + i * 5); }
@@ -147,6 +201,7 @@ for (let i = 0; i < 70; i++) {
   const mid = mk(S(.055, 8, 6), '#ffd166', {line:false, cast:false}); mid.position.y = .5; g.add(mid);
   const th = 9 + Math.random() * 38, ph = Math.random() * 360;
   if (th < 13 && Math.abs(ph - 180) < 25) continue; // keep the doorstep clear
+  if (onPondOrDock(surf(th, ph))) continue;
   place(g, th, ph, Math.random() * 360); flowers.push(g);
 }
 // swaying grass tufts, one draw call
@@ -159,10 +214,14 @@ const grassUniform = {value:0}, windUniform = {value:1}; let grassMat;
   m.onBeforeCompile = sh => { sh.uniforms.uTime = grassUniform; sh.uniforms.uWind = windUniform; sh.vertexShader = 'uniform float uTime, uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.,0.,0.,1.);\ntransformed.x += sin(uTime*1.6*uWind + ip.x*.8 + ip.z*.6) * .12 * uWind * position.y;\ntransformed.z += cos(uTime*1.3*uWind + ip.x*.5) * .06 * uWind * position.y;'); };
   const N = 1400, inst = new T.InstancedMesh(geo, m, N), d = new T.Object3D(); inst.receiveShadow = true;
+  let grassCount = 0;
   for (let i = 0; i < N; i++) {
     const th = 6 + Math.pow(Math.random(), .8) * 60, ph = Math.random() * 360;
-    const p = surf(th, ph); d.position.copy(p); d.quaternion.setFromUnitVectors(UP, p.clone().normalize()); d.rotateY(Math.random() * 6.3); d.scale.setScalar(.7 + Math.random() * .7); d.updateMatrix(); inst.setMatrixAt(i, d.matrix);
+    const p = surf(th, ph);
+    if (onPondOrDock(p)) continue;
+    d.position.copy(p); d.quaternion.setFromUnitVectors(UP, p.clone().normalize()); d.rotateY(Math.random() * 6.3); d.scale.setScalar(.7 + Math.random() * .7); d.updateMatrix(); inst.setMatrixAt(grassCount++, d.matrix);
   }
+  inst.count = grassCount;
   world.add(inst);
 }
 function mergeGeos(list) { // small merge so the grass stays one draw call
@@ -274,7 +333,7 @@ function setCreature(fam) {
 /* ---------- Walking on the little planet ---------- */
 const obstacles = [{p:new T.Vector3(0, PR, 0), r:2.85}, {p:pond.position.clone(), r:2.35}];
 trees.forEach(t => obstacles.push({p:t.position.clone(), r:.95 * t.scale.x}));
-function pushOut(v) { for (const o of obstacles) { const d = v.distanceTo(o.p); if (d < o.r) v.copy(o.p.clone().add(v.clone().sub(o.p).setLength(o.r))); } return v.setLength(PR); }
+function pushOut(v) { if (projectOntoDock(v)) return v; for (const o of obstacles) { const d = v.distanceTo(o.p); if (d < o.r) v.copy(o.p.clone().add(v.clone().sub(o.p).setLength(o.r))); } return v.setLength(PR); }
 function faceAlong(obj, fwd, up, dt) {
   if (fwd.lengthSq() < 1e-8) return;
   const m = new T.Matrix4().lookAt(new T.Vector3(), fwd.clone().negate(), up);
@@ -346,6 +405,12 @@ function makePlayer(look) {
   }
   build(look || DEFAULT_LOOK);
   return {root, get head() { return head; }, setLook:build,
+    fishingPose(lift) {
+      for (const side of [-1, 1]) limbs[side].leg.rotation.x = -1.10;
+      limbs[1].arm.rotation.x = -1.16 - lift;
+      limbs[-1].arm.rotation.x = -.55 - lift * 1.4;
+      head.rotation.x = .10 + lift * .22;
+    },
     update(t, dt, moving) {
       phase += dt * (moving ? 9 : 0);
       const sw = moving ? Math.sin(phase) * .7 : 0;
@@ -354,6 +419,49 @@ function makePlayer(look) {
       head.rotation.z = moving ? Math.sin(phase * .5) * .05 : Math.sin(t * .9) * .04;
     }};
 }
+// A regular garden doll, seated with a reed rod and a cork on the water.
+const angler = makePlayer({skin:5, hair:1, sweater:3, style:'crop'});
+angler.root.position.set(1.49, .22, .74);
+angler.root.rotation.y = -1.75;
+dock.add(angler.root);
+dockPart(angler.head, new T.CylinderGeometry(.49, .49, .06, 20), '#d6b780', 0, .22, 0);
+dockPart(angler.head, new T.CylinderGeometry(.26, .32, .22, 16), '#ddbd86', 0, .33, 0);
+dockPart(angler.head, new T.CylinderGeometry(.315, .33, .065, 16), '#49746c', 0, .26, 0);
+const rod = new T.Group();
+rod.position.set(.32, .78, .27);
+angler.root.add(rod);
+const pole = dockPart(rod, new T.CylinderGeometry(.014, .035, 1.45, 8), '#8d6845', 0, .51, .51);
+pole.rotation.x = Math.PI / 4;
+const cork = dockPart(pond, new T.SphereGeometry(.074, 12, 8), '#e8886d', -.22, .09, .83);
+const linePositions = new T.Float32BufferAttribute(new Float32Array(6), 3);
+const lineGeo = new T.BufferGeometry();
+lineGeo.setAttribute('position', linePositions);
+const fishingLine = new T.Line(lineGeo, new T.LineBasicMaterial({color:'#927e78'}));
+fishingLine.frustumCulled = false;
+pond.add(fishingLine);
+const rodTip = new T.Vector3();
+let anglerPause = 0, anglerTime = 0;
+function animateAngler(dt) {
+  anglerPause = Math.max(0, anglerPause - dt);
+  if (!reduce && anglerPause === 0) anglerTime += dt;
+  // Every so often the angler lifts the tip and works a snag out of the line.
+  const tug = Math.max(0, Math.sin(anglerTime * .40)) ** 12;
+  const lift = .23 * tug * (.65 + .35 * Math.cos(anglerTime * 5));
+  const makeRoom = active === 'out' && critter.root.position.distanceTo(dockStand) < 2.5;
+  const seatZ = makeRoom ? .57 : .74;
+  angler.root.position.z += (seatZ - angler.root.position.z) * (reduce ? 1 : Math.min(1, dt * 2));
+  angler.fishingPose(lift);
+  rod.rotation.x = -lift;
+  cork.position.y = .10 + .016 * Math.sin(anglerTime * 2.3) + .08 * lift;
+  rodTip.set(0, 1.02, 1.02).applyEuler(rod.rotation).add(rod.position)
+    .applyEuler(angler.root.rotation).add(angler.root.position);
+  linePositions.setXYZ(0, rodTip.x, rodTip.y, rodTip.z);
+  linePositions.setXYZ(1, cork.position.x, cork.position.y, cork.position.z);
+  linePositions.needsUpdate = true;
+}
+dock.traverse(o => { o.userData.dock = true; });
+angler.root.traverse(o => { o.userData.angler = true; });
+
 const player = makePlayer(); player.root.scale.setScalar(1.25);
 const DOOR_OUT = surf(Math.atan2(2.98, PR) * 180 / Math.PI, 180);
 place(player.root, 18, 180, 0);
@@ -399,6 +507,10 @@ for (let i = 0; i < 6; i++) {
   g.traverse(o => { o.userData.bug = g; }); world.add(g); butterflies.push(g);
 }
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const r = x.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,220,1)'); r.addColorStop(.3, 'rgba(255,240,150,.7)'); r.addColorStop(1, 'rgba(255,240,150,0)'); x.fillStyle = r; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+const dockHalo = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#ffcf83', transparent:true, depthWrite:false, blending:T.AdditiveBlending}));
+dockHalo.scale.setScalar(1.10);
+dockHalo.raycast = () => {};
+dockLamp.add(dockHalo);
 for (let i = 0; i < 40; i++) { const s = new T.Sprite(new T.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, blending:T.AdditiveBlending})); s.scale.setScalar(.45); s.userData = {th:8 + Math.random() * 30, ph:Math.random() * 360, h:.5 + Math.random() * 1.6, sp:.2 + Math.random() * .5, o:Math.random() * 10}; world.add(s); fireflies.push(s); }
 
 /* ---------- Sky: real sun and moon for your place and time ---------- */
@@ -454,6 +566,8 @@ function updateSky(date) {
   SUN_DIR.copy(keyDir.clone().normalize()); FUR_LIGHT.value.copy(sunLight.color).multiplyScalar(sunLight.intensity); FUR_AMB.value.copy(hemi.color).multiplyScalar(hemi.intensity * .9);
   for (const m of nightGlow) m.emissiveIntensity = night * 1.1;
   cottage.userData.lamp.intensity = night * 1.4;
+  dockHalo.material.opacity = .06 + .62 * Math.max(night, dusk);
+  dockLight.intensity = 1.25 * Math.max(night, dusk * .7);
   OUTLINE.color.copy(lerpC('#5b4660', '#2a2440', night));
   document.body.style.background = top.getStyle();
   // words
@@ -745,13 +859,16 @@ function changeFloor() {
 function nearby() {
   if (active === 'hatch' || active === 'entry') return null;
   const p = player.root.position;
-  if (active === 'out') return p.distanceTo(DOOR_OUT) < 1.6 ? 'in' : null;
+  if (active === 'out') {
+    if (p.distanceTo(dockStand) < 1.65) return 'angler';
+    return p.distanceTo(DOOR_OUT) < 1.6 ? 'in' : null;
+  }
   if (floorOf === 'A' && p.distanceTo(DOOR_IN) < 1.5) return 'out';
   if (p.distanceTo(STAIRS_SPOT) < 1.9) return floorOf === 'A' ? 'up' : 'down';
   return null;
 }
-const ACT_LABEL = {in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
-function doAct(kind) { if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
+const ACT_LABEL = {angler:'Talk to the angler', in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
+function doAct(kind) { if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
 $('act').addEventListener('click', () => { const k = $('act').dataset.kind; if (k) doAct(k); });
 
 /* ---------- Camera: follows you, and you can turn it around you ---------- */
@@ -822,27 +939,60 @@ function keyWalk() {
   const dest = player.root.position.clone().add(fwd.multiplyScalar(f).add(right.multiplyScalar(r)).setLength(1.2));
   me.path = [active === 'out' ? pushOut(dest) : clampInside(dest)]; me.pending = null; return true;
 }
+function visitDock(talk) {
+  me.pending = null;
+  me.path = [];
+  if (talk && nearby() === 'angler') { talkToAngler(); return; }
+  if (player.root.position.distanceTo(dockStand) > 1.65) me.path.push(dockEntrance.clone());
+  me.path.push(dockStand.clone());
+  if (talk) me.pending = 'angler';
+}
+function meetFrog() {
+  frog.userData.hop = 1;
+  toast('Ribbit. A little green chin lifts above the lily pad.');
+  note('frog');
+}
+function talkToAngler() {
+  me.path = [];
+  me.pending = null;
+  anglerPause = 3;
+  let words = 'I can see all the way to the bottom today. Come back when the light goes, or when the rain starts. That pad with the pink flower has a regular.';
+  if (frog.visible) {
+    words = weatherNow() === 'rain'
+      ? 'See that pink water lily? The rain has company. Watch the edge of the pad.'
+      : 'Hear that? Little fellow by the pink water lily. He always starts before I’ve packed up.';
+  }
+  const look = frog.visible ? '<button class="link" id="look-by-lily">Look by the lily pad</button>' : '';
+  card('The pond angler', '<p>“' + words + '”</p>' + look);
+  say(words);
+  if (look) $('look-by-lily').addEventListener('click', () => {
+    $('info').hidden = true;
+    if (frog.visible && active === 'out') meetFrog();
+    else toast('Only the pink lily is there now.');
+  });
+}
 function tapAt(x, y) {
   if (lookOpen) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, frog, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
+  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
   sfx.tap();
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
+  if (ud.dock) { visitDock(!!ud.angler); return; }
   if (ud.giftId) { openGift(ud.giftId); return; }
   if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
-  if (ud.critter) { const c = ud.critter; if (c === 'frog') { frog.userData.hop = 1; toast('Ribbit.'); } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
+  if (ud.critter) { const c = ud.critter; if (c === 'frog') { meetFrog(); return; } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
   if (fireflies.includes(o)) { o.scale.setScalar(1.2); toast('A firefly blinks hello.'); note('firefly'); return; }
   if (ud.creature) { critter.hop(); const q = critterFam === 'bond' ? bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text : 'Hi!'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); return; }
   if (active === 'out') {
     while (o && !trees.includes(o) && !butterflies.includes(o) && o !== cottage && o !== groundMesh) o = o.parent;
     if (trees.includes(o)) { shakeTree(o); return; }
     if (butterflies.includes(o)) { o.userData.flee = 2.2; toast(`A ${o.userData.name.toLowerCase()} butterfly. It fluttered off.`); note('bf-' + o.userData.name); return; }
-    if (o === cottage) { me.path = [DOOR_OUT.clone()]; me.pending = 'in'; return; }
+    if (o === cottage) { me.path = nearby() === 'angler' ? [dockEntrance.clone(), DOOR_OUT.clone()] : [DOOR_OUT.clone()]; me.pending = 'in'; return; }
     world.worldToLocal(hit.point); me.path = [pushOut(hit.point.clone())]; me.pending = null; return;
   }
   if (ud.item != null) { showItem(items[ud.item]); return; }
@@ -1235,6 +1385,7 @@ function livingTick(dt) {
   if (bow) { const away = skyU.sunDir.value.clone().negate(); away.y = 0; if (away.lengthSq() < 1e-4) away.set(0, 0, -1); away.normalize(); rainbow.position.copy(camera.position).addScaledVector(away, 200).add(new T.Vector3(0, -30, 0)); rainbow.lookAt(camera.position); }
   flowers.forEach(f => { const s = w === 'blooming' ? 1.35 : 1; f.scale.setScalar(f.scale.x + (s - f.scale.x) * Math.min(1, dt * 2)); });
   ladybugs.forEach(l => { l.visible = night < .4 && l.parent.visible; });
+  if (out) animateAngler(dt);
   frog.visible = night > .3 || w === 'rain'; frog.userData.hop = Math.max(0, frog.userData.hop - dt * 2); frog.position.y = .06 + Math.sin(frog.userData.hop * Math.PI) * .5;
   snails.forEach((s, i) => { s.visible = out && w === 'rain'; if (s.visible) { s.userData.ph += dt * .6; s.position.copy(surf(s.userData.th, s.userData.ph)); s.quaternion.setFromUnitVectors(UP, s.position.clone().normalize()); s.rotateY(Math.PI / 2); } });
   if (out) { if (w !== 'clear' && w !== 'sunny') note('w-' + w); if (sl && (sl !== 'aurora' || showAurora)) note('w-' + sl); if (se === 'winter') note('flake'); }
@@ -1669,6 +1820,7 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
   walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },
+  goToDock:() => visitDock(false),
   goToDoor:() => { me.path = active === 'out' ? [DOOR_OUT.clone()] : routeIn(player.root.position, DOOR_IN); me.pending = active === 'out' ? 'in' : 'out'; },
   goToStairs:() => { me.path = routeIn(player.root.position, STAIRS_SPOT); me.pending = floorOf === 'A' ? 'up' : 'down'; },
   showFirstItem:() => showItem(items[0]),
