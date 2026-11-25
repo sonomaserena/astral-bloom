@@ -42,8 +42,6 @@ jobs:
         run: python3 tools/build_site.py
       - name: Make sure the garden tables exist
         if: steps.secrets.outputs.ready == 'true'
-        # The tables already exist; this only matters if the schema grows. It needs D1: Edit on the token.
-        continue-on-error: true
         run: npx --yes wrangler@3 d1 execute astral-bloom-gardens --remote --file server/schema.sql
       - name: Deploy
         if: steps.secrets.outputs.ready == 'true'
