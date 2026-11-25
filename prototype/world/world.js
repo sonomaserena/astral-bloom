@@ -652,6 +652,7 @@ const charts = {A:null, B:null}, names = {A:'You', B:'Them'};
 let floorOf = 'A', items = [], threads = [];
 const beads = [];
 function furnishFloor(owner) {
+  setTimeout(() => { renderGifts(); shareSync(true); }, 0);
   furnish.clear(); items = []; threads = []; beads.length = 0;
   const X = charts[owner], other = owner === 'A' ? 'B' : 'A', Y = charts[other];
   const coat = {A:'#ffc2ad', B:'#d5c4f7'};
@@ -826,12 +827,13 @@ function tapAt(x, y) {
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [critter.root, ...ladybugs, frog, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [critter.root, furnish, room];
+  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, frog, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
   sfx.tap();
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
+  if (ud.giftId) { openGift(ud.giftId); return; }
   if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
   if (ud.critter) { const c = ud.critter; if (c === 'frog') { frog.userData.hop = 1; toast('Ribbit.'); } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
   if (fireflies.includes(o)) { o.scale.setScalar(1.2); toast('A firefly blinks hello.'); note('firefly'); return; }
@@ -899,7 +901,7 @@ function pageText(pg) {
 }
 function discover(id) {
   if (!id || found.has(id) || !pages.some(p => p.id === id)) return;
-  found.add(id); persistBook(); sfx.chime();
+  found.add(id); persistBook(); sfx.chime(); queueFind('page', id);
   const pg = pages.find(p => p.id === id), tx = pageText(pg);
   $('discover').querySelector('small').textContent = 'New page in your bond book'; $('discover-title').textContent = tx.title; $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show');
   discoverT = 4.2; updateBookButton(); say(`New page in your bond book: ${tx.title}.`);
@@ -924,7 +926,7 @@ function renderBook() {
 }
 $('book-btn').addEventListener('click', () => { renderBook(); $('book').hidden = false; $('book-close').focus(); });
 $('book-close').addEventListener('click', () => { $('book').hidden = true; });
-$('restart').addEventListener('click', () => { try { localStorage.removeItem(STORE); } catch (e) {} location.reload(); });
+$('restart').addEventListener('click', () => { try { localStorage.removeItem(STORE); } catch (e) {} location.replace(location.pathname); });
 
 /* ---------- Two births in, everything else follows ---------- */
 const CITIES = window.AB_CITIES;
@@ -1174,7 +1176,7 @@ const JOURNAL = [
 let journal = new Set();
 function note(id) {
   const e = JOURNAL.find(j => j[0] === id); if (!e || journal.has(id)) return;
-  journal.add(id); if (saved) { saved.journal = [...journal]; save(); } sfx.chime(true);
+  journal.add(id); if (saved) { saved.journal = [...journal]; save(); } sfx.chime(true); queueFind('jot', id);
   $('discover').querySelector('small').textContent = 'New in your field journal'; $('discover-title').textContent = e[1];
   $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show'); discoverT = 3.6; say(`New in your field journal: ${e[1]}.`);
 }
@@ -1391,6 +1393,206 @@ $('dock-toggle').addEventListener('click', () => setDock($('dock').classList.con
 setDock(innerWidth >= 700);
 new ResizeObserver(() => { $('act').style.bottom = `calc(${$('dock').offsetHeight + 22}px + env(safe-area-inset-bottom))`; }).observe($('dock'));
 
+/* ---------- Sharing: two phones, one garden (only when someone taps "Invite them") ---------- */
+const share = {available:false, on:false, id:null, key:null, me:'A', other:'B', queue:[], lastPos:'', lastLook:'', state:null, timer:0, busy:false};
+const buddy = makePlayer(DEFAULT_LOOK); buddy.root.scale.setScalar(1.25); buddy.root.visible = false;
+const buddyState = {path:[], space:null, shownLook:'', seenAt:0};
+const giftObjs = [];
+const otherName = () => share.me === 'A' ? NAME_B : NAME_A;
+const ago = ms => { const m = Math.round(ms / 60000); return m < 2 ? 'just now' : m < 60 ? `${m} minutes ago` : m < 120 ? 'an hour ago' : m < 60 * 24 ? `${Math.round(m / 60)} hours ago` : `${Math.round(m / 1440)} days ago`; };
+async function api(method, path, data) {
+  const r = await fetch('/api/gardens' + path, {method, headers:Object.assign({'content-type':'application/json'}, share.key ? {authorization:'Bearer ' + share.key} : {}), body:data ? JSON.stringify(data) : undefined});
+  const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || 'request failed'); e.status = r.status; throw e; } return j;
+}
+(async () => { // is the garden server here? (it isn't on claude.ai or when opened as a file)
+  if (!/^https?:$/.test(location.protocol)) return;
+  try { const r = await fetch('/api/health', {cache:'no-store'}); share.available = r.ok && (await r.json()).ok === true; } catch (e) { share.available = false; }
+  renderShareControls();
+  if (share.available && pendingJoin) joinGarden(pendingJoin.id, pendingJoin.key);
+  else if (share.available && saved && saved.share) { Object.assign(share, saved.share, {on:true}); share.other = share.me === 'A' ? 'B' : 'A'; shareSync(true); }
+})();
+const pendingJoin = (() => { const q = new URLSearchParams(location.search), id = q.get('g'), key = q.get('k'); if (!id || !key) return null; history.replaceState(null, '', location.pathname); return {id, key}; })();
+
+function renderShareControls() {
+  $('share-box').hidden = !share.available;
+  $('invite').hidden = share.on; $('shared-on').hidden = !share.on; $('gift-btn').hidden = !share.on;
+  if (share.on) $('shared-line').textContent = `${possessive(NAME_A) === 'Your' ? 'You' : NAME_A} and ${NAME_B === 'You' ? 'you' : NAME_B} share this garden.`;
+}
+const isDefault = n => !n || /^(you|them)$/i.test(n);
+$('invite').addEventListener('click', () => {
+  if (!saved || !saved.hatched) return;
+  $('names-a').value = isDefault(saved.a.name) ? '' : saved.a.name; $('names-b').value = isDefault(saved.b.name) ? '' : saved.b.name;
+  $('book').hidden = true; $('names').hidden = false; $('names-a').focus();
+});
+$('names-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = $('names-a').value.trim(), b = $('names-b').value.trim();
+  if (!a || !b) { (a ? $('names-b') : $('names-a')).focus(); say('Add both names, so each of you knows whose things are whose.'); return; }
+  $('names-go').disabled = true;
+  try {
+    saved.a.name = a; saved.b.name = b; save(); setBond(saved.a, saved.b); if (active === 'in') furnishFloor(floorOf);
+    share.key = null;
+    const r = await api('POST', '', {births:{a:saved.a, b:saved.b}, look, found:[...[...found].map(item => ({kind:'page', item})), ...[...journal].map(item => ({kind:'jot', item}))]});
+    Object.assign(share, {on:true, id:r.id, key:r.ownerKey, me:'A', other:'B'});
+    saved.share = {id:r.id, key:r.ownerKey, me:'A', invite:`${location.origin}/?g=${r.id}&k=${r.guestKey}`}; save();
+    $('names').hidden = true; showInvite(); renderShareControls(); shareSync(true);
+  } catch (err) { toast('Couldn’t reach the garden server. Try again in a moment.'); }
+  $('names-go').disabled = false;
+});
+$('names-cancel').addEventListener('click', () => { $('names').hidden = true; });
+function showInvite() {
+  $('invite-link').value = saved.share.invite; $('invite-who').textContent = NAME_B;
+  $('invite-share').hidden = !navigator.share; $('invite-sheet').hidden = false;
+}
+$('invite-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('invite-link').value); $('invite-copy').textContent = 'Copied'; } catch (e) { $('invite-link').select(); $('invite-copy').textContent = 'Press copy on your keyboard'; } setTimeout(() => { $('invite-copy').textContent = 'Copy link'; }, 2500); });
+$('invite-share').addEventListener('click', () => { navigator.share({title:'Come visit our little garden', text:`${NAME_A} invited you to visit ${bond.name}.`, url:$('invite-link').value}).catch(() => {}); });
+$('invite-done').addEventListener('click', () => { $('invite-sheet').hidden = true; });
+$('invite-again').addEventListener('click', () => { if (saved.share && saved.share.invite) { $('book').hidden = true; showInvite(); } });
+$('close-garden').addEventListener('click', async () => {
+  if ($('close-garden').dataset.sure !== 'yes') { $('close-garden').dataset.sure = 'yes'; $('close-garden').textContent = 'Tap again to delete the shared garden for both of you'; return; }
+  try { await api('DELETE', '/' + share.id); } catch (e) { if (e.status !== 404) { toast('Couldn\u2019t delete it just now. Try again in a moment.'); return; } }
+  leaveShared(share.me === 'A' ? 'The shared garden is deleted. Your garden here is still yours.' : 'The shared garden is deleted.');
+});
+function leaveShared(msg) {
+  share.on = false; share.id = share.key = null; if (saved) { delete saved.share; save(); }
+  buddy.root.visible = false; if (buddy.root.parent) buddy.root.parent.remove(buddy.root); $('buddy-tag').hidden = true;
+  giftObjs.forEach(o => o.parent && o.parent.remove(o)); giftObjs.length = 0;
+  $('close-garden').dataset.sure = ''; $('close-garden').textContent = 'Delete our shared garden';
+  renderShareControls(); toast(msg);
+  if (share.me === 'B') { try { localStorage.removeItem(STORE); } catch (e) {} setTimeout(() => location.reload(), 2500); }
+}
+
+/* the invited person arrives */
+async function joinGarden(id, key) {
+  share.id = id; share.key = key;
+  let st; try { st = await api('GET', '/' + id); } catch (e) { toast(e.status === 404 ? 'That invite link has expired or the garden was closed.' : 'Couldn’t reach the garden. Check your connection.'); share.key = null; return; }
+  if (st.me === 'A') { // the inviter, opening their own garden on another device
+    saved = Object.assign({a:st.births.a, b:st.births.b, hatched:true, found:[], tapped:[], journal:[]}, saved && saved.share && saved.share.id === id ? saved : {}, {share:{id, key, me:'A'}}); save();
+  } else {
+    const keep = saved && saved.share && saved.share.id === id ? saved : null;
+    saved = keep || {a:st.births.a, b:Object.assign({}, st.births.b), hatched:true, found:[], tapped:[], journal:[]};
+    saved.share = {id, key, me:'B'}; save();
+  }
+  Object.assign(share, {on:true, me:st.me, other:st.me === 'A' ? 'B' : 'A'});
+  const bView = st.me === 'B' ? Object.assign({}, st.births.b, {name:'You'}) : st.births.b;
+  setBond(st.births.a, bView); found = new Set(saved.found || []); journal = new Set(saved.journal || []); tapped = new Set(saved.tapped || []);
+  $('entry').hidden = true; document.body.classList.remove('entering'); setCreature('bond'); active = 'out'; $('where').textContent = 'Outside';
+  applyState(st, true); renderShareControls();
+  if (st.me === 'B' && !(st.people.B && st.people.B.look)) {
+    $('meet-name').textContent = `Welcome to ${bond.name}'s garden`;
+    $('meet-sub').textContent = `${NAME_A} invited you. ${bond.name} hatched from ${lowerPoss(NAME_A)} birth moment and yours, and lives in a little round house that holds both your charts. Here's what makes ${bond.name} ${bond.name}:`;
+    const ul = $('meet-quirks'); ul.innerHTML = '';
+    bond.quirks.forEach(q => { const li = document.createElement('li'); li.innerHTML = '<span></span><small></small>'; li.firstChild.textContent = q.text; li.lastChild.textContent = AB.aspectLine(q.aspect, NAME_A, NAME_B); ul.appendChild(li); });
+    $('meet-go').textContent = 'Come in'; $('meet').hidden = false; joining = true;
+  }
+}
+let joining = false;
+$('meet-go').addEventListener('click', () => { if (!joining) return; joining = false; $('meet').hidden = true; $('meet-go').textContent = 'Welcome home'; openLook(() => { share.lastLook = ''; shareSync(true); toast(`Your bond book is shared with ${NAME_A}. Explore to fill it together.`); }); });
+
+/* keeping both phones in step */
+function queueFind(kind, item) { if (share.on) { share.queue.push({kind, item}); clearTimeout(share.timer); share.timer = setTimeout(() => shareSync(true), 600); } }
+function myPos() { return {space:active === 'in' ? floorOf : 'out', p:player.root.position.toArray()}; }
+async function shareSync(force) {
+  if (!share.on || share.busy || (document.hidden && !force)) return;
+  if (active !== 'out' && active !== 'in') return;
+  share.busy = true;
+  const body = {}, pos = myPos(), posKey = pos.space + pos.p.map(v => v.toFixed(1)).join(','), lookKey = JSON.stringify(look);
+  if (posKey !== share.lastPos) { body.pos = pos; share.lastPos = posKey; }
+  if (lookKey !== share.lastLook) { body.look = look; share.lastLook = lookKey; }
+  if (share.queue.length) { body.found = share.queue.splice(0); }
+  try { applyState(await api('PATCH', '/' + share.id, body)); }
+  catch (e) { if (e.status === 404) leaveShared('This shared garden was closed.'); else if (body.found) share.queue.unshift(...body.found); }
+  share.busy = false;
+}
+setInterval(() => shareSync(false), 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) shareSync(true); });
+
+function applyState(st, first) {
+  share.state = st; const other = st.people[share.other], mine = share.me;
+  // the bond book and journal are shared: take in what the other person found
+  let newPages = 0;
+  for (const f of st.found) {
+    if (f.kind === 'page' && !found.has(f.item) && pages.some(p => p.id === f.item)) { found.add(f.item); if (f.who !== mine) newPages++; }
+    if (f.kind === 'jot' && !journal.has(f.item)) journal.add(f.item);
+  }
+  if (newPages) { persistBook(); if (saved) { saved.journal = [...journal]; save(); } updateBookButton(); if (!first) toast(`${otherName()} found ${newPages === 1 ? 'a new page' : newPages + ' new pages'} in your bond book.`); }
+  // their visits, and what happened to the things you left
+  if (other && other.seenAt && saved) {
+    const away = st.now - other.seenAt;
+    if (first && saved.lastOtherSeen && other.seenAt > saved.lastOtherSeen && away > 60000) toast(`${otherName()} visited ${ago(away)}.`);
+    saved.lastOtherSeen = other.seenAt;
+  }
+  saved.seenOpened = saved.seenOpened || [];
+  for (const g of st.gifts) if (g.from === mine && g.openedAt && !saved.seenOpened.includes(g.id)) { saved.seenOpened.push(g.id); toast(`${otherName()} opened your ${GIFT_NAME[g.kind]}.`); }
+  save();
+  // their character
+  if (other && other.look) { const lk = JSON.stringify(other.look); if (lk !== buddyState.shownLook) { buddy.setLook(other.look); buddyState.shownLook = lk; } }
+  buddyState.pos = other && other.pos; buddyState.seenAt = other ? other.seenAt : 0; buddyState.now = st.now; buddyState.nowLocal = Date.now();
+  renderGifts();
+}
+function buddyTick(dt) {
+  const here = share.on && buddyState.pos && (buddyState.now - buddyState.seenAt) < 90000 && (active === 'out' ? buddyState.pos.space === 'out' : active === 'in' && buddyState.pos.space === floorOf);
+  const parent = active === 'in' ? inside : world;
+  if (!here) { buddy.root.visible = false; $('buddy-tag').hidden = true; return; }
+  const target = new T.Vector3().fromArray(buddyState.pos.p);
+  if (buddy.root.parent !== parent || !buddy.root.visible) { parent.add(buddy.root); buddy.root.position.copy(target); buddy.root.quaternion.setFromUnitVectors(UP, active === 'in' ? UP : target.clone().normalize()); buddy.root.visible = true; if (!buddyState.greeted) { buddyState.greeted = true; toast(`${otherName()} is here too.`); } }
+  const arrived = (active === 'out' ? stepSphere : stepPlane)(buddy.root, target, 3.2, dt);
+  if (active === 'out') { const up = buddy.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(buddy.root.quaternion); buddy.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
+  buddy.update(t, dt, !arrived);
+  const h = buddy.root.localToWorld(new T.Vector3(0, 2.1, 0)).project(camera);
+  const tag = $('buddy-tag'); tag.hidden = h.z > 1; tag.textContent = otherName(); Object.assign(tag.style, {left:(h.x * .5 + .5) * innerWidth + 'px', top:(-h.y * .5 + .5) * innerHeight + 'px'});
+}
+
+/* leaving things for each other */
+const GIFT_NAME = {berry:'berry', flower:'flower', stone:'shiny stone', letter:'letter'};
+function giftMesh(kind) {
+  const g = new T.Group();
+  if (kind === 'berry') { for (const [x, z] of [[0, 0], [.09, .05], [-.06, .08]]) { const b = mk(S(.08, 12, 8), '#e0507a'); b.position.set(x, .08, z); g.add(b); } const leaf = mk(S(.06, 8, 6), '#7fbf72', {line:false}); leaf.scale.set(1.4, .3, .7); leaf.position.set(0, .17, .02); g.add(leaf); }
+  else if (kind === 'flower') { const c = '#ff9bb3'; for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, p = mk(S(.07, 8, 6), c, {line:false}); p.position.set(Math.cos(a) * .09, .05, Math.sin(a) * .09); g.add(p); } const m = mk(S(.05, 8, 6), '#ffd166', {line:false}); m.position.y = .07; g.add(m); }
+  else if (kind === 'stone') { const s = mk(new T.IcosahedronGeometry(.11, 0), '#c9b8f0', {mat:{emissive:'#a98be0', emissiveIntensity:.3}}); s.position.y = .09; s.scale.set(1.2, .8, 1); g.add(s); }
+  else { const env = mk(new T.BoxGeometry(.3, .03, .2), '#fff6ea'); env.position.y = .03; g.add(env); const seal = mk(new T.CylinderGeometry(.035, .035, .015, 12), '#e0507a', {line:false}); seal.position.y = .055; g.add(seal); }
+  const glint = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#fff4c2', transparent:true, depthWrite:false, blending:T.AdditiveBlending})); glint.scale.setScalar(.7); glint.position.y = .25; g.add(glint); g.userData.glint = glint;
+  g.scale.setScalar(1.6); return g;
+}
+function renderGifts() {
+  const st = share.state; if (!st) return;
+  const wanted = st.gifts.filter(g => !g.openedAt), ids = new Set(wanted.map(g => g.id));
+  for (let i = giftObjs.length - 1; i >= 0; i--) if (!ids.has(giftObjs[i].userData.giftId)) { const o = giftObjs[i]; if (o.parent) o.parent.remove(o); giftObjs.splice(i, 1); }
+  for (const g of wanted) {
+    if (giftObjs.some(o => o.userData.giftId === g.id)) continue;
+    const m = giftMesh(g.kind); m.userData.giftId = g.id; m.userData.gift = g; m.traverse(o => { o.userData.giftId = g.id; });
+    const p = new T.Vector3().fromArray(g.pos.p);
+    if (g.space === 'out') { m.position.copy(p.setLength(PR + .02)); m.quaternion.setFromUnitVectors(UP, p.clone().normalize()); world.add(m); }
+    else { m.position.copy(p).setY(0); m.userData.floor = g.space; inside.add(m); }
+    giftObjs.push(m);
+  }
+  giftObjs.forEach(o => { if (o.userData.floor) o.visible = active === 'in' && floorOf === o.userData.floor; });
+}
+function openGift(id) {
+  const o = giftObjs.find(x => x.userData.giftId === id); if (!o) return; const g = o.userData.gift;
+  if (g.from === share.me) { toast(`Your ${GIFT_NAME[g.kind]} is waiting for ${otherName()}.`); return; }
+  const lines = {berry:`${bond.name} gobbled it before you could blink.`, flower:'You tuck it behind your ear.', stone:'It catches the light like a tiny planet.', letter:''};
+  card(`${otherName()} left you a ${GIFT_NAME[g.kind]}`, `<p class="sub">${esc(ago(share.state.now - g.createdAt))}</p>${g.kind === 'letter' ? `<p class="letter">${esc(g.note || '…')}</p>` : `<p>${esc(lines[g.kind])}</p>`}`);
+  if (g.kind === 'berry') critter.hop();
+  sfx.chime(true); note('gift');
+  if (o.parent) o.parent.remove(o); giftObjs.splice(giftObjs.indexOf(o), 1);
+  api('PATCH', '/' + share.id, {openGift:id}).then(st => applyState(st)).catch(() => {});
+}
+let giftKind = 'berry';
+$('gift-btn').addEventListener('click', () => { $('gift-sheet').hidden = false; $('gift-to').textContent = otherName(); });
+document.querySelectorAll('[data-gift]').forEach(b => b.addEventListener('click', () => {
+  giftKind = b.dataset.gift; document.querySelectorAll('[data-gift]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('gift-note-row').hidden = giftKind !== 'letter';
+}));
+$('gift-cancel').addEventListener('click', () => { $('gift-sheet').hidden = true; });
+$('gift-form').addEventListener('submit', async e => {
+  e.preventDefault(); if (!share.on) return;
+  const gift = {kind:giftKind, note:giftKind === 'letter' ? $('gift-note').value : '', pos:myPos()};
+  if (giftKind === 'letter' && !gift.note.trim()) { $('gift-note').focus(); return; }
+  $('gift-sheet').hidden = true; $('gift-note').value = '';
+  try { applyState(await api('PATCH', '/' + share.id, {gift})); toast(`You left a ${GIFT_NAME[giftKind]} for ${otherName()}.`); sfx.chime(); }
+  catch (err) { toast(err.status === 429 ? 'The garden is full of gifts. Wait until some are opened.' : 'Couldn’t leave it just now. Try again in a moment.'); }
+});
+
 /* ---------- Loop ---------- */
 const clock = new T.Clock(); let t = 0, skyTimer = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
@@ -1401,6 +1603,7 @@ function tick() {
     const w = weatherNow(); if (w === 'rain' || w === 'mist') { skyU.top.value.lerp(new T.Color(night > .5 ? '#2c2a48' : '#aeb0cc'), .55); skyU.bottom.value.lerp(new T.Color(night > .5 ? '#3d3b5c' : '#d9d6e8'), .55); sunLight.intensity *= .55; hemi.intensity *= .85; }
     if (chartA) $('sky-line').textContent += ` · ${WEATHER[w].name.toLowerCase()}`; }
   livingTick(dt);
+  if (share.on) { buddyTick(reduce ? 0 : dt); giftObjs.forEach(o => { o.userData.glint.material.opacity = .4 + .6 * Math.abs(Math.sin(t * 2 + o.position.x)); }); }
   // you
   if (active === 'entry') cam.tAz += dt * .06;
   if (active === 'hatch') hatchTick(dt);
@@ -1449,7 +1652,7 @@ resize(); cam.dist = cam.tDist = fitDist();
 const savedLook = (saved && saved.look) || (() => { try { return JSON.parse(localStorage.getItem(STORE + '.look') || 'null'); } catch (e) { return null; } })();
 if (savedLook) { look = Object.assign({}, DEFAULT_LOOK, savedLook); player.setLook(look); }
 if (saved && saved.a && saved.b) {
-  setBond(saved.a, saved.b); journal = new Set(saved.journal || []); found = new Set(saved.found || []); tapped = new Set(saved.tapped || []); updateBookButton();
+  setBond(saved.a, saved.share && saved.share.me === 'B' ? Object.assign({}, saved.b, {name:'You'}) : saved.b); journal = new Set(saved.journal || []); found = new Set(saved.found || []); tapped = new Set(saved.tapped || []); updateBookButton();
   if (saved.hatched) { setCreature('bond'); active = 'out'; $('where').textContent = 'Outside'; $('entry').hidden = true; }
   else { $('entry').hidden = true; startHatchScene(); }
 } else { active = 'entry'; $('entry').hidden = false; $('where').textContent = 'Welcome'; document.body.classList.add('entering'); }
@@ -1460,6 +1663,9 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   focusAt:(x, y, z) => { focusOverride = x == null ? null : new T.Vector3(x, y, z); },
   openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, toggleDock:() => $('dock-toggle').click(),
   begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
+  sync:() => shareSync(true).then(() => 'ok', e => String(e)),
+  get share() { return {busy:share.busy, available:share.available, on:share.on, me:share.me, id:share.id, invite:saved && saved.share && saved.share.invite, buddy:buddy.root.visible, gifts:giftObjs.length}; },
+  openGiftAt:i => giftObjs[i] && openGift(giftObjs[i].userData.giftId), walkToBuddy:() => { if (buddyState.pos) me.path = [new T.Vector3().fromArray(buddyState.pos.p)]; },
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
   walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },

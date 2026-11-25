@@ -104,6 +104,13 @@ body.looking .dock,body.looking .bookbtn,body.looking .act,body.looking .notes{d
 .swatches{display:flex;flex-wrap:wrap;gap:6px}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #eadff7;cursor:pointer}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 3px #8f6ee0}.styles .chip{min-height:34px;padding:0 10px;font-size:.84rem}
 .look .big{margin-top:8px}
+.share-box{margin:16px 0 8px;padding:14px;border-radius:18px;background:#fff;border:2px dashed #eadff7;text-align:center}
+.nametag{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff3df;border:2px solid #fff;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem;pointer-events:none;box-shadow:0 4px 10px rgba(74,63,92,.15)}
+.giftbtn{position:fixed;right:12px;top:calc(124px + env(safe-area-inset-top));z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:#ffe0ea;font-family:var(--title);font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(74,63,92,.15)}
+.sheet input[type=text],.sheet textarea{width:100%;min-height:44px;border-radius:12px;border:2px solid #eadff7;background:#fff;padding:8px 10px;font-size:16px;font-family:inherit}
+.sheet label{display:block;font-weight:700;font-size:.88rem;margin:8px 0 3px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+#names,#invite-sheet,#gift-sheet{z-index:11}.gifts{margin:6px 0}.letter{font-family:var(--title);font-size:1.15rem;background:#fffaf0;border-radius:14px;padding:10px 12px;white-space:pre-wrap}
+body.looking .giftbtn,body.entering .giftbtn,body.hatching .giftbtn{display:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -208,10 +215,45 @@ body.looking .dock,body.looking .bookbtn,body.looking .act,body.looking .notes{d
       <ul id="journal-pages"></ul>
       <p class="fine">Critters come and go with the hour and the weather. Fireflies after dark, snails in the rain, the frog at dusk. Weather comes from the real sky meeting your charts.</p>
     </div>
+    <div class="share-box" id="share-box" hidden>
+      <button class="big" id="invite">Invite them to this garden</button>
+      <div id="shared-on" hidden><p class="sub" id="shared-line"></p><button class="link" id="invite-again">Show the invite link</button> <button class="link" id="close-garden">Delete our shared garden</button></div>
+      <p class="fine">Optional. They'd visit on their own phone and see the same creature and book. Only someone with the link can get in.</p>
+    </div>
     <button class="link" id="restart">Start over with new births</button>
   </div>
 </section>
 <div class="bubble" id="bubble" hidden></div>
+<div class="nametag" id="buddy-tag" hidden></div>
+<button class="giftbtn" id="gift-btn" hidden>Leave a gift</button>
+
+<div class="sheet" id="names" hidden role="dialog" aria-labelledby="names-title">
+  <h3 id="names-title">Before you invite them</h3>
+  <p class="sub">Names make the shared garden make sense to both of you: "Jules's flower pot," not "Their flower pot."</p>
+  <form id="names-form">
+    <label for="names-a">Your name</label><input id="names-a" type="text" maxlength="18" autocomplete="off">
+    <label for="names-b">Their name</label><input id="names-b" type="text" maxlength="18" autocomplete="off">
+    <p class="fine">Inviting saves both birth moments and names to the Astral Bloom garden server so the two of you can share it. Delete it any time from the bond book.</p>
+    <div class="actions"><button class="big" id="names-go" type="submit">Make the invite</button><button class="link" type="button" id="names-cancel">Not now</button></div>
+  </form>
+</div>
+
+<div class="sheet" id="invite-sheet" hidden role="dialog" aria-labelledby="invite-title">
+  <h3 id="invite-title">Send this to <span id="invite-who"></span></h3>
+  <p class="sub">Anyone holding this link can walk into your garden, so send it only to them.</p>
+  <input id="invite-link" type="text" readonly aria-label="Invite link">
+  <div class="actions"><button class="big" id="invite-copy">Copy link</button><button class="big" id="invite-share" hidden>Share…</button><button class="link" id="invite-done">Done</button></div>
+</div>
+
+<div class="sheet" id="gift-sheet" hidden role="dialog" aria-labelledby="gift-title">
+  <h3 id="gift-title">Leave something for <span id="gift-to"></span></h3>
+  <p class="sub">It'll wait right where you're standing until they find it.</p>
+  <form id="gift-form">
+    <div class="swatches gifts" role="group" aria-label="Gift"><button type="button" class="chip" data-gift="berry" aria-pressed="true">A berry</button><button type="button" class="chip" data-gift="flower" aria-pressed="false">A flower</button><button type="button" class="chip" data-gift="stone" aria-pressed="false">A shiny stone</button><button type="button" class="chip" data-gift="letter" aria-pressed="false">A letter</button></div>
+    <div id="gift-note-row" hidden><label for="gift-note">Your letter</label><textarea id="gift-note" maxlength="140" rows="3"></textarea></div>
+    <div class="actions"><button class="big" type="submit">Leave it here</button><button class="link" type="button" id="gift-cancel">Not now</button></div>
+  </form>
+</div>
 <p class="sr-only" id="live" aria-live="polite"></p>
 
 <script src="../hatch/vendor/three-0.149.0.min.js"></script>

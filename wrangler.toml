@@ -1,0 +1,13 @@
+# Astral Bloom: the site and the shared-garden server, deployed together as one Worker.
+name = "astral-bloom"
+main = "server/worker.js"
+compatibility_date = "2024-11-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "astral-bloom-gardens"
+database_id = "5de3d8af-6af4-473a-9bd6-af964c41c661"
