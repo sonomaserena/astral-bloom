@@ -2191,7 +2191,7 @@ $('chart-export').querySelectorAll('input').forEach(n=>n.addEventListener('chang
 /* ---------- Practical globe: a read-only view of the actual outdoor scene ---------- */
 const mapStyle=document.createElement('style');
 mapStyle.textContent=`
-#map-btn{position:fixed;right:12px;top:calc(124px + env(safe-area-inset-top));z-index:7;min-height:44px;border:2px solid white;border-radius:999px;background:#fff3df;padding:0 14px;box-shadow:0 4px 14px #4a3f5c26;font-weight:700;cursor:pointer}
+#map-btn{touch-action:manipulation;position:fixed;right:12px;top:calc(124px + env(safe-area-inset-top));z-index:7;min-height:44px;border:2px solid white;border-radius:999px;background:#fff3df;padding:0 14px;box-shadow:0 4px 14px #4a3f5c26;font-weight:700;cursor:pointer}
 #globe-map{position:fixed;inset:0;margin:auto;width:min(100%,720px);max-width:100%;max-height:100%;border:0;border-radius:22px;padding:0;background:#fffaf1;color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 48px #33264255}
 #globe-map::backdrop{background:#332642a6}
 .map-inner{padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
@@ -2304,12 +2304,58 @@ function openGlobeMap(){
  if(active!=='out'||lookOpen||fading||chartDialog.open||mapDialog.open)return;
  stopWalking();mapCenter();mapDialog.showModal();mapDialog.scrollTop=0;$('map-close').focus({preventScroll:true});
 }
-mapButton.addEventListener('click',openGlobeMap);
-$('map-close').addEventListener('click',()=>mapDialog.close());
+// A completed primary touch tap activates even when a browser suppresses the
+// compatibility click after dragging the globe. Mouse, keyboard and assistive
+// technology retain native button activation. Keep the dialog open until the
+// touch ends so the release cannot fall through to the walking canvas.
+function bindMapAction(button,activate){
+ let press=null,tap=null,timer=0;
+ const clear=()=>{clearTimeout(timer);timer=0;};
+ const enabled=()=>!button.disabled&&!button.hidden&&(button===mapButton?!mapDialog.open:mapDialog.open);
+ function finish(){
+   if(!tap||!tap.valid||tap.done)return;
+   tap.done=true;clear();if(enabled())activate();
+ }
+ button.addEventListener('pointerdown',e=>{
+   clear();tap=null;press=null;
+   if(e.pointerType==='touch'&&e.isPrimary&&e.button===0&&enabled())press={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+ });
+ button.addEventListener('pointermove',e=>{
+   if(press&&press.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)press.moved=true;
+ });
+ button.addEventListener('pointercancel',e=>{
+   if(press&&press.id===e.pointerId){press=null;clear();tap={id:e.pointerId,time:performance.now(),valid:false,done:false};}
+ });
+ button.addEventListener('lostpointercapture',e=>{
+   if(press&&press.id===e.pointerId){press=null;clear();tap={id:e.pointerId,time:performance.now(),valid:false,done:false};}
+ });
+ button.addEventListener('pointerup',e=>{
+   if(!press||press.id!==e.pointerId)return;
+   const hit=document.elementFromPoint(e.clientX,e.clientY);
+   tap={id:e.pointerId,time:performance.now(),valid:!press.moved&&Math.hypot(e.clientX-press.x,e.clientY-press.y)<=10&&button.contains(hit)&&enabled(),done:false};
+   press=null;
+   // Fallback for a Pointer Events implementation with no Touch Events.
+   if(tap.valid)timer=setTimeout(finish,100);
+ });
+ button.addEventListener('touchend',e=>{
+   if(!tap||performance.now()-tap.time>700)return;
+   if(tap.valid){if(e.cancelable)e.preventDefault();finish();}
+ },{passive:false});
+ button.addEventListener('click',e=>{
+   // detail=0 is keyboard/programmatic accessibility activation. Real mouse
+   // presses reset tap above. Legacy compatibility clicks have no pointerType.
+   if(e.detail!==0&&tap&&performance.now()-tap.time<700&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||!e.pointerType)){
+     e.preventDefault();finish();return;
+   }
+   if(enabled())activate();
+ });
+}
+bindMapAction(mapButton,openGlobeMap);
+bindMapAction($('map-close'),()=>mapDialog.close());
 mapDialog.addEventListener('close',()=>{mapPointer=null;mapButton.focus({preventScroll:true});});
-$('map-center').addEventListener('click',mapCenter);
-$('map-flip').addEventListener('click',()=>{mapView.lon+=Math.PI;mapView.lat=-mapView.lat;renderGlobeMap();});
-document.querySelectorAll('[data-map-turn]').forEach(b=>b.addEventListener('click',()=>{const [x,y]=b.dataset.mapTurn.split(',').map(Number);mapView.lon+=x*Math.PI/4;mapView.lat=mapClamp(mapView.lat+y*Math.PI/4);renderGlobeMap();}));
+bindMapAction($('map-center'),mapCenter);
+bindMapAction($('map-flip'),()=>{mapView.lon+=Math.PI;mapView.lat=-mapView.lat;renderGlobeMap();});
+document.querySelectorAll('[data-map-turn]').forEach(b=>bindMapAction(b,()=>{const [x,y]=b.dataset.mapTurn.split(',').map(Number);mapView.lon+=x*Math.PI/4;mapView.lat=mapClamp(mapView.lat+y*Math.PI/4);renderGlobeMap();}));
 let mapPointer=null;
 const mapSphere=$('map-sphere');
 mapSphere.addEventListener('pointerdown',e=>{if(mapPointer)return;e.preventDefault();mapPointer={id:e.pointerId,x:e.clientX,y:e.clientY};mapSphere.setPointerCapture(e.pointerId);});

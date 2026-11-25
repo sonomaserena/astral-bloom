@@ -38,7 +38,8 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
    // the tap touches it instead of walking (as it should for a person), so aim again and retry.
    for(let attempt=0;attempt<3;attempt++){
     const before=(await info()).player;
-    const at=attempt?await (async()=>{await aim(p,offset);return page.evaluate(p=>__world.screenPoint(p),p);})():xy;
+    const at=attempt?await (async()=>{await aim(p,offset+[0,.65,-.65][attempt]);return page.evaluate(p=>__world.screenPoint(p),p);})():xy;
+    assert(at[0]>1&&at[0]<389&&at[1]>1&&at[1]<843,label+' retry target off screen '+at);
     await page.touchscreen.tap(...at);await page.waitForTimeout(200);await settle();
     q=await info();const hit=await page.evaluate(()=>__world.lastTap);
     if(distance(unit(q.player),unit(p))<tolerance)break;
