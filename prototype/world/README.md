@@ -7,7 +7,8 @@ A tiny round planet you can walk, with a cottage you can step into, built from t
 - **The bond book.** A scrapbook of 22 pages: the twelve strongest contacts between you and where each person's Sun, Moon, Mercury, Venus and Mars land in the other's houses. Pages start hidden with a hint. Touch both ends of a thread to find a contact, meet a visiting planet on the other person's floor to find a house visit, and catch the creature in its favorite spot to find the strongest contact. Every page has three depths: the cozy line, the plain meaning, and the astrology with degrees, signs and orb.
 
 - **Outside.** Tap anywhere to walk your character across the planet (arrow keys or W A S D work too). Trees, the pond and the cottage are walked around, not through. The creature tags along, wandering near you and hurrying to catch up if you get far ahead. Drag to turn the camera around you; pinch or scroll to zoom out to the whole planet.
-- **The fishing dock.** Follow the cottage path to the lantern at the pond. Tap the seated angler to walk over and talk. At dusk or in rain, investigate the pink water lily to meet the pond frog and record it in the field journal.
+- **The whole little planet.** The cottage garden opens into groves, flower patches, low-grass clearings and a winding trail across both hemispheres. The same deterministic landscape appears in saved gardens. Walk off the path to explore, or follow the quieter stepping stones beyond the dock to circle home.
+- **The fishing dock.** Follow the curved cottage trail through the meadows to the lantern at the pond, beyond the cottage horizon. Tap the seated angler to walk over and talk. At dusk or in rain, investigate the pink water lily to meet the pond frog and record it in the field journal.
 - **The real sky.** Sun and moon sit where they actually are for your time zone's region, with the real moon phase. Light, shadows, sky colour, glowing windows, fireflies and butterflies follow the hour. The time slider scrubs through the day.
 - **Inside.** Walk to the door (or tap the cottage) and go in. The round room has a fire pit at its heart and twelve arched nooks around the wall, one for each house, labelled with its number, sign and room name. Walls on the camera's side dip down like an open dollhouse.
 - **The synastry, furnished.** Both people's planets are furniture in the nooks where they fall in this floor owner's houses. The strongest contacts are strung across the room: fairy lights for trines, sextiles and conjunctions, a taut string for oppositions, and a tangle of yarn with its ball for squares. Tap any piece for the cozy line, the plain meaning, and the degree, sign, house and orb.
@@ -23,3 +24,7 @@ A tiny round planet you can walk, with a cottage you can step into, built from t
 - **Storybook look.** On phones the controls fold into one button. Matte stepped light, warm outlines, paper grain, shell fur on four creature families.
 
 Shares the chart engine and vendored libraries with `../hatch/`.
+
+## Landscape acceptance
+
+With the repository root served at `http://127.0.0.1:8765` and Playwright Chromium installed, run `node prototype/world/test-landscape.cjs`. It uses a 390×844 touch viewport, an existing saved garden, the regular walking loop and genuine screen taps. Set `LANDSCAPE_SHOTS` to a folder for the walk screenshots. The deployment workflow runs the landscape walk and the existing world regression suite before publishing, then compares the live bundle to the built file and checks the health endpoint.
