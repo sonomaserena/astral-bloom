@@ -31,6 +31,14 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/$
     // each sees the other
     await until(A, () => __world.share.buddy); await until(B, () => __world.share.buddy);
     await A.waitForTimeout(2500); await shot(A, 's-together-A'); await shot(B, 's-together-B');
+    const hostBefore = await A.evaluate(() => __world.state);
+    await B.click('#chart-btn'); await B.click('#chart-close');
+    await B.click('#door-shortcut'); await until(B, () => __world.state.active === 'in' && !document.querySelector('#door-shortcut').disabled);
+    await B.evaluate(() => __world.sync()); await until(A, () => !__world.share.buddy);
+    assert.deepEqual((await A.evaluate(() => __world.state)).player, hostBefore.player);
+    assert.equal((await A.evaluate(() => __world.state)).active, 'out');
+    await B.waitForTimeout(800); await B.click('#door-shortcut'); await until(B, () => __world.state.active === 'out' && !document.querySelector('#door-shortcut').disabled);
+    await B.evaluate(() => __world.sync()); await until(A, () => __world.share.buddy);
     // Serena leaves a letter (with markup that must stay text)
     await A.click('#gift-btn'); await A.click('[data-gift="letter"]'); await A.fill('#gift-note', '<b>hi</b> I left you something by the pond'); await A.click('#gift-form button[type=submit]');
     await until(B, () => __world.share.gifts >= 1, 60000);

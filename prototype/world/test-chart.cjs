@@ -22,6 +22,9 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
  await tap('#chart-btn');assert(await p.locator('#our-chart').isVisible());
  const expected=await p.evaluate(()=>{const data=JSON.parse(localStorage.getItem('astralbloom.world.v1'));const calc=x=>{const c=AB_CITIES[x.city];return AstroBloom.chart({date:x.date,time:x.time,city:{name:c[0],lat:c[1],lon:c[2],tz:c[3]}});};const a=calc(data.a),b=calc(data.b),s=AstroBloom.synastry(a,b);return {lon:a.lon.sun,sign:AstroBloom.SIGNS[Math.floor(a.lon.sun/30)],orb:s[0].orb.toFixed(1),type:s[0].type,n:s.length};});
  await p.locator('[data-chart-target="A-sun"]').dispatchEvent('click');const placement=await p.locator('#chart-detail').innerText();assert(placement.includes((Math.floor(expected.lon%30*10)/10).toFixed(1)+'° '+expected.sign));
+ await p.locator('#chart-wheel').scrollIntoViewIfNeeded();
+ const lineTap=await p.evaluate(()=>{for(const g of document.querySelectorAll('[data-chart-target^="aspect-"]')){const l=g.lastElementChild;for(let i=2;i<9;i++){const q=l.ownerSVGElement.createSVGPoint();q.x=+l.getAttribute('x1')+(+l.getAttribute('x2')-+l.getAttribute('x1'))*i/10;q.y=+l.getAttribute('y1')+(+l.getAttribute('y2')-+l.getAttribute('y1'))*i/10;const s=q.matrixTransform(l.getScreenCTM());if(document.elementFromPoint(s.x,s.y)?.closest('[data-chart-target]')===g)return {x:s.x,y:s.y,id:g.dataset.chartTarget};}}return null;});
+ assert(lineTap,'a wheel aspect must be directly tappable');await p.touchscreen.tap(lineTap.x,lineTap.y);assert.equal(await p.locator('#chart-pick').inputValue(),lineTap.id);assert.equal(await p.locator('[data-highlighted=true]').count(),2);
  await p.locator('[data-chart-target="aspect-0"]').dispatchEvent('click');assert.equal(await p.locator('[data-highlighted=true]').count(),2);const aspect=await p.locator('#chart-detail').innerText();assert(aspect.includes(expected.orb+'° orb')&&aspect.includes(expected.type));
  await tap('#chart-list-tab');assert.equal(await p.locator('#chart-list [data-chart-row]').count(),20+expected.n);assert.equal(await p.locator('[data-chart-row="aspect-0"]').innerText(),aspect);assert(placement.startsWith((await p.locator('[data-chart-row="A-sun"]').innerText()).split('\n')[0]));
  await tap('#chart-save');await p.locator('#chart-export-save').waitFor({state:'visible'});await wait(p,()=>!document.querySelector('#chart-export-save').disabled);
@@ -43,12 +46,15 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
  await p.evaluate(()=>__world.goToStairs());await wait(p,()=>__world.state.floorOf==='B'&&!document.querySelector('#door-shortcut').disabled);
  const upstairs=await state();await tap('#chart-btn');await tap('#chart-close');assert.deepEqual((await state()).player,upstairs.player);
  await tap('#door-shortcut');await wait(p,()=>__world.state.active==='out'&&!document.querySelector('#door-shortcut').disabled);
- const outside=await state();await p.evaluate(()=>__world.walkTo(170,180));await wait(p,()=>__world.landscape().moving);await tap('#door-shortcut');await wait(p,()=>__world.state.active==='in'&&!document.querySelector('#door-shortcut').disabled);
+ const outside=await state();await p.evaluate(()=>__world.walkTo(30,190));await wait(p,()=>__world.landscape().moving);await wait(p,()=>!__world.landscape().moving,180000);assert.notDeepEqual((await state()).player,outside.player);
+ await p.evaluate(()=>__world.walkTo(170,180));await wait(p,()=>!__world.landscape().moving&&__world.landscape().theta>160,420000);
+ await p.evaluate(()=>__world.goToDoor());await wait(p,()=>__world.landscape().moving);await tap('#door-shortcut');await wait(p,()=>__world.state.active==='in'&&!document.querySelector('#door-shortcut').disabled);
  assert.deepEqual((await state()).player,entrance.player);await p.waitForTimeout(800);assert.deepEqual((await state()).player,entrance.player);
  await p.evaluate(()=>{const n=document.querySelector('#door-shortcut');n.click();n.click();});await wait(p,()=>__world.state.active==='out'&&!document.querySelector('#door-shortcut').disabled);
  assert.deepEqual((await state()).player,outside.player);
  await p.evaluate(()=>__world.goToDoor());await wait(p,()=>__world.state.active==='in'&&!document.querySelector('#door-shortcut').disabled);
  assert.deepEqual(await book(),before);
+ await p.waitForTimeout(800);await tap('#door-shortcut');await wait(p,()=>__world.state.active==='out'&&!document.querySelector('#door-shortcut').disabled);
  for(const missing of [['A'],['A','B']]){
   await p.evaluate(m=>{const data=JSON.parse(localStorage.getItem('astralbloom.world.v1'));m.forEach(w=>data[w.toLowerCase()].time='');localStorage.setItem('astralbloom.world.v1',JSON.stringify(data));},missing);
   await p.reload();await wait(p,()=>window.__world&&__world.state.active==='out');await tap('#chart-btn');await tap('#chart-list-tab');
@@ -58,6 +64,39 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
   assert((await p.locator('[data-chart-row="aspect-0"]').innerText()).includes('noon estimate'));
   await tap('#chart-close');
  }
+ // Exercise the real client invitation/join/position code with an isolated in-memory API.
+ // Production garden data is never modified by this test.
+ const people={A:{look:{skin:1,style:'crop',hair:1,sweater:1},pos:{space:'out',p:[0,12,0]},seenAt:Date.now()},B:{look:{skin:2,style:'curls',hair:1,sweater:1},pos:{space:'out',p:[0,12,0]},seenAt:Date.now()}};
+ const sharedBirths={a:pair.a,b:pair.b};const found=[],gifts=[];
+ async function mock(ctx){
+  await ctx.route('**/api/health',r=>r.fulfill({json:{ok:true}}));
+  await ctx.route('**/api/gardens/*',async r=>{
+   const req=r.request(),me=req.headers().authorization==='Bearer guest-test-key'?'B':'A';
+   if(req.method()==='PATCH'){const data=req.postDataJSON();if(data.pos)people[me].pos=data.pos;if(data.look)people[me].look=data.look;for(const item of data.found||[])found.push({...item,who:me,at:Date.now()});}
+   people[me].seenAt=Date.now();await r.fulfill({json:{id:'isolated-test',me,births:sharedBirths,people,found,gifts,invited:true,now:Date.now()}});
+  });
+ }
+ const aCtx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ const bCtx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ for(const ctx of [aCtx,bCtx]){await mock(ctx);await ctx.addInitScript(()=>localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false})));}
+ await aCtx.addInitScript(p=>localStorage.setItem('astralbloom.world.v1',JSON.stringify({...p,share:{id:'isolated-test',key:'owner-test-key',me:'A'}})),pair);
+ const host=await aCtx.newPage(),guest=await bCtx.newPage();
+ for(const page of [host,guest])page.on('pageerror',e=>errors.push(e.message));
+ await host.goto(URL);await wait(host,()=>window.__world&&__world.share.on);
+ await guest.goto(URL+'?g=isolated-test&k=guest-test-key');await wait(guest,()=>window.__world&&__world.share.on&&__world.state.active==='out');
+ assert.equal((await guest.evaluate(()=>__world.share)).me,'B');
+ await host.evaluate(()=>__world.sync());await guest.evaluate(()=>__world.sync());
+ const hostSpot=await host.evaluate(()=>__world.state.player);const hostServer=JSON.stringify(people.A.pos);
+ await guest.locator('#chart-btn').tap();await guest.locator('#chart-close').tap();
+ await guest.locator('#door-shortcut').tap();await wait(guest,()=>__world.state.active==='in'&&!document.querySelector('#door-shortcut').disabled);
+ await guest.evaluate(()=>__world.sync());await wait(guest,()=>!__world.share.busy);await guest.evaluate(()=>__world.sync());
+ assert.equal(people.B.pos.space,'A');assert.equal(JSON.stringify(people.A.pos),hostServer);
+ assert.deepEqual(await host.evaluate(()=>__world.state.player),hostSpot);assert.equal(await host.evaluate(()=>__world.state.active),'out');
+ await guest.waitForTimeout(800);await guest.locator('#door-shortcut').tap();await wait(guest,()=>__world.state.active==='out'&&!document.querySelector('#door-shortcut').disabled);
+ await guest.evaluate(()=>__world.sync());await wait(guest,()=>!__world.share.busy);await guest.evaluate(()=>__world.sync());
+ assert.equal(people.B.pos.space,'out');assert.deepEqual(await host.evaluate(()=>__world.state.player),hostSpot);
+ await aCtx.close();await bCtx.close();
+ assert.deepEqual(errors,[]);console.log('PASS isolated two-client invitation: guest shortcut updates only guest position');
  assert.deepEqual(errors,[]);console.log('PASS bundled phone touch: saved pair, full chart parity, discovery unchanged, export PNG/share cancellation/fallback, dock and both floors, pending walking and double tap, original door, unknown times');
  await c.close();
  }finally{await b.close();}

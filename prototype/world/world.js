@@ -1855,7 +1855,7 @@ function tick() {
   if (share.on) { buddyTick(reduce ? 0 : dt); giftObjs.forEach(o => { o.userData.glint.material.opacity = .4 + .6 * Math.abs(Math.sin(t * 2 + o.position.x)); }); }
   // you
   if (active === 'entry') cam.tAz += dt * .06;
-  if (active === 'hatch') hatchTick(dt);
+  if (active === 'hatch' && !chartDialog.open) hatchTick(dt);
   if ((active === 'out' || active === 'in') && !lookOpen && !fading && !chartDialog.open) keyWalk();
   faceCameraTick(dt);
   let moving = false;
@@ -1973,6 +1973,7 @@ const CHART_SHORT = {sun:'Su',moon:'Mo',mercury:'Me',venus:'Ve',mars:'Ma',jupite
 const CHART_ASPECT = {conjunction:'#987145',sextile:'#458577',square:'#c15778',trine:'#4f879e',opposition:'#9271b7'};
 const chartOwner = who => 'Person '+who;
 const chartPerson = who => chartOwner(who)+' · '+names[who];
+const chartRing = who => who==='A'?'outer ring':'inner ring';
 const chartDegree = lon => (Math.floor((lon%30)*10)/10).toFixed(1)+'° '+AB.SIGNS[Math.floor(lon/30)];
 const chartOrb = s => s.orb.toFixed(1)+'° orb';
 const chartApprox = who => !charts[who].timeKnown;
@@ -2045,7 +2046,7 @@ function chartWheel(interactive,frame,labels,detailLines=[]) {
     const a=points['A-'+s.a].mark,b=points['B-'+s.b].mark;
     const g=chartSvgEl(aspectLayer,'g');
     const on=interactive&&i===selectedIndex;
-    chartSvgEl(g,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:CHART_ASPECT[s.type],'stroke-width':on?3:1.3,opacity:on?1:selected?.16:.55,'stroke-linecap':'round'});
+    chartSvgEl(g,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:CHART_ASPECT[s.type],'stroke-width':on?3:1.3,opacity:on?1:selected ? .16 : .55,'stroke-linecap':'round'});
     if(interactive){chartSvgEl(g,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'transparent','stroke-width':14,'pointer-events':'stroke'});makeTarget(g,'aspect-'+i,chartAspect(s));}
     if(on)aspectLayer.appendChild(g);
   });
@@ -2061,10 +2062,10 @@ function chartWheel(interactive,frame,labels,detailLines=[]) {
     txt(220,16,'Astral Bloom · Our Chart',{'font-size':15,'font-weight':750});
     txt(220,430,frame?'Houses: '+chartOwner(frame)+' (whole sign)':'No known house frame',{'font-size':11});
     for(const [i,who] of CHART_OWNERS.entries()){
-      txt(220,450+i*42,labels[who],{fill:CHART_COLOR[who],'font-size':14,'font-weight':750});
-      txt(220,468+i*42,detailLines[i]||'',{fill:CHART_COLOR[who],'font-size':10});
+      txt(220,450+i*42,labels[who]+' · '+chartRing(who),{fill:CHART_COLOR[who],'font-size':Math.min(14,680/(labels[who].length+13)),'font-weight':750});
+      txt(220,468+i*42,detailLines[i]||'',{fill:CHART_COLOR[who],'font-size':Math.min(10,680/Math.max(1,(detailLines[i]||'').length))});
     }
-    txt(220,544,CHART_OWNERS.some(chartApprox)?'Unknown time: noon estimates; houses omitted where unknown.':'Both birth times provided.',{'font-size':10});
+    txt(220,544,CHART_OWNERS.some(chartApprox)?CHART_OWNERS.filter(chartApprox).map(chartOwner).join(' & ')+': noon estimate; no known houses.':'Both birth times provided.',{'font-size':10});
   }
   return svg;
 }
@@ -2072,10 +2073,12 @@ function chartRenderWheel(){
   $('chart-wheel').replaceChildren(chartWheel(true,$('chart-house-frame').value,{}));
 }
 function selectChart(id) {
+  const wheelFocus=document.activeElement?.dataset?.chartTarget;
   chartSelection=id; $('chart-pick').value=id;
   const match=id.match(/^([AB])-(\w+)$/),s=id.startsWith('aspect-')?syn[+id.slice(7)]:null;
   $('chart-detail').textContent=match?chartPlacement(match[1],match[2])+' · '+CHART_OWNERS.map(w=>chartHouse(match[1],match[2],w)).join(' · '):s?chartAspect(s):'Choose a planet or an aspect to explore.';
   chartRenderWheel();
+  if(wheelFocus) $('chart-wheel').querySelector('[data-chart-target="'+id+'"]')?.focus({preventScroll:true});
 }
 function chartList(){
   const list=$('chart-list');list.replaceChildren();
@@ -2093,7 +2096,7 @@ function openOurChart(){
   stopWalking(); $('info').hidden=true;
   $('chart-main').hidden=false;$('chart-export').hidden=true;chartView('wheel');
   const legend=$('chart-legend');legend.replaceChildren();
-  for(const who of CHART_OWNERS){const s=document.createElement('span');s.className='chart-'+who.toLowerCase();s.textContent=chartPerson(who);legend.appendChild(s);}
+  for(const who of CHART_OWNERS){const s=document.createElement('span');s.className='chart-'+who.toLowerCase();s.textContent=chartPerson(who)+' · '+chartRing(who);legend.appendChild(s);}
   const unknown=CHART_OWNERS.filter(chartApprox);
   $('chart-time-note').textContent=(unknown.length?unknown.map(chartOwner).join(' and ')+' · birth time unknown. All their longitudes and related aspect orbs use the local-noon estimate; their house frames are omitted. ':'Whole-sign houses. ')+ 'Placement degrees are shown to a tenth (truncated within the sign); orbs rounded to a tenth.';
   const frame=$('chart-house-frame');frame.replaceChildren();
@@ -2108,7 +2111,8 @@ function updateChartControls(){
   $('chart-btn').hidden=!(charts.A&&charts.B);
   const inWorld=active==='out'||active==='in';
   $('door-shortcut').hidden=!inWorld||lookOpen;
-  $('door-shortcut').textContent=active==='in'?'Go outside':'Go inside';
+  const label=active==='in'?'Go outside':'Go inside';
+  if($('door-shortcut').textContent!==label)$('door-shortcut').textContent=label;
   $('door-shortcut').disabled=!!fading;
 }
 function clearChartExport(){
@@ -2120,7 +2124,7 @@ function clearChartExport(){
 function exportLabel(who){
   const birth=saved && saved[who.toLowerCase()];
   const name=(birth&&birth.name)||charts[who].birth.name||names[who];
-  return chartOwner(who)+($('chart-name-'+who).checked?' · '+name.slice(0,40):'');
+  return chartOwner(who)+($('chart-name-'+who).checked?' · '+name:'');
 }
 async function renderChartPreview(){
   clearChartExport();const v=exportVersion;
@@ -2153,11 +2157,11 @@ function saveChartImage(){
 }
 async function shareChartImage(){
   if(!exportFile)return;
-  const data={files:[exportFile]};
+  const v=exportVersion,data={files:[exportFile]};
   try{
-    if(!navigator.share||!navigator.canShare||!navigator.canShare(data)){saveChartImage();return;}
-    await navigator.share(data);$('chart-export-status').textContent='Share completed.';
-  }catch(e){if(e.name==='AbortError')$('chart-export-status').textContent='Sharing cancelled. Your preview is still here.';
+    if(!navigator.share||!navigator.canShare||!navigator.canShare(data)){saveChartImage();$('chart-export-status').textContent='File sharing is unavailable here. Image download requested; you can also press and hold the preview.';return;}
+    await navigator.share(data);if(v===exportVersion)$('chart-export-status').textContent='Share completed.';
+  }catch(e){if(v!==exportVersion)return;if(e.name==='AbortError')$('chart-export-status').textContent='Sharing cancelled. Your preview is still here.';
     else $('chart-export-status').textContent='Sharing is unavailable. Use Save image to keep the preview.';}
 }
 $('chart-btn').addEventListener('click',openOurChart);
