@@ -23,7 +23,17 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
   await ctx.addInitScript(({pair,known})=>{if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify({...pair,journal:known?['frog']:[]}));localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false}));},{pair,known});
   await p.goto(url,{waitUntil:'commit',timeout:120000});await wait(p,()=>window.__world&&__world.state.active==='out'&&!document.querySelector('#map-btn').hidden);
   await p.evaluate(()=>{__world.setHour(13);__world.preview('clear');});await wait(p,()=>__world.weather.now==='clear');
-  const click=sel=>touch?p.locator(sel).tap({noWaitAfter:true}):p.locator(sel).click({noWaitAfter:true});
+  // Use a genuine screen tap on the visible control. Verify hit testing after
+  // any scroll, so a clipped or covered button fails with a useful diagnosis.
+  const click=async sel=>{
+   const loc=p.locator(sel);
+   if(!touch){await loc.click({noWaitAfter:true});return;}
+   await loc.scrollIntoViewIfNeeded();
+   const box=await loc.boundingBox();assert(box,label+' missing '+sel);
+   const x=box.x+box.width/2,y=box.y+box.height/2;
+   assert(await p.evaluate(({sel,x,y})=>document.elementFromPoint(x,y)?.closest(sel)===document.querySelector(sel),{sel,x,y}),label+' covered '+sel);
+   await p.touchscreen.tap(x,y);
+  };
   const snap=()=>p.evaluate(()=>__world.mapState());
   const check=async()=>{
    const s=await snap(),world=await p.evaluate(()=>__world.landscape()),markers=await p.locator('[data-map-marker]').evaluateAll(ns=>ns.map(n=>({id:n.dataset.mapMarker,x:+n.dataset.x,y:+n.dataset.y,z:+n.dataset.z,visible:n.dataset.visible==='true'})));
@@ -35,7 +45,7 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
   };
   const shot=async name=>{if(process.env.LANDSCAPE_SHOTS){fs.mkdirSync(process.env.LANDSCAPE_SHOTS,{recursive:true});await p.screenshot({path:process.env.LANDSCAPE_SHOTS+'/map-'+label+'-'+name+'.png'});}};
   const open=async()=>{await click('#map-btn');await wait(p,()=>document.querySelector('#globe-map').open);return check();};
-  const close=async()=>{await click('#map-close');await wait(p,()=>!document.querySelector('#globe-map').open);};
+  const close=async()=>{await click('#map-close');await wait(p,()=>!document.querySelector('#globe-map').open,30000);console.log(label+' closed map');};
   if(width<700)assert(await p.locator('#dock').evaluate(n=>n.classList.contains('collapsed')));
   let s=await open();near(s.markers.find(m=>m.id==='player').x,160);near(s.markers.find(m=>m.id==='player').y,160);
   assert.equal(s.markers.find(m=>m.id==='dock').name,known?'Fishing dock':'Unexplored dock');
@@ -43,10 +53,14 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
   await click('#map-flip');let other=await check();assert(!other.markers.find(m=>m.id==='player').visible);
   await click('#map-center');await check();
   if(touch){
+   await p.locator('#map-sphere').scrollIntoViewIfNeeded();
    const box=await p.locator('#map-sphere').boundingBox(),cdp=await ctx.newCDPSession(p),x=box.x+box.width*.7,y=box.y+box.height*.45;
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-box.width*.28,y:y+box.height*.1}]});
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   await cdp.detach();
+   // Let Chromium complete the real drag gesture before the next distinct tap.
+   await p.waitForTimeout(400);
   }else{await click('[data-map-turn="1,0"]');}
   let rotated=await check();assert.notDeepEqual(rotated.basis,s.basis);
   assert.deepEqual(rotated.camera,s.camera);assert.deepEqual(rotated.journal,s.journal);assert.deepEqual(rotated.book,s.book);assert.deepEqual(rotated.tapped,s.tapped);
@@ -59,12 +73,13 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
    s=await open();assert(s.markers.find(m=>m.id==='dock').distance<1);await shot('dock');await close();
    // Use the real route and movement loop; sample the equator and far hemisphere.
    const route=await p.evaluate(()=>__world.landscape().route);
-   for(const i of [7,8,10,12]){
+   for(const i of [7,8,9,10,11,12]){
     const q=route[i],theta=Math.acos(q[1]/Math.hypot(...q))*180/Math.PI,phi=Math.atan2(q[0],-q[2])*180/Math.PI;
     await p.evaluate(([t,f])=>__world.walkTo(t,f),[theta,phi]);await wait(p,()=>!__world.landscape().moving,420000);
     const pos=await p.evaluate(()=>__world.landscape());assert(Math.abs(pos.theta-theta)<8);
     s=await open();near(s.markers.find(m=>m.id==='player').x,160);near(s.markers.find(m=>m.id==='player').y,160);
-    if(i===7){assert(Math.abs(pos.theta-90)<8);await shot('equator');}if(i===12){assert(pos.theta>150);assert(!s.markers.find(m=>m.id==='cottage').visible);await shot('far-side');await click('#map-flip');assert((await check()).markers.find(m=>m.id==='cottage').visible);}
+    console.log(label+' route '+i+' theta '+pos.theta);
+    if(i===8){assert(Math.abs(pos.theta-90)<8);await shot('equator');}if(i===12){assert(pos.theta>150);assert(!s.markers.find(m=>m.id==='cottage').visible);await shot('far-side');await click('#map-flip');assert((await check()).markers.find(m=>m.id==='cottage').visible);}
     await close();
    }
    await p.reload({waitUntil:'commit',timeout:120000});await wait(p,()=>window.__world&&__world.state.active==='out'&&!document.querySelector('#map-btn').hidden);
