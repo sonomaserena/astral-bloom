@@ -70,5 +70,5 @@ fs.mkdirSync(out,{recursive:true});
  assert(baseline&&repro&&!baseline.error&&!repro.error,'diagnostic cases must execute');
  console.log('SUMMARY '+JSON.stringify(results.map(({mode,rotated,closed,error})=>({mode,rotated,closed,error}))));
  // A failure of the original interaction is intentionally still a failing diagnostic.
- assert(baseline.closed&&repro.rotated&&repro.closed,'baseline or original touch sequence failed; inspect trace artifact');
+ assert.equal(results.length,7);for(const r of results){assert(!r.error&&r.closed&&(r.mode==='tap-only'||r.rotated),r.mode+' failed; inspect trace artifact');}
 })().catch(e=>{console.error(e);process.exit(1);});
