@@ -150,14 +150,14 @@ for (let i = 0; i < 70; i++) {
   place(g, th, ph, Math.random() * 360); flowers.push(g);
 }
 // swaying grass tufts, one draw call
-const grassUniform = {value:0};
+const grassUniform = {value:0}, windUniform = {value:1}; let grassMat;
 {
   const blade = new T.ConeGeometry(.05, .5, 3); blade.translate(0, .25, 0);
   const parts = []; for (const [x, z, r] of [[0, 0, 0], [.08, .04, .3], [-.07, .05, -.35], [.02, -.08, .1]]) { const b = blade.clone(); b.rotateZ(r); b.translate(x, 0, z); parts.push(b); }
   const geo = mergeGeos(parts);
-  const m = new T.MeshToonMaterial({color:'#86c97a', gradientMap:ramp});
-  m.onBeforeCompile = sh => { sh.uniforms.uTime = grassUniform; sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-    '#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.,0.,0.,1.);\ntransformed.x += sin(uTime*1.6 + ip.x*.8 + ip.z*.6) * .12 * position.y;\ntransformed.z += cos(uTime*1.3 + ip.x*.5) * .06 * position.y;'); };
+  const m = new T.MeshToonMaterial({color:'#86c97a', gradientMap:ramp}); grassMat = m;
+  m.onBeforeCompile = sh => { sh.uniforms.uTime = grassUniform; sh.uniforms.uWind = windUniform; sh.vertexShader = 'uniform float uTime, uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.,0.,0.,1.);\ntransformed.x += sin(uTime*1.6*uWind + ip.x*.8 + ip.z*.6) * .12 * uWind * position.y;\ntransformed.z += cos(uTime*1.3*uWind + ip.x*.5) * .06 * uWind * position.y;'); };
   const N = 1400, inst = new T.InstancedMesh(geo, m, N), d = new T.Object3D(); inst.receiveShadow = true;
   for (let i = 0; i < N; i++) {
     const th = 6 + Math.pow(Math.random(), .8) * 60, ph = Math.random() * 360;
@@ -252,6 +252,7 @@ function buildCreature(fam, tintA, tintB) {
       feet.forEach((f, i) => { f.position.y = .07 + (moving ? Math.max(0, Math.sin(t * 8 + i * Math.PI)) * .08 : 0); });
       if (parts.tail) parts.tail.rotation.y = Math.sin(t * 3) * .35;
       if (parts['ear-1']) { parts['ear-1'].rotation.x = Math.sin(t * 1.7) * .08; parts.ear1.rotation.x = Math.sin(t * 1.7 + 1) * .08; }
+      if (this.sleep) { eyes.forEach(e => { e.scale.y = .12; }); rig.scale.set(1.02, 1 + Math.sin(t * 1.1) * .03, 1.02); return; }
       if (t > nextBlink && blink < 0) blink = t;
       if (blink >= 0) { const k = (t - blink) / .14; const s = k < 1 ? Math.max(.12, Math.abs(1 - 2 * k)) : 1.15; eyes.forEach(e => { e.scale.y = s; }); if (k >= 1) { blink = -1; nextBlink = t + 2.4 + Math.random() * 3.5; } }
     }};
@@ -347,8 +348,9 @@ function companionTick(t, dt, insideNow) {
   let moving = false;
   const step = insideNow ? stepPlane : stepSphere;
   const far = critter.root.position.distanceTo(player.root.position);
-  if (far > 4.5 && !pal.chasing) { pal.atFav = false; pal.goingFav = false; pal.path = insideNow ? routeIn(critter.root.position, player.root.position) : [player.root.position.clone()]; pal.chasing = true; pal.wait = 0; }
+  if (far > 4.5 && !pal.chasing && !critter.sleep) { pal.atFav = false; pal.goingFav = false; pal.path = insideNow ? routeIn(critter.root.position, player.root.position) : [player.root.position.clone()]; pal.chasing = true; pal.wait = 0; }
   if (pal.wait > 0) pal.wait -= dt;
+  else if (!pal.path.length && (critter.sleep = false, hab.zoom = 0, habitPick(insideNow))) { /* a habit took over */ }
   else if (!pal.path.length) {
     const fav = insideNow ? favoriteSpot() : null;
     pal.atFav = false; pal.goingFav = !!(fav && Math.random() < .5);
@@ -360,7 +362,7 @@ function companionTick(t, dt, insideNow) {
     }
   } else {
     if (pal.chasing) { if (!insideNow) pal.path[0].copy(player.root.position); if (far < 1.8) { pal.path = []; pal.chasing = false; pal.wait = 1.5 + Math.random() * 2; } }
-    if (pal.path.length && step(critter.root, pal.path[0], pal.chasing ? 3.2 : 1.4, dt)) { pal.path.shift(); if (!pal.path.length) { pal.chasing = false; pal.wait = 2 + Math.random() * 3.5; pal.atFav = pal.goingFav; } }
+    if (pal.path.length && step(critter.root, pal.path[0], hab.zoom ? 5 : pal.chasing ? 3.2 : 1.4, dt)) { pal.path.shift(); if (!pal.path.length) { pal.chasing = false; pal.wait = 2 + Math.random() * 3.5; pal.atFav = pal.goingFav; hab.zoom = 0; if (hab.gift) giftDelivered(); } }
     else moving = !!pal.path.length;
   }
   if (!insideNow) { const up = critter.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(critter.root.quaternion); critter.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
@@ -431,7 +433,6 @@ function updateSky(date) {
   sunLight.intensity = useMoon ? illum : .18 + .5 * day;
   sunLight.color.copy(useMoon ? new T.Color('#b9c6ff') : lerpC('#ffb38a', '#fff6e8', day));
   hemi.intensity = .26 + .2 * day; hemi.color.copy(lerpC('#6f78c8', '#ffffff', day)); hemi.groundColor.copy(lerpC('#2c2650', '#8a7aa8', day));
-  scene.fog = null;
   SUN_DIR.copy(keyDir.clone().normalize()); FUR_LIGHT.value.copy(sunLight.color).multiplyScalar(sunLight.intensity); FUR_AMB.value.copy(hemi.color).multiplyScalar(hemi.intensity * .9);
   for (const m of nightGlow) m.emissiveIntensity = night * 1.1;
   cottage.userData.lamp.intensity = night * 1.4;
@@ -736,16 +737,19 @@ function tapAt(x, y) {
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [critter.root, ...trees, ...butterflies, cottage, groundMesh] : [critter.root, furnish, room];
+  const targets = active === 'out' ? [critter.root, ...ladybugs, frog, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
+  if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
+  if (ud.critter) { const c = ud.critter; if (c === 'frog') { frog.userData.hop = 1; toast('Ribbit.'); } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
+  if (fireflies.includes(o)) { o.scale.setScalar(1.2); toast('A firefly blinks hello.'); note('firefly'); return; }
   if (ud.creature) { critter.hop(); const q = critterFam === 'bond' ? bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text : 'Hi!'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); return; }
   if (active === 'out') {
     while (o && !trees.includes(o) && !butterflies.includes(o) && o !== cottage && o !== groundMesh) o = o.parent;
     if (trees.includes(o)) { shakeTree(o); return; }
-    if (butterflies.includes(o)) { o.userData.flee = 2.2; toast(`Field journal: ${o.userData.name} butterfly, noted. It fluttered off.`); return; }
+    if (butterflies.includes(o)) { o.userData.flee = 2.2; toast(`A ${o.userData.name.toLowerCase()} butterfly. It fluttered off.`); note('bf-' + o.userData.name); return; }
     if (o === cottage) { me.path = [DOOR_OUT.clone()]; me.pending = 'in'; return; }
     world.worldToLocal(hit.point); me.path = [pushOut(hit.point.clone())]; me.pending = null; return;
   }
@@ -758,8 +762,8 @@ function shakeTree(o) {
   o.userData.shake = 1;
   if (o.userData.kind === 'apple' || o.userData.kind === 'blossom') {
     const f = mk(S(.14, 10, 8), o.userData.kind === 'apple' ? '#ff7d7d' : '#ffd1e0'); const p = o.localToWorld(new T.Vector3(.5, 2.1, .4)); world.worldToLocal(p);
-    f.position.copy(p); world.add(f); fallen.push({m:f, v:0, rest:PR + .12}); toast(o.userData.kind === 'apple' ? 'An apple dropped!' : 'A blossom drifted down.');
-  } else toast('The leaves rustled.');
+    f.position.copy(p); world.add(f); fallen.push({m:f, v:0, rest:PR + .12}); toast(o.userData.kind === 'apple' ? 'An apple dropped!' : 'A blossom drifted down.'); note(o.userData.kind === 'apple' ? 'apple' : 'blossom');
+  } else if (seasonNow() === 'autumn') { toast('A red leaf spun down into your hands.'); note('leaf'); } else toast('The leaves rustled.');
 }
 
 /* ---------- Saving on this device only ---------- */
@@ -807,7 +811,7 @@ function discover(id) {
   if (!id || found.has(id) || !pages.some(p => p.id === id)) return;
   found.add(id); persistBook();
   const pg = pages.find(p => p.id === id), tx = pageText(pg);
-  $('discover-title').textContent = tx.title; $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show');
+  $('discover').querySelector('small').textContent = 'New page in your bond book'; $('discover-title').textContent = tx.title; $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show');
   discoverT = 4.2; updateBookButton(); say(`New page in your bond book: ${tx.title}.`);
 }
 let discoverT = 0;
@@ -844,7 +848,7 @@ function setBond(a, b) {
   chartA = AB.chart(toBirth(a)); chartB = AB.chart(toBirth(b));
   syn = AB.synastry(chartA, chartB); bond = AB.creature(chartA, chartB, syn); bondFamily = FAMILY_OF[bond.element];
   charts.A = chartA; charts.B = chartB; names.A = NAME_A; names.B = NAME_B;
-  buildPages(); updateBookButton();
+  buildPages(); updateBookButton(); computeWeather();
 }
 function readForm() {
   const r = p => ({name:($(p + '-name').value || '').trim() || (p === 'a' ? 'You' : 'Them'), date:$(p + '-date').value, time:$(p + '-notime').checked ? '' : $(p + '-time').value, city:+$(p + '-city').value});
@@ -944,13 +948,216 @@ $('meet-go').addEventListener('click', () => {
   toast(`Your bond book is waiting. Explore to find its ${pages.length} pages.`);
 });
 
+/* ---------- The living world: seasons, garden weather, the field journal, and habits ---------- */
+const FAST = new Set(['moon', 'sun', 'mercury', 'venus', 'mars']);
+const WEATHER = {
+  clear:{name:'Clear and bright', line:'Nothing in today’s sky is touching your charts. A quiet day.'},
+  sunny:{name:'Sunny spells', line:'The Sun is lighting up one of your planets. Warm and easy.'},
+  rain:{name:'Soft rain', line:'The Moon is stirring feelings today. A good day to stay close and cozy.'},
+  blooming:{name:'The Blooming', line:'Venus is passing through. Affection and appreciation come easily.'},
+  breezy:{name:'A brisk breeze', line:'Something quick is moving through: talk, plans, a little restlessness.'},
+  aurora:{name:'Night lights', line:'Uranus is waking something up. Expect the unexpected, and look up after dark.'},
+  mist:{name:'The Veiling', line:'Neptune is softening the edges. Lovely for dreaming, harder for clarity.'},
+  frost:{name:'The Stillness', line:'Saturn is asking for patience. Slow things down.'},
+  rainbow:{name:'A rainbow', line:'Jupiter is being generous. Something grows easier.'}
+};
+const FAST_WEATHER = {moon:'rain', venus:'blooming', mars:'breezy', mercury:'breezy', sun:'sunny'};
+const SLOW_WEATHER = {uranus:'aurora', neptune:'mist', saturn:'frost', jupiter:'rainbow'};
+let weatherReal = {day:'clear', slow:null, dayT:null, slowT:null}, weatherPreview = 'real', seasonPreview = 'real';
+function computeWeather() {
+  if (!chartA) return;
+  const list = AB.transits(chartA, chartB, new Date());
+  const day = list.find(x => FAST.has(x.tp)), slow = list.find(x => !FAST.has(x.tp));
+  weatherReal = {day:day ? FAST_WEATHER[day.tp] : 'clear', slow:slow ? SLOW_WEATHER[slow.tp] : null, dayT:day || null, slowT:slow || null};
+}
+const weatherNow = () => weatherPreview === 'real' ? weatherReal.day : weatherPreview;
+const slowNow = () => weatherPreview === 'real' ? weatherReal.slow : null;
+function transitWords(x) { return x ? `${PLANET_NAME(x.tp)} is ${x.verb} ${lowerPoss(names[x.who])} ${PLANET_NAME(x.np)}` : ''; }
+function seasonNow() {
+  if (seasonPreview !== 'real') return seasonPreview;
+  const m = new Date().getMonth(), south = LAT < 0, n = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][m];
+  return south ? {winter:'summer', summer:'winter', spring:'autumn', autumn:'spring'}[n] : n;
+}
+
+/* seasons: trees, ground, grass, flowers */
+const SEASON_TREES = {
+  spring:{blossom:['#ffc2d4', '#ffadc6'], apple:['#b8e6a0', '#ffd6e4'], round:['#bfeaa3', '#ade094'], lilac:['#e2ccff', '#d2b8fa']},
+  summer:{blossom:['#ffc2d4', '#ffadc6'], apple:['#9fd38a', '#8cc97a'], round:['#b6e39b', '#a3d98a'], lilac:['#d9c2ff', '#c7acf5']},
+  autumn:{blossom:['#ffb59e', '#f59a86'], apple:['#ffcf7a', '#f6a96b'], round:['#f2b36b', '#e9925f'], lilac:['#e9a3c2', '#d98fb5']},
+  winter:{blossom:['#f4f1ff', '#e9e6fb'], apple:['#eef4ff', '#dfe8fb'], round:['#f2f6ff', '#e3ebfb'], lilac:['#f1ecff', '#e4dcfa']}
+};
+const groundBase = groundMesh.geometry.attributes.color.array.slice();
+let seasonApplied = null;
+function applySeason(se) {
+  if (se === seasonApplied) return; seasonApplied = se;
+  for (const tr of trees) { let i = 0; tr.userData.crown.children.forEach(b => { if (b.geometry.parameters && b.geometry.parameters.radius >= .6) { b.material = toon(SEASON_TREES[se][tr.userData.kind][i++ % 2]); } else b.visible = se !== 'winter'; }); }
+  const col = groundMesh.geometry.attributes.color, tint = new T.Color({spring:'#b2e69c', summer:'#9ed78c', autumn:'#cbd486', winter:'#eef3ff'}[se]), k = {spring:.25, summer:0, autumn:.35, winter:.7}[se];
+  for (let i = 0; i < col.count; i++) { const c = new T.Color(groundBase[i * 3], groundBase[i * 3 + 1], groundBase[i * 3 + 2]).lerp(tint, k); col.setXYZ(i, c.r, c.g, c.b); }
+  col.needsUpdate = true;
+  grassMat.color.set({spring:'#8fd27a', summer:'#86c97a', autumn:'#b9c46a', winter:'#cfe0e6'}[se]);
+  flowers.forEach((f, i) => { f.visible = se === 'winter' ? i % 6 === 0 : se === 'autumn' ? i % 2 === 0 : true; });
+}
+
+/* weather layers */
+const rainGeo = new T.BufferGeometry(), RAIN_N = 900, rainPos = new Float32Array(RAIN_N * 6), drops = [];
+for (let i = 0; i < RAIN_N; i++) drops.push({x:(Math.random() - .5) * 16, z:(Math.random() - .5) * 16, h:Math.random() * 10});
+rainGeo.setAttribute('position', new T.BufferAttribute(rainPos, 3));
+const rain = new T.LineSegments(rainGeo, new T.LineBasicMaterial({color:'#8d98cf', transparent:true, opacity:.85})); rain.frustumCulled = false; rain.visible = false; world.add(rain);
+const flakeGeo = new T.BufferGeometry(), FLAKE_N = 400, flakePos = new Float32Array(FLAKE_N * 3), flakes = [];
+for (let i = 0; i < FLAKE_N; i++) flakes.push({x:(Math.random() - .5) * 24, z:(Math.random() - .5) * 24, h:Math.random() * 10, ph:Math.random() * 6});
+flakeGeo.setAttribute('position', new T.BufferAttribute(flakePos, 3));
+const snow = new T.Points(flakeGeo, new T.PointsMaterial({color:'#ffffff', size:.16, transparent:true, opacity:.9, depthWrite:false})); snow.frustumCulled = false; snow.visible = false; world.add(snow);
+function localFrame() { const up = (active === 'out' ? player.root.position : surf(0, 0)).clone().normalize(); const e1 = new T.Vector3(1, 0, 0).sub(up.clone().multiplyScalar(up.x)).normalize(), e2 = new T.Vector3().crossVectors(up, e1); return {up, e1, e2, base:player.root.position.clone()}; }
+function rainTick(dt, on) {
+  rain.visible = on; if (!on) return; const f = localFrame();
+  for (let i = 0; i < RAIN_N; i++) { const d = drops[i]; d.h -= dt * 14; if (d.h < 0) { d.h = 9 + Math.random() * 2; d.x = (Math.random() - .5) * 16; d.z = (Math.random() - .5) * 16; }
+    const p = f.base.clone().addScaledVector(f.e1, d.x).addScaledVector(f.e2, d.z); p.setLength(PR + d.h); const q = p.clone().setLength(PR + d.h + .8);
+    rainPos.set([p.x, p.y, p.z, q.x, q.y, q.z], i * 6); }
+  rainGeo.attributes.position.needsUpdate = true;
+}
+function snowTick(dt, on) {
+  snow.visible = on; if (!on) return; const f = localFrame();
+  for (let i = 0; i < FLAKE_N; i++) { const d = flakes[i]; d.h -= dt * 1.2; d.ph += dt; if (d.h < 0) { d.h = 9 + Math.random() * 2; d.x = (Math.random() - .5) * 24; d.z = (Math.random() - .5) * 24; }
+    const p = f.base.clone().addScaledVector(f.e1, d.x + Math.sin(d.ph) * .4).addScaledVector(f.e2, d.z + Math.cos(d.ph * .8) * .4); p.setLength(PR + d.h); flakePos.set([p.x, p.y, p.z], i * 3); }
+  flakeGeo.attributes.position.needsUpdate = true;
+}
+// drifting leaves or petals from the trees
+const drifters = [];
+for (let i = 0; i < 26; i++) { const m = new T.Mesh(new T.CircleGeometry(.12, 8), new T.MeshToonMaterial({color:'#f2a15e', gradientMap:ramp, side:T.DoubleSide})); m.scale.set(1, .6, 1); m.visible = false; m.userData = {t:Math.random() * 6}; world.add(m); drifters.push(m); }
+function driftTick(dt, kind) {
+  for (const m of drifters) {
+    m.visible = !!kind; if (!kind) continue; const u = m.userData;
+    if (!u.p || u.t <= 0) { const tr = trees[Math.floor(Math.random() * trees.length)]; u.p = tr.localToWorld(new T.Vector3((Math.random() - .5) * 1.6, 2.2, (Math.random() - .5) * 1.6)); u.t = 4 + Math.random() * 4; u.rest = 0;
+      m.material.color.set(kind === 'petals' ? ['#ffb3c8', '#ffd1e0', '#fff0f4'][Math.floor(Math.random() * 3)] : ['#f2a15e', '#e9785a', '#ffcf7a', '#d98f5f'][Math.floor(Math.random() * 4)]); }
+    u.t -= dt; const up = u.p.clone().normalize();
+    if (u.p.length() > PR + .04) { u.p.addScaledVector(up, -dt * .7); const side = new T.Vector3(-up.z, 0, up.x).normalize(); u.p.addScaledVector(side, Math.sin(u.t * 3) * dt * .5); m.rotation.x += dt * 3; m.rotation.y += dt * 2; }
+    else { u.p.setLength(PR + .04); m.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), up); }
+    m.position.copy(u.p);
+  }
+}
+// mist, frost sparkles, aurora, rainbow, falling stars
+const frostGlints = [];
+for (let i = 0; i < 60; i++) { const s = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#e6f2ff', transparent:true, depthWrite:false, blending:T.AdditiveBlending})); s.scale.setScalar(.25); s.position.copy(surf(8 + Math.random() * 40, Math.random() * 360, .08)); s.userData.o = Math.random() * 6; s.visible = false; world.add(s); frostGlints.push(s); }
+const auroraMat = new T.ShaderMaterial({transparent:true, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide, uniforms:{uT:{value:0}, uA:{value:0}},
+  vertexShader:'uniform float uT; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position; p.y += sin(p.x * .05 + uT * .5) * 6.; p.z += sin(p.x * .03 + uT * .3) * 10.; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }',
+  fragmentShader:'uniform float uT, uA; varying vec2 vUv; void main(){ float a = smoothstep(0., .3, vUv.y) * (1. - smoothstep(.45, 1., vUv.y)); float band = .6 + .4 * sin(vUv.x * 40. + uT); vec3 c = mix(vec3(.45, 1., .75), vec3(.85, .55, 1.), vUv.y); gl_FragColor = vec4(c, a * band * .85 * uA); }'});
+const aurora = new T.Mesh(new T.PlaneGeometry(300, 70, 90, 6), auroraMat); aurora.position.set(0, 90, -170); aurora.rotation.x = .25; aurora.visible = false; scene.add(aurora);
+const rainbowMat = new T.ShaderMaterial({transparent:true, depthWrite:false, side:T.DoubleSide, uniforms:{uA:{value:0}},
+  vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader:'uniform float uA; varying vec2 vUv; vec3 hsv(float h){ vec3 k = clamp(abs(mod(h * 6. + vec3(0., 4., 2.), 6.) - 3.) - 1., 0., 1.); return k; } void main(){ float v = vUv.y; float a = smoothstep(0., .15, v) * (1. - smoothstep(.85, 1., v)); gl_FragColor = vec4(mix(hsv(v * .8), vec3(1.), .35), a * .45 * uA); }'});
+const rainbow = new T.Mesh(new T.RingGeometry(110, 128, 96, 6, 0, Math.PI), rainbowMat); rainbow.visible = false; scene.add(rainbow);
+const shooter = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#ffffff', transparent:true, depthWrite:false, blending:T.AdditiveBlending})); shooter.scale.set(8, 1.2, 1); shooter.visible = false; scene.add(shooter);
+let shootT = 6;
+
+/* little lives: ladybugs on flowers, a frog on a lily pad, snails in the rain */
+const ladybugs = [];
+for (let i = 0; i < 5; i++) {
+  const f = flowers[(i * 13 + 5) % flowers.length]; const g = new T.Group();
+  const shell = mk(new T.SphereGeometry(.09, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#ff5a5a', {lw:.012}); g.add(shell);
+  for (const [x, z] of [[.04, .02], [-.04, .02], [0, -.05]]) { const d = new T.Mesh(S(.02, 6, 4), toon('#3b2f4a')); d.position.set(x, .07, z); g.add(d); }
+  const hd = new T.Mesh(S(.04, 8, 6), toon('#3b2f4a')); hd.position.set(0, .02, .09); g.add(hd);
+  g.position.set(.05, .55, 0); f.add(g); g.traverse(o => { o.userData.critter = 'ladybug'; }); ladybugs.push(g);
+}
+const frog = new T.Group();
+{ const b = mk(S(.22, 16, 12), '#9fd38a'); b.scale.set(1.1, .7, 1); b.position.y = .14; frog.add(b);
+  for (const sx of [-1, 1]) { const e = mk(S(.08, 10, 8), '#9fd38a'); e.position.set(sx * .1, .3, .08); frog.add(e); const p = new T.Mesh(S(.04, 8, 6), toon('#2b2236')); p.position.set(sx * .1, .33, .14); frog.add(p); }
+  frog.position.set(.6, .06, .4); pond.add(frog); frog.traverse(o => { o.userData.critter = 'frog'; }); frog.userData.hop = 0; }
+const snails = [];
+for (let i = 0; i < 3; i++) {
+  const g = new T.Group(); const shell = mk(new T.TorusGeometry(.1, .06, 8, 16), '#e8b48a'); shell.position.y = .16; g.add(shell);
+  const body = mk(new T.CapsuleGeometry(.05, .22, 4, 8), '#c9b8a6', {lw:.012}); body.rotation.z = Math.PI / 2; body.position.y = .05; g.add(body);
+  g.userData = {critter:'snail', th:14 + i * 9, ph:176 + i * 4}; g.traverse(o => { o.userData.critter = 'snail'; }); place(g, g.userData.th, g.userData.ph, 90); g.visible = false; snails.push(g);
+}
+
+/* the field journal */
+const JOURNAL = [
+  ['bf-Peach wing', 'Peach wing butterfly', 'Loves the warm side of the garden.'], ['bf-Lilac sail', 'Lilac sail butterfly', 'Drifts more than it flies.'], ['bf-Butter dot', 'Butter dot butterfly', 'Small, quick and very yellow.'],
+  ['bf-Sky flutter', 'Sky flutter butterfly', 'The colour of a clear morning.'], ['bf-Rose flicker', 'Rose flicker butterfly', 'Always near the blossoms.'], ['bf-Paper ghost', 'Paper ghost butterfly', 'Pale as a page. Shy.'],
+  ['firefly', 'Firefly', 'Only comes out after dark.'], ['ladybug', 'Ladybug', 'Napping on a flower.'], ['frog', 'Pond frog', 'Sings at dusk and in the rain.'],
+  ['snail', 'Garden snail', 'Only out when it rains.'], ['star', 'Falling star', 'Seen on a night of night lights.'], ['apple', 'An apple', 'Shaken from the apple tree.'],
+  ['blossom', 'A blossom', 'Drifted down from the blossom tree.'], ['leaf', 'An autumn leaf', 'Caught as it fell.'], ['flake', 'First snow', 'Seen when the garden went white.'], ['gift', 'A gift', 'Your little one brought you something.'],
+  ['w-rain', 'Soft rain', 'Weather of a Moon day.'], ['w-blooming', 'The Blooming', 'Weather of a Venus day.'], ['w-breezy', 'A brisk breeze', 'Weather of a quick-planet day.'],
+  ['w-mist', 'The Veiling', 'Neptune’s soft mist.'], ['w-frost', 'The Stillness', 'Saturn’s frost.'], ['w-aurora', 'Night lights', 'Uranus’s aurora.'], ['w-rainbow', 'A rainbow', 'Jupiter’s generosity.']
+];
+let journal = new Set();
+function note(id) {
+  const e = JOURNAL.find(j => j[0] === id); if (!e || journal.has(id)) return;
+  journal.add(id); if (saved) { saved.journal = [...journal]; save(); }
+  $('discover').querySelector('small').textContent = 'New in your field journal'; $('discover-title').textContent = e[1];
+  $('discover').hidden = false; $('discover').classList.remove('show'); void $('discover').offsetWidth; $('discover').classList.add('show'); discoverT = 3.6; say(`New in your field journal: ${e[1]}.`);
+}
+function renderJournal() {
+  const list = $('journal-pages'); list.innerHTML = '';
+  $('journal-count').textContent = `${journal.size} of ${JOURNAL.length} found`;
+  for (const [id, title, line] of JOURNAL) { const li = document.createElement('li'); const got = journal.has(id); li.className = 'page jot' + (got ? '' : ' locked'); li.innerHTML = '<h3></h3><p></p>'; li.querySelector('h3').textContent = got ? title : '?'; li.querySelector('p').textContent = got ? line : (id.startsWith('w-') ? 'A kind of weather you haven’t seen yet.' : 'Something still out there.'); list.appendChild(li); }
+}
+for (const [btn, show, hide] of [['tab-bond', 'bond-view', 'journal-view'], ['tab-journal', 'journal-view', 'bond-view']]) $(btn).addEventListener('click', () => {
+  $(show).hidden = false; $(hide).hidden = true; $('tab-bond').setAttribute('aria-selected', String(btn === 'tab-bond')); $('tab-journal').setAttribute('aria-selected', String(btn === 'tab-journal')); if (btn === 'tab-journal') renderJournal();
+});
+$('preview').addEventListener('change', e => { const v = e.target.value; if (v.startsWith('s-')) { seasonPreview = v.slice(2); weatherPreview = 'real'; } else { weatherPreview = v; seasonPreview = 'real'; } skyTimer = 0; });
+$('clock-btn').addEventListener('click', () => {
+  if (!chartA) return; const w = weatherNow(), s = slowNow();
+  card(`Today's garden weather: ${WEATHER[w].name}`, `<p>${esc(WEATHER[w].line)}</p>${weatherPreview === 'real' && weatherReal.dayT ? `<p class="sub">${esc(transitWords(weatherReal.dayT))}, ${weatherReal.dayT.orb.toFixed(1)}° from exact.</p>` : ''}${s ? `<p><b>The longer weather: ${esc(WEATHER[s].name)}.</b> ${esc(WEATHER[s].line)}</p>${weatherReal.slowT ? `<p class="sub">${esc(transitWords(weatherReal.slowT))}, ${weatherReal.slowT.orb.toFixed(1)}° from exact.</p>` : ''}` : ''}<p class="sub">Garden weather is symbolic: it reads today's real sky against your two charts. It isn't a forecast of anything.</p><p class="sub">It's ${seasonNow()} in the garden.</p>`);
+});
+
+/* habits that come from the charts */
+const hab = {zoom:0, giftAt:0, napping:false};
+const topSyn = () => syn.slice(0, 6);
+const hasMars = () => topSyn().some(s => s.a === 'mars' || s.b === 'mars');
+const hasVenus = () => topSyn().some(s => s.a === 'venus' || s.b === 'venus');
+function habitPick(insideNow) { // called when the companion is idle and about to choose somewhere to go
+  if (critterFam !== 'bond') return null;
+  const w = weatherNow(), now = performance.now() / 1000;
+  if (!insideNow && night > .75 && Math.random() < .7) { hab.napping = true; critter.sleep = true; pal.wait = 9; $('bubble').textContent = 'Zzz…'; $('bubble').hidden = false; bubbleT = 4; return 'nap'; }
+  if (!insideNow && w === 'rain') { if (bondFamily === 'axolotl') { critter.hop(); if (Math.random() < .3) { $('bubble').textContent = 'Rain!'; $('bubble').hidden = false; bubbleT = 2; } pal.wait = 1.2; return 'splash'; } pal.path = [pushOut(DOOR_OUT.clone())]; return 'shelter'; }
+  if (hasMars() && Math.random() < .06) { const c = critter.root.position.clone(), up = insideNow ? UP : c.clone().normalize(), e1 = new T.Vector3(1, 0, 0).sub(up.clone().multiplyScalar(up.x)).normalize(), e2 = new T.Vector3().crossVectors(up, e1);
+    pal.path = []; for (let i = 1; i <= 10; i++) { const a = i / 10 * Math.PI * 2, p = c.clone().addScaledVector(e1, Math.cos(a) * 1.3 - 1.3).addScaledVector(e2, Math.sin(a) * 1.3); pal.path.push(insideNow ? clampInside(p) : pushOut(p)); }
+    hab.zoom = 1; $('bubble').textContent = 'Zoomies!'; $('bubble').hidden = false; bubbleT = 2.2; return 'zoom'; }
+  if (!insideNow && hasVenus() && night < .4 && now - hab.giftAt > 75 && Math.random() < .25) { hab.giftAt = now; hab.gift = true; pal.path = [player.root.position.clone()]; return 'gift'; }
+  return null;
+}
+function giftDelivered() {
+  hab.gift = false; const f = new T.Group(); const c = ['#ff9bb3', '#fff0a6', '#c9a0ff'][Math.floor(Math.random() * 3)];
+  for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, p = mk(S(.07, 8, 6), c, {line:false}); p.position.set(Math.cos(a) * .08, .05, Math.sin(a) * .08); f.add(p); }
+  const mid = mk(S(.05, 8, 6), '#ffd166', {line:false}); mid.position.y = .07; f.add(mid);
+  const pp = critter.root.position.clone().lerp(player.root.position, .5); world.add(f); f.position.copy(pp.setLength(PR + .02)); f.quaternion.setFromUnitVectors(UP, pp.clone().normalize());
+  critter.hop(); toast(`${bond.name} brought you a little flower.`); note('gift');
+}
+
+function livingTick(dt) {
+  const se = seasonNow(); applySeason(se);
+  const w = weatherNow(), sl = slowNow(), out = active !== 'in';
+  rainTick(dt, out && w === 'rain'); snowTick(dt, out && se === 'winter');
+  driftTick(dt, out ? (se === 'autumn' || w === 'breezy' ? 'leaves' : w === 'blooming' || se === 'spring' ? 'petals' : null) : null);
+  windUniform.value += ((w === 'breezy' ? 3 : w === 'rain' ? 1.8 : 1) - windUniform.value) * Math.min(1, dt * 2);
+  const misty = w === 'mist' || sl === 'mist' && (new Date().getHours() < 11);
+  if (out && misty) { const fc = new T.Color(night > .5 ? '#4b4670' : '#ece6f6'); if (!scene.fog) scene.fog = new T.FogExp2(fc, .045); scene.fog.color.copy(fc); } else scene.fog = null;
+  const frosty = w === 'frost' || sl === 'frost' && (night > .3 || new Date().getHours() < 10);
+  frostGlints.forEach(s => { s.visible = out && frosty; if (s.visible) s.material.opacity = .3 + .7 * Math.abs(Math.sin(t * 1.5 + s.userData.o)); });
+  const showAurora = (w === 'aurora' || sl === 'aurora') && night > .55; aurora.visible = showAurora; auroraMat.uniforms.uT.value = t; auroraMat.uniforms.uA.value += ((showAurora ? 1 : 0) - auroraMat.uniforms.uA.value) * Math.min(1, dt * 2.5);
+  if (showAurora) { const fw = new T.Vector3(); camera.getWorldDirection(fw); const su = new T.Vector3(0, 1, 0).applyQuaternion(camera.quaternion); aurora.position.copy(camera.position).addScaledVector(fw, 150).addScaledVector(su, 150 * Math.tan(camera.fov * Math.PI / 360) * .72); aurora.up.copy(su); aurora.lookAt(camera.position); shootT -= dt; if (shootT < 0) { shootT = 5 + Math.random() * 7; shooter.userData.k = 0; shooter.visible = true; shooter.userData.from = camera.position.clone().add(new T.Vector3(-60 + Math.random() * 40, 70, -120)); note('star'); } }
+  if (shooter.visible) { shooter.userData.k += dt * .8; const k = shooter.userData.k; shooter.position.copy(shooter.userData.from).add(new T.Vector3(k * 70, -k * 25, 0)); shooter.material.opacity = Math.sin(Math.min(1, k) * Math.PI); if (k > 1) shooter.visible = false; }
+  const bow = (w === 'rainbow' || sl === 'rainbow') && night < .3; rainbow.visible = bow; rainbowMat.uniforms.uA.value += ((bow ? 1 : 0) - rainbowMat.uniforms.uA.value) * Math.min(1, dt * 2.5);
+  if (bow) { const away = skyU.sunDir.value.clone().negate(); away.y = 0; if (away.lengthSq() < 1e-4) away.set(0, 0, -1); away.normalize(); rainbow.position.copy(camera.position).addScaledVector(away, 200).add(new T.Vector3(0, -30, 0)); rainbow.lookAt(camera.position); }
+  flowers.forEach(f => { const s = w === 'blooming' ? 1.35 : 1; f.scale.setScalar(f.scale.x + (s - f.scale.x) * Math.min(1, dt * 2)); });
+  ladybugs.forEach(l => { l.visible = night < .4 && l.parent.visible; });
+  frog.visible = night > .3 || w === 'rain'; frog.userData.hop = Math.max(0, frog.userData.hop - dt * 2); frog.position.y = .06 + Math.sin(frog.userData.hop * Math.PI) * .5;
+  snails.forEach((s, i) => { s.visible = out && w === 'rain'; if (s.visible) { s.userData.ph += dt * .6; s.position.copy(surf(s.userData.th, s.userData.ph)); s.quaternion.setFromUnitVectors(UP, s.position.clone().normalize()); s.rotateY(Math.PI / 2); } });
+  if (out) { if (w !== 'clear' && w !== 'sunny') note('w-' + w); if (sl && (sl !== 'aurora' || showAurora)) note('w-' + sl); if (se === 'winter') note('flake'); }
+  // windows and rain on the inside, too
+  if (active === 'in') inWindows.forEach(m => { if (w === 'rain' || misty) m.color.lerp(new T.Color('#c9cfe6'), .05); });
+}
+
 /* ---------- Loop ---------- */
 const clock = new T.Clock(); let t = 0, skyTimer = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 function tick() {
   const dt = Math.min(clock.getDelta(), .05); t += reduce ? 0 : dt;
-  skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : .1; if (followNow) $('hour').value = hourOf(new Date()); inWindows.forEach(m => m.color.copy(skyU.bottom.value).lerp(skyU.top.value, .4)); inHemi.intensity = .42 + .18 * (1 - night); }
+  skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : .1; if (followNow) $('hour').value = hourOf(new Date()); inWindows.forEach(m => m.color.copy(skyU.bottom.value).lerp(skyU.top.value, .4)); inHemi.intensity = .42 + .18 * (1 - night);
+    const w = weatherNow(); if (w === 'rain' || w === 'mist') { skyU.top.value.lerp(new T.Color(night > .5 ? '#2c2a48' : '#aeb0cc'), .55); skyU.bottom.value.lerp(new T.Color(night > .5 ? '#3d3b5c' : '#d9d6e8'), .55); sunLight.intensity *= .55; hemi.intensity *= .85; }
+    if (chartA) $('sky-line').textContent += ` · ${WEATHER[w].name.toLowerCase()}`; }
+  livingTick(dt);
   // you
   if (active === 'entry') cam.tAz += dt * .06;
   if (active === 'hatch') hatchTick(dt);
@@ -995,12 +1202,13 @@ function tick() {
 }
 resize(); cam.dist = cam.tDist = fitDist();
 if (saved && saved.a && saved.b) {
-  setBond(saved.a, saved.b); found = new Set(saved.found || []); tapped = new Set(saved.tapped || []); updateBookButton();
+  setBond(saved.a, saved.b); journal = new Set(saved.journal || []); found = new Set(saved.found || []); tapped = new Set(saved.tapped || []); updateBookButton();
   if (saved.hatched) { setCreature('bond'); active = 'out'; $('where').textContent = 'Outside'; $('entry').hidden = true; }
   else { $('entry').hidden = true; startHatchScene(); }
 } else { active = 'entry'; $('entry').hidden = false; $('where').textContent = 'Welcome'; document.body.classList.add('entering'); }
+setInterval(computeWeather, 10 * 60e3);
 tick();
-window.__world = {
+window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value, pos:aurora.position.toArray().map(v=>+v.toFixed(1)), cam:camera.position.toArray().map(v=>+v.toFixed(1)), night, w:weatherNow(), sl:slowNow()}), preview:v => { $('preview').value = v; $('preview').dispatchEvent(new Event('change')); }, get weather() { return {real:weatherReal.day, slow:weatherReal.slow, now:weatherNow(), season:seasonNow(), journal:journal.size}; },
   setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam,
   begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },

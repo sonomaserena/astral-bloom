@@ -11,6 +11,11 @@ A tiny round planet you can walk, with a cottage you can step into, built from t
 - **Inside.** Walk to the door (or tap the cottage) and go in. The round room has a fire pit at its heart and twelve arched nooks around the wall, one for each house, labelled with its number, sign and room name. Walls on the camera's side dip down like an open dollhouse.
 - **The synastry, furnished.** Both people's planets are furniture in the nooks where they fall in this floor owner's houses. The strongest contacts are strung across the room: fairy lights for trines, sextiles and conjunctions, a taut string for oppositions, and a tangle of yarn with its ball for squares. Tap any piece for the cozy line, the plain meaning, and the degree, sign, house and orb.
 - **Two floors.** Downstairs is the first person's chart. The spiral stairs lead up to the second person's floor, laid out by their houses.
+- **Garden weather from the real sky.** Each day, the fastest planet touching either chart sets the weather: the Moon brings soft rain, Venus the Blooming, Mars or Mercury a brisk breeze, the Sun sunny spells. Slow outer-planet transits lay a longer weather underneath: Uranus night lights (aurora and falling stars), Neptune morning mist, Saturn frost, Jupiter a rainbow. Tap the clock badge for today's weather and the transit behind it. It's symbolic, never a forecast.
+- **Real seasons.** The date (and hemisphere) sets the season: spring blossom and petals, summer green, autumn amber trees and falling leaves, winter frosted trees and snow.
+- **The field journal.** A second tab in the book with 23 finds: six butterflies, fireflies after dark, ladybugs napping on flowers, the pond frog at dusk and in rain, snails in the rain, falling stars, apples, blossoms, autumn leaves, first snow, a gift from your creature, and each kind of weather.
+- **Habits from the charts.** The creature naps outside late at night, gets the zoomies if Mars is among your strongest contacts, brings you a flower if Venus is, and splashes in the rain if it's a water creature (others shelter by the door).
+- **Preview menu.** Try any weather or season without waiting for the sky.
 - **Storybook look.** Matte stepped light, warm outlines, paper grain, shell fur on four creature families.
 
 Shares the chart engine and vendored libraries with `../hatch/`.

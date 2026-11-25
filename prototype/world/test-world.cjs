@@ -34,6 +34,19 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await until(page, () => __world.state.active === 'out');
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       await page.evaluate(() => __world.setHour(13));
+      // the living world: every weather and season, by preview
+      const real = await page.evaluate(() => __world.weather);
+      console.log(`  today's real garden weather: ${real.real}${real.slow ? ' with ' + real.slow : ''}, ${real.season}`);
+      for (const [v, hr] of [['rain', 13], ['blooming', 11], ['mist', 9], ['frost', 8], ['rainbow', 15], ['aurora', 22], ['s-autumn', 14], ['s-winter', 14], ['s-spring', 12], ['real', 13]]) {
+        await page.evaluate(([v, hr]) => { __world.setHour(hr); __world.preview(v); }, [v, hr]); await page.waitForTimeout(w > 400 ? 2600 : 1400);
+        if (w < 400 || ['rain', 'aurora', 's-winter'].includes(v)) await shot(page, `l-${v}-${w}`);
+      }
+      const jn = await page.evaluate(() => __world.weather.journal);
+      assert(jn >= 6, `weather and seasons noted in the journal (${jn})`);
+      await page.click('#clock-btn'); assert(await page.locator('#info').isVisible()); assert.match(await page.locator('#info-title').innerText(), /garden weather/);
+      await shot(page, `l-weathercard-${w}`); await page.click('#info-close');
+      await page.click('#book-btn'); await page.click('#tab-journal'); await page.waitForTimeout(300); await shot(page, `l-journal-${w}`);
+      assert.equal(await page.locator('#journal-pages .page').count(), 23); await page.click('#book-close');
       // inside, touch everything on both floors
       await page.evaluate(() => __world.goToDoor()); await until(page, () => __world.state.active === 'in');
       await page.waitForTimeout(800);
@@ -44,7 +57,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.evaluate(() => __world.touchAll());
       const book = await page.evaluate(() => __world.book);
       assert.equal(book.found, book.total, `every page can be found (${book.found}/${book.total})`);
-      await page.click('#book-btn'); await page.waitForTimeout(300);
+      await page.click('#book-btn'); await page.click('#tab-bond'); await page.waitForTimeout(300);
       assert.equal(await page.locator('#book-pages .page').count(), book.total);
       await shot(page, `r-book-${w}`);
       await page.click('#book-close');

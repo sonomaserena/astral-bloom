@@ -163,5 +163,24 @@ function creature(A, B, syn) {
   };
 }
 
-root.AstroBloom = {quirk, PLANETS, GLYPH, SIGNS, SIGN_GLYPH, PLANET, HOUSE, chart, synastry, creature, aspectLine, poss, localToUTC, signElement};
+
+// ---------- Today's sky against both charts (for garden weather) ----------
+const T_ORB = {moon:3, sun:1.5, mercury:1.5, venus:1.5, mars:1.5, jupiter:1.2, saturn:1.2, uranus:1, neptune:1};
+const T_WEIGHT = {neptune:6, uranus:6, saturn:5, jupiter:4, venus:3.2, mars:3, sun:2.2, mercury:2, moon:1.5};
+const T_VERB = {conjunction:'passing over', opposition:'facing', square:'nudging', trine:'smiling at'};
+function transits(A, B, date) {
+  const E = root.Astronomy, sky = {};
+  for (const p of Object.keys(T_ORB)) sky[p] = norm(E.Ecliptic(E.GeoVector(BODY[p], date, true)).elon);
+  const out = [];
+  for (const [who, C] of [['A', A], ['B', B]]) for (const tp of Object.keys(T_ORB)) for (const np of ['sun', 'moon', 'mercury', 'venus', 'mars']) {
+    const sep = Math.abs(norm(sky[tp] - C.lon[np] + 180) - 180);
+    for (const [type, ang] of [['conjunction', 0], ['opposition', 180], ['square', 90], ['trine', 120]]) {
+      const orb = Math.abs(sep - ang);
+      if (orb <= T_ORB[tp]) out.push({tp, who, np, type, verb:T_VERB[type], orb, score:T_WEIGHT[tp] * (1 - orb / T_ORB[tp] + .2) * (np === 'sun' || np === 'moon' || np === 'venus' ? 1.2 : 1)});
+    }
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+
+root.AstroBloom = {transits, quirk, PLANETS, GLYPH, SIGNS, SIGN_GLYPH, PLANET, HOUSE, chart, synastry, creature, aspectLine, poss, localToUTC, signElement};
 })(typeof window !== 'undefined' ? window : globalThis);

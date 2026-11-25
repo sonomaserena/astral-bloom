@@ -33,13 +33,13 @@ canvas#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 input[type=range]{flex:1 1 160px;accent-color:#c9a0ff;min-height:32px}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #eadff7;background:#fff;cursor:pointer;font-weight:700;font-size:.88rem}
 .chip[aria-pressed="true"]{background:#f1e8ff;border-color:#c9a0ff}
-.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4;background:#fff;border-radius:16px;padding:8px 14px;
+.toast{position:fixed;left:50%;top:calc(124px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4;background:#fff;border-radius:16px;padding:8px 14px;
   font-weight:700;box-shadow:0 8px 20px rgba(74,63,92,.18);transition:opacity .4s;max-width:88vw;text-align:center}
 .bubble{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;border-radius:18px;padding:8px 12px;max-width:230px;font-weight:700;font-size:.92rem;
   box-shadow:0 8px 20px rgba(74,63,92,.18);pointer-events:none}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#fff;border-bottom:0}
 select{min-height:40px;border-radius:12px;border:2px solid #eadff7;background:#fff;padding:0 10px;font-weight:700;flex:1 1 160px}
-.act{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;min-height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;
+.act{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;min-height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;
   font-family:var(--title);font-weight:700;font-size:1.15rem;background:linear-gradient(180deg,#ffd0bf,#ffa48f);color:#4a2b2b;box-shadow:0 5px 0 #e07f6d,0 10px 22px rgba(224,127,109,.35);animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
 .sheet{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:min(94vw,520px);background:var(--card);backdrop-filter:blur(10px);
@@ -74,7 +74,7 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
 .hint #hint-text{background:rgba(255,251,244,.92);border:2px solid #fff;border-radius:18px;padding:10px 14px;box-shadow:0 8px 20px rgba(40,30,60,.2)}
 .hint .big{margin-top:10px}
 .meet{z-index:7;max-height:78vh}.meet h2{font-family:var(--title);font-size:1.8rem;margin:0}.meet .sub{margin:0 0 10px}.meet .big{margin-top:12px}
-.discover{position:fixed;left:50%;top:calc(130px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;background:#fff8e8;border:2px solid #f3d38a;border-radius:18px;padding:10px 16px;
+.discover{position:fixed;left:50%;top:calc(176px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;background:#fff8e8;border:2px solid #f3d38a;border-radius:18px;padding:10px 16px;
   text-align:center;box-shadow:0 10px 26px rgba(214,170,80,.3);max-width:90vw}
 .discover small{display:block;font-weight:700;color:#b78a2f;letter-spacing:.02em}.discover b{font-family:var(--title);font-size:1.1rem}
 .discover.show{animation:shine .6s cubic-bezier(.2,.9,.3,1.4)}@keyframes shine{from{transform:translate(-50%,-14px) scale(.8);opacity:0}}
@@ -90,6 +90,11 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
 .page details summary{cursor:pointer;font-weight:700;color:#8a67c9;min-height:32px}.page details p{margin:4px 0 0;font-size:.92rem}
 .page.locked{background:repeating-linear-gradient(45deg,#fbf6ff 0 10px,#f6efff 10px 20px);border-style:dashed;border-color:#dccdf2;box-shadow:none}
 .page.locked h3{color:#9a8ab5}.page .hint{margin:0;font-size:.92rem;font-style:italic}
+button.badge{font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-events:auto}
+.tabs{display:flex;gap:6px;margin:0 50px 10px 0}.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #eadff7;background:#fff;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#f1e8ff;border-color:#c9a0ff}
+#journal-pages{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.page.jot h3{font-size:1rem}.page.jot p{margin:0;font-size:.88rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -98,8 +103,8 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
 <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 
 <div class="top">
-  <div class="badge"><b id="clock">—</b><span id="sky-line">—</span></div>
-  <div class="badge"><b id="where">Outside</b><span>Tap to walk · drag to look</span></div>
+  <button class="badge" id="clock-btn" aria-label="Today's garden weather"><b id="clock">—</b><span id="sky-line">—</span></button>
+  <div class="badge"><b id="where">Outside</b><span>Tap to walk</span></div>
 </div>
 
 <div class="dock">
@@ -109,8 +114,8 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
     <button class="chip" id="now" aria-pressed="true">Now</button>
   </div>
   <div class="row">
-    <label for="family">Creature</label>
-    <select id="family"><option value="bond">From the charts</option><option value="fox">Fox-ish</option><option value="bear">Bear-ish</option><option value="bunny">Bunny-ish</option><option value="axolotl">Axolotl-ish</option></select>
+    <select id="preview" aria-label="Preview weather or season"><option value="real">Today's real sky</option><optgroup label="Preview weather"><option value="clear">Clear</option><option value="rain">Soft rain</option><option value="blooming">The Blooming</option><option value="breezy">Breeze</option><option value="mist">The Veiling (mist)</option><option value="frost">The Stillness (frost)</option><option value="aurora">Night lights (aurora)</option><option value="rainbow">Rainbow</option></optgroup><optgroup label="Preview season"><option value="s-spring">Spring</option><option value="s-summer">Summer</option><option value="s-autumn">Autumn</option><option value="s-winter">Winter</option></optgroup></select>
+    <select id="family" aria-label="Creature"><option value="bond">From the charts</option><option value="fox">Fox-ish</option><option value="bear">Bear-ish</option><option value="bunny">Bunny-ish</option><option value="axolotl">Axolotl-ish</option></select>
   </div>
 </div>
 
@@ -163,11 +168,20 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
 <section id="book" hidden role="dialog" aria-labelledby="book-title">
   <div class="book-inner">
     <button class="close" id="book-close" aria-label="Close the bond book">✕</button>
-    <h2 id="book-title">Our bond book</h2>
-    <p class="sub" id="book-count"></p>
-    <div class="bar"><span id="book-progress"></span></div>
-    <ul id="book-pages"></ul>
-    <p class="fine">Pages are found by living here: touch both ends of a thread, meet each other's things where they're visiting, and catch your little one in its favorite spot.</p>
+    <div class="tabs" role="tablist"><button id="tab-bond" role="tab" aria-selected="true">Bond book</button><button id="tab-journal" role="tab" aria-selected="false">Field journal</button></div>
+    <div id="bond-view">
+      <h2 id="book-title">Our bond book</h2>
+      <p class="sub" id="book-count"></p>
+      <div class="bar"><span id="book-progress"></span></div>
+      <ul id="book-pages"></ul>
+      <p class="fine">Pages are found by living here: touch both ends of a thread, meet each other's things where they're visiting, and catch your little one in its favorite spot.</p>
+    </div>
+    <div id="journal-view" hidden>
+      <h2>Field journal</h2>
+      <p class="sub" id="journal-count"></p>
+      <ul id="journal-pages"></ul>
+      <p class="fine">Critters come and go with the hour and the weather. Fireflies after dark, snails in the rain, the frog at dusk. Weather comes from the real sky meeting your charts.</p>
+    </div>
     <button class="link" id="restart">Start over with new births</button>
   </div>
 </section>
