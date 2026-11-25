@@ -32,9 +32,19 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
    await aim(p,offset);
    const xy=await page.evaluate(p=>__world.screenPoint(p),p);
    assert(xy[0]>1&&xy[0]<389&&xy[1]>1&&xy[1]<843,label+' target off screen '+xy);
-   await page.touchscreen.tap(...xy);await page.waitForTimeout(200);await settle();
-   const q=await info();
-   assert(distance(unit(q.player),unit(p))<tolerance,label+' missed target '+JSON.stringify({target:p,actual:q.player,xy}));
+   let q;
+   // The creature, butterflies and fireflies wander on their own. If one drifts under the tap,
+   // the tap touches it instead of walking (as it should for a person), so aim again and retry.
+   for(let attempt=0;attempt<3;attempt++){
+    const before=(await info()).player;
+    const at=attempt?await (async()=>{await aim(p,offset);return page.evaluate(p=>__world.screenPoint(p),p);})():xy;
+    await page.touchscreen.tap(...at);await page.waitForTimeout(200);await settle();
+    q=await info();const hit=await page.evaluate(()=>__world.lastTap);
+    if(distance(unit(q.player),unit(p))<tolerance)break;
+    if(hit==='ground'||distance(q.player,before)>.3)break;
+    console.log(label+': tap landed on '+hit+', trying again');await page.waitForTimeout(1200);
+   }
+   assert(distance(unit(q.player),unit(p))<tolerance,label+' missed target '+JSON.stringify({target:p,actual:q.player,xy,lastTap:await page.evaluate(()=>__world.lastTap)}));
    assert(q.localGrass>=20,label+' has bare ground '+q.localGrass);
    assert(Math.abs(q.zoom-15)<.3,label+' unexpected zoom '+q.zoom);
    console.log(label,JSON.stringify({theta:+q.theta.toFixed(1),grass:q.localGrass,trees:q.localTrees,calls:q.calls,triangles:q.triangles,companionDistance:+distance(q.player,q.companion).toFixed(2)}));

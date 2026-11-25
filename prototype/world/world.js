@@ -1059,6 +1059,7 @@ function talkToAngler() {
     else toast('Only the pink lily is there now.');
   });
 }
+let lastTap = 'none';
 function tapAt(x, y) {
   if (lookOpen) return;
   if (active === 'hatch') { warm(); return; }
@@ -1066,6 +1067,7 @@ function tapAt(x, y) {
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
   const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
+  lastTap = !hit ? 'nothing' : hit.object.userData.creature ? 'creature' : butterflies.some(b => { let o = hit.object; while (o && o !== b) o = o.parent; return !!o; }) ? 'butterfly' : trees.some(tr => { let o = hit.object; while (o && o !== tr) o = o.parent; return !!o; }) ? 'tree' : hit.object === groundMesh ? 'ground' : 'other';
   if (!hit) return;
   sfx.tap();
   let o = hit.object; const ud = o.userData;
@@ -1909,6 +1911,7 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, toggleDock:() => $('dock-toggle').click(),
   begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
   sync:() => shareSync(true).then(() => 'ok', e => String(e)),
+  get lastTap() { return lastTap; },
   get share() { return {busy:share.busy, available:share.available, on:share.on, me:share.me, id:share.id, invite:saved && saved.share && saved.share.invite, buddy:buddy.root.visible, gifts:giftObjs.length}; },
   openGiftAt:i => giftObjs[i] && openGift(giftObjs[i].userData.giftId), walkToBuddy:() => { if (buddyState.pos) me.path = [new T.Vector3().fromArray(buddyState.pos.p)]; },
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
