@@ -906,8 +906,14 @@ function showItem(it) {
 
 /* ---------- Where you are, and the button that does the obvious next thing ---------- */
 let active = 'entry', fading = 0;
-function fadeThen(fn) { sfx.door(); $('fade').classList.add('on'); setTimeout(() => { fn(); setTimeout(() => $('fade').classList.remove('on'), 60); }, reduce ? 0 : 380); }
+function stopWalking() { me.path = []; me.pending = null; keys.clear(); pointers.clear(); down = null; }
+function fadeThen(fn) {
+  if (fading || chartDialog.open) return;
+  fading = 1; stopWalking(); sfx.door(); $('fade').classList.add('on');
+  setTimeout(() => { stopWalking(); fn(); setTimeout(() => { $('fade').classList.remove('on'); fading = 0; }, 60); }, reduce ? 0 : 380);
+}
 function goInside() {
+  if (active !== 'out') return;
   fadeThen(() => {
     active = 'in'; floorOf = 'A'; furnishFloor('A');
     inside.add(player.root); player.root.position.copy(DOOR_IN); player.root.quaternion.identity(); player.root.rotateY(Math.PI);
@@ -917,6 +923,7 @@ function goInside() {
   });
 }
 function goOutside() {
+  if (active !== 'in') return;
   fadeThen(() => {
     active = 'out'; $('info').hidden = true;
     world.add(player.root); player.root.position.copy(pushOut(DOOR_OUT.clone().setLength(PR).add(new T.Vector3(0, 0, .6)))); player.root.quaternion.setFromUnitVectors(UP, player.root.position.clone().normalize());
@@ -926,6 +933,7 @@ function goOutside() {
   });
 }
 function changeFloor() {
+  if (active !== 'in') return;
   fadeThen(() => { floorOf = floorOf === 'A' ? 'B' : 'A'; furnishFloor(floorOf); player.root.position.copy(STAIRS_SPOT); critter.root.position.copy(STAIRS_SPOT).add(new T.Vector3(1, 0, .6)); me.path = []; pal.path = []; say(`Now on ${lowerPoss(names[floorOf])} floor.`); });
 }
 function nearby() {
@@ -940,7 +948,7 @@ function nearby() {
   return null;
 }
 const ACT_LABEL = {angler:'Talk to the angler', in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
-function doAct(kind) { if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
+function doAct(kind) { if (fading || chartDialog.open) return; if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
 $('act').addEventListener('click', () => { const k = $('act').dataset.kind; if (k) doAct(k); });
 
 /* ---------- Camera: follows you, and you can turn it around you ---------- */
@@ -982,7 +990,7 @@ let down = null, bubbleT = 0, toastT = 0;
 const pointers = new Map(), keys = new Set();
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; toastT = 3; say(t); }
 function dist2() { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }
-canvas.addEventListener('pointerdown', e => { pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); canvas.setPointerCapture(e.pointerId); down = {moved:0, pinch:pointers.size === 2 ? dist2() : 0}; });
+canvas.addEventListener('pointerdown', e => { if (fading || chartDialog.open) return; pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); canvas.setPointerCapture(e.pointerId); down = {moved:0, pinch:pointers.size === 2 ? dist2() : 0}; });
 canvas.addEventListener('pointermove', e => {
   if (!pointers.has(e.pointerId)) return; const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (!down) return;
   if (pointers.size === 2) { const d = dist2(); if (down.pinch) cam.tDist = zoomClamp(cam.tDist * down.pinch / d); down.pinch = d; down.moved += 20; return; }
@@ -994,7 +1002,7 @@ canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); do
 const zoomClamp = d => active === 'out' ? Math.min(60, Math.max(6, d)) : Math.min(30, Math.max(6, d));
 canvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = zoomClamp(cam.tDist * (1 + Math.sign(e.deltaY) * .1)); }, {passive:false});
 addEventListener('keydown', e => {
-  if (e.target.closest('input,select,button')) return;
+  if (fading || chartDialog.open || e.target.closest('input,select,button')) return;
   const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) { keys.add(k); e.preventDefault(); }
   if (k === 'q') cam.tAz += .25; if (k === 'e' && !nearby()) cam.tAz -= .25;
   if ((k === 'enter' || k === 'e') && nearby()) doAct(nearby());
@@ -1061,7 +1069,7 @@ function talkToAngler() {
 }
 let lastTap = 'none';
 function tapAt(x, y) {
-  if (lookOpen) return;
+  if (lookOpen || fading || chartDialog.open) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
@@ -1848,17 +1856,18 @@ function tick() {
   // you
   if (active === 'entry') cam.tAz += dt * .06;
   if (active === 'hatch') hatchTick(dt);
-  if ((active === 'out' || active === 'in') && !lookOpen) keyWalk();
+  if ((active === 'out' || active === 'in') && !lookOpen && !fading && !chartDialog.open) keyWalk();
   faceCameraTick(dt);
   let moving = false;
-  if (me.path.length) {
+  if (me.path.length && !fading && !chartDialog.open) {
     const arrived = (active === 'out' ? stepSphere : stepPlane)(player.root, me.path[0], 3.4, dt);
     if (arrived) { me.path.shift(); if (me.pending && !me.path.length) { const k = me.pending; me.pending = null; if (nearby() === k) doAct(k); } } else moving = true;
   }
   if (active !== 'in') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
   player.update(t, reduce ? 0 : dt, moving);
   companionTick(t, reduce ? 0 : dt, active === 'in');
-  const k = nearby(); $('act').hidden = !k; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
+  const k = nearby(); $('act').hidden = !k || fading || k === 'in' || k === 'out'; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
+  updateChartControls();
   if (discoverT > 0) { discoverT -= dt; if (discoverT <= 0) $('discover').hidden = true; }
   if (active !== 'in') {
     grassUniform.value = t;
@@ -1895,6 +1904,281 @@ function tick() {
   renderer.render(active === 'in' ? inside : scene, camera);
   requestAnimationFrame(tick);
 }
+
+/* ---------- Our Chart: read-only synastry, separate from discovery and sharing invitations ---------- */
+const chartStyle = document.createElement('style');
+chartStyle.textContent = `
+#chart-shortcuts{position:fixed;left:12px;top:calc(78px + env(safe-area-inset-top));z-index:7;display:grid;gap:5px;justify-items:start}
+#chart-shortcuts button{min-height:44px;border:2px solid white;border-radius:999px;background:#fff3df;padding:0 13px;box-shadow:0 4px 14px #4a3f5c26;font-weight:700;cursor:pointer}
+#chart-shortcuts button:disabled{opacity:.6}
+#our-chart{position:fixed;inset:0;margin:auto;width:min(100%,680px);max-width:100%;max-height:100%;height:100%;height:100dvh;border:0;padding:0;background:#fffaf1;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#our-chart::backdrop{background:#332642a6}
+.chart-inner{padding:calc(14px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom));max-width:680px;margin:auto}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#fffaf1;z-index:1;padding:4px 0}
+.chart-head h2{margin:0;font:700 2rem/1.2 var(--title)}
+#our-chart button,#our-chart select{min-height:44px}
+.chart-nav,.chart-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chart-legend span{border-radius:12px;padding:5px 9px;font-weight:700;overflow-wrap:anywhere}
+.chart-a{background:#ffe3d7;color:#824027}.chart-b{background:#e7defb;color:#514080}
+.chart-frame{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#chart-wheel svg{width:100%;display:block;max-width:560px;margin:auto;touch-action:manipulation}
+#chart-wheel [role=button]{cursor:pointer;outline-offset:2px}
+#chart-wheel [role=button]:focus-visible{outline:2px solid #734cc4}
+#chart-detail{min-height:56px;padding:10px;background:white;border:1px solid #e9ddf1;border-radius:14px;overflow-wrap:anywhere}
+.chart-help{font-size:.88rem;line-height:1.4;margin:8px 0}
+#chart-list h3,#chart-export h3{font-family:var(--title);margin:16px 0 6px}
+#chart-list ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#chart-list li{background:white;padding:7px 10px;border-radius:10px;overflow-wrap:anywhere}
+#chart-list small{display:block;font-size:.86rem}
+#chart-export fieldset{border:1px solid #e8d9ed;border-radius:12px;margin:8px 0}
+#chart-export label{display:flex;align-items:center;gap:8px;min-height:44px;overflow-wrap:anywhere}
+#chart-export input{width:20px;height:20px;flex:none;accent-color:#7957b4}
+#chart-preview{display:block;width:100%;height:auto;background:#fffaf1;border:1px solid #e8d9ed;border-radius:12px;margin:12px 0}
+#chart-export-status{min-height:1.5em}
+`;
+document.head.appendChild(chartStyle);
+const shortcuts = document.createElement('div');
+shortcuts.id = 'chart-shortcuts';
+shortcuts.innerHTML = '<button id="chart-btn" hidden>Our Chart</button><button id="door-shortcut" hidden>Go inside</button>';
+document.body.appendChild(shortcuts);
+const chartDialog = document.createElement('dialog');
+chartDialog.id = 'our-chart'; chartDialog.setAttribute('aria-labelledby','chart-title');
+chartDialog.innerHTML = `<div class="chart-inner">
+<div class="chart-head"><h2 id="chart-title">Our Chart</h2><button class="chip" id="chart-close" aria-label="Close Our Chart">Close ✕</button></div>
+<div id="chart-main">
+<div class="chart-nav" role="group" aria-label="Chart view"><button class="chip" id="chart-wheel-tab" aria-pressed="true">Wheel</button><button class="chip" id="chart-list-tab" aria-pressed="false">List</button></div>
+<div id="chart-legend" class="chart-legend"></div><p id="chart-time-note" class="chart-help"></p>
+<div id="chart-wheel-view">
+<label class="chart-frame">House frame <select id="chart-house-frame"></select></label>
+<div id="chart-wheel"></div>
+<p class="chart-help">Tap a planet or line. Planets with close positions are spaced apart and connected to their true zodiac positions.</p>
+<label class="chart-frame">Find a planet or aspect <select id="chart-pick"></select></label>
+<p id="chart-detail" aria-live="polite">Choose a planet or an aspect to explore.</p>
+</div>
+<div id="chart-list" hidden></div>
+<div class="chart-nav"><button class="chip" id="chart-save">Save chart image</button><button class="chip" id="chart-share">Share</button></div>
+</div>
+<div id="chart-export" hidden>
+<h3>Image preview</h3><p class="chart-help">The wheel is generated on this device. Choose exactly which personal details appear; no garden link or access key is included.</p>
+<fieldset><legend>Person A</legend><label><input type="checkbox" id="chart-name-A"> Include name</label><label><input type="checkbox" id="chart-birth-A"> Include birth date, time and city</label></fieldset>
+<fieldset><legend>Person B</legend><label><input type="checkbox" id="chart-name-B"> Include name</label><label><input type="checkbox" id="chart-birth-B"> Include birth date, time and city</label></fieldset>
+<img id="chart-preview" alt="Preview of the exact chart image to save or share">
+<p id="chart-export-status" role="status"></p>
+<div class="chart-nav"><button class="chip" id="chart-export-save" disabled>Save image</button><button class="chip" id="chart-export-share" disabled>Share image</button><button class="link" id="chart-export-back">Back to chart</button></div>
+</div></div>`;
+document.body.appendChild(chartDialog);
+const CHART_OWNERS = ['A','B'];
+const CHART_COLOR = {A:'#8f4935',B:'#59468c'};
+const CHART_SHORT = {sun:'Su',moon:'Mo',mercury:'Me',venus:'Ve',mars:'Ma',jupiter:'Ju',saturn:'Sa',uranus:'Ur',neptune:'Ne',pluto:'Pl'};
+const CHART_ASPECT = {conjunction:'#987145',sextile:'#458577',square:'#c15778',trine:'#4f879e',opposition:'#9271b7'};
+const chartOwner = who => 'Person '+who;
+const chartPerson = who => chartOwner(who)+' · '+names[who];
+const chartDegree = lon => (Math.floor((lon%30)*10)/10).toFixed(1)+'° '+AB.SIGNS[Math.floor(lon/30)];
+const chartOrb = s => s.orb.toFixed(1)+'° orb';
+const chartApprox = who => !charts[who].timeKnown;
+const chartHouse = (who,p,frame) => charts[frame].timeKnown ? chartOwner(frame)+' house '+charts[frame].houseOf(charts[who].lon[p])+(chartApprox(who)?' (estimated placement)':'') : chartOwner(frame)+' houses unavailable';
+const chartPlacement = (who,p) => chartPerson(who)+' · '+PLANET_NAME(p)+' · '+chartDegree(charts[who].lon[p])+(chartApprox(who)?' · noon estimate':'');
+const chartAspect = s => chartPerson('A')+' '+PLANET_NAME(s.a)+' '+s.type+' '+chartPerson('B')+' '+PLANET_NAME(s.b)+' · '+chartOrb(s)+(CHART_OWNERS.some(chartApprox)?' · uses noon estimate':'');
+const chartPoint = (lon,r) => [220-r*Math.cos(lon*Math.PI/180),220+r*Math.sin(lon*Math.PI/180)];
+const chartNS='http://www.w3.org/2000/svg';
+function chartSvgEl(parent,tag,attrs={},str) {
+  const n=document.createElementNS(chartNS,tag);
+  Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));
+  if(str!==undefined)n.textContent=str;
+  parent.appendChild(n);return n;
+}
+// Space close placements on each owner ring independently. True longitudes remain marked.
+function chartSpread(who) {
+  const sorted=AB.PLANETS.map(p=>({p,lon:charts[who].lon[p]})).sort((a,b)=>a.lon-b.lon);
+  let gap=-1,start=0;
+  sorted.forEach((x,i)=>{const g=(sorted[(i+1)%sorted.length].lon-x.lon+360)%360;if(g>gap){gap=g;start=(i+1)%sorted.length;}});
+  const seq=sorted.slice(start).concat(sorted.slice(0,start));
+  const raw=seq.map((x,i)=>x.lon+(i&&x.lon<seq[0].lon?360:0));
+  const spread=raw.slice(), sep=who==='A'?15:19;
+  for(let i=1;i<spread.length;i++)spread[i]=Math.max(spread[i],spread[i-1]+sep);
+  const shift=spread.reduce((n,x,i)=>n+x-raw[i],0)/spread.length;
+  return Object.fromEntries(seq.map((x,i)=>[x.p,spread[i]-shift]));
+}
+let chartSelection='', exportVersion=0, exportFile=null, exportUrl='', doorCooldown=0;
+function chartWheel(interactive,frame,labels,detailLines=[]) {
+  const svg=document.createElementNS(chartNS,'svg');
+  const height=interactive?440:560;
+  svg.setAttribute('viewBox','0 0 440 '+height);svg.setAttribute('width','440');svg.setAttribute('height',String(height));
+  svg.setAttribute('font-family','system-ui, sans-serif');svg.setAttribute('role',interactive?'group':'img');svg.setAttribute('aria-label','Two-person zodiac wheel');
+  chartSvgEl(svg,'rect',{width:440,height,rx:16,fill:'#fffaf1'});
+  const line=(a,b,attrs={})=>chartSvgEl(svg,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],...attrs});
+  const txt=(x,y,str,attrs={})=>chartSvgEl(svg,'text',{x,y,'text-anchor':'middle','dominant-baseline':'middle',fill:'#4a3f5c','font-size':12,...attrs},str);
+  [194,166,141,107].forEach(r=>chartSvgEl(svg,'circle',{cx:220,cy:220,r,fill:'none',stroke:'#d8c7dd','stroke-width':1}));
+  for(let i=0;i<12;i++){
+    line(chartPoint(i*30,166),chartPoint(i*30,194),{stroke:'#c6b0ce'});
+    const [x,y]=chartPoint(i*30+15,180);txt(x,y,AB.SIGNS[i].slice(0,3),{'font-size':12,'font-weight':700});
+  }
+  if(frame && charts[frame].timeKnown){
+    for(let i=0;i<12;i++){
+      const lon=(charts[frame].firstSign+i)*30;
+      line(chartPoint(lon,146),chartPoint(lon,166),{stroke:CHART_COLOR[frame]});
+      const [x,y]=chartPoint(lon+15,155);txt(x,y,String(i+1),{fill:CHART_COLOR[frame],'font-size':10});
+    }
+  }
+  const points={};
+  for(const who of CHART_OWNERS){
+    const spread=chartSpread(who),r=who==='A'?130:96;
+    for(const p of AB.PLANETS){
+      const mark=chartPoint(spread[p],r),anchor=chartPoint(charts[who].lon[p],r+12);
+      points[who+'-'+p]={mark,anchor,who,p};
+    }
+  }
+  const selectedIndex=chartSelection.startsWith('aspect-')?+chartSelection.slice(7):-1;
+  const selected=interactive?syn[selectedIndex]:null;
+  const endpoints=new Set(selected?['A-'+selected.a,'B-'+selected.b]:interactive?[chartSelection]:[]);
+  function makeTarget(node,id,label) {
+    if(!interactive)return;
+    node.setAttribute('role','button');node.setAttribute('tabindex','0');node.setAttribute('aria-label',label);
+    node.dataset.chartTarget=id;
+    const choose=()=>selectChart(id);
+    node.addEventListener('click',choose);
+    node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
+  }
+  // Draw all engine contacts, with a generous transparent hit stroke and a picker for dense intersections.
+  const aspectLayer=chartSvgEl(svg,'g');
+  syn.forEach((s,i)=>{
+    const a=points['A-'+s.a].mark,b=points['B-'+s.b].mark;
+    const g=chartSvgEl(aspectLayer,'g');
+    const on=interactive&&i===selectedIndex;
+    chartSvgEl(g,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:CHART_ASPECT[s.type],'stroke-width':on?3:1.3,opacity:on?1:selected?.16:.55,'stroke-linecap':'round'});
+    if(interactive){chartSvgEl(g,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'transparent','stroke-width':14,'pointer-events':'stroke'});makeTarget(g,'aspect-'+i,chartAspect(s));}
+    if(on)aspectLayer.appendChild(g);
+  });
+  for(const [id,{mark,anchor,who,p}] of Object.entries(points)){
+    const col=CHART_COLOR[who],on=endpoints.has(id),g=chartSvgEl(svg,'g');
+    chartSvgEl(g,'line',{x1:anchor[0],y1:anchor[1],x2:mark[0],y2:mark[1],stroke:col,'stroke-width':1,opacity:.8});
+    chartSvgEl(g,'circle',{cx:anchor[0],cy:anchor[1],r:2.5,fill:col});
+    chartSvgEl(g,'circle',{cx:mark[0],cy:mark[1],r:on?13:11,fill:who==='A'?'#ffe3d7':'#e7defb',stroke:col,'stroke-width':on?3:1.2});
+    txt(mark[0],mark[1]+.5,CHART_SHORT[p],{fill:col,'font-size':9,'font-weight':750,'pointer-events':'none'});
+    if(interactive){chartSvgEl(g,'circle',{cx:mark[0],cy:mark[1],r:14,fill:'transparent'});makeTarget(g,id,chartPlacement(who,p));if(on)g.dataset.highlighted='true';}
+  }
+  if(!interactive){
+    txt(220,16,'Astral Bloom · Our Chart',{'font-size':15,'font-weight':750});
+    txt(220,430,frame?'Houses: '+chartOwner(frame)+' (whole sign)':'No known house frame',{'font-size':11});
+    for(const [i,who] of CHART_OWNERS.entries()){
+      txt(220,450+i*42,labels[who],{fill:CHART_COLOR[who],'font-size':14,'font-weight':750});
+      txt(220,468+i*42,detailLines[i]||'',{fill:CHART_COLOR[who],'font-size':10});
+    }
+    txt(220,544,CHART_OWNERS.some(chartApprox)?'Unknown time: noon estimates; houses omitted where unknown.':'Both birth times provided.',{'font-size':10});
+  }
+  return svg;
+}
+function chartRenderWheel(){
+  $('chart-wheel').replaceChildren(chartWheel(true,$('chart-house-frame').value,{}));
+}
+function selectChart(id) {
+  chartSelection=id; $('chart-pick').value=id;
+  const match=id.match(/^([AB])-(\w+)$/),s=id.startsWith('aspect-')?syn[+id.slice(7)]:null;
+  $('chart-detail').textContent=match?chartPlacement(match[1],match[2])+' · '+CHART_OWNERS.map(w=>chartHouse(match[1],match[2],w)).join(' · '):s?chartAspect(s):'Choose a planet or an aspect to explore.';
+  chartRenderWheel();
+}
+function chartList(){
+  const list=$('chart-list');list.replaceChildren();
+  function group(title,rows){const h=document.createElement('h3');h.textContent=title;list.appendChild(h);const ul=document.createElement('ul');list.appendChild(ul);
+    rows.forEach(([main,sub,id])=>{const li=document.createElement('li');li.dataset.chartRow=id;li.textContent=main;if(sub){const sm=document.createElement('small');sm.textContent=sub;li.appendChild(sm);}ul.appendChild(li);});}
+  for(const who of CHART_OWNERS)group(chartPerson(who)+' · placements',AB.PLANETS.map(p=>[chartPlacement(who,p),CHART_OWNERS.map(w=>chartHouse(who,p,w)).join(' · '),who+'-'+p]));
+  group('Cross-chart aspects · '+syn.length,syn.map((s,i)=>[chartAspect(s),'','aspect-'+i]));
+}
+function chartView(which){
+  $('chart-wheel-tab').setAttribute('aria-pressed',String(which==='wheel'));$('chart-list-tab').setAttribute('aria-pressed',String(which==='list'));
+  $('chart-wheel-view').hidden=which!=='wheel';$('chart-list').hidden=which!=='list';
+}
+function openOurChart(){
+  if(!charts.A||!charts.B||fading||chartDialog.open)return;
+  stopWalking(); $('info').hidden=true;
+  $('chart-main').hidden=false;$('chart-export').hidden=true;chartView('wheel');
+  const legend=$('chart-legend');legend.replaceChildren();
+  for(const who of CHART_OWNERS){const s=document.createElement('span');s.className='chart-'+who.toLowerCase();s.textContent=chartPerson(who);legend.appendChild(s);}
+  const unknown=CHART_OWNERS.filter(chartApprox);
+  $('chart-time-note').textContent=(unknown.length?unknown.map(chartOwner).join(' and ')+' · birth time unknown. All their longitudes and related aspect orbs use the local-noon estimate; their house frames are omitted. ':'Whole-sign houses. ')+ 'Placement degrees are shown to a tenth (truncated within the sign); orbs rounded to a tenth.';
+  const frame=$('chart-house-frame');frame.replaceChildren();
+  for(const who of CHART_OWNERS.filter(w=>!chartApprox(w)))frame.add(new Option(chartPerson(who)+' · whole sign',who));
+  frame.add(new Option('No house frame',''));
+  const pick=$('chart-pick');pick.replaceChildren(new Option('Choose…',''));
+  for(const who of CHART_OWNERS)for(const p of AB.PLANETS)pick.add(new Option(chartPerson(who)+' '+PLANET_NAME(p),who+'-'+p));
+  syn.forEach((s,i)=>pick.add(new Option(chartAspect(s),'aspect-'+i)));
+  chartList();selectChart('');chartDialog.showModal();$('chart-close').focus();
+}
+function updateChartControls(){
+  $('chart-btn').hidden=!(charts.A&&charts.B);
+  const inWorld=active==='out'||active==='in';
+  $('door-shortcut').hidden=!inWorld||lookOpen;
+  $('door-shortcut').textContent=active==='in'?'Go outside':'Go inside';
+  $('door-shortcut').disabled=!!fading;
+}
+function clearChartExport(){
+  exportVersion++;exportFile=null;
+  if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl='';
+  $('chart-preview').removeAttribute('src');
+  $('chart-export-save').disabled=$('chart-export-share').disabled=true;
+}
+function exportLabel(who){
+  const birth=saved && saved[who.toLowerCase()];
+  const name=(birth&&birth.name)||charts[who].birth.name||names[who];
+  return chartOwner(who)+($('chart-name-'+who).checked?' · '+name.slice(0,40):'');
+}
+async function renderChartPreview(){
+  clearChartExport();const v=exportVersion;
+  $('chart-export-status').textContent='Preparing image…';
+  const labels=Object.fromEntries(CHART_OWNERS.map(w=>[w,exportLabel(w)]));
+  const details=CHART_OWNERS.map(w=>{const b=charts[w].birth;return $('chart-birth-'+w).checked?b.date+' · '+(b.time||'time unknown')+' · '+b.city.name:'Birth details hidden';});
+  const svg=chartWheel(false,$('chart-house-frame').value,labels,details);
+  const source=new XMLSerializer().serializeToString(svg);
+  try{
+    const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source);
+    await img.decode();
+    const c=document.createElement('canvas');c.width=1320;c.height=1680;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
+    if(v!==exportVersion)return;if(!blob)throw Error('No image');
+    exportFile=new File([blob],'astral-bloom-our-chart.png',{type:'image/png'});
+    exportUrl=URL.createObjectURL(exportFile);$('chart-preview').src=exportUrl;
+    $('chart-export-save').disabled=$('chart-export-share').disabled=false;$('chart-export-status').textContent='Ready. Your image matches this preview.';
+  }catch(e){if(v===exportVersion)$('chart-export-status').textContent='Could not prepare the image. Change a choice to retry.';}
+}
+function openChartExport(mode){
+  for(const who of CHART_OWNERS)for(const key of ['name','birth'])$('chart-'+key+'-'+who).checked=false;
+  $('chart-main').hidden=true;$('chart-export').hidden=false;
+  $('chart-export-save').textContent='Save image';$('chart-export-share').textContent='Share image';
+  $('chart-export').dataset.mode=mode;renderChartPreview();chartDialog.scrollTop=0;
+}
+function saveChartImage(){
+  if(!exportFile||!exportUrl)return;
+  const a=document.createElement('a');a.href=exportUrl;a.download=exportFile.name;document.body.appendChild(a);a.click();a.remove();
+  $('chart-export-status').textContent='Image download requested. You can also press and hold the preview to save it.';
+}
+async function shareChartImage(){
+  if(!exportFile)return;
+  const data={files:[exportFile]};
+  try{
+    if(!navigator.share||!navigator.canShare||!navigator.canShare(data)){saveChartImage();return;}
+    await navigator.share(data);$('chart-export-status').textContent='Share completed.';
+  }catch(e){if(e.name==='AbortError')$('chart-export-status').textContent='Sharing cancelled. Your preview is still here.';
+    else $('chart-export-status').textContent='Sharing is unavailable. Use Save image to keep the preview.';}
+}
+$('chart-btn').addEventListener('click',openOurChart);
+$('door-shortcut').addEventListener('click',()=>{
+  if(fading||chartDialog.open||performance.now()<doorCooldown)return;
+  doorCooldown=performance.now()+700;
+  if(active==='out')goInside();else if(active==='in')goOutside();
+});
+$('chart-close').addEventListener('click',()=>chartDialog.close());
+chartDialog.addEventListener('close',()=>{clearChartExport();$('chart-btn').focus({preventScroll:true});});
+$('chart-wheel-tab').addEventListener('click',()=>chartView('wheel'));
+$('chart-list-tab').addEventListener('click',()=>chartView('list'));
+$('chart-pick').addEventListener('change',e=>selectChart(e.target.value));
+$('chart-house-frame').addEventListener('change',chartRenderWheel);
+$('chart-save').addEventListener('click',()=>openChartExport('save'));
+$('chart-share').addEventListener('click',()=>openChartExport('share'));
+$('chart-export-back').addEventListener('click',()=>{clearChartExport();$('chart-main').hidden=false;$('chart-export').hidden=true;});
+$('chart-export-save').addEventListener('click',saveChartImage);
+$('chart-export-share').addEventListener('click',shareChartImage);
+$('chart-export').querySelectorAll('input').forEach(n=>n.addEventListener('change',renderChartPreview));
+
 resize(); cam.dist = cam.tDist = fitDist();
 const savedLook = (saved && saved.look) || (() => { try { return JSON.parse(localStorage.getItem(STORE + '.look') || 'null'); } catch (e) { return null; } })();
 if (savedLook) { look = Object.assign({}, DEFAULT_LOOK, savedLook); player.setLook(look); }

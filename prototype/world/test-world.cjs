@@ -41,6 +41,9 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.click('#meet-go');
       await until(page, () => __world.state.active === 'out');
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
+      await page.click('#chart-btn'); assert.equal(await page.locator('#our-chart').isVisible(),true);
+      await page.click('#chart-list-tab'); assert.equal(await page.locator('#chart-list [data-chart-row]').count()>=20,true);
+      await page.click('#chart-close'); assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       await page.evaluate(() => __world.setHour(13));
       if (w < 500) {
         await page.evaluate(() => { __world.preview('clear'); __world.goToDock(); });
