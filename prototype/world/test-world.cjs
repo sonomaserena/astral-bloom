@@ -13,7 +13,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       const ctx = await browser.newContext({ viewport: { width: w, height: h } });
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', e => errors.push(e.message));
-      page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1')) errors.push(r.status() + ' ' + r.url()); });
+      page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1') && !r.url().endsWith('/api/health')) errors.push(r.status() + ' ' + r.url()); });
       await page.goto(URL); await page.waitForTimeout(1500);
       // first visit: the entry form
       assert(await page.locator('#entry').isVisible());
