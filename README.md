@@ -22,6 +22,20 @@ The site and the shared-garden server deploy together as one Cloudflare Worker (
 - Birth details stay on the device by default.
 - Astrology is presented as play and reflection, not prediction.
 
+## Developer handoff
+
+[Play Astral Bloom](https://astral-bloom.neptune-archives.workers.dev/)
+
+Start with the [design principles](#principles) when refining the game. For creature animations, give each hatchling small habits that reflect its chart. A sleepy stretch can welcome a returning player after any length of absence.
+
+| Area | Where to work |
+| --- | --- |
+| Playable world, interactions, and animations | [`prototype/world/`](prototype/world/) |
+| Birth chart calculations | [`prototype/hatch/chart.js`](prototype/hatch/chart.js) |
+| Two-phone sharing | [`server/worker.js`](server/worker.js) handles shared garden requests using the `astral-bloom-gardens` D1 database. |
+
+The [deployment workflow](.github/workflows/deploy.yml) runs on pushes to `main` that change `prototype/**`, `server/**`, `tools/build_site.py`, `wrangler.toml`, or the workflow itself. With the repository secrets configured, it builds the site, applies the D1 schema, then publishes the site and server together as one Worker. Both the build and schema steps must succeed before publishing.
+
 ## History
 
 The earlier illustrated-garden concept (the Crimson Labyrinth, its specifications and art) was retired on November 24, 2026 and lives in git history.
