@@ -73,10 +73,16 @@ let groundMesh;
   g.setAttribute('color', new T.Float32BufferAttribute(c, 3));
   groundMesh = new T.Mesh(g, new T.MeshToonMaterial({vertexColors:true, gradientMap:ramp})); groundMesh.receiveShadow = true; world.add(groundMesh);
 }
-// winding dirt path from the door
-for (let i = 0; i < 16; i++) {
-  const st = mk(new T.CylinderGeometry(.42 + (i % 3) * .06, .48, .08, 9), i % 2 ? '#e9d2b0' : '#e2c7a2', {line:false, cast:false});
-  place(st, 11 + i * 3.2, 172 + Math.sin(i * .7) * 10, i * 37, .02);
+// Deterministic equal-area globe sampling: no polar cap or latitude seam.
+function landscapeRandom(seed) {
+  return () => { seed = (Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; };
+}
+function globePoint(i,n) { return surf(Math.acos(1-2*(i+.5)/n)*180/Math.PI,i*137.507764); }
+function region(p) { return Math.sin(p.x*.37+p.z*.24)+.75*Math.cos(p.y*.42-p.z*.28)+.45*Math.sin(p.z*.68+p.y*.17); }
+function arcPoint(a,b,u) {
+  const p=a.clone().normalize(),q=b.clone().normalize(),angle=p.angleTo(q);
+  if(angle<1e-6)return p.multiplyScalar(PR);
+  return p.multiplyScalar(Math.sin((1-u)*angle)/Math.sin(angle)).addScaledVector(q,Math.sin(u*angle)/Math.sin(angle)).setLength(PR);
 }
 
 /* ---------- The cottage ---------- */
@@ -134,7 +140,8 @@ const pond = new T.Group();
   const lily = mk(S(.1, 10, 8), '#ffd1e0', {line:false}); lily.position.set(.6, .14, .4); pond.add(lily);
   pond.userData.ripples = [];
 }
-place(pond, 34, 200, 0, .01);
+// The entire encounter uses this one surface frame, including dock collisions.
+place(pond, 88, 180, 45, .01);
 
 /* The dock runs from the cottage-side bank (positive x) to the lily pads.
    Its last planks slope down to the curved ground. All dock coordinates are local to the pond. */
@@ -183,29 +190,74 @@ function projectOntoDock(v) {
 }
 function onPondOrDock(v) {
   dockLocal.copy(v).sub(pond.position).applyQuaternion(dockFrameInverse);
-  return dockLocal.x ** 2 + dockLocal.z ** 2 < 2.26 ** 2 ||
-    (dockLocal.x >= .70 && dockLocal.x < 3.37 && dockLocal.z > .10 && dockLocal.z < 1.85);
+  return dockLocal.y > -1.2 && (dockLocal.x ** 2 + dockLocal.z ** 2 < 2.26 ** 2 ||
+    (dockLocal.x >= .70 && dockLocal.x < 3.37 && dockLocal.z > .10 && dockLocal.z < 1.85));
 }
 const dockStand = new T.Vector3(2.05, dockTop(2.05), 1.34).applyQuaternion(pond.quaternion).add(pond.position);
 const dockEntrance = new T.Vector3(3.12, dockTop(3.12), 1.34).applyQuaternion(pond.quaternion).add(pond.position);
 
+// The approach winds from the front door to the dry bank. The quiet
+// continuation crosses the equator and comes back on the opposite meridian.
+const approach = [[15,180],[25,174],[37,170],[50,178],[62,187],[73,180],[78,165]].map(p=>surf(...p));
+approach.push(dockEntrance.clone().setLength(PR));
+const beyond = [[91,162],[105,154],[122,166],[140,183],[158,197],[176,205],[164,20],[143,14],[121,0],[100,350],[78,345],[56,353],[36,5],[20,12]].map(p=>surf(...p));
+const trail=[...approach,...beyond,surf(16,90),surf(15,180)], trailSamples=[];
+const stoneGeo=new T.CylinderGeometry(.43,.48,.08,9), pathRandom=landscapeRandom(7231);
+for(let i=1;i<trail.length;i++){
+  const a=trail[i-1],b=trail[i],n=Math.ceil(a.angleTo(b)*PR/.64);
+  for(let k=0;k<n;k++)trailSamples.push(arcPoint(a,b,k/n));
+}
+const trailStones=[new T.InstancedMesh(stoneGeo,toon('#e9d2b0'),trailSamples.length),new T.InstancedMesh(stoneGeo,toon('#e2c7a2'),trailSamples.length)];
+const trailCounts=[0,0], stoneDummy=new T.Object3D();
+trailSamples.forEach((p,i)=>{
+  if(onPondOrDock(p)||trees.some(t=>t.position.distanceTo(p)<1.2))return;
+  if(i>26&&i<trailSamples.length-9&&i%6===4)return;
+  const j=i%2;stoneDummy.position.copy(p).setLength(PR+.02);
+  stoneDummy.quaternion.setFromUnitVectors(UP,p.clone().normalize());stoneDummy.rotateY(pathRandom()*6.28);
+  stoneDummy.scale.set(.83+pathRandom()*.28,1,.83+pathRandom()*.28);stoneDummy.updateMatrix();
+  trailStones[j].setMatrixAt(trailCounts[j]++,stoneDummy.matrix);
+});
+trailStones.forEach((m,i)=>{m.count=trailCounts[i];m.receiveShadow=true;world.add(m);});
+function nearTrail(p,r){return trailSamples.some(q=>q.distanceToSquared(p)<r*r);}
+const landscapeRng=landscapeRandom(20261124);
+const clearings=[surf(72,320),surf(132,70),surf(152,285),surf(106,225)];
+function inClearing(p){return clearings.some(c=>c.distanceToSquared(p)<3.7*3.7);}
+function canPlantTree(p){
+  return p.distanceTo(cottage.position)>5&&p.distanceTo(pond.position)>4.5&&!nearTrail(p,1.95)&&!inClearing(p)&&trees.every(t=>t.position.distanceTo(p)>3);
+}
+const distantTreeGeos=new Map();
+function addLandscapeTree(p,kind,scale){
+  const g=makeTree(kind);g.scale.setScalar(scale);g.position.copy(p);g.quaternion.setFromUnitVectors(UP,p.clone().normalize());g.rotateY(landscapeRng()*6.28);
+  g.traverse(m=>{if(!m.isMesh)return;const key=JSON.stringify([m.geometry.type,m.geometry.parameters]);if(distantTreeGeos.has(key))m.geometry=distantTreeGeos.get(key);else distantTreeGeos.set(key,m.geometry);});
+  world.add(g);trees.push(g);
+}
+for(let i=0;i<190;i++){
+  const p=globePoint(i,190);if(!canPlantTree(p))continue;
+  const field=region(p);if(landscapeRng()>(field>.35?.88:field>-.5?.43:.17))continue;
+  const kinds=['round','round','lilac','blossom','apple'];
+  addLandscapeTree(p,kinds[Math.floor(landscapeRng()*kinds.length)],.72+landscapeRng()*.37);
+}
+for(const c of clearings){
+  const up=c.clone().normalize(),e=new T.Vector3().crossVectors(Math.abs(up.y)>.9?new T.Vector3(1,0,0):UP,up).normalize(),z=new T.Vector3().crossVectors(up,e);
+  for(let i=0;i<7;i++){const a=i*2*Math.PI/7,p=c.clone().addScaledVector(e,Math.cos(a)*4.4).addScaledVector(z,Math.sin(a)*4.4).setLength(PR);if(canPlantTree(p))addLandscapeTree(p,i%3===0?'lilac':'round',.8+landscapeRng()*.22);}
+}
 // rocks, a fence and flowers
 for (const [th, ph, s] of [[13, 95, .5], [14, 270, .4], [27, 230, .55], [22, 165, .35], [36, 330, .6]]) { const r = mk(new T.DodecahedronGeometry(s, 0), '#d8cfe3'); r.scale.y = .6; place(r, th, ph, ph); }
 for (let i = 0; i < 9; i++) { const p = mk(new T.CylinderGeometry(.08, .09, .7, 8), '#fff6ea'); p.position.y = .35; const cap = mk(S(.1, 10, 8), '#ffd6e0', {line:false}); cap.position.y = .74; const g = new T.Group(); g.add(p, cap); place(g, 26, 70 + i * 5); }
 { const pts = []; for (let i = 0; i <= 64; i++) { const k = i / 64, ph = 70 + k * 40, sag = Math.abs(Math.sin(k * 8 * Math.PI)) * .12; pts.push(surf(26, ph, .58 - sag)); } const rope = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 160, .03, 6), toon('#e9c9a6')); world.add(rope); }
 const PETALS = ['#ff9bb3', '#fff0a6', '#c9a0ff', '#ffb59e', '#ffffff', '#9fd6ea'];
-for (let i = 0; i < 70; i++) {
+for (let i = 0; i < 106; i++) {
+  const p=i<70?surf(9+landscapeRng()*38,landscapeRng()*360):globePoint(i-70,36);
+  if(p.distanceTo(cottage.position)<2.9||nearTrail(p,.68)||onPondOrDock(p)||trees.some(t=>t.position.distanceTo(p)<.75))continue;
   const g = new T.Group(), c = PETALS[i % PETALS.length];
   const stem = mk(new T.CylinderGeometry(.025, .03, .45, 5), '#7fbf72', {line:false, cast:false}); stem.position.y = .22; g.add(stem);
   for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, p = mk(S(.075, 8, 6), c, {line:false, cast:false}); p.position.set(Math.cos(a) * .09, .47, Math.sin(a) * .09); g.add(p); }
   const mid = mk(S(.055, 8, 6), '#ffd166', {line:false, cast:false}); mid.position.y = .5; g.add(mid);
-  const th = 9 + Math.random() * 38, ph = Math.random() * 360;
-  if (th < 13 && Math.abs(ph - 180) < 25) continue; // keep the doorstep clear
-  if (onPondOrDock(surf(th, ph))) continue;
-  place(g, th, ph, Math.random() * 360); flowers.push(g);
+  g.position.copy(p);g.quaternion.setFromUnitVectors(UP,p.clone().normalize());g.rotateY(landscapeRng()*6.28);world.add(g);flowers.push(g);
 }
 // swaying grass tufts, one draw call
 const grassUniform = {value:0}, windUniform = {value:1}; let grassMat;
+const grassPoints=[];
 {
   const blade = new T.ConeGeometry(.05, .5, 3); blade.translate(0, .25, 0);
   const parts = []; for (const [x, z, r] of [[0, 0, 0], [.08, .04, .3], [-.07, .05, -.35], [.02, -.08, .1]]) { const b = blade.clone(); b.rotateZ(r); b.translate(x, 0, z); parts.push(b); }
@@ -213,16 +265,19 @@ const grassUniform = {value:0}, windUniform = {value:1}; let grassMat;
   const m = new T.MeshToonMaterial({color:'#86c97a', gradientMap:ramp}); grassMat = m;
   m.onBeforeCompile = sh => { sh.uniforms.uTime = grassUniform; sh.uniforms.uWind = windUniform; sh.vertexShader = 'uniform float uTime, uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.,0.,0.,1.);\ntransformed.x += sin(uTime*1.6*uWind + ip.x*.8 + ip.z*.6) * .12 * uWind * position.y;\ntransformed.z += cos(uTime*1.3*uWind + ip.x*.5) * .06 * uWind * position.y;'); };
-  const N = 1400, inst = new T.InstancedMesh(geo, m, N), d = new T.Object3D(); inst.receiveShadow = true;
-  let grassCount = 0;
-  for (let i = 0; i < N; i++) {
-    const th = 6 + Math.pow(Math.random(), .8) * 60, ph = Math.random() * 360;
-    const p = surf(th, ph);
-    if (onPondOrDock(p)) continue;
-    d.position.copy(p); d.quaternion.setFromUnitVectors(UP, p.clone().normalize()); d.rotateY(Math.random() * 6.3); d.scale.setScalar(.7 + Math.random() * .7); d.updateMatrix(); inst.setMatrixAt(grassCount++, d.matrix);
+  const N=5400,inst=new T.InstancedMesh(geo,m,N),d=new T.Object3D();inst.receiveShadow=true;
+  const rnd=landscapeRandom(98427),tint=new T.Color();let grassCount=0;
+  for(let i=0;i<N;i++){
+    const p=globePoint(i,N),up=p.clone().normalize(),j=new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5);
+    j.addScaledVector(up,-j.dot(up));p.addScaledVector(j,.56).setLength(PR);
+    if(onPondOrDock(p)||p.distanceTo(cottage.position)<2.85||nearTrail(p,.42))continue;
+    const field=region(p),quiet=inClearing(p)||field<-.65;if(quiet&&i%5===0)continue;
+    d.position.copy(p);d.quaternion.setFromUnitVectors(UP,p.clone().normalize());d.rotateY(rnd()*6.3);
+    d.scale.setScalar((quiet?.42:.72)+rnd()*(quiet?.36:.64));d.updateMatrix();
+    inst.setMatrixAt(grassCount,d.matrix);tint.set(quiet?'#d9ead1':field>.5?'#d4ebd4':'#f2ffe5');inst.setColorAt(grassCount,tint);
+    grassPoints.push(p.clone());grassCount++;
   }
-  inst.count = grassCount;
-  world.add(inst);
+  inst.count=grassCount;world.add(inst);
 }
 function mergeGeos(list) { // small merge so the grass stays one draw call
   let pos = [], nor = [];
@@ -342,7 +397,9 @@ function faceAlong(obj, fwd, up, dt) {
 function stepSphere(obj, target, speed, dt) { // returns true on arrival
   const p = obj.position.clone().normalize(), q = target.clone().normalize();
   const ang = p.angleTo(q); if (ang * PR < .08) return true;
-  const axis = new T.Vector3().crossVectors(p, q).normalize(), step = Math.min(ang, speed * dt / PR);
+  const axis=new T.Vector3().crossVectors(p,q);
+  if(axis.lengthSq()<1e-10)axis.crossVectors(p,Math.abs(p.y)>.9?new T.Vector3(1,0,0):UP);
+  axis.normalize();const step=Math.min(ang,speed*dt/PR);
   const np = pushOut(p.clone().applyAxisAngle(axis, step).multiplyScalar(PR));
   const fwd = np.clone().sub(obj.position); const up = np.clone().normalize();
   fwd.sub(up.clone().multiplyScalar(fwd.dot(up)));
@@ -540,6 +597,15 @@ function drawMoon(phaseDeg) { // phase: 0 new, 90 first quarter, 180 full, 270 l
 const lerpC = (a, b, k) => new T.Color(a).lerp(new T.Color(b), Math.min(1, Math.max(0, k)));
 function horizonDir(alt, az, dist) { const a = alt * Math.PI / 180, z = az * Math.PI / 180; return new T.Vector3(Math.sin(z) * Math.cos(a), Math.sin(a), -Math.cos(z) * Math.cos(a)).multiplyScalar(dist); }
 let night = 0;
+const sunLocal=new T.Vector3(),moonLocal=new T.Vector3(),keyLocal=new T.Vector3();
+function placeLocalSky(){
+  // Carry the garden's symbolic time of day and nearby shadows with the walker.
+  const up=player.root.position.clone().normalize(),frame=camFrame;
+  sky.quaternion.copy(frame);stars.quaternion.copy(frame);
+  sunDisc.position.copy(sunLocal).applyQuaternion(frame);if(moonDisc)moonDisc.position.copy(moonLocal).applyQuaternion(frame);
+  SUN_DIR.copy(keyLocal).applyQuaternion(frame);sunLight.target.position.copy(player.root.position);
+  sunLight.position.copy(SUN_DIR).multiplyScalar(40).add(sunLight.target.position);hemi.position.copy(up);
+}
 function phaseName(p) { return p < 10 || p > 350 ? 'new moon' : p < 80 ? 'waxing crescent' : p < 100 ? 'first quarter moon' : p < 170 ? 'waxing gibbous' : p < 190 ? 'full moon' : p < 260 ? 'waning gibbous' : p < 280 ? 'last quarter moon' : 'waning crescent'; }
 function updateSky(date) {
   const sEq = AE.Equator('Sun', date, observer, true, true), sH = AE.Horizon(date, observer, sEq.ra, sEq.dec, 'normal');
@@ -552,13 +618,13 @@ function updateSky(date) {
   const bottom = lerpC('#403e78', '#fde7f0', day).lerp(new T.Color('#ffb3a0'), dusk * .85);
   skyU.top.value.copy(top); skyU.bottom.value.copy(bottom);
   const sd = horizonDir(sAlt, sH.azimuth, 1); skyU.sunDir.value.copy(sd); skyU.glowC.value.copy(lerpC('#000000', '#ffd2a8', Math.max(dusk, day * .4)));
-  sunDisc.position.copy(horizonDir(sAlt, sH.azimuth, 300)); sunDisc.visible = sAlt > -6;
-  drawMoon(phase); moonDisc.position.copy(horizonDir(mH.altitude, mH.azimuth, 300)); moonDisc.visible = mH.altitude > -4;
+  sunLocal.copy(horizonDir(sAlt,sH.azimuth,300));sunDisc.visible=sAlt>-6;
+  drawMoon(phase);moonLocal.copy(horizonDir(mH.altitude,mH.azimuth,300));moonDisc.visible=mH.altitude>-4;
   stars.material.opacity = night * .95;
   // the key light follows the sun by day and the moon by night
   const useMoon = sAlt < -2 && mH.altitude > 0;
   const keyDir = useMoon ? horizonDir(Math.max(mH.altitude, 12), mH.azimuth, 1) : horizonDir(Math.max(sAlt, 8), sH.azimuth, 1);
-  sunLight.position.copy(keyDir.clone().multiplyScalar(40).add(new T.Vector3(0, PR, 0))); sunLight.target.position.set(0, PR, 0);
+  keyLocal.copy(keyDir).normalize();
   const illum = useMoon ? .25 + .35 * (1 - Math.abs(phase - 180) / 180) : 0;
   sunLight.intensity = useMoon ? illum : .18 + .5 * day;
   sunLight.color.copy(useMoon ? new T.Color('#b9c6ff') : lerpC('#ffb38a', '#fff6e8', day));
@@ -939,13 +1005,29 @@ function keyWalk() {
   const dest = player.root.position.clone().add(fwd.multiplyScalar(f).add(right.multiplyScalar(r)).setLength(1.2));
   me.path = [active === 'out' ? pushOut(dest) : clampInside(dest)]; me.pending = null; return true;
 }
-function visitDock(talk) {
-  me.pending = null;
-  me.path = [];
-  if (talk && nearby() === 'angler') { talkToAngler(); return; }
-  if (player.root.position.distanceTo(dockStand) > 1.65) me.path.push(dockEntrance.clone());
-  me.path.push(dockStand.clone());
-  if (talk) me.pending = 'angler';
+function trailTo(targetIndex){
+  const p=player.root.position,n=trail.length;let start=0;
+  for(let i=1;i<n;i++)if(p.distanceToSquared(trail[i])<p.distanceToSquared(trail[start]))start=i;
+  const forward=(targetIndex-start+n)%n,backward=(start-targetIndex+n)%n,dir=forward<=backward?1:-1,count=Math.min(forward,backward),out=[];
+  if(p.distanceTo(trail[start])>1)out.push(trail[start].clone());
+  for(let i=1;i<=count;i++)out.push(trail[(start+dir*i+n)%n].clone());
+  return out;
+}
+function visitDock(talk){
+  me.pending=null;me.path=[];
+  if(talk&&nearby()==='angler'){talkToAngler();return;}
+  if(player.root.position.distanceTo(dockStand)>1.65){
+    if(player.root.position.distanceTo(dockEntrance)>5)me.path.push(...trailTo(approach.length-1));
+    me.path.push(dockEntrance.clone());
+  }
+  me.path.push(dockStand.clone());if(talk)me.pending='angler';
+}
+function visitDoor(){
+  if(active!=='out'){me.path=routeIn(player.root.position,DOOR_IN);me.pending='out';return;}
+  me.path=[];
+  if(player.root.position.distanceTo(dockStand)<2)me.path.push(dockEntrance.clone());
+  if(player.root.position.distanceTo(DOOR_OUT)>5)me.path.push(...trailTo(0));
+  me.path.push(DOOR_OUT.clone());me.pending='in';
 }
 function meetFrog() {
   frog.userData.hop = 1;
@@ -976,7 +1058,7 @@ function tapAt(x, y) {
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees, ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
+  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
   if (!hit) return;
   sfx.tap();
@@ -992,8 +1074,8 @@ function tapAt(x, y) {
     while (o && !trees.includes(o) && !butterflies.includes(o) && o !== cottage && o !== groundMesh) o = o.parent;
     if (trees.includes(o)) { shakeTree(o); return; }
     if (butterflies.includes(o)) { o.userData.flee = 2.2; toast(`A ${o.userData.name.toLowerCase()} butterfly. It fluttered off.`); note('bf-' + o.userData.name); return; }
-    if (o === cottage) { me.path = nearby() === 'angler' ? [dockEntrance.clone(), DOOR_OUT.clone()] : [DOOR_OUT.clone()]; me.pending = 'in'; return; }
-    world.worldToLocal(hit.point); me.path = [pushOut(hit.point.clone())]; me.pending = null; return;
+    if (o === cottage) { visitDoor(); return; }
+    world.worldToLocal(hit.point);const dest=pushOut(hit.point.clone());me.path=nearby()==='angler'&&dest.distanceTo(dockStand)>2.1?[dockEntrance.clone(),dest]:[dest];me.pending=null;return;
   }
   if (ud.item != null) { showItem(items[ud.item]); return; }
   if (ud.stairs) { me.path = routeIn(player.root.position, STAIRS_SPOT); me.pending = floorOf === 'A' ? 'up' : 'down'; return; }
@@ -1795,7 +1877,13 @@ function tick() {
   if (bubbleT > 0) { bubbleT -= dt; const h = critter.root.localToWorld(new T.Vector3(0, 1.9, 0)).project(camera); Object.assign($('bubble').style, {left:(h.x * .5 + .5) * innerWidth + 'px', top:(-h.y * .5 + .5) * innerHeight + 'px'}); if (bubbleT <= 0) $('bubble').hidden = true; }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').hidden = true; }
   updateCamera(dt);
-  if (active === 'in') updateWalls(dt);
+  if(active==='in')updateWalls(dt);
+  else{
+    placeLocalSky();
+    const p=player.root.position,overview=cam.dist>24;
+    trees.forEach(o=>{o.visible=overview||p.distanceToSquared(o.position)<22*22;});
+    flowers.forEach((o,i)=>{o.visible=(overview||p.distanceToSquared(o.position)<18*18)&&(seasonApplied==='winter'?i%6===0:seasonApplied==='autumn'?i%2===0:true);});
+  }
   renderer.render(active === 'in' ? inside : scene, camera);
   requestAnimationFrame(tick);
 }
@@ -1819,9 +1907,20 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   openGiftAt:i => giftObjs[i] && openGift(giftObjs[i].userData.giftId), walkToBuddy:() => { if (buddyState.pos) me.path = [new T.Vector3().fromArray(buddyState.pos.p)]; },
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
+  landscape:()=>{
+    const p=player.root.position,seen=v=>{
+      const ndc=v.clone().project(camera);if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||ndc.z< -1||ndc.z>1)return false;
+      const d=v.clone().sub(camera.position),t=Math.max(0,Math.min(1,-camera.position.dot(d)/d.lengthSq()));return camera.position.clone().addScaledVector(d,t).length()>PR-.015;
+    };
+    return {player:p.toArray(),companion:critter.root.position.toArray(),theta:p.angleTo(UP)*180/Math.PI,moving:me.path.length>0,zoom:cam.dist,
+      grass:grassPoints.length,trees:trees.length,localGrass:grassPoints.filter(q=>q.distanceToSquared(p)<9).length,localTrees:trees.filter(q=>q.position.distanceToSquared(p)<49).length,
+      cottageVisible:seen(cottage.position.clone().setLength(PR+4.95)),lanternVisible:seen(dockLamp.getWorldPosition(new T.Vector3())),
+      route:trail.map(q=>q.toArray()),dock:dockStand.toArray(),entrance:dockEntrance.toArray(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
+  },
+  aimAt:p=>{const d=new T.Vector3().fromArray(p).sub(player.root.position),u=player.root.position.clone().normalize();d.addScaledVector(u,-d.dot(u)).applyQuaternion(camFrame.clone().invert());cam.tAz=Math.atan2(-d.x,-d.z);},
   walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },
   goToDock:() => visitDock(false),
-  goToDoor:() => { me.path = active === 'out' ? [DOOR_OUT.clone()] : routeIn(player.root.position, DOOR_IN); me.pending = active === 'out' ? 'in' : 'out'; },
+  goToDoor:visitDoor,
   goToStairs:() => { me.path = routeIn(player.root.position, STAIRS_SPOT); me.pending = floorOf === 'A' ? 'up' : 'down'; },
   showFirstItem:() => showItem(items[0]),
   touchAll:() => { items.forEach(showItem); $('info').hidden = true; },
