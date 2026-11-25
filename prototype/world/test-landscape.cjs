@@ -27,7 +27,8 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
    await page.waitForFunction(()=>Math.abs(__world.cam.az-__world.cam.tAz)<.02,{},{timeout:30000});
    await page.waitForTimeout(400);
   };
-  const settle=async()=>{await page.waitForFunction(()=>!__world.landscape().moving,{},{timeout:120000});await page.waitForTimeout(350);};
+  // Long trail walks run slowly on CI machines with no graphics card (a few frames a second), so they get more time.
+  const settle=async(ms=120000)=>{await page.waitForFunction(()=>!__world.landscape().moving,{},{timeout:ms});await page.waitForTimeout(350);};
   const tap=async(p,label,tolerance=.8,offset=0)=>{
    await aim(p,offset);
    const xy=await page.evaluate(p=>__world.screenPoint(p),p);
@@ -101,7 +102,7 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   const off=await info();assert(off.localGrass>=20);await shot('07-off-path');
   console.log('Off path',JSON.stringify({theta:off.theta,grass:off.localGrass,trees:off.localTrees}));
   // Return via the walking route (the same path the dock tap queues).
-  await page.evaluate(()=>__world.goToDock());await settle();
+  await page.evaluate(()=>__world.goToDock());await settle(420000);
   assert.equal(await page.evaluate(()=>__world.state.near),'angler');
   let twilight=false;
   for(let hour=16;hour<=22;hour+=.25){
@@ -116,7 +117,7 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
   await page.reload();await page.waitForFunction(()=>window.__world&&__world.state.active==='out');
   await page.click('#book-btn');await page.click('#tab-journal');
   assert.equal(await page.getByRole('heading',{name:'Pond frog',exact:true}).count(),1);await page.click('#book-close');
-  await page.evaluate(()=>{__world.setHour(13);__world.preview('rain');__world.goToDock();});await settle();
+  await page.evaluate(()=>{__world.setHour(13);__world.preview('rain');__world.goToDock();});await settle(420000);
   await page.getByRole('button',{name:'Talk to the angler'}).click();
   assert.match(await page.locator('#info-body').innerText(),/rain has company/);
   assert.equal(await page.locator('#look-by-lily').count(),1);
