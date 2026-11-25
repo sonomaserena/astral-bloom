@@ -34,7 +34,15 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.waitForTimeout(1500); await shot(page, `r-stars-${w}`);
       await until(page, () => __world.state.hatchPhase === 'egg');
       await page.waitForTimeout(400); await shot(page, `r-egg-${w}`);
-      for (let i = 0; i < 3; i++) await page.click('#warm');
+      // Warming is an in-page action, not a navigation. Wait for each actual
+      // state transition instead of Playwright's post-click navigation heuristic.
+      const warm = page.locator('#warm');
+      await warm.click({ noWaitAfter: true, timeout: 120000 });
+      await until(page, () => document.querySelector('#hint-text').textContent.includes('Keep it warm'));
+      await warm.click({ noWaitAfter: true, timeout: 120000 });
+      await until(page, () => document.querySelector('#hint-text').textContent.includes('one more'));
+      await warm.click({ noWaitAfter: true, timeout: 120000 });
+      await until(page, () => __world.state.hatchPhase === 'burst');
       await page.locator('#meet').waitFor({ state: 'visible', timeout: 300000 });
       assert.match(await page.locator('#meet-name').innerText(), /^Meet \w+!$/);
       await page.waitForTimeout(800); await shot(page, `r-meet-${w}`);

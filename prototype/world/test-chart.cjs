@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const URL='http://127.0.0.1:8765/dist/index.html';
 execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
 const pair={a:{name:'Orchid Alpha',date:'1994-04-21',time:'08:15',city:0},b:{name:'Maple Beta',date:'1992-11-03',time:'22:40',city:1},hatched:true,found:[],tapped:[],journal:[]};
-const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
+const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250});
 (async()=>{
  const b=await chromium.launch({headless:true,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  try{
@@ -64,6 +64,8 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
   assert((await p.locator('[data-chart-row="aspect-0"]').innerText()).includes('noon estimate'));
   await tap('#chart-close');
  }
+ // Release the completed solo WebGL context before running two live renderers.
+ assert.deepEqual(errors,[]);await c.close();
  // Exercise the real client invitation/join/position code with an isolated in-memory API.
  // Production garden data is never modified by this test.
  const people={A:{look:{skin:1,style:'crop',hair:1,sweater:1},pos:{space:'out',p:[0,12,0]},seenAt:Date.now()},B:{look:{skin:2,style:'curls',hair:1,sweater:1},pos:{space:'out',p:[0,12,0]},seenAt:Date.now()}};
@@ -82,8 +84,11 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
  await aCtx.addInitScript(p=>localStorage.setItem('astralbloom.world.v1',JSON.stringify({...p,share:{id:'isolated-test',key:'owner-test-key',me:'A'}})),pair);
  const host=await aCtx.newPage(),guest=await bCtx.newPage();
  for(const page of [host,guest])page.on('pageerror',e=>errors.push(e.message));
- await host.goto(URL);await wait(host,()=>window.__world&&__world.share.on);
- await guest.goto(URL+'?g=isolated-test&k=guest-test-key');await wait(guest,()=>window.__world&&__world.share.on&&__world.state.active==='out');
+ // The bundled game initializes asynchronously; wait on client readiness
+ // rather than the browser load event, which can stall under software WebGL.
+ for(const page of [host,guest])page.setDefaultTimeout(120000);
+ await host.goto(URL,{waitUntil:'commit',timeout:120000});await wait(host,()=>window.__world&&__world.share.on&&__world.state.active==='out',300000);
+ await guest.goto(URL+'?g=isolated-test&k=guest-test-key',{waitUntil:'commit',timeout:120000});await wait(guest,()=>window.__world&&__world.share.on&&__world.state.active==='out',300000);
  assert.equal((await guest.evaluate(()=>__world.share)).me,'B');
  await host.evaluate(()=>__world.sync());await guest.evaluate(()=>__world.sync());
  const hostSpot=await host.evaluate(()=>__world.state.player);const hostServer=JSON.stringify(people.A.pos);
@@ -98,6 +103,5 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout});
  await aCtx.close();await bCtx.close();
  assert.deepEqual(errors,[]);console.log('PASS isolated two-client invitation: guest shortcut updates only guest position');
  assert.deepEqual(errors,[]);console.log('PASS bundled phone touch: saved pair, full chart parity, discovery unchanged, export PNG/share cancellation/fallback, dock and both floors, pending walking and double tap, original door, unknown times');
- await c.close();
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
