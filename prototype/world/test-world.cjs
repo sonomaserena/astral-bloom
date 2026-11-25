@@ -14,7 +14,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1') && !r.url().endsWith('/api/health')) errors.push(r.status() + ' ' + r.url()); });
-      await page.goto(URL); await page.waitForTimeout(1500);
+      await page.goto(URL,{waitUntil:'commit',timeout:120000}); await until(page,()=>window.__world&&__world.state.active==='entry');
       // first visit: the entry form
       assert(await page.locator('#entry').isVisible());
       await page.evaluate(() => __world.setHour(19)); await page.waitForTimeout(500);
@@ -49,6 +49,9 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.click('#meet-go');
       await until(page, () => __world.state.active === 'out');
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
+      await page.click('#map-btn',{noWaitAfter:true});await until(page,()=>document.querySelector('#globe-map').open);
+      assert.equal(await page.locator('[data-map-marker="player"]').getAttribute('data-visible'),'true');
+      await page.click('#map-close',{noWaitAfter:true});assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       await page.click('#chart-btn'); assert.equal(await page.locator('#our-chart').isVisible(),true);
       await page.click('#chart-list-tab'); assert.equal(await page.locator('#chart-list [data-chart-row]').count()>=20,true);
       await page.click('#chart-close'); assert.match(await page.locator('#book-btn').innerText(), /0\/22/);

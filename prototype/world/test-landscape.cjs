@@ -18,7 +18,7 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
    if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify({a:{name:'A',date:'1994-04-21',time:'08:15',city:0},b:{name:'B',date:'1992-11-03',time:'22:40',city:1},hatched:true,found:[],tapped:[],journal:[]}));
    localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false}));
   });
-  await page.goto(URL);await page.waitForFunction(()=>window.__world&&__world.state.active==='out');
+  await page.goto(URL,{waitUntil:'commit',timeout:120000});await page.waitForFunction(()=>window.__world&&__world.state.active==='out',null,{timeout:180000,polling:250});
   await page.evaluate(()=>{__world.setHour(13);__world.preview('clear');});
   const info=()=>page.evaluate(()=>__world.landscape());
   const shot=async name=>{if(dir){fs.mkdirSync(dir,{recursive:true});await page.screenshot({path:dir+'/'+name+'.png'});}};

@@ -908,7 +908,7 @@ function showItem(it) {
 let active = 'entry', fading = 0;
 function stopWalking() { me.path = []; me.pending = null; keys.clear(); pointers.clear(); down = null; }
 function fadeThen(fn) {
-  if (fading || chartDialog.open) return;
+  if (fading || chartDialog.open || mapDialog.open) return;
   fading = 1; stopWalking(); sfx.door(); $('fade').classList.add('on');
   setTimeout(() => { stopWalking(); fn(); setTimeout(() => { $('fade').classList.remove('on'); fading = 0; }, 60); }, reduce ? 0 : 380);
 }
@@ -948,7 +948,7 @@ function nearby() {
   return null;
 }
 const ACT_LABEL = {angler:'Talk to the angler', in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
-function doAct(kind) { if (fading || chartDialog.open) return; if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
+function doAct(kind) { if (fading || chartDialog.open || mapDialog.open) return; if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
 $('act').addEventListener('click', () => { const k = $('act').dataset.kind; if (k) doAct(k); });
 
 /* ---------- Camera: follows you, and you can turn it around you ---------- */
@@ -990,7 +990,7 @@ let down = null, bubbleT = 0, toastT = 0;
 const pointers = new Map(), keys = new Set();
 function toast(t) { $('toast').textContent = t; $('toast').hidden = false; toastT = 3; say(t); }
 function dist2() { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }
-canvas.addEventListener('pointerdown', e => { if (fading || chartDialog.open) return; pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); canvas.setPointerCapture(e.pointerId); down = {moved:0, pinch:pointers.size === 2 ? dist2() : 0}; });
+canvas.addEventListener('pointerdown', e => { if (fading || chartDialog.open || mapDialog.open) return; pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); canvas.setPointerCapture(e.pointerId); down = {moved:0, pinch:pointers.size === 2 ? dist2() : 0}; });
 canvas.addEventListener('pointermove', e => {
   if (!pointers.has(e.pointerId)) return; const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (!down) return;
   if (pointers.size === 2) { const d = dist2(); if (down.pinch) cam.tDist = zoomClamp(cam.tDist * down.pinch / d); down.pinch = d; down.moved += 20; return; }
@@ -1000,9 +1000,9 @@ canvas.addEventListener('pointermove', e => {
 canvas.addEventListener('pointerup', e => { pointers.delete(e.pointerId); if (!down) return; const tap = down.moved < 8; if (pointers.size === 0) down = null; if (tap) tapAt(e.clientX, e.clientY); });
 canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); down = null; });
 const zoomClamp = d => active === 'out' ? Math.min(60, Math.max(6, d)) : Math.min(30, Math.max(6, d));
-canvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = zoomClamp(cam.tDist * (1 + Math.sign(e.deltaY) * .1)); }, {passive:false});
+canvas.addEventListener('wheel', e => { e.preventDefault(); if(mapDialog.open)return; cam.tDist = zoomClamp(cam.tDist * (1 + Math.sign(e.deltaY) * .1)); }, {passive:false});
 addEventListener('keydown', e => {
-  if (fading || chartDialog.open || e.target.closest('input,select,button')) return;
+  if (fading || chartDialog.open || mapDialog.open || e.target.closest('input,select,button')) return;
   const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) { keys.add(k); e.preventDefault(); }
   if (k === 'q') cam.tAz += .25; if (k === 'e' && !nearby()) cam.tAz -= .25;
   if ((k === 'enter' || k === 'e') && nearby()) doAct(nearby());
@@ -1069,7 +1069,7 @@ function talkToAngler() {
 }
 let lastTap = 'none';
 function tapAt(x, y) {
-  if (lookOpen || fading || chartDialog.open) return;
+  if (lookOpen || fading || chartDialog.open || mapDialog.open) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
@@ -1847,7 +1847,11 @@ const clock = new T.Clock(); let t = 0, skyTimer = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 function tick() {
-  const dt = Math.min(clock.getDelta(), .05); t += reduce ? 0 : dt;
+  const dt = Math.min(clock.getDelta(), .05);
+  // The map is a modal navigation instrument: freeze local movement, camera and
+  // discovery-producing simulation while reading it. Shared server sync continues.
+  if(mapDialog.open){if(performance.now()-mapLastDraw>300)renderGlobeMap();requestAnimationFrame(tick);return;}
+  t += reduce ? 0 : dt;
   skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : .1; if (followNow) $('hour').value = hourOf(new Date()); inWindows.forEach(m => m.color.copy(skyU.bottom.value).lerp(skyU.top.value, .4)); inHemi.intensity = .42 + .18 * (1 - night);
     const w = weatherNow(); if (w === 'rain' || w === 'mist') { skyU.top.value.lerp(new T.Color(night > .5 ? '#2c2a48' : '#aeb0cc'), .55); skyU.bottom.value.lerp(new T.Color(night > .5 ? '#3d3b5c' : '#d9d6e8'), .55); sunLight.intensity *= .55; hemi.intensity *= .85; }
     if (chartA) $('sky-line').textContent += ` · ${WEATHER[w].name.toLowerCase()}`; }
@@ -1867,7 +1871,7 @@ function tick() {
   player.update(t, reduce ? 0 : dt, moving);
   companionTick(t, reduce ? 0 : dt, active === 'in');
   const k = nearby(); $('act').hidden = !k || fading || k === 'in' || k === 'out'; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
-  updateChartControls();
+  updateChartControls(); updateMapButton();
   if (discoverT > 0) { discoverT -= dt; if (discoverT <= 0) $('discover').hidden = true; }
   if (active !== 'in') {
     grassUniform.value = t;
@@ -2183,6 +2187,137 @@ $('chart-export-save').addEventListener('click',saveChartImage);
 $('chart-export-share').addEventListener('click',shareChartImage);
 $('chart-export').querySelectorAll('input').forEach(n=>n.addEventListener('change',renderChartPreview));
 
+
+/* ---------- Practical globe: a read-only view of the actual outdoor scene ---------- */
+const mapStyle=document.createElement('style');
+mapStyle.textContent=`
+#map-btn{position:fixed;right:12px;top:calc(124px + env(safe-area-inset-top));z-index:7;min-height:44px;border:2px solid white;border-radius:999px;background:#fff3df;padding:0 14px;box-shadow:0 4px 14px #4a3f5c26;font-weight:700;cursor:pointer}
+#globe-map{position:fixed;inset:0;margin:auto;width:min(100%,720px);max-width:100%;max-height:100%;border:0;border-radius:22px;padding:0;background:#fffaf1;color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 48px #33264255}
+#globe-map::backdrop{background:#332642a6}
+.map-inner{padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.map-head h2{margin:0;font:700 1.65rem/1.2 var(--title)}
+#globe-map button{min-height:44px;min-width:44px}
+.map-body{display:grid;gap:6px;align-items:center}
+#map-sphere{display:block;width:100%;max-width:390px;margin:auto;touch-action:none;cursor:grab;user-select:none}
+#map-sphere:active{cursor:grabbing}
+.map-help{font-size:.85rem;line-height:1.35;margin:5px 0;text-align:center}
+.map-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}
+.map-legend{display:grid;gap:4px;margin:8px 0;padding:0;list-style:none;font-size:.89rem}
+.map-legend li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #eadff7;border-radius:12px;padding:5px 9px}
+.map-legend b{flex:1}.map-legend small{color:#665775;text-align:right}
+.map-key{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid #b8a2d5;border-radius:50%;background:#f0e5ff;font-weight:700;flex:none}
+@media (orientation:landscape) and (min-width:560px){.map-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}#map-sphere{max-height:calc(100dvh - 108px);max-width:390px}}
+@media (max-width:360px){.map-inner{padding-left:10px;padding-right:10px}.map-actions{gap:4px}.map-actions button{padding:0 10px}}
+`;
+document.head.appendChild(mapStyle);
+const mapButton=document.createElement('button');
+mapButton.id='map-btn';mapButton.textContent='✧ Map';mapButton.setAttribute('aria-label','Globe Map');mapButton.setAttribute('aria-haspopup','dialog');mapButton.hidden=true;document.body.appendChild(mapButton);
+const mapDialog=document.createElement('dialog');
+mapDialog.id='globe-map';mapDialog.setAttribute('aria-labelledby','map-title');
+mapDialog.innerHTML=`<div class="map-inner"><div class="map-head"><h2 id="map-title">Our little globe</h2><button class="chip" id="map-close" aria-label="Close map">Close ✕</button></div>
+<div class="map-body"><div><svg id="map-sphere" viewBox="0 0 320 320" role="img" aria-label="Rotatable globe with your location, cottage and waters"><defs><radialGradient id="map-grass" cx="35%" cy="25%" r="78%"><stop stop-color="#e8f2c9"/><stop offset="1" stop-color="#a6c79a"/></radialGradient></defs><circle cx="160" cy="160" r="145" fill="#eae0f4"/><circle cx="160" cy="160" r="132" fill="url(#map-grass)" stroke="#8da987" stroke-width="2"/><g id="map-grid"></g><g id="map-trail"></g><g id="map-markers"></g></svg><p class="map-help">Drag the globe to look around. The dotted trail follows the garden path.</p></div>
+<div><div class="map-actions"><button class="chip" id="map-center">Find me</button><button class="chip" id="map-flip">Other side</button></div><div class="map-actions" role="group" aria-label="Rotate globe"><button class="chip" data-map-turn="-1,0" aria-label="Rotate left">←</button><button class="chip" data-map-turn="0,1" aria-label="Rotate north">↑</button><button class="chip" data-map-turn="0,-1" aria-label="Rotate south">↓</button><button class="chip" data-map-turn="1,0" aria-label="Rotate right">→</button></div><ul class="map-legend" id="map-legend"></ul><p class="map-help">Distances follow the surface of the planet. Walk at your own pace; the map never moves you.</p></div></div></div>`;
+document.body.appendChild(mapDialog);
+// Each entry reads its live world object or navigation anchor. Future destinations
+// register here when they exist; no reserved coordinates or fictional markers.
+const mapLandmarks=[
+ {id:'cottage',position:()=>cottage.position,name:()=> 'Cottage',symbol:()=> '⌂'},
+ {id:'pond',position:()=>pond.position,name:()=>mapWatersKnown()?'Fishing pond':'Quiet waters',symbol:()=> '≈'},
+ {id:'dock',position:()=>dockStand,name:()=>mapWatersKnown()?'Fishing dock':'Unexplored dock',symbol:()=>mapWatersKnown()?'⚓':'◇'}
+];
+function mapWatersKnown(){return journal.has('frog')||player.root.position.distanceTo(dockStand)<2.5;}
+const mapView={lon:0,lat:0};
+const mapRadius=132,mapMid=160;
+const mapClamp=v=>Math.max(-Math.PI/2,Math.min(Math.PI/2,v));
+function mapBasis(){
+ const {lon,lat}=mapView,s=Math.sin(lon),c=Math.cos(lon),u=Math.sin(lat),v=Math.cos(lat);
+ return {right:new T.Vector3(c,0,-s),up:new T.Vector3(-u*s,v,-u*c),front:new T.Vector3(v*s,u,v*c)};
+}
+function mapProject(position,basis){
+ const n=position.clone().normalize(),z=n.dot(basis.front);
+ return {x:mapMid+mapRadius*n.dot(basis.right),y:mapMid-mapRadius*n.dot(basis.up),z,visible:z>=-1e-9};
+}
+function mapCenter(){
+ const n=player.root.position.clone().normalize();
+ mapView.lat=Math.asin(Math.max(-1,Math.min(1,n.y)));
+ mapView.lon=Math.atan2(n.x,n.z);
+ renderGlobeMap();
+}
+const mapNS='http://www.w3.org/2000/svg';
+function mapNode(tag,attrs,parent){
+ const node=document.createElementNS(mapNS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));parent.appendChild(node);return node;
+}
+const mapGrid=[];
+for(const theta of [30,60,90,120,150])mapGrid.push(Array.from({length:73},(_,i)=>surf(theta,i*5)));
+for(let phi=0;phi<360;phi+=45)mapGrid.push(Array.from({length:37},(_,i)=>surf(i*5,phi)));
+function mapStroke(points,basis,parent,attrs){
+ let d='',pen=false;
+ for(const p of points){const q=mapProject(p,basis);if(!q.visible){pen=false;continue;}d+=(pen?'L':'M')+q.x.toFixed(2)+' '+q.y.toFixed(2)+' ';pen=true;}
+ if(d)mapNode('path',{d,fill:'none',...attrs},parent);
+}
+function mapEntries(){
+ const entries=mapLandmarks.map(l=>({id:l.id,name:l.name(),symbol:l.symbol(),position:l.position()}));
+ if(share.on&&buddyState.pos&&buddyState.pos.space==='out'&&(buddyState.now-buddyState.seenAt)<90000&&Array.isArray(buddyState.pos.p)&&buddyState.pos.p.every(Number.isFinite)){
+   const p=new T.Vector3().fromArray(buddyState.pos.p);if(p.lengthSq()>0)entries.push({id:'partner',name:otherName(),symbol:'✦',position:p});
+ }
+ entries.push({id:'player',name:'You',symbol:'●',position:player.root.position});return entries;
+}
+function mapSnapshot(){
+ const basis=mapBasis(),playerPos=player.root.position.clone().normalize();
+ return {basis:Object.fromEntries(Object.entries(basis).map(([k,v])=>[k,v.toArray()])),markers:mapEntries().map(e=>({id:e.id,name:e.name,position:e.position.toArray(),...mapProject(e.position,basis),distance:e.position.clone().normalize().angleTo(playerPos)*PR})),camera:{...cam,position:camera.position.toArray(),quaternion:camera.quaternion.toArray()},journal:[...journal],book:[...found],tapped:[...tapped]};
+}
+let mapLastDraw=0;
+function renderGlobeMap(){
+ const basis=mapBasis(),grid=$('map-grid'),path=$('map-trail'),markers=$('map-markers'),legend=$('map-legend');
+ grid.replaceChildren();path.replaceChildren();markers.replaceChildren();legend.replaceChildren();
+ for(const line of mapGrid)mapStroke(line,basis,grid,{stroke:'#769b77','stroke-opacity':.35,'stroke-width':.85});
+ for(const p of trailSamples){const q=mapProject(p,basis);if(q.visible)mapNode('circle',{cx:q.x,cy:q.y,r:1.7,fill:'#94794d','fill-opacity':.78},path);}
+ // Water outline follows the actual pond centre and its existing collision radius.
+ const n=pond.position.clone().normalize(),axis=new T.Vector3().crossVectors(n,Math.abs(n.y)>.9?new T.Vector3(1,0,0):UP).normalize(),side=new T.Vector3().crossVectors(n,axis);
+ const angle=2.35/PR;
+ const rim=Array.from({length:73},(_,i)=>n.clone().multiplyScalar(Math.cos(angle)).addScaledVector(axis,Math.sin(angle)*Math.cos(i*Math.PI/36)).addScaledVector(side,Math.sin(angle)*Math.sin(i*Math.PI/36)));
+ mapStroke(rim,basis,path,{stroke:'#548eaf','stroke-width':3,'stroke-linecap':'round'});
+ const playerPos=player.root.position.clone().normalize();
+ for(const e of mapEntries()){
+   const q=mapProject(e.position,basis),isPlayer=e.id==='player',isPartner=e.id==='partner';
+   const g=mapNode('g',{'data-map-marker':e.id,'data-visible':q.visible,'data-x':q.x,'data-y':q.y,'data-z':q.z},markers);
+   if(q.visible){
+    if(isPlayer){mapNode('circle',{cx:q.x,cy:q.y,r:11,fill:'none',stroke:'#6542a0','stroke-width':2.5},g);mapNode('circle',{cx:q.x,cy:q.y,r:5.2,fill:'#6542a0',stroke:'#fff','stroke-width':1.5},g);}
+    else {mapNode('circle',{cx:q.x,cy:q.y,r:e.id==='pond'?7:10,fill:isPartner?'#ffd9ca':e.id==='pond'?'#d8eef7':'#fffaf1',stroke:isPartner?'#a35a49':'#765b98','stroke-width':1.5,'stroke-dasharray':e.id==='dock'&&!mapWatersKnown()?'3 2':'none'},g);
+     const label=mapNode('text',{x:q.x,y:q.y+4,'text-anchor':'middle','font-size':e.id==='pond'?12:15,'font-weight':'700',fill:'#524064'},g);label.textContent=e.symbol;}
+    const title=mapNode('title',{},g);title.textContent=e.name;
+   }
+   const li=document.createElement('li'),key=document.createElement('span'),name=document.createElement('b'),detail=document.createElement('small');
+   key.className='map-key';key.textContent=e.symbol;key.setAttribute('aria-hidden','true');name.textContent=e.name;
+   const angle=e.position.clone().normalize().angleTo(playerPos);
+   detail.textContent=isPlayer?(q.visible?'On this side':'Other side'):(Math.round(angle*PR)+' steps away · '+(q.visible?'this side':'other side'));
+   li.append(key,name,detail);legend.appendChild(li);
+ }
+ mapLastDraw=performance.now();
+}
+function updateMapButton(){mapButton.hidden=active!=='out'||lookOpen;mapButton.disabled=!!fading;}
+function openGlobeMap(){
+ if(active!=='out'||lookOpen||fading||chartDialog.open||mapDialog.open)return;
+ stopWalking();mapCenter();mapDialog.showModal();$('map-close').focus({preventScroll:true});
+}
+mapButton.addEventListener('click',openGlobeMap);
+$('map-close').addEventListener('click',()=>mapDialog.close());
+mapDialog.addEventListener('close',()=>{mapPointer=null;mapButton.focus({preventScroll:true});});
+$('map-center').addEventListener('click',mapCenter);
+$('map-flip').addEventListener('click',()=>{mapView.lon+=Math.PI;mapView.lat=-mapView.lat;renderGlobeMap();});
+document.querySelectorAll('[data-map-turn]').forEach(b=>b.addEventListener('click',()=>{const [x,y]=b.dataset.mapTurn.split(',').map(Number);mapView.lon+=x*Math.PI/4;mapView.lat=mapClamp(mapView.lat+y*Math.PI/4);renderGlobeMap();}));
+let mapPointer=null;
+const mapSphere=$('map-sphere');
+mapSphere.addEventListener('pointerdown',e=>{if(mapPointer)return;mapPointer={id:e.pointerId,x:e.clientX,y:e.clientY};mapSphere.setPointerCapture(e.pointerId);});
+mapSphere.addEventListener('pointermove',e=>{if(!mapPointer||mapPointer.id!==e.pointerId)return;const k=Math.PI/Math.max(1,mapSphere.getBoundingClientRect().width);mapView.lon-=(e.clientX-mapPointer.x)*k;mapView.lat=mapClamp(mapView.lat+(e.clientY-mapPointer.y)*k);mapPointer.x=e.clientX;mapPointer.y=e.clientY;renderGlobeMap();});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])mapSphere.addEventListener(event,e=>{if(mapPointer&&mapPointer.id===e.pointerId)mapPointer=null;});
+// Read-only snapshot, plus a reversible synchronous coordinate probe for regression tests.
+function mapRelocationProbe(id,position){
+ const l=mapLandmarks.find(x=>x.id===id);if(!l)return null;const anchor=l.position(),old=anchor.clone();
+ try{anchor.fromArray(position);renderGlobeMap();const g=mapDialog.querySelector('[data-map-marker="'+id+'"]');return {position:l.position().toArray(),x:+g.dataset.x,y:+g.dataset.y,z:+g.dataset.z};}
+ finally{anchor.copy(old);renderGlobeMap();}
+}
+
 resize(); cam.dist = cam.tDist = fitDist();
 const savedLook = (saved && saved.look) || (() => { try { return JSON.parse(localStorage.getItem(STORE + '.look') || 'null'); } catch (e) { return null; } })();
 if (savedLook) { look = Object.assign({}, DEFAULT_LOOK, savedLook); player.setLook(look); }
@@ -2204,6 +2339,7 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   openGiftAt:i => giftObjs[i] && openGift(giftObjs[i].userData.giftId), walkToBuddy:() => { if (buddyState.pos) me.path = [new T.Vector3().fromArray(buddyState.pos.p)]; },
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
+  mapState:mapSnapshot, mapRelocationProbe,
   landscape:()=>{
     const p=player.root.position,seen=(v,checkTrees=false)=>{
       const ndc=v.clone().project(camera);if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||ndc.z< -1||ndc.z>1)return false;

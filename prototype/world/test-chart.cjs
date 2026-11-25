@@ -13,7 +13,7 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250
  const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true,timezoneId:'America/Los_Angeles'});
  await c.addInitScript(p=>{if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify(p));localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false}));},pair);
  const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(URL);await wait(p,()=>window.__world&&__world.state.active==='out');
+ await p.goto(URL,{waitUntil:'commit',timeout:120000});await wait(p,()=>window.__world&&__world.state.active==='out');
  const state=()=>p.evaluate(()=>__world.state),book=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('astralbloom.world.v1')).found);
  const tap=id=>p.locator(id).tap({timeout:60000});
  await p.evaluate(()=>__world.goToDock());await wait(p,()=>__world.state.near==='angler'&&!__world.landscape().moving,420000);
@@ -92,6 +92,11 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250
  assert.equal((await guest.evaluate(()=>__world.share)).me,'B');
  await host.evaluate(()=>__world.sync());await guest.evaluate(()=>__world.sync());
  const hostSpot=await host.evaluate(()=>__world.state.player);const hostServer=JSON.stringify(people.A.pos);
+ await guest.locator('#map-btn').tap({noWaitAfter:true});
+ await wait(guest,()=>document.querySelector('#globe-map').open);
+ const guestMap=await guest.evaluate(()=>__world.mapState());assert.deepEqual(guestMap.markers.find(m=>m.id==='player').position,await guest.evaluate(()=>__world.landscape().player));
+ await guest.locator('#map-flip').tap({noWaitAfter:true});await guest.locator('#map-center').tap({noWaitAfter:true});await guest.locator('#map-close').tap({noWaitAfter:true});
+ assert.deepEqual(await host.evaluate(()=>__world.state.player),hostSpot);assert.equal(JSON.stringify(people.A.pos),hostServer);
  await guest.locator('#chart-btn').tap();await guest.locator('#chart-close').tap();
  await guest.locator('#door-shortcut').tap();await wait(guest,()=>__world.state.active==='in'&&!document.querySelector('#door-shortcut').disabled);
  await guest.evaluate(()=>__world.sync());await wait(guest,()=>!__world.share.busy);await guest.evaluate(()=>__world.sync());

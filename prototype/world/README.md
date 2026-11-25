@@ -28,3 +28,9 @@ Shares the chart engine and vendored libraries with `../hatch/`.
 ## Landscape acceptance
 
 With the repository root served at `http://127.0.0.1:8765` and Playwright Chromium installed, run `node prototype/world/test-landscape.cjs`. It uses a 390×844 touch viewport, an existing saved garden, the regular walking loop and genuine screen taps. Set `LANDSCAPE_SHOTS` to a folder for the walk screenshots. The deployment workflow runs the landscape walk and the existing world regression suite before publishing, then compares the live bundle to the built file and checks the health endpoint.
+
+## Practical globe map
+
+Outdoors, open Map even with the movement controls folded. Drag, use the arrow buttons, flip to the other hemisphere, or choose Find me. The map reads the cottage, pond, dock, player and trail from the live world coordinates; invited gardens can display a recent outdoor partner position. The dock is discreet until you reach it or have the existing pond journal find. Opening the map pauses the local world and does not write discovery or garden progress. There are no future destination markers. The interim Map button will join the later approved pocket toolbar.
+
+Run `node prototype/world/test-map.cjs` with the repository root served at port 8765. This builds and checks both development and bundled pages, touch and desktop interaction, real movement across hemispheres, saved journal visibility and a reversible landmark-coordinate probe. Set `LANDSCAPE_SHOTS` to capture representative phone views. The checked deploy requires the globe-map job as well as all previous browser and landscape checks.
