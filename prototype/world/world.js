@@ -198,10 +198,10 @@ const dockEntrance = new T.Vector3(3.12, dockTop(3.12), 1.34).applyQuaternion(po
 
 // The approach winds from the front door to the dry bank. The quiet
 // continuation crosses the equator and comes back on the opposite meridian.
-const approach = [[15,180],[25,174],[37,170],[50,178],[62,187],[73,180],[78,165]].map(p=>surf(...p));
+const approach = [[15,180],[25,180],[35,166],[46,128],[58,110],[72,117],[79,143]].map(p=>surf(...p));
 approach.push(dockEntrance.clone().setLength(PR));
-const beyond = [[91,162],[105,154],[122,166],[140,183],[158,197],[176,205],[164,20],[143,14],[121,0],[100,350],[78,345],[56,353],[36,5],[20,12]].map(p=>surf(...p));
-const trail=[...approach,...beyond,surf(16,90),surf(15,180)], trailSamples=[];
+const beyond = [[91,162],[105,154],[122,166],[140,183],[158,197],[176,205],[164,20],[143,14],[121,0],[100,350],[78,345],[56,353],[36,5],[30,345],[32,315],[32,280],[29,245],[21,215],[15,180]].map(p=>surf(...p));
+const trail=[...approach,...beyond], trailSamples=[];
 const stoneGeo=new T.CylinderGeometry(.43,.48,.08,9), pathRandom=landscapeRandom(7231);
 for(let i=1;i<trail.length;i++){
   const a=trail[i-1],b=trail[i],n=Math.ceil(a.angleTo(b)*PR/.64);
@@ -1915,9 +1915,14 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
     return {player:p.toArray(),companion:critter.root.position.toArray(),theta:p.angleTo(UP)*180/Math.PI,moving:me.path.length>0,zoom:cam.dist,
       grass:grassPoints.length,trees:trees.length,localGrass:grassPoints.filter(q=>q.distanceToSquared(p)<9).length,localTrees:trees.filter(q=>q.position.distanceToSquared(p)<49).length,
       cottageVisible:seen(cottage.position.clone().setLength(PR+4.95)),lanternVisible:seen(dockLamp.getWorldPosition(new T.Vector3())),
+      cottageOccluded:(()=>{const d=cottage.position.clone().setLength(PR+4.95).sub(camera.position),u=Math.max(0,Math.min(1,-camera.position.dot(d)/d.lengthSq()));return camera.position.clone().addScaledVector(d,u).length()<PR-.015;})(),
+      grassNorth:grassPoints.filter(q=>q.y>=0).length,grassSouth:grassPoints.filter(q=>q.y<0).length,
+      treeNorth:trees.filter(q=>q.position.y>=0).length,treeSouth:trees.filter(q=>q.position.y<0).length,
       route:trail.map(q=>q.toArray()),dock:dockStand.toArray(),entrance:dockEntrance.toArray(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
   },
-  aimAt:p=>{const d=new T.Vector3().fromArray(p).sub(player.root.position),u=player.root.position.clone().normalize();d.addScaledVector(u,-d.dot(u)).applyQuaternion(camFrame.clone().invert());cam.tAz=Math.atan2(-d.x,-d.z);},
+  // Read-only projection for browser tests to issue genuine screen taps.
+  screenPoint:p=>{const v=new T.Vector3().fromArray(p).project(camera);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight];},
+  aimAt:p=>{const d=new T.Vector3().fromArray(p).sub(player.root.position),u=player.root.position.clone().normalize();d.addScaledVector(u,-d.dot(u)).applyQuaternion(camFrame.clone().invert());const az=Math.atan2(-d.x,-d.z);cam.tAz=cam.az+Math.atan2(Math.sin(az-cam.az),Math.cos(az-cam.az));},
   walkTo:(th, ph) => { me.path = [pushOut(surf(th, ph))]; }, walkIn:(r, deg) => { me.path = routeIn(player.root.position, polarIn(r, deg)); },
   goToDock:() => visitDock(false),
   goToDoor:visitDoor,
