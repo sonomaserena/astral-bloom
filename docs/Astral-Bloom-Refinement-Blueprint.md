@@ -1,7 +1,7 @@
 # Astral Bloom · Refinement blueprint
 
 **Approved concepts · November 24, 2026**  
-**Next playable milestone:** Landscape the whole walkable planet and relocate the existing pond encounter beyond the cottage horizon.
+**Next playable milestone:** Our Chart and the Go inside / Go outside shortcut. Serena has playtested the landscaped planet on her phone.
 
 [Play Astral Bloom](https://astral-bloom.neptune-archives.workers.dev/) · [Project README and developer handoff](https://github.com/sonomaserena/astral-bloom/blob/main/README.md) · [Playable world reference](https://github.com/sonomaserena/astral-bloom/blob/main/prototype/world/README.md)
 
@@ -28,7 +28,7 @@ Move the existing pond, dock, angler, lily pads, and frog together. The walk sho
 | Priority | Deliverable | Why here |
 | --- | --- | --- |
 | Live | Fishing dock, angler, and dusk frog encounter | The interaction works. The pond’s current location is provisional. |
-| Next playable pass | Landscape the globe and move the pond encounter over the horizon | Complete the whole-planet acceptance walk above. |
+| Live, playtested by Serena | Landscape the globe and move the pond encounter over the horizon | Complete the whole-planet acceptance walk above. |
 | After the landscape pass | **Our Chart** and the **Go inside / Go outside** shortcut | Make the game’s main reference and navigation accessible on every visit. |
 | Following refinements | Finish the outdoor loop, resident voices, behavior explanations, certificate, and cottage keepsakes | All are approved. Their internal order is flexible. |
 | Opening polish | Design the logo early. Finish the animated title and return flow later. | The web game can use this before an App Store release. |
@@ -74,6 +74,24 @@ Put one button in a consistent screen position. Outside it reads **Go inside**. 
 ### 7. A title screen that welcomes returning players
 
 Create a recognizable Astral Bloom logo. For the finished opening, let two stars trace the mark in a short, skippable animation. **Play** starts the first visit. **Return to garden** resumes a saved one. The first tap can start the existing lullaby if sound is enabled. For the web release, put **Return to title** in the menu and preserve the garden when the player uses it. A dedicated Exit button or a long opening video is unnecessary for this version.
+
+## Synastry throughout the world
+
+**Design direction from Serena.** Give players short things to do on a visit and a longer project they can return to. Let encounters take their details from the two charts. From a meaningful discovery, Our Chart should open at the relevant contact or house overlay, with the owners, placements and orb where applicable. Ordinary wildlife can still be wildlife. Today's transit weather and the pair's enduring synastry should be labeled separately. Birth-time-dependent tasks need an aspect-based alternative when either time is unknown.
+
+**Proposed encounters for review**
+
+- **At the dock · Tune the floats.** The angler lends you two painted floats. Turn the second around a circular tackle tin until their spacing matches a real contact between your charts. For a square the two marks sit a quarter-turn apart. A gentle snap, visible with sound muted, lets you inspect the actual angle and orb.
+- **At home · Return a letter.** A letter carries one person's Mercury seal. On the other person's floor, use the house clues to find the nook it belongs in. Opening it reveals whose Mercury falls in whose house. Swap floors for the reverse reading.
+- **On the trail · Follow a habit.** When a chart-driven habit occurs, follow the hatchling to a nearby object and inspect what caught its attention. Attach the actual cross-chart contact that triggered the behavior.
+- **At the telescope · Pick the closer pair.** Look through two settings keyed to real contacts from this garden. Choose which is closer to exact and bring both into focus to compare orbs. Let players try again or reveal the answer.
+- **Across visits · The Garden Orrery.** Build a tabletop moving model of the two charts. Choose one contact at the dock, find its two marked pieces in the world, and fit their planets onto separate rings at home. Add a second contact and an optional overlay or third aspect. Turn the finished model to revisit the corresponding moments. Save each stage, support solo play, and let invited players contribute asynchronously.
+
+**Book endings proposed for review.** The current books show counts and discoveries. On finishing the Field Journal, offer a naturalist's plate for the cottage wall made from a few player-chosen finds. On finishing the Bond Book, bind a personalized illustrated edition with a chosen contact as the cover and a plain-language dedication grounded in the charts. Together they unlock a replayable evening at home where the player chooses a field memory and a chart thread for the hatchling's bedtime story. Give already-complete gardens access on reopening. Keep books browsable and the garden playable.
+
+**Map timing.** Use the world's actual landmark positions as the source. Once Our Chart and navigation are in place, add a simple player-facing globe locator with the player, cottage, and discovered destinations. An undiscovered place can remain a silhouette. Finish the illustrated map when the hill, orchard, and paths settle. The map should inherit landmark moves.
+
+**First design test.** Try two different chart pairs at the same location. The action, clue, or outcome should change in an observable way, and opening Our Chart should explain why. For an initial slice, use the dock with one pair whose selected aspect is a square and one whose selected aspect is a trine.
 
 ## Continue in another chat
 
