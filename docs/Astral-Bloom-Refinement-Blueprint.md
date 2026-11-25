@@ -1,7 +1,7 @@
 # Astral Bloom · Refinement blueprint
 
 **Approved concepts · November 25, 2026**  
-**Next playable milestone:** Our Chart and the Go inside / Go outside shortcut. Serena has playtested the landscaped planet on her phone.
+**Next playable milestone:** Practical globe map, followed by Mobile Interface & HUD Harmonization. Serena has playtested the landscaped planet, Our Chart and the door shortcut on her iPhone.
 
 [Play Astral Bloom](https://astral-bloom.neptune-archives.workers.dev/) · [Project README and developer handoff](https://github.com/sonomaserena/astral-bloom/blob/main/README.md) · [Playable world reference](https://github.com/sonomaserena/astral-bloom/blob/main/prototype/world/README.md)
 
@@ -29,8 +29,9 @@ Move the existing pond, dock, angler, lily pads, and frog together. The walk sho
 | --- | --- | --- |
 | Live | Fishing dock, angler, and dusk frog encounter | The later landscape pass moved the encounter beyond the cottage horizon. |
 | Live, playtested by Serena | Landscape the globe and move the pond encounter over the horizon | Complete the whole-planet acceptance walk above. |
-| After the landscape pass | **Our Chart** and the **Go inside / Go outside** shortcut | Make the game’s main reference and navigation accessible on every visit. |
-| After Our Chart and the door shortcut | Add the practical globe map | Use live landmark positions so the map follows changes to the garden. |
+| Live, playtested by Serena | **Our Chart** and the **Go inside / Go outside** shortcut | Make the game’s main reference and navigation accessible on every visit. |
+| Next | Add the practical globe map | Use live landmark positions so the map follows changes to the garden. |
+| After the practical globe map | **Mobile Interface & HUD Harmonization** · Integrated Pocket Toolbar | Accommodate the map and existing actions together; resolve real-device crowding and overlay defects before adding more interface features. |
 | Following refinements | Finish the outdoor loop, resident voices, behavior explanations, certificate, cottage keepsakes, synastry encounters, Garden Orrery, and book endings | All are approved. Their internal order is flexible. |
 | Opening polish | Design the logo early. Finish the animated title and return flow later. | The web game can use this before an App Store release. |
 | Later paid expansion | The Observatory · $5.99 once per garden | Ship the complete free game first and assess voluntary return and sharing before building the expansion. |
@@ -77,6 +78,24 @@ Put one button in a consistent screen position. Outside it reads **Go inside**. 
 
 Create a recognizable Astral Bloom logo. For the finished opening, let two stars trace the mark in a short, skippable animation. **Play** starts the first visit. **Return to garden** resumes a saved one. The first tap can start the existing lullaby if sound is enabled. For the web release, put **Return to title** in the menu and preserve the garden when the player uses it. A dedicated Exit button or a long opening video is unnecessary for this version.
 
+### 8. Mobile Interface & HUD Harmonization
+
+**Approved direction · Integrated Pocket Toolbar.** Serena’s November 25 iPhone Safari playtest confirmed that Our Chart and the cottage shortcuts work and that the chart looks good. The portrait world interface needs a dedicated polish pass: floating action pills crowd the time/weather and location cards, the door shortcut intersects a discovery notification, and overlapping text appears across an open Bond Book page. The chart screen also has excess space above the wheel and a clipped house-frame selector label. Preserve the working features and the chart’s visual design.
+
+Build this milestone immediately after the practical globe map so all four core actions can be accommodated together. Replace the scattered world action pills with a compact, bottom-centered **Integrated Pocket Toolbar**, styled as an enchanted pocket inventory. Use rounded ivory surfaces, lavender outlines, original illustrated icons, readable short labels, and restrained motion. The toolbar contains Our Chart, the context-sensitive Go inside / Go outside action, Bond Book with its current discovery counter, and Globe Map once implemented. Keep the door action in the same slot in every world scene, and preserve one-tap access to Our Chart, the door, and Bond Book when movement controls are collapsed. Make the map available where appropriate to its navigation design. Do not require opening a secondary menu for these core actions.
+
+Coordinate the toolbar, movement controls, compact time/weather and location cards, notification region, and contextual panels through a shared responsive layout. Reduce redundant movement instructions and excess HUD padding. Reserve a separate notification region so discoveries remain readable without covering actionable controls. When a book, chart, or modal contextual panel is open, suppress unrelated world overlays where necessary and prevent world labels or notifications from painting through the panel. Investigate and fix the Bond Book text overlap rather than assuming its cause. Restore the world interface when closing a panel without changing the player’s position, floor, or discovery state. Retain existing discovery pacing, physical navigation and controls. Keep these core interface improvements free.
+
+In Our Chart, tighten the vertical spacing so the wheel appears sooner and ensure the selected house-frame name is readable at phone widths. Preserve both rings, all chart information, the Wheel and List views, ownership labels, aspect interactions, and existing export/privacy behavior.
+
+**Phone acceptance:**
+- Test portrait iPhone Safari with browser chrome both expanded and collapsed; respect safe-area insets and maintain comfortable tap targets. Check compact phone widths, larger phones, landscape, and desktop for responsive regressions.
+- Walk outdoors, visit the far side and dock, and test both cottage floors with controls expanded and collapsed. Open Chart, Book, Map (where applicable), and the door shortcut. Confirm that the toolbar and HUD do not intersect or obscure each other, movement controls, important gameplay text, or interactive panels.
+- Trigger discovery notifications while walking and near the cottage. Open a planetary object panel, Bond Book and Field Journal, Our Chart Wheel and List, and the map. Scroll the books and chart; confirm no overlapping world text, clipped labels, inaccessible close buttons, or toolbar bleed-through. Check that the toolbar returns correctly on close.
+- Verify the chart remains one tap away with controls collapsed, the door shortcut remains consistent, the Bond Book counter is accurate, the map follows the live landmarks, and existing interaction and save-state tests still pass. Validate the checked build and deployment, then repeat the portrait walkthrough on a physical iPhone; report emulated coverage separately.
+
+Exact icon artwork, responsive breakpoints, and pixel dimensions are implementation decisions to settle during the polish pass. Maintain the quiet garden aesthetic and use the smallest amount of screen space consistent with legibility and easy touch access.
+
 ## Synastry throughout the world
 
 **Design direction from Serena.** Give players short things to do on a visit and a longer project they can return to. Let encounters take their details from the two charts. From a meaningful discovery, Our Chart should open at the relevant contact or house overlay, with the owners, placements and orb where applicable. Ordinary wildlife can still be wildlife. Today's transit weather and the pair's enduring synastry should be labeled separately. Birth-time-dependent tasks need an aspect-based alternative when either time is unknown.
@@ -98,7 +117,7 @@ Build a working tabletop model in the cottage. Choose a real contact you care ab
 - **Bond Book.** Completing it lets the player bind an illustrated edition, choose its cover contact, and write a personal dedication.
 - **Both books.** At bedtime, choose one field discovery and one chart contact to weave into a story for the hatchling. Replay the ritual with other combinations. Give already-complete gardens their rewards on reopening and keep the books browsable afterward.
 
-**Map timing.** Use the world's actual landmark positions as the source. Once Our Chart and navigation are in place, add a simple player-facing globe locator with the player, cottage, and discovered destinations. An undiscovered place can remain a silhouette. Finish the illustrated map when the hill, orchard, and paths settle. The map should inherit landmark moves.
+**Map timing.** Use the world's actual landmark positions as the source. Once Our Chart and navigation are in place, add a simple player-facing globe locator with the player, cottage, and discovered destinations. An undiscovered place can remain a silhouette. Finish the illustrated map when the hill, orchard, and paths settle. The map should inherit landmark moves. Follow the practical map with the approved Mobile Interface & HUD Harmonization milestone in section 8; the map action joins the Integrated Pocket Toolbar.
 
 **First design test.** Try two different chart pairs at the same location. The action, clue, or outcome should change in an observable way, and opening Our Chart should explain why. For an initial slice, use the dock with one pair whose selected aspect is a square and one whose selected aspect is a trine.
 
