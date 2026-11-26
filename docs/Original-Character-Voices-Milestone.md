@@ -29,3 +29,7 @@
 5. Check navigation, chart, map, orchard, HUD and optional sharing remain intact; owner explicitly accepts character charm, audibility and comfort before marking milestone accepted.
 
 Rollback before release: discard candidate branch; after release use a new fully checked revert of feature paths; no garden schema migration. No later milestone advanced.
+
+## Owner-directed release update — November 26, 2026
+
+The owner explicitly rejected holding development until December 1 and indicated willingness to pay for Actions minutes if necessary. Proceed with a single normal gated release now, batching the maintenance workflow candidate with the voice milestone. No separate benchmark, no billing setting changes or paid capacity purchases. Current account-wide balance could not be read through the GitHub connector; the last reported allowance is historical, so actual incremental billing is unknown. Release and physical acceptance remain pending until evidence exists.
