@@ -2,30 +2,57 @@
   "schema_version": 1,
   "client_repository": "sonomaserena/astral-bloom",
   "branch": "main",
-  "state": "idle",
+  "state": "ready",
   "protocol": {
     "repository": "sonomaserena/software-foundry",
     "revision": "07ba1e7824709168d8a37f7dbfe58abe5f169a34",
     "path": "docs/autonomous-development-protocol.md"
   },
   "grant": {
-    "status": "inactive",
-    "owner_evidence": null,
-    "session_id": null,
-    "level": 0,
+    "status": "active",
+    "owner_evidence": "2026-11-26 owner explicitly requested 'Activate Level 2 for the orchard' after recommendation for a single production milestone with implementation, verification, correction, deployment and stop at creative acceptance.",
+    "session_id": "orchard-20261126-level2",
+    "level": 2,
     "blueprint_path": "docs/Astral-Bloom-Refinement-Blueprint.md",
-    "blueprint_revision": "4edfe8e5b691b4944a7dea7d47f9e15bd059febb",
-    "milestones": [],
-    "allowed_paths": [],
-    "cutoff": null,
-    "max_full_release_attempts": 0,
+    "blueprint_revision": "56c43d66c1b244b52c6bb17d3787b79eb930dd54",
+    "milestones": [
+      {
+        "id": "orchard",
+        "title": "Orchard — complete the outdoor loop",
+        "sections": [
+          "Build order",
+          "1. A garden you can navigate by sight"
+        ],
+        "exclusions": [
+          "cake",
+          "growth",
+          "music box journal",
+          "illustrated map",
+          "new residents",
+          "monetization",
+          "rebrand",
+          "later milestones"
+        ]
+      }
+    ],
+    "allowed_paths": [
+      "prototype/world/world.js",
+      "prototype/world/index.html",
+      "prototype/world/test-orchard.cjs",
+      "prototype/world/test-*.cjs (minimal necessary regression additions or evidence-backed fixture corrections only)",
+      ".github/workflows/world.yml (only registration of required orchard tests, no gate or timeout changes)",
+      "docs/Autonomous-Development-Ledger.json",
+      "docs/Orchard-Milestone.md"
+    ],
+    "cutoff": "2026-11-26T09:55:00-08:00",
+    "max_full_release_attempts": 2,
     "max_infrastructure_retries": 0,
     "paid_spend_allowed": false,
-    "included_capacity_allowance": null,
+    "included_capacity_allowance": "Owner activation authorizes one ordinary existing full gated release within included capacity; a second evidence-backed corrective full release only if remaining included capacity is established. Actual quota and billing settings not visible; no paid capacity, billing changes or spending authorized; stop on quota or identified paid-spend risk.",
     "manual_acceptance": "stop"
   },
   "progress": {
-    "milestone_id": null,
+    "milestone_id": "orchard",
     "candidate_token": null,
     "candidate_parent": null,
     "candidate_sha": null,
@@ -46,7 +73,7 @@
       "health": "passed in CI",
       "owner_acceptance": "Owner reported 'Works perfectly!' with iPhone Safari screenshots of resident dialogue, chart observation, highlighted aspect and normal HUD, 2026-11-26; detailed individual checklist not independently repeated."
     },
-    "next_action": "Await explicit autonomous session grant; next approved gameplay milestone is orchard and outdoor loop completion.",
+    "next_action": "Inspect actual implementation, establish orchard acceptance and implement the complete scoped slice; checkpoint with atomic candidate commit and monitor exact push run.",
     "blocker": null
   },
   "history": [
@@ -58,5 +85,11 @@
       "verified_run": 45786156623,
       "accepted": true
     }
-  ]
+  ],
+  "session": {
+    "automation_id": "Automation_8c9078377410819188e81bcfd8e6cda4",
+    "activation_parent": "56c43d66c1b244b52c6bb17d3787b79eb930dd54",
+    "schedule": "Hourly from 02:10 PST; 9 scheduled opportunities, final handoff after cutoff",
+    "cutoff_default": "Eight-hour overnight window chosen as conservative operational default; owner can stop earlier."
+  }
 }
