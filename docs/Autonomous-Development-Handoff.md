@@ -1,0 +1,17 @@
+# Where Stars Hatch — autonomous development handoff
+
+The owner approved building the opt-in autonomy capability after accepting Stargazing Hill. This handoff records readiness, not permission to start an unlimited session. The current grant in [ledger](Autonomous-Development-Ledger.json) is inactive until the owner delegates a named scope. Read the [pinned Foundry protocol](https://github.com/sonomaserena/software-foundry/blob/07ba1e7824709168d8a37f7dbfe58abe5f169a34/docs/autonomous-development-protocol.md) and [supervisor template](https://github.com/sonomaserena/software-foundry/blob/07ba1e7824709168d8a37f7dbfe58abe5f169a34/templates/autonomous-release-supervisor.md).
+
+## Accepted baseline
+
+Stargazing Hill: [checked deployment](https://github.com/sonomaserena/astral-bloom/actions/runs/45786156623), product SHA `4edfe8e5b691b4944a7dea7d47f9e15bd059febb`. All ten jobs and both hill cases passed. Exact live HTML and API health passed in CI. Owner reported "Works perfectly!" on Nov 26 with physical iPhone Safari screenshots showing Mrs. Birdsong, her chart dialogue, highlighted Sun–Moon aspect, and restored HUD. This is owner acceptance; no claim is made that every optional manual checklist item was independently verified. The prior failed run and test-only correction are retained in the ledger. Wall time 34m07s; summed runner job time 125m37s, not billed minutes. Latest actual included capacity is unknown.
+
+## Next approved slice (not started)
+
+Orchard completes the recognizable route cottage → dock → hill → orchard → cottage (blueprint §1 and build order). Preserve existing route, current terrain and hill/dock geometry, real Globe Map positions, navigation, chart/HUD, optional sharing and saved gardens. Read §§9 and 14 for future apple ingredient and music box dependencies, but do not implement cake, growth or second-layer journal here. Use existing native art, seasonal systems and normal movement. Add focused walk/touch/map regression with exact bundle verification and all current tests; no extra benchmark runs. Decide precise location and art only after inspecting implementation. Illustrated map, other refinements and rebrand are separate follow-ons; no new resident or monetization in this slice.
+
+## Suggested first real session grant
+
+Level 2, one milestone (orchard/outdoor loop); main only, approved blueprint pinned at `4edfe8e5b691b4944a7dea7d47f9e15bd059febb`. Permit necessary existing world source and tests, minimal test registration in current verification workflow, and client ledger/closeout docs. No gate semantic change, dependency, billing change, save migration or paid capacity. One normal release plus at most one evidence-backed corrective full release if included capacity is explicitly allowed; no further retry or next milestone. Owner chooses cutoff and whether to permit deferring physical acceptance (default stop). Actual account usage is unknown; disclose and respect owner-provided allowance. A scheduled write and verified release remain to be demonstrated on real work.
+
+The supervisor can recover candidate SHA/run from the durable ledger; a documentation-only checkpoint does not trigger deployment under current workflow path filters. Do not create duplicate releases. A successful scheduled implementation is reported once; pending CI remains quiet. Stop on quota, unexpected branch change, unavailable permissions, unresolved defects or the manual acceptance boundary. The owner may pause any time.

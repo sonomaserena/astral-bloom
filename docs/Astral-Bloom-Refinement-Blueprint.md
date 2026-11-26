@@ -1,7 +1,7 @@
 # Where Stars Hatch · Refinement blueprint
 
 **Approved concepts · November 25, 2026**\
-**Next playable milestone:** Complete the outdoor loop, beginning with the stargazing hill. Serena has playtested the landscaped planet, Our Chart and the door shortcut on her iPhone, confirmed the practical globe map works, and reported that the deployed HUD works beautifully. The HUD passed checked release and received positive device feedback; the complete itemized physical acceptance walkthrough has not been independently documented. Verification & Release Efficiency is provisionally accepted; see [maintenance closeout](Verification-Release-Efficiency.md).
+**Next playable milestone:** Complete the outdoor loop with the orchard. Stargazing Hill passed full checked deployment and received owner iPhone acceptance on November 26, 2026; see [autonomous development handoff](Autonomous-Development-Handoff.md). Serena has playtested the landscaped planet, Our Chart and the door shortcut on her iPhone, confirmed the practical globe map works, and reported that the deployed HUD works beautifully. The HUD passed checked release and received positive device feedback; the complete itemized physical acceptance walkthrough has not been independently documented. Verification & Release Efficiency is provisionally accepted; see [maintenance closeout](Verification-Release-Efficiency.md).
 
 [Play Astral Bloom](https://astral-bloom.neptune-archives.workers.dev/) · [Project README and developer handoff](https://github.com/sonomaserena/astral-bloom/blob/main/README.md) · [Playable world reference](https://github.com/sonomaserena/astral-bloom/blob/main/prototype/world/README.md)
 
@@ -35,7 +35,8 @@ Move the existing pond, dock, angler, lily pads, and frog together. The walk sho
 | Live, confirmed by Serena | Add the practical globe map | Use live landmark positions so the map follows changes to the garden. |
 | Live, positive device feedback | **Mobile Interface & HUD Harmonization** · Integrated Pocket Toolbar | Checked release and responsive regressions passed; detailed physical checklist remains a separate follow-up. |
 | Verified, provisionally accepted | Verification & Release Efficiency | All gates passed; faster elapsed release, runner usage tradeoff documented. |
-| Next | **Complete the outdoor loop — stargazing hill first** | Add the telescope landmark and Mrs. Birdsong, then the orchard, preserving the working dock and existing paths. |
+| Live, playtested by Serena | **Stargazing Hill** | Telescope landmark, Mrs. Birdsong, chart-linked dialogue and map marker passed checked release and owner device acceptance. |
+| Next | **Orchard — complete the outdoor loop** | Make a recognizable route back to the cottage, preserving the working dock, hill and existing paths. |
 | Following refinements | Finish the outdoor loop, resident voices, behavior explanations, certificate, cottage keepsakes, synastry encounters, Garden Orrery, book endings, the hatchling’s growth stages (section 9), the small reasons to come back (section 10), the first residents (section 11), cottage comforts (section 12), and the prototypes in section 14 | All are approved. Their internal order is flexible, except that the Bloom Day cake needs the stargazing hill and orchard from the outdoor loop. |
 | Opening polish | Check that Where Stars Hatch is available, then design its logo. Finish the animated title and return flow later. | The web game can use the logo before an App Store release. |
 | Before launch | Rebrand from Astral Bloom to Where Stars Hatch | Scope it across the game, site, store listing, shareable images and documents. Keep saved gardens, invite links and deployment working. |
