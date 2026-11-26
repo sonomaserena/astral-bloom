@@ -596,6 +596,67 @@ function animateHill(){
   hillTube.rotation.y=reduce?0:Math.sin(t*.24)*.06;
   if(active==='out'&&player.root.position.distanceTo(hillStand)<2.2)hillKnown=true;
 }
+// Orchard: paired apple trees flank the existing return trail. Select the
+// clearest existing segment, preserving all original terrain and waypoints.
+const orchardSites=[];
+for(const index of [16,17,18,19,20]){
+  const a=trail[index],b=trail[index+1],side=new T.Vector3().crossVectors(a,b).normalize();
+  for(const u of [.35,.5,.65]){
+    const center=arcPoint(a,b,u),up=center.clone().normalize();
+    const forward=b.clone().sub(up.clone().multiplyScalar(b.dot(up))).normalize();
+    const point=(x,z)=>center.clone().addScaledVector(side,x).addScaledVector(forward,z).setLength(PR);
+    for(const width of [2.65,3.1,3.5]){
+      const rows=[-1,1].flatMap(sign=>[-1.6,1.6].map(z=>point(sign*width,z)));
+      for(const sign of [-1,1]){
+        const signPoint=point(sign*1.65,0);
+        const clearance=Math.min(...rows.map(p=>Math.min(...trees.map(tr=>tr.position.distanceTo(p)))));
+        const pathClear=Math.min(...rows.map(p=>Math.min(...trailSamples.map(q=>q.distanceTo(p)))));
+        const signClear=Math.min(...trees.map(tr=>tr.position.distanceTo(signPoint)));
+        const signPath=Math.min(...trailSamples.map(q=>q.distanceTo(signPoint)));
+        orchardSites.push({index,center,forward,rows,signPoint,clearance,pathClear,signClear,signPath,
+          score:Math.min(clearance-2.2,pathClear-2.15,signClear-1.6,signPath-1.15)});
+      }
+    }
+  }
+}
+orchardSites.sort((a,b)=>b.score-a.score);
+const orchardSite=orchardSites[0],orchard=new T.Group();
+orchard.position.copy(orchardSite.center);world.add(orchard);
+const orchardTrees=[];
+for(const p of orchardSite.rows){
+  const tr=makeTree('apple',true);tr.scale.setScalar(.9);tr.position.copy(p);
+  tr.quaternion.setFromUnitVectors(UP,p.clone().normalize());
+  tr.rotateY(orchardTrees.length*.9);
+  tr.userData.orchardApple=true;world.add(tr);trees.push(tr);orchardTrees.push(tr);
+  obstacles.push({p:p.clone(),r:.86});
+}
+// A small wooden wayfinding sign sits off the walking corridor. Its two
+// illustrated faces identify the orchard from either direction.
+const orchardSign=new T.Group();
+orchardSign.position.copy(orchardSite.signPoint).sub(orchard.position);
+orchardSign.quaternion.setFromUnitVectors(UP,orchardSite.signPoint.clone().normalize());
+const signForward=orchardSite.forward.clone().applyQuaternion(orchardSign.quaternion.clone().invert());
+orchardSign.rotateY(Math.atan2(signForward.x,signForward.z));
+orchard.add(orchardSign);
+dockPart(orchardSign,new T.CylinderGeometry(.075,.10,1.4,8),'#987657',0,.7,0);
+dockPart(orchardSign,new T.BoxGeometry(1.12,.58,.13),'#bd9269',0,1.31,0);
+const orchardLabel=document.createElement('canvas');orchardLabel.width=256;orchardLabel.height=128;
+const orchardInk=orchardLabel.getContext('2d');
+orchardInk.fillStyle='#f7e1b7';orchardInk.fillRect(0,0,256,128);
+orchardInk.fillStyle='#74543f';orchardInk.font='bold 36px serif';orchardInk.textAlign='center';orchardInk.fillText('Orchard',128,48);
+orchardInk.fillStyle='#b75e59';orchardInk.beginPath();orchardInk.arc(128,86,15,0,Math.PI*2);orchardInk.fill();
+orchardInk.strokeStyle='#74543f';orchardInk.lineWidth=5;orchardInk.beginPath();orchardInk.moveTo(128,73);orchardInk.lineTo(132,63);orchardInk.stroke();
+const orchardTexture=new T.CanvasTexture(orchardLabel);
+for(const sign of [-1,1]){
+  const panel=new T.Mesh(new T.PlaneGeometry(1.04,.51),new T.MeshBasicMaterial({map:orchardTexture}));
+  panel.position.set(0,1.31,sign*.071);if(sign<0)panel.rotation.y=Math.PI;orchardSign.add(panel);
+}
+orchard.traverse(o=>{o.userData.orchard=true;});
+obstacles.push({p:orchardSite.signPoint.clone(),r:.42});
+let orchardKnown=false;
+function updateOrchard(){
+  if(active==='out'&&player.root.position.distanceTo(orchard.position)<2.2)orchardKnown=true;
+}
 const player = makePlayer(); player.root.scale.setScalar(1.25);
 const DOOR_OUT = surf(Math.atan2(2.98, PR) * 180 / Math.PI, 180);
 place(player.root, 18, 180, 0);
@@ -1126,6 +1187,17 @@ function visitHill(talk){
   me.path.push(hillApproach.clone(),hillStand.clone());
   if(talk)me.pending='birdsong';
 }
+function visitOrchard(){
+  if(active!=='out')return;
+  me.path=[];me.pending=null;
+  if(player.root.position.distanceTo(orchard.position)<.65)return;
+  if(player.root.position.distanceTo(dockStand)<2.1)me.path.push(dockEntrance.clone());
+  if(player.root.position.distanceTo(hillStand)<3){
+    me.path.push(hillApproach.clone(),hillSite.bank.clone());
+  }
+  if(player.root.position.distanceTo(orchard.position)>4)me.path.push(...trailTo(orchardSite.index));
+  me.path.push(orchard.position.clone());
+}
 function talkToBirdsong(){
   stopWalking();hillKnown=true;
   const lines=[
@@ -1187,7 +1259,7 @@ function talkToAngler() {
 // Shared picking query; the test probe observes the same hit without activating it.
 function pickTap(x, y) {
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...(hill.visible?[hill]:[]), ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
+  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...(hill.visible?[hill]:[]), ...(orchard.visible?[orchard]:[]), ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   return ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
 }
 let lastTap = 'none';
@@ -1203,6 +1275,7 @@ function tapAt(x, y) {
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
   if (ud.dock) { visitDock(!!ud.angler); return; }
   if (ud.hill) { visitHill(!!ud.birdsong); return; }
+  if (ud.orchard) { visitOrchard(); return; }
   if (ud.giftId) { openGift(ud.giftId); return; }
   if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
   if (ud.critter) { const c = ud.critter; if (c === 'frog') { meetFrog(); return; } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
@@ -1318,7 +1391,7 @@ function readForm() {
   return {a:r('a'), b:r('b')};
 }
 function begin(pair) {
-  hillKnown=false;birdTalkCount=0;
+  hillKnown=false;birdTalkCount=0;orchardKnown=false;
   saved = {a:pair.a, b:pair.b, hatched:false, found:[], tapped:[]}; save();
   found = new Set(); tapped = new Set();
   setBond(pair.a, pair.b);
@@ -1456,7 +1529,7 @@ const groundBase = groundMesh.geometry.attributes.color.array.slice();
 let seasonApplied = null;
 function applySeason(se) {
   if (se === seasonApplied) return; seasonApplied = se;
-  for (const tr of trees) { let i = 0; tr.userData.crown.children.forEach(b => { if (b.geometry.parameters && b.geometry.parameters.radius >= .6) { b.material = toon(SEASON_TREES[se][tr.userData.kind][i++ % 2]); } else b.visible = se !== 'winter'; }); }
+  for (const tr of trees) { let i = 0; tr.userData.crown.children.forEach(b => { if (b.geometry.parameters && b.geometry.parameters.radius >= .6) { b.material = toon(SEASON_TREES[se][tr.userData.kind][i++ % 2]); } else { b.visible = se !== 'winter'; if(tr.userData.orchardApple)b.material=toon(se==='spring'?'#fff0ec':se==='summer'?'#a7c77e':'#d96960'); } }); }
   const col = groundMesh.geometry.attributes.color, tint = new T.Color({spring:'#b2e69c', summer:'#9ed78c', autumn:'#cbd486', winter:'#eef3ff'}[se]), k = {spring:.25, summer:0, autumn:.35, winter:.7}[se];
   for (let i = 0; i < col.count; i++) { const c = new T.Color(groundBase[i * 3], groundBase[i * 3 + 1], groundBase[i * 3 + 2]).lerp(tint, k); col.setXYZ(i, c.r, c.g, c.b); }
   col.needsUpdate = true;
@@ -1994,7 +2067,7 @@ function tick() {
   if (active !== 'in') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
   player.update(t, reduce ? 0 : dt, moving);
   companionTick(t, reduce ? 0 : dt, active === 'in');
-  animateHill();
+  animateHill();updateOrchard();
   const k = nearby(); $('act').hidden = !k || fading || k === 'in' || k === 'out'; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
   updateChartControls(); updateMapButton();
   if (discoverT > 0) { discoverT -= dt; if (discoverT <= 0) $('discover').hidden = true; }
@@ -2028,6 +2101,7 @@ function tick() {
     placeLocalSky();
     const p=player.root.position,overview=cam.dist>24;
     hill.visible=overview||p.distanceToSquared(hill.position)<22*22;
+    orchard.visible=overview||p.distanceToSquared(orchard.position)<22*22;
     trees.forEach(o=>{o.visible=overview||p.distanceToSquared(o.position)<22*22;});
     flowers.forEach((o,i)=>{o.visible=(overview||p.distanceToSquared(o.position)<18*18)&&(seasonApplied==='winter'?i%6===0:seasonApplied==='autumn'?i%2===0:true);});
   }
@@ -2346,7 +2420,8 @@ const mapLandmarks=[
  {id:'cottage',position:()=>cottage.position,name:()=> 'Cottage',symbol:()=> '⌂'},
  {id:'pond',position:()=>pond.position,name:()=>mapWatersKnown()?'Fishing pond':'Quiet waters',symbol:()=> '≈'},
  {id:'dock',position:()=>dockStand,name:()=>mapWatersKnown()?'Fishing dock':'Unexplored dock',symbol:()=>mapWatersKnown()?'⚓':'◇'},
- {id:'hill',position:()=>hill.position,name:()=>hillKnown?'Stargazing Hill':'Unexplored hill',symbol:()=>hillKnown?'✦':'◇'}
+ {id:'hill',position:()=>hill.position,name:()=>hillKnown?'Stargazing Hill':'Unexplored hill',symbol:()=>hillKnown?'✦':'◇'},
+ {id:'orchard',position:()=>orchard.position,name:()=>orchardKnown?'Orchard':'Unexplored grove',symbol:()=>orchardKnown?'♣':'◇'}
 ];
 function mapWatersKnown(){return journal.has('frog')||player.root.position.distanceTo(dockStand)<2.5;}
 const mapView={lon:0,lat:0};
@@ -2409,7 +2484,7 @@ function renderGlobeMap(){
    const g=mapNode('g',{'data-map-marker':e.id,'data-visible':q.visible,'data-x':q.x,'data-y':q.y,'data-z':q.z},markers);
    if(q.visible){
     if(isPlayer){mapNode('circle',{cx:q.x,cy:q.y,r:11,fill:'none',stroke:'#6542a0','stroke-width':2.5},g);mapNode('circle',{cx:q.x,cy:q.y,r:5.2,fill:'#6542a0',stroke:'#fff','stroke-width':1.5},g);}
-    else {mapNode('circle',{cx:q.x,cy:q.y,r:e.id==='pond'?7:10,fill:isPartner?'#ffd9ca':e.id==='pond'?'#d8eef7':'#fffaf1',stroke:isPartner?'#a35a49':'#765b98','stroke-width':1.5,'stroke-dasharray':(e.id==='dock'&&!mapWatersKnown()||e.id==='hill'&&!hillKnown)?'3 2':'none'},g);
+    else {mapNode('circle',{cx:q.x,cy:q.y,r:e.id==='pond'?7:10,fill:isPartner?'#ffd9ca':e.id==='pond'?'#d8eef7':'#fffaf1',stroke:isPartner?'#a35a49':'#765b98','stroke-width':1.5,'stroke-dasharray':(e.id==='dock'&&!mapWatersKnown()||e.id==='hill'&&!hillKnown||e.id==='orchard'&&!orchardKnown)?'3 2':'none'},g);
      const label=mapNode('text',{x:q.x,y:q.y+4,'text-anchor':'middle','font-size':e.id==='pond'?12:15,'font-weight':'700',fill:'#524064'},g);label.textContent=e.symbol;}
     const title=mapNode('title',{},g);title.textContent=e.name;
    }
@@ -2514,6 +2589,8 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   mapState:mapSnapshot, mapRelocationProbe,
   hillState:()=>({position:hill.position.toArray(),stand:hillStand.toArray(),bank:hillSite.bank.toArray(),index:hillSite.index,score:hillSite.score,head:bird.head.getWorldPosition(new T.Vector3()).toArray(),lens:hillTube.localToWorld(hillLens.clone()).toArray(),known:hillKnown}),
   hillTapProbe:(x,y)=>{const h=pickTap(x,y);return {hill:!!h?.object.userData.hill,birdsong:!!h?.object.userData.birdsong,canvas:document.elementFromPoint(x,y)===canvas};},
+  orchardState:()=>({position:orchard.position.toArray(),index:orchardSite.index,known:orchardKnown,score:orchardSite.score,clearance:orchardSite.clearance,pathClear:orchardSite.pathClear,signPath:orchardSite.signPath,sign:orchardSign.localToWorld(new T.Vector3(0,1.31,0)).toArray(),trees:orchardTrees.map(tr=>({position:tr.position.toArray(),kind:tr.userData.kind,fruitVisible:tr.userData.crown.children.slice(5).every(m=>m.visible),fruitColor:tr.userData.crown.children[5].material.color.getHexString()}))}),
+  orchardTapProbe:(x,y)=>{const h=pickTap(x,y);return {orchard:!!h?.object.userData.orchard,canvas:document.elementFromPoint(x,y)===canvas};},
   landscape:()=>{
     const p=player.root.position,seen=(v,checkTrees=false)=>{
       const ndc=v.clone().project(camera);if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||ndc.z< -1||ndc.z>1)return false;

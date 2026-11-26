@@ -118,6 +118,7 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
           HILL_SHOTS=/tmp/chart-shots node prototype/world/test-hill.cjs
+          ORCHARD_SHOTS=/tmp/chart-shots node prototype/world/test-orchard.cjs
           LANDSCAPE_SHOTS=/tmp/chart-shots node prototype/world/test-chart.cjs
           cmp -s dist/index.html "$RUNNER_TEMP/release-bundle/index.html"
       - uses: actions/upload-artifact@v4

@@ -2,14 +2,14 @@
   "schema_version": 1,
   "client_repository": "sonomaserena/astral-bloom",
   "branch": "main",
-  "state": "ready",
+  "state": "manual_verification_pending",
   "protocol": {
     "repository": "sonomaserena/software-foundry",
     "revision": "07ba1e7824709168d8a37f7dbfe58abe5f169a34",
     "path": "docs/autonomous-development-protocol.md"
   },
   "grant": {
-    "status": "active",
+    "status": "expired",
     "owner_evidence": "2026-11-26 owner explicitly requested 'Activate Level 2 for the orchard' after recommendation for a single production milestone with implementation, verification, correction, deployment and stop at creative acceptance.",
     "session_id": "orchard-20261126-level2",
     "level": 2,
@@ -53,10 +53,10 @@
   },
   "progress": {
     "milestone_id": "orchard",
-    "candidate_token": null,
-    "candidate_parent": null,
+    "candidate_token": "orchard-20261126-manual-1",
+    "candidate_parent": "e5c413d469bb14cbe2f38e47061e6380a786333f",
     "candidate_sha": null,
-    "full_release_attempts": 0,
+    "full_release_attempts": 1,
     "infrastructure_retries": 0,
     "missing_run_checks": 0,
     "last_verified_release": {
@@ -73,7 +73,7 @@
       "health": "passed in CI",
       "owner_acceptance": "Owner reported 'Works perfectly!' with iPhone Safari screenshots of resident dialogue, chart observation, highlighted aspect and normal HUD, 2026-11-26; detailed individual checklist not independently repeated."
     },
-    "next_action": "Inspect actual implementation, establish orchard acceptance and implement the complete scoped slice; checkpoint with atomic candidate commit and monitor exact push run.",
+    "next_action": "Resolve manual orchard candidate SHA and inspect exact gated push release; await owner iPhone acceptance after verified deploy.",
     "blocker": null
   },
   "history": [
@@ -84,6 +84,12 @@
       "repair_sha": "4edfe8e5b691b4944a7dea7d47f9e15bd059febb",
       "verified_run": 45786156623,
       "accepted": true
+    },
+    {
+      "session": "orchard-20261126-level2",
+      "outcome": "expired without implementation",
+      "automation_disabled": true,
+      "transition": "Owner explicitly resumed collaborative orchard development 2026-11-26."
     }
   ],
   "session": {
