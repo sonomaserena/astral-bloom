@@ -12,6 +12,7 @@
     hatchling:{base:465,type:'sine',gain:.075,step:.102,dur:.083,contours:[[1,1.23],[.94,1.18,1.06],[1.12,.96,1.28]],glide:1.12}
   };
   const families={fox:1.09,bear:.83,bunny:1.16,axolotl:.98};
+  const owns=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
   function preferences(raw){
     const p=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
     // A previously muted garden should remain quiet on upgrade. Once saved,
@@ -19,13 +20,13 @@
     return {...p,music:p.music!==false,sfx:p.sfx!==false,voices:typeof p.voices==='boolean'?p.voices:p.sfx!==false};
   }
   function phrase(character,words='',options={},variant=0){
-    const p=Object.hasOwn(profiles,character)?profiles[character]:null;
+    const p=owns(profiles,character)?profiles[character]:null;
     if(!p)return null;
     const sleepy=character==='hatchling'&&options.mood==='sleepy';
     const splash=character==='hatchling'&&options.mood==='splash';
-    const family=character==='hatchling'&&Object.hasOwn(families,options.family)?families[options.family]:1;
+    const family=character==='hatchling'&&owns(families,options.family)?families[options.family]:1;
     const contour=sleepy?[1,.83,.73]:splash?[.92,1.28,.95]:p.contours[variant%p.contours.length];
-    const question=/[?！!?]\s*$/.test(words),long=words.length>75;
+    const question=/[?!？！]\s*$/.test(words),long=words.length>75;
     const speed=sleepy?1.55:splash?.82:1;
     const notes=contour.map((ratio,i)=>{
       const end=i===contour.length-1;
@@ -47,7 +48,7 @@
       for(const node of old.nodes){try{node.stop();}catch(e){}}
     }
     function play(character,words='',options={}){
-      if(!enabled()||!visible()||!Object.hasOwn(profiles,character))return false;
+      if(!enabled()||!visible()||!owns(profiles,character))return false;
       const ac=context(),out=output();
       if(!ac||!out||ac.state==='closed')return false;
       const key=JSON.stringify([character,words,options.mood||'',options.family||'']);

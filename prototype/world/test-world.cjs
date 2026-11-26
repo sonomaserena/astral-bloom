@@ -52,10 +52,14 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       // The real creature hit path must produce a voice while preserving its bubble.
       await until(page,()=>__world.sound.ctx==='running');
-      await until(page,()=>__world.creatureVoiceTargets().length>0);
-      const target=await page.evaluate(()=>__world.creatureVoiceTargets()[0]);
-      await page.mouse.click(...target);
-      await until(page,()=>__world.voice.last?.character==='hatchling');
+      for(let attempt=0;attempt<6;attempt++){
+        await until(page,()=>__world.creatureVoiceTargets().length>0);
+        const target=await page.evaluate(()=>__world.creatureVoiceTargets()[0]);
+        if(!target)continue; // a live companion can move between frames
+        await page.mouse.click(...target);
+        if(await page.evaluate(()=>__world.voice.last?.character==='hatchling'))break;
+      }
+      assert.equal(await page.evaluate(()=>__world.voice.last?.character),'hatchling');
       assert.equal(await page.evaluate(()=>__world.lastTap),'creature');
       assert(await page.locator('#bubble').textContent());
       await page.click('#map-btn',{noWaitAfter:true});await until(page,()=>document.querySelector('#globe-map').open);

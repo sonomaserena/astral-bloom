@@ -35,8 +35,11 @@ const run=async(api=require('./voices.js'))=>{
  enabled=false;player.stop();resumeResolve();await Promise.resolve();check(scheduled===prev,'mute invalidates pending resume');
  enabled=true;now=2200;ac.state='suspended';player.play('hatchling','wake',{mood:'sleepy'});resumeResolve();await Promise.resolve();
  check(player.snapshot().last.mood==='sleepy'&&player.snapshot().count===3,'resume plays once');
+ check(player.snapshot().last.character==='hatchling','correct resumed speaker');
  visible=false;player.stop();check(!player.play('angler','bye'),'hidden document blocked');
  visible=true;now=3000;ac.state='suspended';player.play('angler','late');now=3900;resumeResolve();await Promise.resolve();check(player.snapshot().count===3,'expired resume dropped');
+ now=4000;ac.state='suspended';player.play('birdsong','hidden');visible=false;player.stop();resumeResolve();await Promise.resolve();check(player.snapshot().count===3,'background cancels pending phrase');
+ visible=true;now=5000;ac.state='running';check(player.play('angler','again')&&player.snapshot().last.variant===1,'voice variation advances across conversations');
  const absent=createPlayer({context:()=>null,output:()=>null,enabled:()=>true});check(!absent.play('angler','hi'),'no Web Audio is silent');
  console.log('PASS original voices: profiles, preferences, scheduling, cancellation, mute, resume, expiry');
 };

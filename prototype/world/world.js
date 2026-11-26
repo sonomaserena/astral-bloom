@@ -794,7 +794,7 @@ function skyDate() { if (followNow) return new Date(); const d = new Date(); d.s
 $('hour').value = hourOf(new Date());
 $('hour').addEventListener('input', e => { followNow = false; scrubHour = +e.target.value; $('now').setAttribute('aria-pressed', 'false'); skyTimer = 0; });
 $('now').addEventListener('click', () => { followNow = true; $('now').setAttribute('aria-pressed', 'true'); $('hour').value = hourOf(new Date()); skyTimer = 0; });
-$('family').addEventListener('change', e => { if (!bond || active === 'hatch' || active === 'entry') return; critterFam = e.target.value; setCreature(critterFam); say(`Showing the ${e.target.selectedOptions[0].textContent.toLowerCase()} creature.`); });
+$('family').addEventListener('change', e => { if (!bond || active === 'hatch' || active === 'entry') return; voices.stop(); critterFam = e.target.value; setCreature(critterFam); say(`Showing the ${e.target.selectedOptions[0].textContent.toLowerCase()} creature.`); });
 
 /* ---------- Inside the cottage: a round room, twelve alcoves, one for each house ---------- */
 const inside = new T.Scene(); inside.background = new T.Color('#2f2536');
@@ -1367,10 +1367,10 @@ function renderBook() {
     list.appendChild(li);
   }
 }
-$('book-btn').addEventListener('click', () => { stopWalking(); renderBook(); $('book').hidden = false; $('book').scrollTop=0; $('book-close').focus({preventScroll:true}); });
+$('book-btn').addEventListener('click', () => { stopWalking(); voices.stop(); renderBook(); $('book').hidden = false; $('book').scrollTop=0; $('book-close').focus({preventScroll:true}); });
 function closeBook(){ $('book').hidden=true; $('book-btn').focus({preventScroll:true}); }
 $('book-close').addEventListener('click', closeBook);
-$('restart').addEventListener('click', () => { try { localStorage.removeItem(STORE); } catch (e) {} location.replace(location.pathname); });
+$('restart').addEventListener('click', () => { voices.stop(); try { localStorage.removeItem(STORE); } catch (e) {} location.replace(location.pathname); });
 
 /* ---------- Two births in, everything else follows ---------- */
 const CITIES = window.AB_CITIES;
@@ -1705,7 +1705,7 @@ function renderLookUI() {
   row('look-hair', LOOK.hair, 'hair', 'Hair color'); row('look-sweater', LOOK.sweater, 'sweater', 'Sweater color');
 }
 function openLook(then) {
-  lookOpen = true; afterLook = then || null; if (critter) critter.root.visible = false; renderLookUI(); $('look').hidden = false; document.body.classList.add('looking');
+  voices.stop(); lookOpen = true; afterLook = then || null; if (critter) critter.root.visible = false; renderLookUI(); $('look').hidden = false; document.body.classList.add('looking');
   cam.tDist = camera.aspect < .8 ? 7.5 : 5.2; cam.tEl = .1; me.path = []; say('Choose how you look. Changes show on your character right away.');
 }
 function closeLook() {
@@ -2503,7 +2503,7 @@ function renderGlobeMap(){
 function updateMapButton(){mapButton.hidden=active!=='out'||lookOpen;mapButton.disabled=!!fading;}
 function openGlobeMap(){
  if(active!=='out'||lookOpen||fading||chartDialog.open||mapDialog.open)return;
- stopWalking();mapCenter();mapDialog.showModal();mapDialog.scrollTop=0;$('map-close').focus({preventScroll:true});
+ stopWalking();voices.stop();mapCenter();mapDialog.showModal();mapDialog.scrollTop=0;$('map-close').focus({preventScroll:true});
 }
 // A completed primary touch tap activates even when a browser suppresses the
 // compatibility click after dragging the globe. Mouse, keyboard and assistive
