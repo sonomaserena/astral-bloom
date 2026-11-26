@@ -1,6 +1,6 @@
-# Verification & Release Efficiency — maintenance candidate
+# Verification & Release Efficiency — maintenance closeout
 
-**Status:** candidate, pending CI measurements and full checked release. No gameplay milestone advanced.
+**Status:** verified and provisionally accepted for continued development after the owner approved the recommended closeout. Full checked deployment passed; runner usage tradeoff remains open for measurement during normal releases. No gameplay milestone advanced by this maintenance.
 
 ## Sources and baseline
 
@@ -23,3 +23,26 @@
 Measure actual jobs and case durations, queue, build/artifact and deploy steps, elapsed critical path and sum of job elapsed minutes versus baseline. Modest additional setup/runner overhead is possible; do not equate elapsed time with cost. No paid resources authorized. Prefer actual faster critical path without material runner-minute increase; compare more equivalent successful runs before declaring durable efficiency improvement. If not improved, classify as experimental and reassess. Require every expected case to pass for the exact SHA, matching artifact digest, non-skipped deploy and live health. Emulated Chromium is not a physical iPhone test; mock two-client sharing is not a live D1 integration test.
 
 Rollback: revert the maintenance commit (or restore only changed CI/test-harness paths from 8ce22cd43a17b5c0cb2a21248b9b08b23dd54ef2) through a fresh checked release; preserve concurrent approved documentation. No game or player-data migration required. Do not proceed to the next gameplay milestone until this maintenance candidate is verified and accepted.
+
+## Verified outcome and acceptance decision
+
+The optimized release [45776181397](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397), commit 87fa304f48a907055623e4ae19e6bcc425bc7e74, attempt 1, completed all ten jobs successfully and deployed. The exact preflight artifact, chart/map/HUD test inputs and live HTML matched SHA-256 `26b41c21bf9faaad10254e922cd4f1492f38d47c2a76c71a6df31d0f1516b796`, identical to the previous successful HUD release. D1 schema and health gates passed. No game, interface, saved-data format or blueprint change was made by the optimization.
+
+| Job | Elapsed | Result |
+| --- | ---: | --- |
+| Preflight | 0m09s | Passed |
+| Browser 390x844 | 13m11s | Passed |
+| Browser 1440x900 | 17m42s | Passed |
+| Landscape | 21m39s | Passed |
+| Chart and mocked two-client invitation | 9m04s | Passed |
+| Globe map and touch | 9m46s | Passed |
+| Pocket HUD mobile | 22m12s | Passed |
+| Pocket HUD desktop | 17m24s | Passed |
+| Release gate | 0m04s | Passed |
+| Deploy | 0m31s | Passed |
+
+Release elapsed: 36m36s → 23m06s (13m30s / 36.9% reduction). Summed job elapsed: 94m50s → 111m42s (16m52s / 17.8% increase). Builds: five → one. Critical path shifted from browser to mobile HUD. New mobile case timings: 6m06s small portrait, 6m51s bundle portrait, 8m41s landscape; desktop 16m46s. These measurements are from a single complete comparable pair; runner variability, actual billed minutes, remaining quota and branch protection settings are not established. No claim of actual cost savings or durable percentile improvement.
+
+**Decision:** retain the verified pipeline provisionally; owner approved proceeding on the recommendation to close technical maintenance and continue the outdoor loop. Do not spend additional CI minutes on a dedicated benchmark rerun solely for this closeout. Record elapsed and summed job time on subsequent normal releases, review after at least three further complete comparable runs if available, and check GitHub billing/usage before approving more parallel capacity. If runner usage remains elevated or the quota becomes constrained, revisit the shard allocation (especially mobile HUD vs desktop) while preserving all cases and deployment gates. No paid capacity authorized. This is a practical closeout with a documented cost tradeoff, not proof that every efficiency target was achieved.
+
+Evidence: [bundle](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397/artifacts/15096276809), [landscape](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397/artifacts/15097162792), [chart](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397/artifacts/15095469736), [map](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397/artifacts/15096208517), [HUD mobile](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397/artifacts/15097261800), [HUD desktop](https://github.com/sonomaserena/astral-bloom/actions/runs/45776181397/artifacts/15097106841). Screenshot capture confirmed by CI logs, not individually inspected in the closeout. Emulation and mocked invitation tests remain distinct from physical Safari and live shared-garden testing. Monitor disabled after terminal success.
