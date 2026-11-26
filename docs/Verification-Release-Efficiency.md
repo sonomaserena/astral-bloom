@@ -1,0 +1,25 @@
+# Verification & Release Efficiency — maintenance candidate
+
+**Status:** candidate, pending CI measurements and full checked release. No gameplay milestone advanced.
+
+## Sources and baseline
+
+- Software Foundry protocol at [fed297b](https://github.com/sonomaserena/software-foundry/blob/fed297b6c89f7ceede80fbf1f4c57157e34d16a2/docs/verification-release-efficiency.md); client parent 8ce22cd43a17b5c0cb2a21248b9b08b23dd54ef2 (approved blueprint-only change after live release).
+- Last complete release [45768791718](https://github.com/sonomaserena/astral-bloom/actions/runs/45768791718), d19a62fc5120bec79f498634d77719d7710d209e, attempt 1: 36m36s elapsed, about 94m50s summed job elapsed (not invoice/billed minutes). Browser 35m57s (phone ~12m43s, desktop ~22m42s); landscape+chart 23m32s (walk ~15m, chart ~7m41s); HUD 21m59s (3m26s, 3m56s, 4m57s, 8m40s); globe-map+touch 12m48s; deploy 34s. Setup typically under one minute; build under one second in deploy. Queue ~2–3s. Live HTML digest 26b41c21bf9faaad10254e922cd4f1492f38d47c2a76c71a6df31d0f1516b796, health passed.
+- [45760216892](https://github.com/sonomaserena/astral-bloom/actions/runs/45760216892): browser 29m08s, landscape 32m25s, map 9m43s, HUD cancelled after 35m17s (first three cases passed, desktop incomplete). [45750066982](https://github.com/sonomaserena/astral-bloom/actions/runs/45750066982): HUD 29m43s all four passed, browser 31m41s, landscape failed early. [45745252840](https://github.com/sonomaserena/astral-bloom/actions/runs/45745252840): browser 28m23s, landscape 31m44s, HUD journal assertion failure, map passed. [45718760473](https://github.com/sonomaserena/astral-bloom/actions/runs/45718760473): pre-HUD release 41m59s, landscape 41m29s. Only one successful full comparable HUD release; no percentile or guaranteed savings.
+- Existing suite jobs were already parallel. Browser's independent phone and desktop contexts are the observed critical path in the latest release. HUD serial cases and landscape+chart are other variable-duration chains. Setup/build duplication is small; bundle reuse mainly protects exact identity. Actual billed minutes, quota, branch protection settings and runner capacity not available.
+
+## Candidate changes and coverage
+
+- Cheap syntax and build preflight; immutable same-run bundle named by commit and attempt, commit marker and SHA-256 verified before installation. All bundled tests and deploy consume the same bytes. Source-mode tests remain source-mode. Local test entrypoints still build by default.
+- Browser matrix: exact original 390x844 and 1440x900 contexts. HUD matrix: mobile (dev-small, bundle-phone, bundle-landscape) and desktop (bundle-desktop), same fixtures, interactions, screenshots and assertions. Two shards each, fail-fast disabled for independent siblings, no continue-on-error.
+- Separate landscape acceptance walk and chart suite (including isolated two-client invitation), preserve their ordered internal sequences. Map and touch remain together. Distinct screenshot artifacts retain all original cases. Keep HUD 60-minute provisional limit.
+- Required all-success gate covers preflight, both browser cases, landscape, chart, map/touch, both HUD shards. Deployment still requires verification, credentials, validated build, D1 schema, Worker deployment, exact live-byte comparison and healthy API. Credentials scoped to secret check and Wrangler operations. No gameplay, save format, UI, blueprint, paid capacity, new dependencies or hatch workflow changes.
+- No dependency caching yet: no package lockfile; current setup is a small share of total elapsed. Avoid cache overhead and unverified cache inputs. No reused successful checks from older commits. A full rerun is needed for a fresh attempt bundle.
+- Candidate uses existing standard Ubuntu/Node/Playwright and GitHub artifact actions. GitHub matrix and artifact docs: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax and https://docs.github.com/en/actions/tutorials/store-and-share-data.
+
+## Acceptance and rollback
+
+Measure actual jobs and case durations, queue, build/artifact and deploy steps, elapsed critical path and sum of job elapsed minutes versus baseline. Modest additional setup/runner overhead is possible; do not equate elapsed time with cost. No paid resources authorized. Prefer actual faster critical path without material runner-minute increase; compare more equivalent successful runs before declaring durable efficiency improvement. If not improved, classify as experimental and reassess. Require every expected case to pass for the exact SHA, matching artifact digest, non-skipped deploy and live health. Emulated Chromium is not a physical iPhone test; mock two-client sharing is not a live D1 integration test.
+
+Rollback: revert the maintenance commit (or restore only changed CI/test-harness paths from 8ce22cd43a17b5c0cb2a21248b9b08b23dd54ef2) through a fresh checked release; preserve concurrent approved documentation. No game or player-data migration required. Do not proceed to the next gameplay milestone until this maintenance candidate is verified and accepted.

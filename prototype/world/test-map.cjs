@@ -9,7 +9,9 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250
 const near=(a,b,tol=1e-6)=>assert(Math.abs(a-b)<tol,a+' != '+b);
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const normalized=p=>p.map(v=>v/Math.hypot(...p));
-execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
+// CI supplies the digest-checked bundle from this exact run; local runs still build.
+if(process.env.WORLD_BUNDLE_PREBUILT==='1')assert(fs.existsSync('dist/index.html'),'verified bundle missing');
+else execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  try{

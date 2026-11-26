@@ -23,13 +23,13 @@ jobs:
   deploy:
     needs: verify
     runs-on: ubuntu-24.04
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - name: Check the Cloudflare secrets are set
         id: secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::notice::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets to deploy."
@@ -41,14 +41,34 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         with:
           node-version: '22'
-      - name: Build the site
+      - uses: actions/download-artifact@v4
         if: steps.secrets.outputs.ready == 'true'
-        run: python3 tools/build_site.py
+        with:
+          name: release-bundle-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-bundle
+      - name: Verify and install the exact candidate bundle
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/release-bundle"
+          test "$(cat source-sha)" = "$GITHUB_SHA"
+          test "$(wc -l < SHA256SUMS)" -eq 1
+          grep -Ex '[0-9a-f]{64}  index.html' SHA256SUMS
+          sha256sum --check --strict SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
       - name: Make sure the garden tables exist
         if: steps.secrets.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@3 d1 execute astral-bloom-gardens --remote --file server/schema.sql
       - name: Deploy
         if: steps.secrets.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@3 deploy
       - name: Verify the deployed bundle and health endpoint
         if: steps.secrets.outputs.ready == 'true'

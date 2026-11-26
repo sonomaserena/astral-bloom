@@ -4,7 +4,9 @@ const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs');
 const URL='http://127.0.0.1:8765/dist/index.html';
-execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
+// CI supplies the digest-checked bundle from this exact run; local runs still build.
+if(process.env.WORLD_BUNDLE_PREBUILT==='1')assert(fs.existsSync('dist/index.html'),'verified bundle missing');
+else execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
 const pair={a:{name:'Orchid Alpha',date:'1994-04-21',time:'08:15',city:0},b:{name:'Maple Beta',date:'1992-11-03',time:'22:40',city:1},hatched:true,found:[],tapped:[],journal:[]};
 const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250});
 (async()=>{

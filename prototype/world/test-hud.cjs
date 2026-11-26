@@ -12,11 +12,17 @@ const base='http://127.0.0.1:8765';
  // remain covered by the original browser and landscape suites.
 const pair={a:{name:'Alexandria Willow',date:'1994-04-21',time:'08:15',city:0},b:{name:'Christopher Moon',date:'1992-11-03',time:'22:40',city:1},hatched:true,found:[],tapped:[],journal:['frog','gift','star','flake','w-rain','w-blooming','w-breezy','w-mist','w-frost','w-aurora','w-rainbow']};
 const wait=(p,fn,arg=null,timeout=120000)=>p.waitForFunction(fn,arg,{timeout,polling:250});
-execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
+// CI supplies the digest-checked bundle from this exact run; local runs still build.
+if(process.env.WORLD_BUNDLE_PREBUILT==='1')assert(fs.existsSync('dist/index.html'),'verified bundle missing');
+else execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
 (async()=>{
  const b=await chromium.launch({headless:true,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  try{
- for(const [label,url,w,h,touch] of [['dev-small',base+'/prototype/world/index.html',320,568,true],['bundle-phone',base+'/dist/index.html',390,844,true],['bundle-landscape',base+'/dist/index.html',844,390,true],['bundle-desktop',base+'/dist/index.html',1440,900,false]]){
+ const cases=[['dev-small',base+'/prototype/world/index.html',320,568,true],['bundle-phone',base+'/dist/index.html',390,844,true],['bundle-landscape',base+'/dist/index.html',844,390,true],['bundle-desktop',base+'/dist/index.html',1440,900,false]];
+ const requested=process.env.HUD_CASES?process.env.HUD_CASES.split(','):cases.map(c=>c[0]);
+ assert(requested.length>0&&new Set(requested).size===requested.length&&requested.every(label=>cases.some(c=>c[0]===label)),'invalid HUD_CASES: '+requested);
+ for(const [label,url,w,h,touch] of cases.filter(c=>requested.includes(c[0]))){
+  const caseStart=Date.now();console.log('START pocket HUD '+label);
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:touch,hasTouch:touch,deviceScaleFactor:1,timezoneId:'America/Los_Angeles'});
   await ctx.addInitScript(pair=>{if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify(pair));localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false}));},pair);
   const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(60000);
@@ -68,7 +74,7 @@ execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
   await p.evaluate(()=>__world.goToStairs());await wait(p,()=>__world.state.floorOf==='B'&&!document.querySelector('#door-shortcut').disabled);await layout();await shot('floor-b');
   const upstairs=await snapshot();await tap('#book-btn');await suppress();await tap('#book-close');assert.deepEqual(await snapshot(),upstairs);
   await tap('#door-shortcut');await wait(p,()=>__world.state.active==='out'&&!document.querySelector('#door-shortcut').disabled);await layout();
-  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS pocket HUD '+label);
+  assert.deepEqual(errors,[]);await ctx.close();console.log('PASS pocket HUD '+label+' elapsed_ms='+ (Date.now()-caseStart));
  }
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
