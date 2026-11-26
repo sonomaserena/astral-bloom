@@ -519,6 +519,83 @@ function animateAngler(dt) {
 dock.traverse(o => { o.userData.dock = true; });
 angler.root.traverse(o => { o.userData.angler = true; });
 
+// Stargazing Hill: select a quiet shoulder of the existing trail without moving
+// any original trees, waypoints or ground coverage. All placement is deterministic.
+const hillCandidates=[];
+for(const i of [9,10]){
+  const a=trail[i],b=trail[i+1],side=new T.Vector3().crossVectors(a,b).normalize();
+  for(const u of [.32,.58,.78])for(const sign of [-1,1]){
+    const bank=arcPoint(a,b,u),center=bank.clone().multiplyScalar(Math.cos(4.1/PR)).addScaledVector(side,sign*PR*Math.sin(4.1/PR));
+    const clearance=Math.min(...trees.map(t=>t.position.distanceTo(center)));
+    const approachClear=Math.min(...trees.map(t=>Math.min(...[.25,.5,.75].map(k=>t.position.distanceTo(arcPoint(bank,center,k))))));
+    hillCandidates.push({center,bank,index:i,score:Math.min(clearance,approachClear+1.15)- (nearTrail(center,3.4)?10:0)});
+  }
+}
+hillCandidates.sort((a,b)=>b.score-a.score);
+const hillSite=hillCandidates[0],hill=new T.Group();
+hill.position.copy(hillSite.center);
+hill.quaternion.setFromUnitVectors(UP,hill.position.clone().normalize());
+const hillFront=hillSite.bank.clone().sub(hill.position).applyQuaternion(hill.quaternion.clone().invert());
+hill.rotateY(Math.atan2(hillFront.x,hillFront.z));world.add(hill);
+const hillPoint=(x,z)=>new T.Vector3(x,0,z).applyQuaternion(hill.quaternion).add(hill.position).setLength(PR);
+const hillStand=hillPoint(0,1.55);
+const hillApproach=hillPoint(0,2.65);
+for(const [x,z,r] of [[-1.05,-.65,.85],[.85,-.75,.75],[.15,-1.55,.65]])
+  obstacles.push({p:hillPoint(x,z),r});
+const hp=(parent,g,c,x,y,z)=>dockPart(parent,g,c,x,y,z);
+const telescope=new T.Group();telescope.position.set(-1.05,-.08,-.65);hill.add(telescope);
+for(const a of [0,2.094,4.189]){
+  const foot=new T.Vector3(Math.cos(a)*.72,0,Math.sin(a)*.72),top=new T.Vector3(0,1.67,0);
+  const leg=hp(telescope,new T.CylinderGeometry(.055,.085,foot.distanceTo(top),8),'#8e6749',0,0,0);
+  leg.position.copy(foot).lerp(top,.5);leg.quaternion.setFromUnitVectors(UP,top.clone().sub(foot).normalize());
+}
+hp(telescope,new T.CylinderGeometry(.19,.23,.22,12),'#be9456',0,1.66,0);
+const hillTube=new T.Group();hillTube.position.y=1.83;telescope.add(hillTube);
+hp(hillTube,new T.CylinderGeometry(.23,.25,1.86,18),'#47666d',0,0,0);
+for(const y of [-.78,.72])hp(hillTube,new T.CylinderGeometry(.29,.29,.13,18),'#e0b76b',0,y,0);
+hp(hillTube,new T.CylinderGeometry(.23,.23,.045,18),'#b0dce2',0,1,0);
+hp(hillTube,new T.CylinderGeometry(.12,.15,.26,12),'#96724c',0,-1.02,0);
+const hillLens=new T.Vector3(0,1,0);
+const bird=makePlayer({skin:2,hair:3,sweater:0,style:'buns'});
+bird.root.position.set(.65,-.055,.05);bird.root.rotation.y=-.22;hill.add(bird.root);
+const birdRig=bird.root.children[0];
+const knit=hp(birdRig,new T.CapsuleGeometry(.33,.22,6,16),'#a881ba',0,.72,0);
+for(const y of [.52,.63,.82]){const rib=hp(birdRig,new T.TorusGeometry(.32,.025,6,18),'#d7bddb',0,y,0);rib.rotation.x=Math.PI/2;}
+for(const x of [-.13,.13]){
+  hp(bird.head,new T.TorusGeometry(.105,.022,8,20),'#805b46',x,-.008,.34);
+  hp(birdRig,new T.CylinderGeometry(.12,.105,.27,10),'#647c63',x,.17,0);
+}
+hp(bird.head,new T.BoxGeometry(.08,.025,.035),'#805b46',0,0,.35);
+const birdHat=hp(bird.head,new T.CylinderGeometry(.35,.39,.12,18),'#925d72',0,.26,0);
+const birdCap=hp(bird.head,new T.SphereGeometry(.34,18,12,0,Math.PI*2,0,Math.PI/2),'#925d72',0,.29,0);
+hp(bird.head,S(.09,10,8),'#f6ddae',.23,.48,0);
+const table=new T.Group();table.position.set(.85,-.08,-.75);hill.add(table);
+hp(table,new T.CylinderGeometry(.54,.54,.12,18),'#b48a65',0,.74,0);
+hp(table,new T.CylinderGeometry(.09,.14,.72,10),'#84644e',0,.36,0);
+for(const x of [-.23,.23]){
+  hp(table,new T.CylinderGeometry(.115,.08,.15,12),'#fff1d8',x,.88,.06);
+  hp(table,new T.TorusGeometry(.065,.019,6,12),'#fff1d8',x+.12,.89,.06);
+  hp(table,new T.CylinderGeometry(.085,.085,.015,12),'#9a684c',x,.958,.06);
+}
+const crossword=hp(table,new T.BoxGeometry(.32,.025,.24),'#fff4df',.05,.82,-.24);
+for(let j=0;j<4;j++)for(let k=0;k<4;k++)if((j+k*3)%5===0)hp(crossword,new T.BoxGeometry(.045,.007,.045),'#776979',(j-1.5)*.06,.016,(k-1.5)*.045);
+const chair=new T.Group();chair.position.set(.15,-.12,-1.55);hill.add(chair);
+hp(chair,new T.BoxGeometry(.65,.12,.64),'#b18b6d',0,.46,0);
+hp(chair,new T.BoxGeometry(.65,.58,.12),'#b18b6d',0,.78,-.29);
+for(const x of [-.24,.24])for(const z of [-.24,.24])hp(chair,new T.BoxGeometry(.075,.46,.075),'#84644e',x,.23,z);
+for(const x of [-.22,.22]){const slipper=hp(chair,S(.22,12,8),'#9a7baa',x,.09,.55);slipper.scale.set(.7,.4,1.35);}
+const yarn=hp(chair,S(.15,12,10),'#e5b0b5',-.18,.62,.02);
+for(const a of [-.6,.6]){const needle=hp(chair,new T.CylinderGeometry(.014,.014,.58,6),'#d9b57e',.07,.72,.02);needle.rotation.z=a;}
+hill.traverse(o=>{o.userData.hill=true;delete o.userData.player;});
+bird.root.traverse(o=>{o.userData.birdsong=true;});
+let hillKnown=false,birdTalkCount=0,birdSeason='';
+function animateHill(){
+  const se=seasonNow();
+  if(se!==birdSeason){birdSeason=se;const colors={winter:'#788ea8',spring:'#ae779c',summer:'#d0a364',autumn:'#925d72'};birdHat.material=toon(colors[se]||colors.autumn);birdCap.material=birdHat.material;}
+  hillTube.rotation.z=-.92+night*.32;
+  hillTube.rotation.y=reduce?0:Math.sin(t*.24)*.06;
+  if(active==='out'&&player.root.position.distanceTo(hillStand)<2.2)hillKnown=true;
+}
 const player = makePlayer(); player.root.scale.setScalar(1.25);
 const DOOR_OUT = surf(Math.atan2(2.98, PR) * 180 / Math.PI, 180);
 place(player.root, 18, 180, 0);
@@ -941,14 +1018,15 @@ function nearby() {
   const p = player.root.position;
   if (active === 'out') {
     if (p.distanceTo(dockStand) < 1.65) return 'angler';
+    if (p.distanceTo(hillStand) < 1.5) return 'birdsong';
     return p.distanceTo(DOOR_OUT) < 1.6 ? 'in' : null;
   }
   if (floorOf === 'A' && p.distanceTo(DOOR_IN) < 1.5) return 'out';
   if (p.distanceTo(STAIRS_SPOT) < 1.9) return floorOf === 'A' ? 'up' : 'down';
   return null;
 }
-const ACT_LABEL = {angler:'Talk to the angler', in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
-function doAct(kind) { if (fading || chartDialog.open || mapDialog.open) return; if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
+const ACT_LABEL = {birdsong:'Talk to Mrs. Birdsong', angler:'Talk to the angler', in:'Go inside', out:'Go outside', up:'Go upstairs', down:'Go downstairs'};
+function doAct(kind) { if (fading || chartDialog.open || mapDialog.open) return; if (kind === 'birdsong') talkToBirdsong(); else if (kind === 'angler') talkToAngler(); else if (kind === 'in') goInside(); else if (kind === 'out') goOutside(); else if (kind === 'up' || kind === 'down') changeFloor(); }
 $('act').addEventListener('click', () => { const k = $('act').dataset.kind; if (k) doAct(k); });
 
 /* ---------- Camera: follows you, and you can turn it around you ---------- */
@@ -1037,6 +1115,44 @@ function visitDock(talk){
   }
   me.path.push(dockStand.clone());if(talk)me.pending='angler';
 }
+function visitHill(talk){
+  if(active!=='out')return;
+  me.path=[];me.pending=null;
+  if(nearby()==='birdsong'){if(talk)talkToBirdsong();return;}
+  if(player.root.position.distanceTo(dockStand)<2.1)me.path.push(dockEntrance.clone());
+  if(player.root.position.distanceTo(hillApproach)>4){
+    me.path.push(...trailTo(hillSite.index),hillSite.bank.clone());
+  }
+  me.path.push(hillApproach.clone(),hillStand.clone());
+  if(talk)me.pending='birdsong';
+}
+function talkToBirdsong(){
+  stopWalking();hillKnown=true;
+  const lines=[
+    'He went to fetch the Moon. I told him we already had one.',
+    'Two cups of tea. One for me and one for whoever remembers where he put his slippers.',
+    'I knit faster when the kettle whistles. Unfortunately, the kettle has no sense of rhythm.',
+    'My grandson chose his own name. I think it suits him splendidly.',
+    'The telescope has been waiting all afternoon. So have I, and I am considerably less patient.',
+    'Mr. Birdsong has left me three letters of the crossword. Naturally, they are all vowels.',
+    'A good tea should be hot enough to warm your hands and cool enough to enjoy.',
+    'Take your time up here. The stars will keep their own hours.',
+    'Look at how the little one moves. There is always something new to notice.',
+    'A chart can give you something to think about. You decide what it means to you.'
+  ];
+  const words=lines[birdTalkCount++%lines.length];
+  card('Mrs. Birdsong','<p id="birdsong-words"></p><button class="link" id="birdsong-ask">What did you notice about our charts?</button><p id="birdsong-observation" hidden></p><button class="link" id="birdsong-show" hidden>Show me</button>');
+  $('birdsong-words').textContent='“'+words+'”';say(words);
+  $('birdsong-ask').addEventListener('click',()=>{
+    const i=syn.length?0:-1,s=syn[i],out=$('birdsong-observation');
+    const reflections={conjunction:'Two lights close together give me a reason to look twice.',opposition:'I like to look from both ends of the telescope stand before settling in.',square:'My knitting reminds me that a change of direction can be worth noticing.',trine:'Some evenings the telescope settles with very little fuss.',sextile:'Small openings in the clouds can be worth a second look.'};
+    out.hidden=false;
+    out.textContent=s?chartAspect(s)+' — '+(reflections[String(s.type).toLowerCase()]||'There is a curious angle here. I wonder what you make of it.'):'I cannot find a cross-chart contact to point out today.';
+    $('birdsong-show').hidden=!s;
+    if(s)$('birdsong-show').onclick=()=>{openOurChart();if(chartDialog.open)selectChart('aspect-'+i);};
+    say(out.textContent);
+  });
+}
 function visitDoor(){
   if(active!=='out'){me.path=routeIn(player.root.position,DOOR_IN);me.pending='out';return;}
   me.path=[];
@@ -1071,7 +1187,7 @@ function talkToAngler() {
 // Shared picking query; the test probe observes the same hit without activating it.
 function pickTap(x, y) {
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
+  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...(hill.visible?[hill]:[]), ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   return ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
 }
 let lastTap = 'none';
@@ -1086,6 +1202,7 @@ function tapAt(x, y) {
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
   if (ud.dock) { visitDock(!!ud.angler); return; }
+  if (ud.hill) { visitHill(!!ud.birdsong); return; }
   if (ud.giftId) { openGift(ud.giftId); return; }
   if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
   if (ud.critter) { const c = ud.critter; if (c === 'frog') { meetFrog(); return; } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
@@ -1201,6 +1318,7 @@ function readForm() {
   return {a:r('a'), b:r('b')};
 }
 function begin(pair) {
+  hillKnown=false;birdTalkCount=0;
   saved = {a:pair.a, b:pair.b, hatched:false, found:[], tapped:[]}; save();
   found = new Set(); tapped = new Set();
   setBond(pair.a, pair.b);
@@ -1876,6 +1994,7 @@ function tick() {
   if (active !== 'in') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
   player.update(t, reduce ? 0 : dt, moving);
   companionTick(t, reduce ? 0 : dt, active === 'in');
+  animateHill();
   const k = nearby(); $('act').hidden = !k || fading || k === 'in' || k === 'out'; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
   updateChartControls(); updateMapButton();
   if (discoverT > 0) { discoverT -= dt; if (discoverT <= 0) $('discover').hidden = true; }
@@ -1908,6 +2027,7 @@ function tick() {
   else{
     placeLocalSky();
     const p=player.root.position,overview=cam.dist>24;
+    hill.visible=overview||p.distanceToSquared(hill.position)<22*22;
     trees.forEach(o=>{o.visible=overview||p.distanceToSquared(o.position)<22*22;});
     flowers.forEach((o,i)=>{o.visible=(overview||p.distanceToSquared(o.position)<18*18)&&(seasonApplied==='winter'?i%6===0:seasonApplied==='autumn'?i%2===0:true);});
   }
@@ -2225,7 +2345,8 @@ document.body.appendChild(mapDialog);
 const mapLandmarks=[
  {id:'cottage',position:()=>cottage.position,name:()=> 'Cottage',symbol:()=> '⌂'},
  {id:'pond',position:()=>pond.position,name:()=>mapWatersKnown()?'Fishing pond':'Quiet waters',symbol:()=> '≈'},
- {id:'dock',position:()=>dockStand,name:()=>mapWatersKnown()?'Fishing dock':'Unexplored dock',symbol:()=>mapWatersKnown()?'⚓':'◇'}
+ {id:'dock',position:()=>dockStand,name:()=>mapWatersKnown()?'Fishing dock':'Unexplored dock',symbol:()=>mapWatersKnown()?'⚓':'◇'},
+ {id:'hill',position:()=>hill.position,name:()=>hillKnown?'Stargazing Hill':'Unexplored hill',symbol:()=>hillKnown?'✦':'◇'}
 ];
 function mapWatersKnown(){return journal.has('frog')||player.root.position.distanceTo(dockStand)<2.5;}
 const mapView={lon:0,lat:0};
@@ -2288,7 +2409,7 @@ function renderGlobeMap(){
    const g=mapNode('g',{'data-map-marker':e.id,'data-visible':q.visible,'data-x':q.x,'data-y':q.y,'data-z':q.z},markers);
    if(q.visible){
     if(isPlayer){mapNode('circle',{cx:q.x,cy:q.y,r:11,fill:'none',stroke:'#6542a0','stroke-width':2.5},g);mapNode('circle',{cx:q.x,cy:q.y,r:5.2,fill:'#6542a0',stroke:'#fff','stroke-width':1.5},g);}
-    else {mapNode('circle',{cx:q.x,cy:q.y,r:e.id==='pond'?7:10,fill:isPartner?'#ffd9ca':e.id==='pond'?'#d8eef7':'#fffaf1',stroke:isPartner?'#a35a49':'#765b98','stroke-width':1.5,'stroke-dasharray':e.id==='dock'&&!mapWatersKnown()?'3 2':'none'},g);
+    else {mapNode('circle',{cx:q.x,cy:q.y,r:e.id==='pond'?7:10,fill:isPartner?'#ffd9ca':e.id==='pond'?'#d8eef7':'#fffaf1',stroke:isPartner?'#a35a49':'#765b98','stroke-width':1.5,'stroke-dasharray':(e.id==='dock'&&!mapWatersKnown()||e.id==='hill'&&!hillKnown)?'3 2':'none'},g);
      const label=mapNode('text',{x:q.x,y:q.y+4,'text-anchor':'middle','font-size':e.id==='pond'?12:15,'font-weight':'700',fill:'#524064'},g);label.textContent=e.symbol;}
     const title=mapNode('title',{},g);title.textContent=e.name;
    }
@@ -2391,6 +2512,8 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
   mapState:mapSnapshot, mapRelocationProbe,
+  hillState:()=>({position:hill.position.toArray(),stand:hillStand.toArray(),bank:hillSite.bank.toArray(),index:hillSite.index,score:hillSite.score,head:bird.head.getWorldPosition(new T.Vector3()).toArray(),lens:hillTube.localToWorld(hillLens.clone()).toArray(),known:hillKnown}),
+  hillTapProbe:(x,y)=>{const h=pickTap(x,y);return {hill:!!h?.object.userData.hill,birdsong:!!h?.object.userData.birdsong,canvas:document.elementFromPoint(x,y)===canvas};},
   landscape:()=>{
     const p=player.root.position,seen=(v,checkTrees=false)=>{
       const ndc=v.clone().project(camera);if(Math.abs(ndc.x)>1||Math.abs(ndc.y)>1||ndc.z< -1||ndc.z>1)return false;
@@ -2402,7 +2525,7 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
     };
     return {player:p.toArray(),companion:critter.root.position.toArray(),theta:p.angleTo(UP)*180/Math.PI,moving:me.path.length>0,zoom:cam.dist,
       grass:grassPoints.length,trees:trees.length,localGrass:grassPoints.filter(q=>q.distanceToSquared(p)<9).length,localTrees:trees.filter(q=>q.position.distanceToSquared(p)<49).length,
-      cottageVisible:seen(cottage.position.clone().setLength(PR+4.95)),lanternVisible:seen(dockLamp.getWorldPosition(new T.Vector3()),true),
+      cottageVisible:seen(cottage.position.clone().setLength(PR+4.95)),lanternVisible:seen(dockLamp.getWorldPosition(new T.Vector3()),true),hillVisible:seen(hillTube.localToWorld(hillLens.clone()),true),
       cottageOccluded:(()=>{const d=cottage.position.clone().setLength(PR+4.95).sub(camera.position),u=Math.max(0,Math.min(1,-camera.position.dot(d)/d.lengthSq()));return camera.position.clone().addScaledVector(d,u).length()<PR-.015;})(),
       grassNorth:grassPoints.filter(q=>q.y>=0).length,grassSouth:grassPoints.filter(q=>q.y<0).length,
       treeNorth:trees.filter(q=>q.position.y>=0).length,treeSouth:trees.filter(q=>q.position.y<0).length,
