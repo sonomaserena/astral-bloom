@@ -62,7 +62,22 @@ const surface=(theta,phi)=>{const t=theta*Math.PI/180,p=phi*Math.PI/180;return [
    // the tap touches it instead of walking (as it should for a person), so aim again and retry.
    for(let attempt=0;attempt<3;attempt++){
     const before=(await info()).player;
-    const at=attempt?await (async()=>{await aim(p,offset+[0,.65,-.65][attempt]);return page.evaluate(p=>__world.screenPoint(p),p);})():xy;
+    let at;
+    if(label==='approach-1'){
+     // Choose a camera angle where the intended first waypoint is tappable.
+     // The companion and cottage can occlude this ground point.
+     const probes=[];
+     for(const delta of [0,-.35,-.65,.35,.65,-1,1]){
+      await aim(p,offset+delta);
+      const candidate=await page.evaluate(p=>__world.screenPoint(p),p);
+      if(candidate[0]<=1||candidate[0]>=389||candidate[1]<=1||candidate[1]>=843)continue;
+      const hit=await page.evaluate(([x,y])=>__world.groundTapProbe(x,y),candidate);
+      probes.push({delta,candidate,hit});
+      if(hit.canvas&&hit.ground&&distance(unit(hit.point),unit(p))<tolerance){at=candidate;break;}
+     }
+     assert(at,label+' no unobstructed walking target '+JSON.stringify(probes));
+     console.log(label+' selected ground tap '+JSON.stringify({attempt,at,probes}));
+    }else at=attempt?await (async()=>{await aim(p,offset+[0,.65,-.65][attempt]);return page.evaluate(p=>__world.screenPoint(p),p);})():xy;
     assert(at[0]>1&&at[0]<389&&at[1]>1&&at[1]<843,label+' retry target off screen '+at);
     await page.touchscreen.tap(...at);await page.waitForTimeout(200);await settle();
     q=await info();const hit=await page.evaluate(()=>__world.lastTap);

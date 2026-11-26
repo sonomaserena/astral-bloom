@@ -1068,14 +1068,18 @@ function talkToAngler() {
     else toast('Only the pink lily is there now.');
   });
 }
+// Shared picking query; the test probe observes the same hit without activating it.
+function pickTap(x, y) {
+  ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
+  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
+  return ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
+}
 let lastTap = 'none';
 function tapAt(x, y) {
   if (lookOpen || fading || chartDialog.open || mapDialog.open || !$('book').hidden) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
-  ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
-  const hit = ray.intersectObjects(targets, true).find(h => !h.object.userData.isOutline && h.object.visible);
+  const hit = pickTap(x, y);
   lastTap = !hit ? 'nothing' : hit.object.userData.creature ? 'creature' : butterflies.some(b => { let o = hit.object; while (o && o !== b) o = o.parent; return !!o; }) ? 'butterfly' : trees.some(tr => { let o = hit.object; while (o && o !== tr) o = o.parent; return !!o; }) ? 'tree' : hit.object === groundMesh ? 'ground' : 'other';
   if (!hit) return;
   sfx.tap();
@@ -2410,6 +2414,8 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
       minimum=Math.min(minimum,grassPoints.filter(q=>q.distanceToSquared(p)<4).length);checked++;}
     return {minimum,checked};
   },
+  // Read-only hit check for selecting an unobstructed first walking tap.
+  groundTapProbe:(x,y)=>{const hit=pickTap(x,y);return {canvas:document.elementFromPoint(x,y)===canvas,ground:!!hit&&hit.object===groundMesh,point:hit&&hit.object===groundMesh?world.worldToLocal(hit.point.clone()).toArray():null};},
   // Read-only projection for browser tests to issue genuine screen taps.
   screenPoint:p=>{const v=new T.Vector3().fromArray(p).project(camera);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight];},
   aimAt:(p,offset=0)=>{const d=new T.Vector3().fromArray(p).sub(player.root.position),u=player.root.position.clone().normalize();d.addScaledVector(u,-d.dot(u)).applyQuaternion(camFrame.clone().invert());const az=Math.atan2(-d.x,-d.z)+offset;cam.tAz=cam.az+Math.atan2(Math.sin(az-cam.az),Math.cos(az-cam.az));},
