@@ -4,7 +4,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const base='http://127.0.0.1:8765';
-const pair={a:{name:'Alexandria Willow',date:'1994-04-21',time:'08:15',city:0},b:{name:'Christopher Moon',date:'1992-11-03',time:'22:40',city:1},hatched:true,found:[],tapped:[],journal:['frog']};
+// Use an existing garden whose automatic discoveries have already been recorded.
+ // The living garden can add weather, seasonal snow, falling stars and a
+ // companion's randomly timed flower gift while the HUD is being inspected.
+ // Keep exact journal equality meaningful without altering gameplay or ignoring
+ // newly introduced entries. The frog and bond-book discovery regressions
+ // remain covered by the original browser and landscape suites.
+const pair={a:{name:'Alexandria Willow',date:'1994-04-21',time:'08:15',city:0},b:{name:'Christopher Moon',date:'1992-11-03',time:'22:40',city:1},hatched:true,found:[],tapped:[],journal:['frog','gift','star','flake','w-rain','w-blooming','w-breezy','w-mist','w-frost','w-aurora','w-rainbow']};
 const wait=(p,fn,arg=null,timeout=120000)=>p.waitForFunction(fn,arg,{timeout,polling:250});
 execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
 (async()=>{
