@@ -1,15 +1,15 @@
-# Astral Bloom · Refinement blueprint
+# Where Stars Hatch · Refinement blueprint
 
 **Approved concepts · November 25, 2026**\
-**Next playable milestone:** Practical globe map, followed by Mobile Interface & HUD Harmonization. Serena has playtested the landscaped planet, Our Chart and the door shortcut on her iPhone.
+**Next playable milestone:** Mobile Interface & HUD Harmonization. Serena has playtested the landscaped planet, Our Chart and the door shortcut on her iPhone, and confirmed the practical globe map works.
 
 [Play Astral Bloom](https://astral-bloom.neptune-archives.workers.dev/) · [Project README and developer handoff](https://github.com/sonomaserena/astral-bloom/blob/main/README.md) · [Playable world reference](https://github.com/sonomaserena/astral-bloom/blob/main/prototype/world/README.md)
 
-**Working title.** Astral Bloom is a working title. Another game already uses the name, so the final title is still open and needs name ideas. Keep using Astral Bloom in the build and these documents until a new title is chosen. Nothing in the design should depend on the word “Bloom” appearing in the title.
+**Title.** The game will be called **Where Stars Hatch**, approved by Serena on November 25, 2026. Astral Bloom was the working title, and another cozy game already uses it. Before the rebrand, check the new name against the App Store, Google Play, Steam, itch.io, domains, social handles and trademark databases. Until the rebrand is scoped, the build, the live site address, the repository and the links below keep the Astral Bloom name, so saved gardens and invite links keep working. Don’t keep “Astral Bloom” as an in-world term either. The growth stage names stand on their own.
 
 ## Where the game stands
 
-Astral Bloom is a cozy synastry game. Two birth charts shape a hatchling and furnish its round, twelve-house home. Solo play is the default. An optional invite lets two people visit the same garden from their phones. Outdoors already has a pond, creatures, changing light, seasons, and symbolic weather. The bond book and field journal reward discovery. Indoors, players can already inspect planetary furniture and the threads connecting it.
+Where Stars Hatch is a cozy synastry game. Two birth charts shape a hatchling and furnish its round, twelve-house home. Solo play is the default. An optional invite lets two people visit the same garden from their phones. Outdoors already has a pond, creatures, changing light, seasons, and symbolic weather. The bond book and field journal reward discovery. Indoors, players can already inspect planetary furniture and the threads connecting it.
 
 Serena’s play observation drives this pass: once you walk past the last grass and trees, the character can keep walking across a bare sphere. The first dock pass added a working encounter within sight of the cottage and left that stretch of the planet empty. The house could also use objects that make it feel like *this particular hatchling* lives here. The approved direction gives players places to seek out, residents to recognize, and keepsakes worth revisiting. Keep the low-stimulation design, optional sharing, and creature that welcomes you back after any absence. Difficult chart aspects give the creature quirks. Relationship scores, predictions, guilt, and streak pressure would work against the game.
 
@@ -32,10 +32,11 @@ Move the existing pond, dock, angler, lily pads, and frog together. The walk sho
 | Live | Fishing dock, angler, and dusk frog encounter | The later landscape pass moved the encounter beyond the cottage horizon. |
 | Live, playtested by Serena | Landscape the globe and move the pond encounter over the horizon | Complete the whole-planet acceptance walk above. |
 | Live, playtested by Serena | **Our Chart** and the **Go inside / Go outside** shortcut | Make the game’s main reference and navigation accessible on every visit. |
-| Next | Add the practical globe map | Use live landmark positions so the map follows changes to the garden. |
-| After the practical globe map | **Mobile Interface & HUD Harmonization** · Integrated Pocket Toolbar | Accommodate the map and existing actions together; resolve real-device crowding and overlay defects before adding more interface features. |
-| Following refinements | Finish the outdoor loop, resident voices, behavior explanations, certificate, cottage keepsakes, synastry encounters, Garden Orrery, book endings, the hatchling’s growth stages (section 9), and the small reasons to come back (section 10) | All are approved. Their internal order is flexible, except that the Bloom Day cake needs the stargazing hill and orchard from the outdoor loop. |
-| Opening polish | Choose the final title, then design the logo. Finish the animated title and return flow later. | Astral Bloom is a working title. The web game can use the logo before an App Store release. |
+| Live, confirmed by Serena | Add the practical globe map | Use live landmark positions so the map follows changes to the garden. |
+| Next | **Mobile Interface & HUD Harmonization** · Integrated Pocket Toolbar | Accommodate the map and existing actions together; resolve real-device crowding and overlay defects before adding more interface features. |
+| Following refinements | Finish the outdoor loop, resident voices, behavior explanations, certificate, cottage keepsakes, synastry encounters, Garden Orrery, book endings, the hatchling’s growth stages (section 9), the small reasons to come back (section 10), the first residents (section 11), cottage comforts (section 12), and the prototypes in section 14 | All are approved. Their internal order is flexible, except that the Bloom Day cake needs the stargazing hill and orchard from the outdoor loop. |
+| Opening polish | Check that Where Stars Hatch is available, then design its logo. Finish the animated title and return flow later. | The web game can use the logo before an App Store release. |
+| Before launch | Rebrand from Astral Bloom to Where Stars Hatch | Scope it across the game, site, store listing, shareable images and documents. Keep saved gardens, invite links and deployment working. |
 | Later paid expansion | The Observatory · $5.99 once per garden | Ship the complete free game first and assess voluntary return and sharing before building the expansion. |
 | Later paid unlock | More gardens · price to be decided | One complete garden stays free. See the release plan. |
 
@@ -49,13 +50,13 @@ As the player crests the rise on the approach to the pond, a little light on the
 
 ### 1. A garden you can navigate by sight
 
-Complete a loop from **cottage → fishing dock → stargazing hill → orchard → cottage**. Spread these destinations around the globe. Reveal each one along the way: the dock lantern appears as the player approaches the pond, the telescope’s silhouette draws them uphill, and the orchard makes a recognizable route back. Leave quiet walking space between them. Start with two residents, the angler and the stargazer, each with somewhere to be and something to do.
+Complete a loop from **cottage → fishing dock → stargazing hill → orchard → cottage**. Spread these destinations around the globe. Reveal each one along the way: the dock lantern appears as the player approaches the pond, the telescope’s silhouette draws them uphill, and the orchard makes a recognizable route back. Leave quiet walking space between them. Start with two residents, the angler and the stargazer, each with somewhere to be and something to do. The stargazer is Mrs. Birdsong (section 11).
 
-The stargazer sets up before sunset. **“What did you notice about our charts?”** prompts one observation grounded in the players’ actual synastry. **Show me** opens the wheel with the two placements highlighted. Let the stargazer notice patterns and hatchling habits. Players decide what those patterns mean to them.
+Mrs. Birdsong sets up her telescope before sunset. **“What did you notice about our charts?”** prompts one observation grounded in the players’ actual synastry. **Show me** opens the wheel with the two placements highlighted. Let her notice patterns and hatchling habits. Players decide what those patterns mean to them.
 
 ### 2. Original character voices
 
-Pair brief, invented squeaky phrases with readable dialogue when tapping residents, other player characters, or the hatchling. The touchstone is the conversational rhythm of Animal Crossing. Give Astral Bloom its own sounds: low, bubbly notes for the angler, rising whistles for the stargazer, a sleepy trill or interrupted-puddle squeak for the hatchling. A separate **Voices** mute lets players keep music and garden sounds. All dialogue and clues should work silently.
+Pair brief, invented squeaky phrases with readable dialogue when tapping residents, other player characters, or the hatchling. The touchstone is the conversational rhythm of Animal Crossing. Give the game its own sounds: low, bubbly notes for the angler, rising whistles for Mrs. Birdsong, a scolding chirp for Button, a sleepy trill or interrupted-puddle squeak for the hatchling. A separate **Voices** mute lets players keep music and garden sounds. All dialogue and clues should work silently.
 
 ### 3. Our Chart, always within reach
 
@@ -65,7 +66,7 @@ Make the full chart available from the beginning. The bond book keeps its own di
 
 ### 4. A Certificate of Hatching and a lived-in cottage
 
-Give each hatchling a **Certificate of Hatching** with its name, hatch date, portrait, two star marks in the players’ colors, and a tiny footprint signature. Keep it in the bond book, offer a downloadable copy, and frame it near the cottage door. Use the actual hatch date when available. For older gardens, omit an unknown date rather than substituting the day the player reopens the game.
+Give each hatchling a **Certificate of Hatching** with its name, hatch date, portrait, two star marks in the players’ colors, and a tiny footprint signature. Keep it in the bond book, offer a downloadable copy, and frame it near the cottage door. The two star marks are the pair’s celestial emblem, made from the two charts’ elements and aspect types and never from degrees, so nobody can work backward from it to a birthday. The same emblem hangs on the cottage door. Use the actual hatch date when available. For older gardens, omit an unknown date rather than substituting the day the player reopens the game.
 
 Keep planetary furniture and aspect threads readable as chart features. Add personal objects around them: a favorite cushion for the hatchling, a shelf for keepsakes, and a vase where the first flower someone leaves you can be displayed. The cottage should feel personal in solo play, too. The certificate and cushion give it that character from the start.
 
@@ -79,7 +80,7 @@ Put one button in a consistent screen position. Outside it reads **Go inside**. 
 
 ### 7. A title screen that welcomes returning players
 
-Create a recognizable logo once the final title is chosen. Astral Bloom is a working title. For the finished opening, let two stars trace the mark in a short, skippable animation. **Play** starts the first visit. **Return to garden** resumes a saved one. The first tap can start the existing lullaby if sound is enabled. For the web release, put **Return to title** in the menu and preserve the garden when the player uses it. A dedicated Exit button or a long opening video is unnecessary for this version.
+Create a recognizable Where Stars Hatch logo once the name has cleared its checks. For the finished opening, let two stars trace the mark in a short, skippable animation. **Play** starts the first visit. **Return to garden** resumes a saved one. The first tap can start the existing lullaby if sound is enabled. For the web release, put **Return to title** in the menu and preserve the garden when the player uses it. A dedicated Exit button or a long opening video is unnecessary for this version.
 
 ### 8. Mobile Interface & HUD Harmonization
 
@@ -102,11 +103,11 @@ Exact icon artwork, responsive breakpoints, and pixel dimensions are implementat
 
 ### 9. Growing up · Hatchling, Budling, Bloom
 
-**Approved direction.** The creature’s life runs egg, hatchling, budling, bloom. It first grows, then it blooms into a small fairy hybrid of its own family. Every stage is free and earned through play. Growth is never paid, timed, or lost, and the creature never shrinks back. The stage names follow a flower’s own life, so they don’t depend on the game’s title. If the final title has a word worth echoing, the last stage can take it then.
+**Approved direction.** The creature’s life runs egg, hatchling, budling, bloom. It first grows, then it blooms into a small fairy hybrid of its own family. Every stage is free and earned through play. Growth is never paid, timed, or lost, and the creature never shrinks back. The stage names follow a flower’s own life, so they don’t depend on the game’s title.
 
 **The silhouettes.** From the first visit, a pencil mark on the cottage doorframe shows the hatchling’s height, next to where the Certificate of Hatching hangs. Above it, two faint dotted lines show how tall it will get. At the top is a soft shadow of its future shape, with its own family’s ears and tail and, unmistakably, wings. The silhouettes are there to make players curious, and play is all it takes to reach them. Each stage adds a dated pencil mark. Use the real date, and for older gardens omit a date that isn’t known.
 
-**Budling.** The hatchling grows once the players have found the bond book pages for all of its quirks (three in nearly every garden). Understanding it lets it grow into itself. Pages found by either player in a shared garden count. The growth happens off-screen. The hatchling falls asleep on its cushion, and on the next visit it wakes with its sleepy stretch and it’s bigger. Its ears come in fully, so the bunny’s stubby ears flop all the way down and the bear’s round out. Its tail fills in and its markings come through. Two soft wing buds appear on its back, one in each player’s star color, and they twitch when it’s happy. Nothing explains them. The Budling can now carry things, which opens the next part. Gardens that already meet the trigger grow on reopening.
+**Budling.** The hatchling grows once the players have found the bond book pages for all of its quirks (three in nearly every garden). Understanding it lets it grow into itself. Pages found by either player in a shared garden count. The growth happens off-screen. The hatchling falls asleep on its cushion, and on the next visit it wakes with its sleepy stretch and it’s bigger. Its ears come in fully, so the bunny’s stubby ears flop all the way down and the bear’s round out. Its tail fills in and its markings come through. This is where the hatchling’s chart-made individuality shows. The chart engine already works out markings from the Moon and a tail from Mars, and the world doesn’t draw either yet. Draw them at this stage, then add the traits nothing sets yet: its eyes, the way it moves, and its own small sound. Keep the existing trait assignments rather than reassigning them. Two soft wing buds appear on its back, one in each player’s star color, and they twitch when it’s happy. Nothing explains them. The Budling can now carry things, which opens the next part. Gardens that already meet the trigger grow on reopening.
 
 **The Bloom Day cake.** After the Budling’s first morning, the round cellar hatch with the glowing seam finally opens. Inside is a recipe card written in both players’ star colors. Every ingredient comes from the two charts and from somewhere on the planet:
 
@@ -118,7 +119,7 @@ Hard aspects make the fetching fussier, never the cake worse. Every ingredient n
 
 **The party.** Players bake the cake in the cottage woodstove while the kettle goes. The angler and the stargazer come up the path. Two candles stand on top, one per person, in their star colors. When the hatchling blows them out, the two flames rise and circle it the way the two stars fell together to make the egg, so the opening plays back. Petals close around it like a bud and open on the Bloom. In a shared garden each person lights their own candle, and the hatchling waits until both are lit, even if they’re lit a day apart. A solo player lights both.
 
-**The Bloom.** Each family blooms its own way. The fox gets dusky ember-moth wings, and the tip of its tail glows like a lit wick. The bear’s wings look like pressed leaves, and it wears a small crown of clover. The bunny’s wings are dandelion fluff that sheds a seed when it lands. The axolotl’s frills stretch into see-through veils, so it drifts more than it flies. One wing carries each person’s color, and the strongest contact paints the pattern. For a conjunction, each wing holds half a spot, and the halves become one whole spot when it folds them. Patterns for the other contact types are implementation decisions in the same spirit. After dark the Bloom glows softly, lighting the player’s walks to the far side.
+**The Bloom.** Each family blooms its own way. The fox gets dusky ember-moth wings, and the tip of its tail glows like a lit wick. The bear’s wings look like pressed leaves, and it wears a small crown of clover. The bunny’s wings are dandelion fluff that sheds a seed when it lands. The axolotl’s frills stretch into see-through veils, so it drifts more than it flies. One wing carries each person’s color, and the strongest contact paints the pattern. For a conjunction, each wing holds half a spot, and the halves become one whole spot when it folds them. Patterns for the other contact types are implementation decisions in the same spirit. After dark the Bloom glows softly, lighting the player’s walks to the far side. Its wings also open a new layer of the field journal: high nests and branches it can now reach, and shooting stars it can follow.
 
 ### 10. Small reasons to come back
 
@@ -126,8 +127,43 @@ Hard aspects make the fetching fussier, never the cake worse. Every ingredient n
 
 - **Retrograde days and real-sky holidays.** The game already reads the real sky on the device, so the calendar can schedule small events. During Mercury retrograde, the hatchling sometimes walks backward, the letters with the nodding quill end up in the wrong nook, and the radio picks up yesterday’s song. A full moon sits in the pond. The real meteor showers, such as the Perseids in August and the Geminids in December, fill the falling-star page. Label these as today’s sky, separate from the pair’s synastry, and present them as play rather than prediction.
 - **The Moon garden.** A small bed by the cottage. Whatever a player plants blooms in the color of the sign the Moon was in that day. The Moon passes through all twelve signs in about four weeks, so ordinary visits slowly fill a zodiac bed that doubles as a record of the days the players came. On the day the Moon crosses either person’s birth Moon, which happens about once a month, the planting gives a rare double bloom. Growth takes a little real time, and nothing dies.
-- **Squares become sweaters.** Indoors, square aspects are already a tangle of yarn. Let players untangle it a loop at a time with a short drag and wind it into yarn in the two planets’ colors. The yarn becomes scarves and tiny hats for the hatchling, so a pair with lots of squares ends up with the best-dressed creature. **See the connection** opens the square in Our Chart. Accessories stay on through every growth stage.
-- **What it did while you were gone.** Every return opens on a small scene chosen from the sky that passed while the player was away. Footprints in the snow lead to the pond, a half-eaten apple sits on the stairs, or the hatchling is asleep in the fishbowl nook after a misty Neptune morning. It pairs with the sleepy stretch. The creature never missed anyone. It was busy, and finding out what it got up to is the pull. Scenes fit any length of absence and never suggest neglect.
+- **Squares become sweaters.** Indoors, square aspects are already a tangle of yarn. Let players untangle it a loop at a time with a short drag and wind it into yarn in the two planets’ colors. The yarn becomes scarves and tiny hats for the hatchling, so a pair with lots of squares ends up with the best-dressed creature. Mrs. Birdsong does the knitting, and the finished pieces hang in the Dressing Nook (section 12). **See the connection** opens the square in Our Chart. Accessories stay on through every growth stage.
+- **What it did while you were gone.** Every return opens on a small scene chosen from the sky that passed while the player was away. Footprints in the snow lead to the pond, a half-eaten apple sits on the stairs, or the hatchling is asleep in the fishbowl nook after a misty Neptune morning. It pairs with the sleepy stretch. The creature never missed anyone. It was busy, and finding out what it got up to is the pull. Scenes fit any length of absence and never suggest neglect. The hatchling can leave short diary lines in its own voice, such as *“Today I tried to catch the Moon in the pond. It would not fit in my pocket.”* Once there are residents, they can mention what it got up to. Nothing is lost and nobody is cross.
+
+### 11. Mrs. Birdsong, Button and a small cast
+
+**Approved direction.** These sections come from Serena’s creative expansion proposal, reviewed November 25, 2026. Mrs. Birdsong is the stargazer from section 1. She is grandmotherly, eccentric and observant, in oversized knits, round glasses, gardening boots and a hat that changes with the season. She lives on the stargazing hill with her telescope, her knitting and firm opinions about tea. Aim for roughly 70 percent everyday stories and humor and 30 percent guidance, so her wisdom lands when nobody expects it. She does the knitting that turns square yarn into sweaters, so there is no separate tailor.
+
+Mr. Birdsong is always “just around.” Leave a second teacup, enormous slippers and an unfinished crossword by her chair. Never confirm whether he is magical, absent-minded or simply elsewhere. *“He went to fetch the Moon. I told him we already had one.”*
+
+**Button** is her bird. He perches on her hat, interrupts conversations and steals shiny things lying around the world. In a shared garden he carries the berries, flowers, shiny stones and letters between the two players, so there is no separate postmaster. He never takes a gift one player left for the other.
+
+The first cast is the angler, Mrs. Birdsong and Button. Add residents only after these land: the Gardener with the Moon garden, the Cartographer delivering the illustrated map, and the Mothkeeper after that. Residents can read the same contact from their own lives, with Mrs. Birdsong talking about time and the angler about patience, and never as a verdict on the relationship.
+
+**Writing note.** Her family lines work because the second sentence turns to something ordinary. *“My granddaughter brought her girlfriend over for tea last spring. Lovely girl. Terrible at baking, though.”* Keep that move in all her dialogue.
+
+### 12. Cottage comforts · The Dressing Nook and quiet affection
+
+Put the **Dressing Nook** in the hatchling’s corner, beside its cushion and keepsake shelf: a mirror, tiny hangers and a knitted rug. It is not a thirteenth room, and the twelve house nooks stay as they are. Any clothing fits any creature. Start with four reactions: the hatchling looks up trying to see its hat, snuggles into a scarf, disappears inside an oversized sweater, and greets its own reflection.
+
+Affection is a pleasure, never upkeep. Start with petting, where each family reacts its own way, brushing, and sitting together, which outdoors becomes lying in the grass watching clouds. Tucking in and reading belong to the bedtime ritual in the book endings. Add no hunger, hygiene or happiness meters, nothing that drops while the player is away, and no points for each touch. A creature that would rather chase a butterfly than be brushed is showing personality. Baths, tea and toys can come later.
+
+### 13. Quiet belonging
+
+Queer people exist in this world, are loved, have families and lead ordinary lives without explaining themselves. That belonging is part of the world, never an unlock or a campaign, and subtlety must not make anyone invisible. Much of it is already true in the game: chart math never asks for gender, solo play is complete, sharing is private by default, and the look picker has no gender in it. Add optional pronouns for the creature, an optional label for the bond (friends, partners, family or anything else), and free, reversible renaming. Never infer gender or sexuality from charts, names or looks.
+
+Let it show in the world the way it shows in life: dawns in pale blue, pink and white, wildflowers and butterflies in pride colors, resident couples and families of different shapes, and Mrs. Birdsong mentioning that her grandson chose his own name. Exports, invitations and shared images must not reveal personal details or relationships, with particular care for younger players.
+
+### 14. Prototype next
+
+- **The name in stars.** At hatching, a constellation spells the creature’s name. Renaming is free and reversible, and shared gardens need a clear way to agree on a name. Keep the current name generator so no existing hatchling is renamed.
+- **Our Song.** Each chart gets a short musical phrase. The two phrases braid together over the egg, and the full piece plays at the Bloom Day party. Difficult aspects sound different, never worse.
+- **Photo mode,** after the toolbar pass. Hide the interface, offer a few simple frames, and save photos to the book. Photos and exports never show birth details unless the player chooses to include them.
+- **A wish jar on the hill.** A shooting star can prompt an optional private wish, folded into a paper star in a jar in the cottage. Wishes are never granted or predicted.
+- **A message in a bottle at the dock.** One player writes a note and sets it on the pond, and the other finds it. In solo play the bottle washes back up on a later visit.
+- **A second layer of the field journal,** built from what the world already has: a rainbow snail in the rain, a mirror pond at the real full moon, the whispering tree on breezy weather days, and a music box in the orchard once it exists.
+
+**Writing note for the whispering tree.** The tree talks about its own life, mostly weather, squirrels and birds, and the meaning arrives sideways. *“Some trees grow sideways toward the light. They are still growing.”* Lines addressed straight to the player tip into poster territory, so keep them rare. *“You may change your name. The sky will learn it”* is the model for the rare direct one.
 
 ## Synastry throughout the world
 
@@ -154,6 +190,12 @@ Build a working tabletop model in the cottage. Choose a real contact you care ab
 
 **First design test.** Try two different chart pairs at the same location. The action, clue, or outcome should change in an observable way, and opening Our Chart should explain why. For an initial slice, use the dock with one pair whose selected aspect is a square and one whose selected aspect is a trine.
 
+## Held for later · From the creative expansion proposal
+
+These ideas are approved in spirit and wait until the core game and the first cast have landed. Add more residents only after Mrs. Birdsong, Button and the angler work, then knocks at the cottage door and residents chatting with one another. Keep keepsakes to one scrapbook rather than three new books: it absorbs the Book of Little Things, the garden time capsule and the anniversary retrospective on the real hatch date. Hold the other shared activities, such as the picnic, two-part melody, friendship bracelet, treasure trail, paper lanterns, flower arranging and shared storybook. Also hold the living ecosystem, planet decorating (which must keep the chart-generated furniture layout), the traveling visitor (with no premium random rewards), resident traditions and the Lantern Festival, Mrs. Birdsong’s Lost and Found (filled with whatever Button has stolen), and companion widgets for a native app. Rare chart-pattern markings can come later too, with one rule: every pair gets one signature mark, so no creature is the plain one.
+
+**Left out:** public garden showcases, because of moderation work and privacy risk for younger players; a wishing well, which would be a second wish mechanic; a tailor, postmaster and traveling stargazer as separate characters, since Mrs. Birdsong and Button cover them; a curated name pool that would rename existing hatchlings; and “Astral Bloom” as an in-world term.
+
 ## Release plan and paid Observatory expansion
 
 **Version one is a complete free game.** Ship full chart access, basic chart saving and sharing, the two-phone garden, the Garden Orrery, both book endings, the joint bedtime ritual, and all of the hatchling’s growth stages with their silhouettes. Checkout comes later. Before building the expansion, look for players voluntarily returning to place a second planet pair or showing their first keepsake to someone.
@@ -172,4 +214,4 @@ The repository is private. With GitHub access, open `sonomaserena/astral-bloom` 
 
 **Paste this with the blueprint attached:**
 
-> I’m continuing Astral Bloom, my live cozy astrology game. This blueprint records the refinements I approved and the intended build order. Use it as our starting point. Check what’s already implemented and pick up at the first unfinished milestone. Keep the rest queued. If you can’t access the private repo, tell me which specific files you need for that milestone. Keep progress updates short and distinguish what I can play from what’s still planned.
+> I’m continuing Where Stars Hatch (the repository and live site still use the working name Astral Bloom), my live cozy astrology game. This blueprint records the refinements I approved and the intended build order. Use it as our starting point. Check what’s already implemented and pick up at the first unfinished milestone. Keep the rest queued. If you can’t access the private repo, tell me which specific files you need for that milestone. Keep progress updates short and distinguish what I can play from what’s still planned.
