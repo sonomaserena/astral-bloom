@@ -75,7 +75,16 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
    await tap('#birdsong-show');await p.locator('#our-chart').waitFor({state:'visible'});
    assert.equal(await p.locator('#chart-pick').inputValue(),'aspect-0');assert.equal(await p.locator('[data-highlighted=true]').count(),2);
    const detail=await p.locator('#chart-detail').innerText();assert(observation.startsWith(detail));await shot('chart-contact');await tap('#chart-close');
-   const after=await map();assert.deepEqual(after.book,before.book);assert.deepEqual(after.tapped,before.tapped);assert.deepEqual(after.journal,before.journal);assert.deepEqual(await p.evaluate(()=>__world.state),state);
+   const after=await map();assert.deepEqual(after.book,before.book);assert.deepEqual(after.tapped,before.tapped);// The existing living-world tick can independently record gifts, falling stars,
+   // weather and first snow while the encounter or chart is open. Preserve every
+   // prior entry, its order, and all non-ambient discoveries; reject any other addition.
+   const ambient=new Set(['gift','star','flake','w-rain','w-blooming','w-breezy','w-mist','w-frost','w-aurora','w-rainbow']);
+   const additions=after.journal.filter(id=>!before.journal.includes(id));
+   assert.deepEqual(after.journal.filter(id=>before.journal.includes(id)),before.journal,'existing journal entries changed');
+   assert(additions.every(id=>ambient.has(id)),'unexpected encounter journal additions: '+JSON.stringify(additions));
+   assert.equal(new Set(after.journal).size,after.journal.length,'duplicate journal entry');
+   console.log('Ambient journal additions during encounter:',JSON.stringify(additions));
+   assert.deepEqual(await p.evaluate(()=>__world.state),state);
    await tap('#map-btn');await p.locator('#globe-map').waitFor({state:'visible'});
    const m=(await map()).markers.find(m=>m.id==='hill');assert.equal(m.name,'Stargazing Hill');assert.deepEqual(m.position,hill.position);
    const marker=p.locator('[data-map-marker="hill"]');assert(Math.abs(Number(await marker.getAttribute('data-x'))-m.x)<1e-6);
