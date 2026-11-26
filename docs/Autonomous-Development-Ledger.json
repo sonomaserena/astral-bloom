@@ -2,7 +2,7 @@
   "schema_version": 1,
   "client_repository": "sonomaserena/astral-bloom",
   "branch": "main",
-  "state": "manual_verification_pending",
+  "state": "accepted",
   "protocol": {
     "repository": "sonomaserena/software-foundry",
     "revision": "07ba1e7824709168d8a37f7dbfe58abe5f169a34",
@@ -55,25 +55,25 @@
     "milestone_id": "orchard",
     "candidate_token": "orchard-20261126-manual-1",
     "candidate_parent": "e5c413d469bb14cbe2f38e47061e6380a786333f",
-    "candidate_sha": null,
+    "candidate_sha": "306f1db2d4f6eb53609ddf00f70d0e0b9e6d673d",
     "full_release_attempts": 1,
     "infrastructure_retries": 0,
     "missing_run_checks": 0,
     "last_verified_release": {
-      "milestone": "stargazing-hill",
-      "sha": "4edfe8e5b691b4944a7dea7d47f9e15bd059febb",
-      "run_id": 45786156623,
+      "milestone": "orchard",
+      "sha": "306f1db2d4f6eb53609ddf00f70d0e0b9e6d673d",
+      "run_id": 45879977984,
       "attempt": 1,
       "conclusion": "success",
       "jobs_passed": 10,
-      "elapsed_seconds": 2047,
-      "summed_job_seconds": 7537,
-      "html_sha256": "aaee1abd4d097ad8d0f1e9957d7c2d25040db0085a2708622b5ea4e2c66f6a8d",
+      "elapsed_seconds": 1809,
+      "summed_job_seconds": 7063,
+      "html_sha256": "904e7e859ad39cd0621034d2162a36b2c6f8892dada3c6b9fe6224909338f0e6",
       "live_url": "https://astral-bloom.neptune-archives.workers.dev",
       "health": "passed in CI",
-      "owner_acceptance": "Owner reported 'Works perfectly!' with iPhone Safari screenshots of resident dialogue, chart observation, highlighted aspect and normal HUD, 2026-11-26; detailed individual checklist not independently repeated."
+      "owner_acceptance": "Owner agreed to close orchard 2026-11-26 after iPhone screenshots of sign, seasonal landscape, trail and map. Full physical walk/sign tap not separately attested."
     },
-    "next_action": "Resolve manual orchard candidate SHA and inspect exact gated push release; await owner iPhone acceptance after verified deploy.",
+    "next_action": "Recommend original character voices in collaborative mode; prepare non-triggering development branch; verify resource allowance before release. No active autonomous grant.",
     "blocker": null
   },
   "history": [
@@ -90,6 +90,12 @@
       "outcome": "expired without implementation",
       "automation_disabled": true,
       "transition": "Owner explicitly resumed collaborative orchard development 2026-11-26."
+    },
+    {
+      "milestone": "orchard",
+      "verified_run": 45879977984,
+      "accepted": true,
+      "mode": "collaborative"
     }
   ],
   "session": {
