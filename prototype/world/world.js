@@ -1002,6 +1002,7 @@ canvas.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); do
 const zoomClamp = d => active === 'out' ? Math.min(60, Math.max(6, d)) : Math.min(30, Math.max(6, d));
 canvas.addEventListener('wheel', e => { e.preventDefault(); if(mapDialog.open)return; cam.tDist = zoomClamp(cam.tDist * (1 + Math.sign(e.deltaY) * .1)); }, {passive:false});
 addEventListener('keydown', e => {
+  if (!$('book').hidden) { if(e.key==='Escape')closeBook(); return; }
   if (fading || chartDialog.open || mapDialog.open || e.target.closest('input,select,button')) return;
   const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) { keys.add(k); e.preventDefault(); }
   if (k === 'q') cam.tAz += .25; if (k === 'e' && !nearby()) cam.tAz -= .25;
@@ -1069,7 +1070,7 @@ function talkToAngler() {
 }
 let lastTap = 'none';
 function tapAt(x, y) {
-  if (lookOpen || fading || chartDialog.open || mapDialog.open) return;
+  if (lookOpen || fading || chartDialog.open || mapDialog.open || !$('book').hidden) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   ray.setFromCamera(new T.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
@@ -1156,7 +1157,7 @@ function discover(id) {
 }
 let discoverT = 0;
 function persistBook() { if (!saved) return; saved.found = [...found]; saved.tapped = [...tapped]; save(); }
-function updateBookButton() { $('book-btn').textContent = `Bond book · ${found.size}/${pages.length}`; }
+function updateBookButton() { $('book-counter').textContent = `${found.size}/${pages.length}`; $('book-btn').setAttribute('aria-label',`Bond book · ${found.size}/${pages.length}`); }
 function renderBook() {
   const list = $('book-pages'); list.innerHTML = '';
   $('book-progress').style.width = (found.size / pages.length * 100) + '%';
@@ -1172,8 +1173,9 @@ function renderBook() {
     list.appendChild(li);
   }
 }
-$('book-btn').addEventListener('click', () => { renderBook(); $('book').hidden = false; $('book-close').focus(); });
-$('book-close').addEventListener('click', () => { $('book').hidden = true; });
+$('book-btn').addEventListener('click', () => { stopWalking(); renderBook(); $('book').hidden = false; $('book').scrollTop=0; $('book-close').focus({preventScroll:true}); });
+function closeBook(){ $('book').hidden=true; $('book-btn').focus({preventScroll:true}); }
+$('book-close').addEventListener('click', closeBook);
 $('restart').addEventListener('click', () => { try { localStorage.removeItem(STORE); } catch (e) {} location.replace(location.pathname); });
 
 /* ---------- Two births in, everything else follows ---------- */
@@ -1640,7 +1642,7 @@ setSound('music', snd.music); setSound('sfx', snd.sfx);
 function setDock(open) { $('dock').classList.toggle('collapsed', !open); $('dock-toggle').setAttribute('aria-expanded', String(open)); $('dock-toggle').textContent = open ? 'Hide controls' : 'Controls'; }
 $('dock-toggle').addEventListener('click', () => setDock($('dock').classList.contains('collapsed')));
 setDock(innerWidth >= 700);
-new ResizeObserver(() => { $('act').style.bottom = `calc(${$('dock').offsetHeight + 22}px + env(safe-area-inset-bottom))`; }).observe($('dock'));
+// Context actions and controls now share the pocket toolbar's normal-flow stack.
 
 /* ---------- Sharing: two phones, one garden (only when someone taps "Invite them") ---------- */
 const share = {available:false, on:false, id:null, key:null, me:'A', other:'B', queue:[], lastPos:'', lastLook:'', state:null, timer:0, busy:false};
@@ -1912,24 +1914,22 @@ function tick() {
 /* ---------- Our Chart: read-only synastry, separate from discovery and sharing invitations ---------- */
 const chartStyle = document.createElement('style');
 chartStyle.textContent = `
-#chart-shortcuts{position:fixed;left:12px;top:calc(78px + env(safe-area-inset-top));z-index:7;display:grid;gap:5px;justify-items:start}
-#chart-shortcuts button{min-height:44px;border:2px solid white;border-radius:999px;background:#fff3df;padding:0 13px;box-shadow:0 4px 14px #4a3f5c26;font-weight:700;cursor:pointer}
-#chart-shortcuts button:disabled{opacity:.6}
 #our-chart{position:fixed;inset:0;margin:auto;width:min(100%,680px);max-width:100%;max-height:100%;height:100%;height:100dvh;border:0;padding:0;background:#fffaf1;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 #our-chart::backdrop{background:#332642a6}
-.chart-inner{padding:calc(14px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom));max-width:680px;margin:auto}
+.chart-inner{padding:calc(7px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));max-width:680px;margin:auto}
 .chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:#fffaf1;z-index:1;padding:4px 0}
-.chart-head h2{margin:0;font:700 2rem/1.2 var(--title)}
+.chart-head h2{margin:0;font:700 1.8rem/1.1 var(--title)}
 #our-chart button,#our-chart select{min-height:44px}
-.chart-nav,.chart-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chart-nav,.chart-legend{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
 .chart-legend span{border-radius:12px;padding:5px 9px;font-weight:700;overflow-wrap:anywhere}
 .chart-a{background:#ffe3d7;color:#824027}.chart-b{background:#e7defb;color:#514080}
-.chart-frame{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#chart-wheel svg{width:100%;display:block;max-width:560px;margin:auto;touch-action:manipulation}
+.chart-frame{display:grid;gap:3px;align-items:center;font-size:.86rem;overflow-wrap:anywhere}
+.chart-frame select{width:100%;min-width:0;font-size:.9rem}
+#chart-wheel svg{width:100%;height:auto;display:block;max-width:560px;margin:auto;touch-action:manipulation}
 #chart-wheel [role=button]{cursor:pointer;outline-offset:2px}
 #chart-wheel [role=button]:focus-visible{outline:2px solid #734cc4}
 #chart-detail{min-height:56px;padding:10px;background:white;border:1px solid #e9ddf1;border-radius:14px;overflow-wrap:anywhere}
-.chart-help{font-size:.88rem;line-height:1.4;margin:8px 0}
+.chart-help{font-size:.82rem;line-height:1.3;margin:5px 0}
 #chart-list h3,#chart-export h3{font-family:var(--title);margin:16px 0 6px}
 #chart-list ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 #chart-list li{background:white;padding:7px 10px;border-radius:10px;overflow-wrap:anywhere}
@@ -1941,10 +1941,7 @@ chartStyle.textContent = `
 #chart-export-status{min-height:1.5em}
 `;
 document.head.appendChild(chartStyle);
-const shortcuts = document.createElement('div');
-shortcuts.id = 'chart-shortcuts';
-shortcuts.innerHTML = '<button id="chart-btn" hidden>Our Chart</button><button id="door-shortcut" hidden>Go inside</button>';
-document.body.appendChild(shortcuts);
+// Chart and door controls live in the shared pocket toolbar in index.html.
 const chartDialog = document.createElement('dialog');
 chartDialog.id = 'our-chart'; chartDialog.setAttribute('aria-labelledby','chart-title');
 chartDialog.innerHTML = `<div class="chart-inner">
@@ -1953,7 +1950,7 @@ chartDialog.innerHTML = `<div class="chart-inner">
 <div class="chart-nav" role="group" aria-label="Chart view"><button class="chip" id="chart-wheel-tab" aria-pressed="true">Wheel</button><button class="chip" id="chart-list-tab" aria-pressed="false">List</button></div>
 <div id="chart-legend" class="chart-legend"></div><p id="chart-time-note" class="chart-help"></p>
 <div id="chart-wheel-view">
-<label class="chart-frame">House frame <select id="chart-house-frame"></select></label>
+<label class="chart-frame"><span>House frame <span id="chart-frame-owner"></span></span><select id="chart-house-frame"></select></label>
 <div id="chart-wheel"></div>
 <p class="chart-help">Tap a planet or line. Planets with close positions are spaced apart and connected to their true zodiac positions.</p>
 <label class="chart-frame">Find a planet or aspect <select id="chart-pick"></select></label>
@@ -2074,6 +2071,7 @@ function chartWheel(interactive,frame,labels,detailLines=[]) {
   return svg;
 }
 function chartRenderWheel(){
+  const frame=$('chart-house-frame').value;$('chart-frame-owner').textContent=frame?'· '+chartPerson(frame):'';
   $('chart-wheel').replaceChildren(chartWheel(true,$('chart-house-frame').value,{}));
 }
 function selectChart(id) {
@@ -2104,19 +2102,19 @@ function openOurChart(){
   const unknown=CHART_OWNERS.filter(chartApprox);
   $('chart-time-note').textContent=(unknown.length?unknown.map(chartOwner).join(' and ')+' · birth time unknown. All their longitudes and related aspect orbs use the local-noon estimate; their house frames are omitted. ':'Whole-sign houses. ')+ 'Placement degrees are shown to a tenth (truncated within the sign); orbs rounded to a tenth.';
   const frame=$('chart-house-frame');frame.replaceChildren();
-  for(const who of CHART_OWNERS.filter(w=>!chartApprox(w)))frame.add(new Option(chartPerson(who)+' · whole sign',who));
+  for(const who of CHART_OWNERS.filter(w=>!chartApprox(w)))frame.add(new Option(chartOwner(who)+' · whole sign',who));
   frame.add(new Option('No house frame',''));
   const pick=$('chart-pick');pick.replaceChildren(new Option('Choose…',''));
   for(const who of CHART_OWNERS)for(const p of AB.PLANETS)pick.add(new Option(chartPerson(who)+' '+PLANET_NAME(p),who+'-'+p));
   syn.forEach((s,i)=>pick.add(new Option(chartAspect(s),'aspect-'+i)));
-  chartList();selectChart('');chartDialog.showModal();$('chart-close').focus();
+  chartList();selectChart('');chartDialog.showModal();chartDialog.scrollTop=0;$('chart-close').focus({preventScroll:true});
 }
 function updateChartControls(){
   $('chart-btn').hidden=!(charts.A&&charts.B);
   const inWorld=active==='out'||active==='in';
   $('door-shortcut').hidden=!inWorld||lookOpen;
   const label=active==='in'?'Go outside':'Go inside';
-  if($('door-shortcut').textContent!==label)$('door-shortcut').textContent=label;
+  if($('door-label').textContent!==label)$('door-label').textContent=label;
   $('door-shortcut').disabled=!!fading;
 }
 function clearChartExport(){
@@ -2191,7 +2189,6 @@ $('chart-export').querySelectorAll('input').forEach(n=>n.addEventListener('chang
 /* ---------- Practical globe: a read-only view of the actual outdoor scene ---------- */
 const mapStyle=document.createElement('style');
 mapStyle.textContent=`
-#map-btn{touch-action:manipulation;position:fixed;right:12px;top:calc(124px + env(safe-area-inset-top));z-index:7;min-height:44px;border:2px solid white;border-radius:999px;background:#fff3df;padding:0 14px;box-shadow:0 4px 14px #4a3f5c26;font-weight:700;cursor:pointer}
 #globe-map{position:fixed;inset:0;margin:auto;width:min(100%,720px);max-width:100%;max-height:100%;border:0;border-radius:22px;padding:0;background:#fffaf1;color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 48px #33264255}
 #globe-map::backdrop{background:#332642a6}
 .map-inner{padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
@@ -2212,7 +2209,7 @@ mapStyle.textContent=`
 `;
 document.head.appendChild(mapStyle);
 const mapButton=document.createElement('button');
-mapButton.id='map-btn';mapButton.textContent='✧ Map';mapButton.setAttribute('aria-label','Globe Map');mapButton.setAttribute('aria-haspopup','dialog');mapButton.hidden=true;document.body.appendChild(mapButton);
+mapButton.id='map-btn';mapButton.innerHTML='<svg class="pocket-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="#dcebc9"/><ellipse cx="16" cy="16" rx="6" ry="12"/><path d="M4 16h24M7 9c6 3 12 3 18 0M7 23c6-3 12-3 18 0"/><circle cx="21" cy="12" r="2.6" fill="#bba5e3"/></svg><span>Map</span>';mapButton.setAttribute('aria-label','Globe Map');mapButton.setAttribute('aria-haspopup','dialog');mapButton.hidden=true;$('map-slot').appendChild(mapButton);
 const mapDialog=document.createElement('dialog');
 mapDialog.id='globe-map';mapDialog.setAttribute('aria-labelledby','map-title');
 mapDialog.innerHTML=`<div class="map-inner"><div class="map-head"><h2 id="map-title">Our little globe</h2><button class="chip" id="map-close" aria-label="Close map">Close ✕</button></div>
