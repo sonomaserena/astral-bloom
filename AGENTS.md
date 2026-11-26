@@ -13,5 +13,5 @@ Preserve local-first birth data and optional sharing; never transfer player deta
 ## Opt-in autonomous development
 Read [the current client ledger](docs/Autonomous-Development-Ledger.json) and [handoff](docs/Autonomous-Development-Handoff.md) for an explicitly delegated autonomous session. Apply the pinned Foundry protocol linked there. Inactive grants authorize no scheduled product changes. The approved blueprint remains the authority; preserve every release gate and report manual acceptance separately.
 
-## Resource-first verification (owner policy)
-Follow [Verification & Release Efficiency](docs/Verification-Release-Efficiency.md) and the Foundry v2 resource-first policy. Preserve all release tests and gates; prioritize included runner minutes over deployment latency. Confirm remaining allowance and cost risk before metered execution; avoid unnecessary full runs, stage changes off triggering branches during quota pressure, and never authorize paid capacity on the owner's behalf. The resource-first workflow candidate must not be merged or run until capacity is confirmed. No new autonomous grant is implied.
+## Verification and release
+Follow normal development, full verification and deployment. The owner's latest November 26 instruction withdraws the resource-conservation default; do not introduce usage-driven delays, batching requirements or workflow restructuring unless explicitly requested. Preserve existing regression and release gates. No new autonomous grant is implied.

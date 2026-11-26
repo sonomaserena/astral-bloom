@@ -60,3 +60,7 @@ Candidate branch `maintenance/resource-first-verification`: consolidate seven te
 ### Project-specific release decision — November 26, 2026
 
 Owner rejected a calendar-based hold for Original Character Voices and indicated willingness to pay for Actions minutes if necessary. This authorizes proceeding with one normal gated release of the combined voice and maintenance candidate without waiting for the reset; do not change billing settings or purchase capacity. Account-wide balance was inaccessible. Preserve every existing release check and assess actual usage on completion. This is a project-specific release decision, not a change to the Foundry-wide default policy.
+
+### Current policy — owner correction, November 26, 2026
+
+The owner explicitly withdrew the resource-conservation default entirely and clarified that sharing the Actions allowance was informational. The preceding resource-first restrictions are historical and no longer govern this project. Do not impose resource-related development delays, batching requirements or workflow restructuring unless explicitly requested. Retain all ordinary verification and deployment safeguards. The combined workflow and voices release [45891800737](https://github.com/sonomaserena/astral-bloom/actions/runs/45891800737) completed all six jobs, including actual deployment and exact live-byte and health verification; the owner accepted the voices. No workflow changes are made by this documentation closeout.

@@ -1,6 +1,6 @@
-# Original Character Voices — staged milestone
+# Original Character Voices — accepted milestone
 
-**Status:** implementation staged for review and a future complete checked release; not live, browser-verified, or owner accepted. November 26, 2026. Branch `development/original-character-voices`, based on main `c568eef5bc9d2457a609044ef70afee4f3695b4f`. The commit containing this document is the candidate revision.
+**Status:** live, fully checked and owner accepted, November 26, 2026. Released commit `9599516f8a662d9024f61ab07332c0e585dd66ca`; original development branch `development/original-character-voices`.
 
 ## Design and scope
 
@@ -14,13 +14,13 @@
 
 `prototype/world/voices.js`, `world.js`, `index.html`, `test-voices.cjs`, `test-world.cjs`, `test-hill.cjs`; `tools/build_site.py`; blueprint and this milestone record. The source and bundle include the same module. Existing CI case inventory, workflows and gates are unchanged. Unit checks are invoked by the existing source world browser suite; focused real creature and angler assertions in that suite and real resident/chart-observation touch assertions in the existing bundled Hill suite. Existing HUD tests remain required.
 
-## Verification evidence and limits
+## Staging verification evidence (historical)
 
 - Non-metered connector JS runtime: all changed JS/CJS parsed using Function; executed the dependency-free voice regression with a mock Web Audio context, including profile bounds, family/mood, legacy/default/explicit preference, overlap cancellation, mute, delayed resume, expiry and absent audio context. Passed. Follow-up checks also covered a hidden pending resume and variation across actual scheduling calls. This is not actual audio rendering or browser execution.
 - Static source/bundle script registration checked. No Python build, full local browser suite, WebKit engine, listening evaluation, live shared service, deployment or physical iPhone check performed in this environment. Full checked release still required; new browser assertions are unexecuted and may require fixture/interaction adjustments if evidence warrants.
 - On main, deploy and hatch pushes are main-only; world workflow is call/manual only. No PR, dispatch, merge or deployment. Maintenance branch `maintenance/resource-first-verification` is 2 commits ahead and 1 behind main at inspection, only changes `.github/workflows/world.yml`. Keep feature based on accepted main. After allowance reset **and current budget confirmation**, reconcile both branches on one non-triggering integration branch, verify full suite inventory including new voice assertions, then perform one authorized checked release using the exact bundle and all existing gates. Do not bypass CI or assume the reset establishes capacity.
 
-## Physical iPhone acceptance (pending)
+## Physical iPhone acceptance checklist (reference)
 
 1. Return to an existing garden in Safari; confirm saved hatchling, look, book/journal and settings survive. Check controls in portrait and landscape; all chips remain readable and reachable.
 2. Tap Angler in daytime and at dusk/rain; listen for a gentle low bubbly phrase, read the existing clue, find frog. Tap Mrs. Birdsong and ask about the charts; compare whistle character and verify Show me opens the correct aspect. Tap hatchling awake/asleep and in rain where applicable; check family differences without changing chart-linked behavior.
@@ -33,3 +33,9 @@ Rollback before release: discard candidate branch; after release use a new fully
 ## Owner-directed release update — November 26, 2026
 
 The owner explicitly rejected holding development until December 1 and indicated willingness to pay for Actions minutes if necessary. Proceed with a single normal gated release now, batching the maintenance workflow candidate with the voice milestone. No separate benchmark, no billing setting changes or paid capacity purchases. Current account-wide balance could not be read through the GitHub connector; the last reported allowance is historical, so actual incremental billing is unknown. Release and physical acceptance remain pending until evidence exists.
+
+## Verified release and owner acceptance — November 26, 2026
+
+[Release run 45891800737](https://github.com/sonomaserena/astral-bloom/actions/runs/45891800737), attempt 1, commit `9599516f8a662d9024f61ab07332c0e585dd66ca`: all six jobs passed, including both source world viewports and voice regressions, landscape, both Hill fixtures, orchard, chart and mocked two-client sharing, globe map/touch, both HUD lanes, aggregate gate and deploy. D1 schema and live health succeeded. Preflight and live HTML digest match `9e9f2fd3d661047f67987e706fd7898caa4fad1b3dd7badfc7527e1ef33d1119`; Cloudflare version `281eed8c-1a5f-4f2e-b64f-2c519cf459fa`. Deployment completed at approximately 13:25 Pacific. Owner subsequently confirmed: “Checked it and it works as intended!” Accept the milestone on that evidence. Individual physical-device checklist items were not separately attested. No further gameplay milestone started.
+
+The owner withdrew the resource-conservation default before acceptance. Future work follows normal verification and deployment unless specifically directed otherwise.
