@@ -38,14 +38,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  browser:
+
+  source-regressions:
     needs: preflight
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        size: ['390x844', '1440x900']
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,30 +50,27 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps chromium
-      - name: World regression (${{ matrix.size }})
-        env:
-          SIZES: ${{ matrix.size }}
+      - name: Start isolated lane HTTP server
         run: |
+          set -euo pipefail
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
+      - name: World regression (390x844)
+        env:
+          SIZES: '390x844'
+        run: |
+          set -euo pipefail
           node prototype/world/test-world.cjs
-
-  landscape:
-    needs: preflight
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - name: World regression (1440x900)
+        env:
+          SIZES: '1440x900'
+        run: |
+          set -euo pipefail
+          node prototype/world/test-world.cjs
       - name: Landscape acceptance walk
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
-          curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
+          set -euo pipefail
           LANDSCAPE_SHOTS=/tmp/landscape-shots node prototype/world/test-landscape.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -85,9 +79,10 @@ jobs:
           path: /tmp/landscape-shots/
           if-no-files-found: ignore
 
-  chart:
+  bundled-regressions:
     needs: preflight
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -110,15 +105,29 @@ jobs:
           sha256sum --check --strict SHA256SUMS
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
+      - name: Start isolated lane HTTP server
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
+      - name: Bundled hill regression
+        env:
+          WORLD_BUNDLE_PREBUILT: '1'
+        run: |
+          set -euo pipefail
+          HILL_SHOTS=/tmp/chart-shots node prototype/world/test-hill.cjs
+      - name: Bundled orchard regression
+        env:
+          WORLD_BUNDLE_PREBUILT: '1'
+        run: |
+          set -euo pipefail
+          ORCHARD_SHOTS=/tmp/chart-shots node prototype/world/test-orchard.cjs
       - name: Bundled chart and two-client regressions
         env:
           WORLD_BUNDLE_PREBUILT: '1'
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
-          curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
-          HILL_SHOTS=/tmp/chart-shots node prototype/world/test-hill.cjs
-          ORCHARD_SHOTS=/tmp/chart-shots node prototype/world/test-orchard.cjs
+          set -euo pipefail
           LANDSCAPE_SHOTS=/tmp/chart-shots node prototype/world/test-chart.cjs
           cmp -s dist/index.html "$RUNNER_TEMP/release-bundle/index.html"
       - uses: actions/upload-artifact@v4
@@ -127,39 +136,11 @@ jobs:
           name: chart-phone-walk
           path: /tmp/chart-shots/
           if-no-files-found: ignore
-
-  globe-map:
-    needs: preflight
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-bundle-${{ github.sha }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/release-bundle
-      - name: Verify and install the exact candidate bundle
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          cd "$RUNNER_TEMP/release-bundle"
-          test "$(cat source-sha)" = "$GITHUB_SHA"
-          test "$(wc -l < SHA256SUMS)" -eq 1
-          grep -Ex '[0-9a-f]{64}  index.html' SHA256SUMS
-          sha256sum --check --strict SHA256SUMS
-          cd "$GITHUB_WORKSPACE"
-          install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
       - name: Globe map and touch regressions
         env:
           WORLD_BUNDLE_PREBUILT: '1'
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
-          curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
+          set -euo pipefail
           LANDSCAPE_SHOTS=/tmp/map-shots node prototype/world/test-map.cjs
           DIAG_SHOTS=/tmp/map-shots node prototype/world/test-map-touch.cjs
           cmp -s dist/index.html "$RUNNER_TEMP/release-bundle/index.html"
@@ -173,16 +154,7 @@ jobs:
   pocket-hud:
     needs: preflight
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        include:
-          - shard: mobile
-            cases: dev-small,bundle-phone,bundle-landscape
-          - shard: desktop
-            cases: bundle-desktop
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -205,36 +177,55 @@ jobs:
           sha256sum --check --strict SHA256SUMS
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
-      - name: Pocket HUD (${{ matrix.shard }})
-        env:
-          HUD_CASES: ${{ matrix.cases }}
-          WORLD_BUNDLE_PREBUILT: '1'
+      - name: Start isolated lane HTTP server
         run: |
+          set -euo pipefail
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
-          HUD_SHOTS=/tmp/hud-shots node prototype/world/test-hud.cjs
+      - name: Pocket HUD (mobile)
+        env:
+          HUD_CASES: 'dev-small,bundle-phone,bundle-landscape'
+          WORLD_BUNDLE_PREBUILT: '1'
+        run: |
+          set -euo pipefail
+          HUD_SHOTS=/tmp/hud-mobile-shots node prototype/world/test-hud.cjs
           cmp -s dist/index.html "$RUNNER_TEMP/release-bundle/index.html"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pocket-hud-phone-walk-${{ matrix.shard }}
-          path: /tmp/hud-shots/
+          name: pocket-hud-phone-walk-mobile
+          path: /tmp/hud-mobile-shots/
+          if-no-files-found: ignore
+      - name: Pocket HUD (desktop)
+        env:
+          HUD_CASES: 'bundle-desktop'
+          WORLD_BUNDLE_PREBUILT: '1'
+        run: |
+          set -euo pipefail
+          HUD_SHOTS=/tmp/hud-desktop-shots node prototype/world/test-hud.cjs
+          cmp -s dist/index.html "$RUNNER_TEMP/release-bundle/index.html"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocket-hud-phone-walk-desktop
+          path: /tmp/hud-desktop-shots/
           if-no-files-found: ignore
 
   release-gate:
     if: ${{ always() }}
-    needs: [preflight, browser, landscape, chart, globe-map, pocket-hud]
+    needs: [preflight, source-regressions, bundled-regressions, pocket-hud]
     runs-on: ubuntu-24.04
     steps:
-      - name: Require every job and both fixed matrices
+      - name: Require every complete regression lane and preflight
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |
           python3 - <<'PY'
           import json, os
           results = {k: v['result'] for k, v in json.loads(os.environ['RESULTS']).items()}
-          expected = {'preflight', 'browser', 'landscape', 'chart', 'globe-map', 'pocket-hud'}
+          expected = {'preflight', 'source-regressions', 'bundled-regressions', 'pocket-hud'}
           print(results)
           assert set(results) == expected and all(v == 'success' for v in results.values()), results
           PY
+
