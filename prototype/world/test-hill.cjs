@@ -12,7 +12,7 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
   for(const n of [0,1]){
    const data=JSON.parse(JSON.stringify(pair));if(n){data.b.date='1990-07-15';data.b.time='';}
    const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,timezoneId:'America/Los_Angeles'});
-   await c.addInitScript(d=>{if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify(d));localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false}));},data);
+   await c.addInitScript(d=>{if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify(d));if(!localStorage.getItem('astralbloom.sound.v1'))localStorage.setItem('astralbloom.sound.v1',JSON.stringify(d.b.time?{music:false,sfx:false,voices:true}:{music:false,sfx:false}));},data);
    const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    const wait=(fn,arg,timeout=180000)=>p.waitForFunction(fn,arg,{timeout,polling:250});
    await p.goto(URL,{waitUntil:'commit',timeout:120000});await wait(()=>window.__world&&__world.state.active==='out');
@@ -66,10 +66,17 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
     if(hit.canvas&&hit.birdsong){residentTap=xy;break;}
    }
    assert(residentTap,'resident has a real touch target');await p.touchscreen.tap(...residentTap);
-   await p.locator('#info').waitFor({state:'visible'});assert.equal(await p.locator('#info-title').innerText(),'Mrs. Birdsong');await shot('resident');
+   await p.locator('#info').waitFor({state:'visible'});assert.equal(await p.locator('#info-title').innerText(),'Mrs. Birdsong');
+   assert.equal(await p.evaluate(()=>__world.sound.voices),!n);
+   if(!n)await wait(()=>__world.voice.last?.character==='birdsong');else assert.equal(await p.evaluate(()=>__world.voice.count),0);
+   await shot('resident');
    await tap('#info-close');await tap('#act');assert.equal(await p.locator('#info-title').innerText(),'Mrs. Birdsong');
    const before=await map(),state=await p.evaluate(()=>__world.state);
+   const beforeAsk=await p.evaluate(()=>__world.voice.count);
+   // Allow the preceding greeting's short debounce to expire before asking.
+   await p.waitForTimeout(180);
    await tap('#birdsong-ask');const observation=await p.locator('#birdsong-observation').innerText();
+   if(!n)await wait(c=>__world.voice.count>c,beforeAsk);else assert.equal(await p.evaluate(()=>__world.voice.count),0);
    const expected=await p.evaluate(()=>{const d=JSON.parse(localStorage.getItem('astralbloom.world.v1'));const chart=x=>{const a=AB_CITIES[x.city];return AstroBloom.chart({date:x.date,time:x.time,city:{name:a[0],lat:a[1],lon:a[2],tz:a[3]}});};return AstroBloom.synastry(chart(d.a),chart(d.b))[0];});
    assert(expected);assert(observation.includes(expected.type));assert(observation.includes(expected.orb.toFixed(1)+'° orb'));if(n)assert(observation.includes('noon estimate'));
    await tap('#birdsong-show');await p.locator('#our-chart').waitFor({state:'visible'});

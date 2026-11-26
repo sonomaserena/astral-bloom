@@ -1027,8 +1027,8 @@ function favoriteSpot() {
 
 /* ---------- Cards ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-function card(title, html) { $('info-title').textContent = title; $('info-body').innerHTML = html; $('info').hidden = false; }
-$('info-close').addEventListener('click', () => { $('info').hidden = true; });
+function card(title, html) { voices.stop(); $('info-title').textContent = title; $('info-body').innerHTML = html; $('info').hidden = false; }
+$('info-close').addEventListener('click', () => { $('info').hidden = true; voices.stop(); });
 function showItem(it) {
   tapped.add(`${it.who}-${it.planet}`);
   if (it.who !== floorOf) discover(`ov-${it.who}-${it.planet}`);
@@ -1047,7 +1047,7 @@ let active = 'entry', fading = 0;
 function stopWalking() { me.path = []; me.pending = null; keys.clear(); pointers.clear(); down = null; }
 function fadeThen(fn) {
   if (fading || chartDialog.open || mapDialog.open) return;
-  fading = 1; stopWalking(); sfx.door(); $('fade').classList.add('on');
+  fading = 1; stopWalking(); voices.stop(); sfx.door(); $('fade').classList.add('on');
   setTimeout(() => { stopWalking(); fn(); setTimeout(() => { $('fade').classList.remove('on'); fading = 0; }, 60); }, reduce ? 0 : 380);
 }
 function goInside() {
@@ -1214,7 +1214,7 @@ function talkToBirdsong(){
   ];
   const words=lines[birdTalkCount++%lines.length];
   card('Mrs. Birdsong','<p id="birdsong-words"></p><button class="link" id="birdsong-ask">What did you notice about our charts?</button><p id="birdsong-observation" hidden></p><button class="link" id="birdsong-show" hidden>Show me</button>');
-  $('birdsong-words').textContent='“'+words+'”';say(words);
+  $('birdsong-words').textContent='“'+words+'”';say(words);voices.play('birdsong',words);
   $('birdsong-ask').addEventListener('click',()=>{
     const i=syn.length?0:-1,s=syn[i],out=$('birdsong-observation');
     const reflections={conjunction:'Two lights close together give me a reason to look twice.',opposition:'I like to look from both ends of the telescope stand before settling in.',square:'My knitting reminds me that a change of direction can be worth noticing.',trine:'Some evenings the telescope settles with very little fuss.',sextile:'Small openings in the clouds can be worth a second look.'};
@@ -1222,7 +1222,7 @@ function talkToBirdsong(){
     out.textContent=s?chartAspect(s)+' — '+(reflections[String(s.type).toLowerCase()]||'There is a curious angle here. I wonder what you make of it.'):'I cannot find a cross-chart contact to point out today.';
     $('birdsong-show').hidden=!s;
     if(s)$('birdsong-show').onclick=()=>{openOurChart();if(chartDialog.open)selectChart('aspect-'+i);};
-    say(out.textContent);
+    say(out.textContent);voices.play('birdsong',out.textContent);
   });
 }
 function visitDoor(){
@@ -1249,9 +1249,9 @@ function talkToAngler() {
   }
   const look = frog.visible ? '<button class="link" id="look-by-lily">Look by the lily pad</button>' : '';
   card('The pond angler', '<p>“' + words + '”</p>' + look);
-  say(words);
+  say(words);voices.play('angler',words);
   if (look) $('look-by-lily').addEventListener('click', () => {
-    $('info').hidden = true;
+    $('info').hidden = true; voices.stop();
     if (frog.visible && active === 'out') meetFrog();
     else toast('Only the pink lily is there now.');
   });
@@ -1272,15 +1272,15 @@ function tapAt(x, y) {
   if (!hit) return;
   sfx.tap();
   let o = hit.object; const ud = o.userData;
-  if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); discover(pages[0] && pages[0].id); return; }
+  if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); hatchlingVoice(q); discover(pages[0] && pages[0].id); return; }
   if (ud.dock) { visitDock(!!ud.angler); return; }
   if (ud.hill) { visitHill(!!ud.birdsong); return; }
   if (ud.orchard) { visitOrchard(); return; }
   if (ud.giftId) { openGift(ud.giftId); return; }
-  if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; return; }
+  if (ud.creature && critter.sleep) { critter.sleep = false; pal.wait = 0; $('bubble').textContent = '…huh? Oh, hi.'; $('bubble').hidden = false; bubbleT = 2.5; hatchlingVoice('…huh? Oh, hi.','sleepy'); return; }
   if (ud.critter) { const c = ud.critter; if (c === 'frog') { meetFrog(); return; } else if (c === 'snail') toast('The snail tucks in, then peeks back out.'); else toast('A ladybug, napping on a flower.'); note(c); return; }
   if (fireflies.includes(o)) { o.scale.setScalar(1.2); toast('A firefly blinks hello.'); note('firefly'); return; }
-  if (ud.creature) { critter.hop(); const q = critterFam === 'bond' ? bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text : 'Hi!'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); return; }
+  if (ud.creature) { critter.hop(); const q = critterFam === 'bond' ? bond.quirks[Math.floor(Math.random() * bond.quirks.length)].text : 'Hi!'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); hatchlingVoice(q,critterFam==='bond'&&bondFamily==='axolotl'&&active==='out'&&weatherNow()==='rain'?'splash':'normal'); return; }
   if (active === 'out') {
     while (o && !trees.includes(o) && !butterflies.includes(o) && o !== cottage && o !== groundMesh) o = o.parent;
     if (trees.includes(o)) { shakeTree(o); return; }
@@ -1725,10 +1725,12 @@ function faceCameraTick(dt) {
 
 /* ---------- Sound: made softly in the browser, nothing downloaded ---------- */
 const SND_KEY = 'astralbloom.sound.v1';
-const snd = (() => { try { return Object.assign({music:true, sfx:true}, JSON.parse(localStorage.getItem(SND_KEY) || '{}')); } catch (e) { return {music:true, sfx:true}; } })();
-let AC = null, master, sfxBus, musicBus, musicLP, verb;
+const snd = (() => { try { return ABVoices.preferences(JSON.parse(localStorage.getItem(SND_KEY) || '{}')); } catch (e) { return ABVoices.preferences(null); } })();
+let AC = null, master, sfxBus, musicBus, voiceBus, musicLP, verb;
+const voices = ABVoices.createPlayer({context:()=>AC,output:()=>voiceBus,enabled:()=>snd.voices,visible:()=>!document.hidden});
+function hatchlingVoice(words,mood='normal'){ voices.play('hatchling',words,{family:critterFam==='bond'?bondFamily:critterFam,mood}); }
 function audioInit() {
-  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  if (AC) { if (AC.state === 'suspended') AC.resume().catch(()=>{}); return; }
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
   try { AC = new C(); } catch (e) { return; }
   master = AC.createGain(); master.gain.value = .75; master.connect(AC.destination);
@@ -1736,6 +1738,7 @@ function audioInit() {
   for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4); }
   verb.buffer = buf; const wet = AC.createGain(); wet.gain.value = .32; verb.connect(wet); wet.connect(master);
   sfxBus = AC.createGain(); sfxBus.gain.value = snd.sfx ? .55 : 0; sfxBus.connect(master); sfxBus.connect(verb);
+  voiceBus = AC.createGain(); voiceBus.gain.value = snd.voices ? .55 : 0; voiceBus.connect(master);
   musicBus = AC.createGain(); musicBus.gain.value = 0;
   musicLP = AC.createBiquadFilter(); musicLP.type = 'lowpass'; musicLP.frequency.value = 2400; musicBus.connect(musicLP); musicLP.connect(master); musicLP.connect(verb);
   setInterval(musicTick, 120);
@@ -1754,7 +1757,7 @@ function unlockAudio() {
   if (AC) { const b = AC.createBuffer(1, 1, 22050), src = AC.createBufferSource(); src.buffer = b; src.connect(AC.destination); src.start(0); }
 }
 ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlockAudio, {capture:true, passive:true}));
-document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') AC.resume().catch(() => {}); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) voices.stop(); else if (AC && AC.state !== 'running') AC.resume().catch(() => {}); });
 function env(t0, peak, attack, dur, bus) { const g = AC.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(peak, t0 + attack); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); g.connect(bus); return g; }
 function tone(freq, t0, dur, {type = 'sine', gain = .1, attack = .005, bus = sfxBus, partials = [[1, 1]]} = {}) {
   const g = env(t0, gain, attack, dur, bus);
@@ -1828,10 +1831,11 @@ function musicTick() {
 function setSound(key, on) {
   snd[key] = on; try { localStorage.setItem(SND_KEY, JSON.stringify(snd)); } catch (e) {}
   if (AC && key === 'sfx') sfxBus.gain.setTargetAtTime(on ? .55 : 0, AC.currentTime, .1);
-  document.querySelectorAll(`[data-snd="${key}"]`).forEach(b => { b.setAttribute('aria-pressed', String(on)); b.textContent = (key === 'music' ? 'Music: ' : 'Sounds: ') + (on ? 'on' : 'off'); });
+  if (key === 'voices') { if (!on) voices.stop(); if (AC) voiceBus.gain.value = on ? .55 : 0; }
+  document.querySelectorAll(`[data-snd="${key}"]`).forEach(b => { b.setAttribute('aria-pressed', String(on)); b.textContent = ({music:'Music: ',sfx:'Sounds: ',voices:'Voices: '})[key] + (on ? 'on' : 'off'); });
 }
 document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', () => { audioInit(); setSound(b.dataset.snd, !snd[b.dataset.snd]); }));
-setSound('music', snd.music); setSound('sfx', snd.sfx);
+setSound('music', snd.music); setSound('sfx', snd.sfx); setSound('voices', snd.voices);
 
 /* ---------- Controls that fold away, and a tidy stack for messages ---------- */
 function setDock(open) { $('dock').classList.toggle('collapsed', !open); $('dock-toggle').setAttribute('aria-expanded', String(open)); $('dock-toggle').textContent = open ? 'Hide controls' : 'Controls'; }
@@ -2293,7 +2297,7 @@ function chartView(which){
 }
 function openOurChart(){
   if(!charts.A||!charts.B||fading||chartDialog.open)return;
-  stopWalking(); $('info').hidden=true;
+  stopWalking(); voices.stop(); $('info').hidden=true;
   $('chart-main').hidden=false;$('chart-export').hidden=true;chartView('wheel');
   const legend=$('chart-legend');legend.replaceChildren();
   for(const who of CHART_OWNERS){const s=document.createElement('span');s.className='chart-'+who.toLowerCase();s.textContent=chartPerson(who)+' · '+chartRing(who);legend.appendChild(s);}
@@ -2578,7 +2582,8 @@ tick();
 window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value, pos:aurora.position.toArray().map(v=>+v.toFixed(1)), cam:camera.position.toArray().map(v=>+v.toFixed(1)), night, w:weatherNow(), sl:slowNow()}), preview:v => { $('preview').value = v; $('preview').dispatchEvent(new Event('change')); }, get weather() { return {real:weatherReal.day, slow:weatherReal.slow, now:weatherNow(), season:seasonNow(), journal:journal.size}; },
   setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam,
   focusAt:(x, y, z) => { focusOverride = x == null ? null : new T.Vector3(x, y, z); },
-  openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, toggleDock:() => $('dock-toggle').click(),
+  openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, get voice() { return voices.snapshot(); },
+  creatureVoiceTargets:()=>{const targets=[];critter.root.traverse(o=>{if(!o.isMesh||!o.visible||!o.userData.creature)return;const v=o.getWorldPosition(new T.Vector3()).project(camera);const x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;if(v.z>=-1&&v.z<=1&&document.elementFromPoint(x,y)===canvas&&pickTap(x,y)?.object.userData.creature)targets.push([x,y]);});return targets;}, toggleDock:() => $('dock-toggle').click(),
   begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
   sync:() => shareSync(true).then(() => 'ok', e => String(e)),
   get lastTap() { return lastTap; },

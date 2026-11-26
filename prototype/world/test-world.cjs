@@ -7,6 +7,7 @@ const until = async (page, fn, ms = 300000) => { const t0 = Date.now(); while (D
 const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` }); };
 
 (async () => {
+  await require('./test-voices.cjs')();
   const browser = await chromium.launch({ headless: true, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     for (const [w, h] of (process.env.SIZES || '390x844,1440x900').split(',').map(s => s.split('x').map(Number))) {
@@ -49,6 +50,14 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.click('#meet-go');
       await until(page, () => __world.state.active === 'out');
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
+      // The real creature hit path must produce a voice while preserving its bubble.
+      await until(page,()=>__world.sound.ctx==='running');
+      await until(page,()=>__world.creatureVoiceTargets().length>0);
+      const target=await page.evaluate(()=>__world.creatureVoiceTargets()[0]);
+      await page.mouse.click(...target);
+      await until(page,()=>__world.voice.last?.character==='hatchling');
+      assert.equal(await page.evaluate(()=>__world.lastTap),'creature');
+      assert(await page.locator('#bubble').textContent());
       await page.click('#map-btn',{noWaitAfter:true});await until(page,()=>document.querySelector('#globe-map').open);
       assert.equal(await page.locator('[data-map-marker="player"]').getAttribute('data-visible'),'true');
       await page.click('#map-close',{noWaitAfter:true});assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
@@ -61,14 +70,22 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
         await until(page, () => __world.state.near === 'angler' && __world.dbg().night < .3);
         await page.getByRole('button', {name:'Talk to the angler'}).click();
         assert.match(await page.locator('#info-body').innerText(), /Come back/);
+        await until(page,()=>__world.voice.last?.character==='angler');
         assert.equal(await page.locator('#look-by-lily').count(), 0);
         await page.click('#info-close');
+        // Voices off must not disable the written dusk clue or frog discovery.
+        if (!(await page.locator('[data-snd="voices"]').isVisible())) await page.locator('#dock-toggle').click();
+        await page.locator('[data-snd="voices"]').click();
+        const mutedCount=await page.evaluate(()=>__world.voice.count);
         await page.evaluate(() => __world.setHour(22));
         await until(page, () => __world.dbg().night > .3);
         await page.getByRole('button', {name:'Talk to the angler'}).click();
+        assert.equal(await page.evaluate(()=>__world.voice.count),mutedCount);
         await page.getByRole('button', {name:'Look by the lily pad'}).click();
         assert.equal(await page.locator('#discover-title').innerText(), 'Pond frog');
         await page.reload();
+        await until(page,()=>window.__world&&__world.state.active==='out');
+        assert.equal(await page.evaluate(()=>__world.sound.voices),false);
         await page.click('#book-btn'); await page.click('#tab-journal');
         assert.equal(await page.getByRole('heading', {name:'Pond frog', exact:true}).count(), 1);
         await page.click('#book-close');
@@ -117,6 +134,15 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       const musicBtn = page.locator('#dock [data-snd="music"]'); if (!(await musicBtn.isVisible())) await page.locator('#dock-toggle').click();
       await musicBtn.click(); assert.equal((await page.evaluate(() => __world.sound)).music, false);
       await musicBtn.click(); assert.equal((await page.evaluate(() => __world.sound)).music, true);
+      const voiceBtn=page.locator('#dock [data-snd="voices"]'),soundsBtn=page.locator('#dock [data-snd="sfx"]');
+      const oldVoice=await page.evaluate(()=>__world.sound.voices);
+      await soundsBtn.click();assert.equal(await page.evaluate(()=>__world.sound.voices),oldVoice);
+      await voiceBtn.click();assert.deepEqual(await page.evaluate(()=>[__world.sound.music,__world.sound.sfx,__world.sound.voices]),[true,false,!oldVoice]);
+      await page.reload();await until(page,()=>window.__world&&__world.state.active==='out');
+      assert.deepEqual(await page.evaluate(()=>[__world.sound.music,__world.sound.sfx,__world.sound.voices]),[true,false,!oldVoice]);
+      if (!(await voiceBtn.isVisible()))await page.locator('#dock-toggle').click();
+      assert.equal(await voiceBtn.getAttribute('aria-pressed'),String(!oldVoice));
+      await soundsBtn.click();
       await shot(page, `p-dock-${w}`);
       // start over clears it
       await page.click('#book-btn'); await page.click('#restart'); await page.waitForTimeout(1500);

@@ -187,6 +187,7 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
     <button class="chip" id="look-btn">Your look</button>
     <button class="chip" data-snd="music" aria-pressed="true">Music: on</button>
     <button class="chip" data-snd="sfx" aria-pressed="true">Sounds: on</button>
+    <button class="chip" data-snd="voices" aria-pressed="true">Voices: on</button>
   </div>
 </div>
 <nav id="pocket-toolbar" aria-label="Garden actions"><button id="chart-btn" hidden><svg class="pocket-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="#eee4fc"/><circle cx="16" cy="16" r="8"/><path d="M16 4v4m0 16v4M4 16h4m16 0h4M8 8l3 3m10 10 3 3M24 8l-3 3M11 21l-3 3"/><path d="m16 10 1.8 4.2L22 16l-4.2 1.8L16 22l-1.8-4.2L10 16l4.2-1.8z" fill="#f8d6b4"/></svg><span>Our Chart</span></button><button id="door-shortcut" hidden><svg class="pocket-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 15 16 5l10 10M9 13v14h14V13" fill="#f8d6b4"/><path d="M13 27v-9a3 3 0 0 1 6 0v9" fill="#e4d5f6"/><path d="M17 22h.1M5 27h22M22 10V6h3v7"/></svg><span id="door-label">Go inside</span></button><button class="bookbtn" id="book-btn"><svg class="pocket-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8c-4-4-9-4-13-1v18c4-3 9-3 13 1 4-4 9-4 13-1V7c-4-3-9-3-13 1z" fill="#f8e1bf"/><path d="M16 8v18M7 11c3-1 5 0 6 1M7 15c3-1 5 0 6 1m6-4c2-1 4-2 6-1m-6 5c2-1 4-2 6-1"/></svg><span>Bond book</span><small id="book-counter">0/22</small></button><span id="map-slot"></span></nav></div>
@@ -302,6 +303,7 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
 <script src="../hatch/vendor/astronomy-engine-2.1.19.min.js"></script>
 <script src="../hatch/chart.js"></script>
 <script src="places.js"></script>
+<script src="voices.js"></script>
 <script src="world.js"></script>
 </body>
 </html>
