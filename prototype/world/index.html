@@ -106,7 +106,7 @@ body.looking .dock,body.looking .bookbtn,body.looking .act,body.looking .notes{d
 .look .big{margin-top:8px}
 .share-box{margin:16px 0 8px;padding:14px;border-radius:18px;background:#fff;border:2px dashed #eadff7;text-align:center}
 .nametag{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff3df;border:2px solid #fff;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem;pointer-events:none;box-shadow:0 4px 10px rgba(74,63,92,.15)}
-.giftbtn{position:fixed;right:12px;top:calc(124px + env(safe-area-inset-top));z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:#ffe0ea;font-family:var(--title);font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(74,63,92,.15)}
+.giftbtn{background:#ffe0ea;border-color:#eac9d6}
 .sheet input[type=text],.sheet textarea{width:100%;min-height:44px;border-radius:12px;border:2px solid #eadff7;background:#fff;padding:8px 10px;font-size:16px;font-family:inherit}
 .sheet label{display:block;font-weight:700;font-size:.88rem;margin:8px 0 3px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 #names,#invite-sheet,#gift-sheet{z-index:11}.gifts{margin:6px 0}.letter{font-family:var(--title);font-size:1.15rem;background:#fffaf0;border-radius:14px;padding:10px 12px;white-space:pre-wrap}
@@ -128,8 +128,7 @@ body.looking .giftbtn,body.entering .giftbtn,body.hatching .giftbtn{display:none
 .hud-bottom{position:fixed;z-index:5;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:5px;pointer-events:none}
 .hud-bottom .context-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:100%}
 .hud-bottom .context-actions:empty,.hud-bottom .context-actions:not(:has(button:not([hidden]))){display:none}
-.hud-bottom .act,.hud-bottom .giftbtn{position:static;transform:none;animation:none;min-height:44px;padding:4px 13px;font-size:.98rem;pointer-events:auto;box-shadow:0 3px 0 #e07f6d,0 4px 10px #4a3f5c22}
-.hud-bottom .giftbtn{box-shadow:0 3px 10px #4a3f5c22}
+.hud-bottom .act{position:static;transform:none;animation:none;min-height:44px;padding:4px 13px;font-size:.98rem;pointer-events:auto;box-shadow:0 3px 0 #e07f6d,0 4px 10px #4a3f5c22}
 .hud-bottom .dock{position:static;transform:none;width:min(100%,620px);padding:7px 10px;gap:5px;border-radius:16px;pointer-events:auto;max-height:min(36vh,235px);max-height:min(36dvh,235px);overflow:auto;overscroll-behavior:contain}
 .hud-bottom .dock .row{gap:6px}.hud-bottom .dock label{font-size:.81rem}
 .hud-bottom .dock .chip,.hud-bottom .dock select,.hud-bottom .dock-toggle{min-height:44px}
@@ -171,7 +170,7 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
 </div>
 <div class="notes"><div class="toast" id="toast" hidden aria-live="polite"></div><div class="discover" id="discover" hidden aria-hidden="true"><small>New page in your bond book</small><b id="discover-title"></b></div></div></div>
 
-<div id="hud-bottom" class="hud-bottom"><div class="context-actions"><button class="act" id="act" hidden></button><button class="giftbtn" id="gift-btn" hidden>Leave a gift</button></div>
+<div id="hud-bottom" class="hud-bottom"><div class="context-actions"><button class="act" id="act" hidden></button></div>
 <div class="dock" id="dock">
   <button class="dock-toggle" id="dock-toggle" aria-expanded="true" aria-controls="dock">Controls</button>
   <div class="row">
@@ -185,6 +184,7 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
   </div>
   <div class="row">
     <button class="chip" id="look-btn">Your look</button>
+    <button class="chip giftbtn" id="gift-btn" type="button" hidden>Leave a gift</button>
     <button class="chip" data-snd="music" aria-pressed="true">Music: on</button>
     <button class="chip" data-snd="sfx" aria-pressed="true">Sounds: on</button>
     <button class="chip" data-snd="voices" aria-pressed="true">Voices: on</button>

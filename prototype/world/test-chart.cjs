@@ -76,7 +76,7 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250
   await ctx.route('**/api/health',r=>r.fulfill({json:{ok:true}}));
   await ctx.route('**/api/gardens/*',async r=>{
    const req=r.request(),me=req.headers().authorization==='Bearer guest-test-key'?'B':'A';
-   if(req.method()==='PATCH'){const data=req.postDataJSON();if(data.pos)people[me].pos=data.pos;if(data.look)people[me].look=data.look;for(const item of data.found||[])found.push({...item,who:me,at:Date.now()});}
+   if(req.method()==='PATCH'){const data=req.postDataJSON();if(data.pos)people[me].pos=data.pos;if(data.look)people[me].look=data.look;if(data.gift){const gift=data.gift;gifts.push({id:'gift-'+gifts.length,from:me,kind:gift.kind,note:gift.note,space:gift.pos.space,pos:gift.pos,createdAt:Date.now(),openedAt:null});}if(data.openGift){const g=gifts.find(g=>g.id===data.openGift&&g.from!==me);if(g)g.openedAt=Date.now();}for(const item of data.found||[])found.push({...item,who:me,at:Date.now()});}
    people[me].seenAt=Date.now();await r.fulfill({json:{id:'isolated-test',me,births:sharedBirths,people,found,gifts,invited:true,now:Date.now()}});
   });
  }
@@ -94,6 +94,35 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250
  assert.equal((await guest.evaluate(()=>__world.share)).me,'B');
  await host.evaluate(()=>__world.sync());await guest.evaluate(()=>__world.sync());
  const hostSpot=await host.evaluate(()=>__world.state.player);const hostServer=JSON.stringify(people.A.pos);
+ // Shared-garden gift action is reachable only within expanded Controls.
+ async function giftControls(page){
+  const button=page.locator('#gift-btn');
+  assert.equal(await button.evaluate(n=>n.closest('#dock')?.id),'dock');
+  assert.equal(await page.locator('.context-actions #gift-btn').count(),0);
+  assert.equal(await button.isVisible(),false);
+  await page.locator('#dock-toggle').tap();
+  await button.scrollIntoViewIfNeeded();
+  assert(await button.isVisible());
+  const hit=await button.evaluate(n=>{const r=n.getBoundingClientRect(),d=document.querySelector('#dock').getBoundingClientRect(),t=document.querySelector('#pocket-toolbar').getBoundingClientRect();return r.height>=44&&r.width>=44&&r.top>=d.top-1&&r.bottom<=d.bottom+1&&r.bottom<=t.top&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));});
+  assert(hit,'gift action must be a usable in-panel touch target');
+  await button.tap();
+  await page.locator('#gift-sheet').waitFor({state:'visible'});
+  assert.equal(await page.locator('#hud-bottom').evaluate(n=>getComputedStyle(n).visibility),'hidden');
+ }
+ async function fold(page){await page.locator('#dock-toggle').scrollIntoViewIfNeeded();await page.locator('#dock-toggle').tap();assert.equal(await page.locator('#gift-btn').isVisible(),false);}
+ await giftControls(host);
+ await host.locator('[data-gift="letter"]').tap();
+ await host.locator('#gift-note').fill('<b>hello</b>');
+ await host.locator('#gift-form button[type=submit]').tap();
+ await wait(host,()=>__world.share.gifts===1);
+ assert.equal(gifts.length,1);assert.equal(gifts[0].kind,'letter');assert.equal(gifts[0].note,'<b>hello</b>');assert.equal(gifts[0].space,'out');
+ assert.deepEqual(gifts[0].pos.p,await host.evaluate(()=>__world.landscape().player));
+ await fold(host);
+ await guest.evaluate(()=>__world.sync());await wait(guest,()=>__world.share.gifts===1);
+ await guest.evaluate(()=>__world.openGiftAt(0));await guest.locator('#info').waitFor({state:'visible'});
+ assert.equal(await guest.locator('#info-body .letter').innerText(),'<b>hello</b>');
+ await guest.locator('#info-close').tap();await wait(guest,()=>__world.share.gifts===0);
+ await giftControls(guest);await guest.locator('#gift-cancel').tap();await fold(guest);
  await guest.locator('#map-btn').tap({noWaitAfter:true});
  await wait(guest,()=>document.querySelector('#globe-map').open);
  const guestMap=await guest.evaluate(()=>__world.mapState());assert.deepEqual(guestMap.markers.find(m=>m.id==='player').position,await guest.evaluate(()=>__world.landscape().player));
@@ -103,6 +132,7 @@ const wait=(p,fn,timeout=180000)=>p.waitForFunction(fn,null,{timeout,polling:250
  await guest.locator('#door-shortcut').tap();await wait(guest,()=>__world.state.active==='in'&&!document.querySelector('#door-shortcut').disabled);
  await guest.evaluate(()=>__world.sync());await wait(guest,()=>!__world.share.busy);await guest.evaluate(()=>__world.sync());
  assert.equal(people.B.pos.space,'A');assert.equal(JSON.stringify(people.A.pos),hostServer);
+ await giftControls(guest);await guest.locator('#gift-cancel').tap();await fold(guest);
  assert.deepEqual(await host.evaluate(()=>__world.state.player),hostSpot);assert.equal(await host.evaluate(()=>__world.state.active),'out');
  await guest.waitForTimeout(800);await guest.locator('#door-shortcut').tap();await wait(guest,()=>__world.state.active==='out'&&!document.querySelector('#door-shortcut').disabled);
  await guest.evaluate(()=>__world.sync());await wait(guest,()=>!__world.share.busy);await guest.evaluate(()=>__world.sync());
