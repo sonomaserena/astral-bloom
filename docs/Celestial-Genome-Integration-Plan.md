@@ -1,6 +1,6 @@
 # Celestial Genome · Integration plan
 
-**November 27, 2026 · Proposed, pending owner review of sequence and decisions.** This plan reconciles the owner-approved [Genome and Commerce Direction Addendum](Genome-and-Commerce-Direction-Addendum.md) with the repository at `1242bab` (the same commit the addendum's author reviewed), the [Refinement Blueprint](Astral-Bloom-Refinement-Blueprint.md), the [North Star Charter](North-Star-Charter.md) and the [Celestial Folkcraft specification](Celestial-Folkcraft-Visual-Production-Specification.md). The creative direction is approved. What this document proposes, and what still needs Serena's review, is the order of work, the architecture, and a short list of decisions. It changes no code, starts no milestone and reorders nothing in the blueprint's build order. The Celestial Folkcraft second pass remains the active milestone, awaiting the owner's iPhone playtest.
+**November 27, 2026 · Recommendations provisionally adopted by the owner as working defaults; she will confirm them on a considered reading.** Agents may plan and prepare against them. Treat any slice's implementation, and every item in §7, as still subject to her review and acceptance in the normal way. This plan reconciles the owner-approved [Genome and Commerce Direction Addendum](Genome-and-Commerce-Direction-Addendum.md) with the repository at `1242bab` (the same commit the addendum's author reviewed), the [Refinement Blueprint](Astral-Bloom-Refinement-Blueprint.md), the [North Star Charter](North-Star-Charter.md) and the [Celestial Folkcraft specification](Celestial-Folkcraft-Visual-Production-Specification.md). The creative direction is approved. What this document proposes, and what still needs Serena's review, is the order of work, the architecture, and a short list of decisions. It changes no code, starts no milestone and reorders nothing in the blueprint's build order. The Celestial Folkcraft second pass remains the active milestone, awaiting the owner's iPhone playtest.
 
 ## 1. What the game's creature actually is today
 
@@ -64,6 +64,8 @@ The Codex has an ethical problem that needs solving at design time. One garden i
 
 ## 5. Development sequence
 
+**Revised emphasis (adopted November 27).** The heart of this direction is Serena's: a real celestial genome and twelve recognizable subspecies whose traits players can trace back to the two charts. That core is the priority, and it reaches players through growth. The Starprint is its first player-facing form, and also the cheapest test of the owner's hypothesis that astrology-minded cozy players will be drawn in by decoding their creature. The larger research layer (Codex, Lineage Atlas, free and Advanced Laboratories) stays approved in spirit but waits behind a playtest gate after G6, so it is built in response to evidence rather than ahead of it. The aim is a creature players can't stop looking at, never a compulsion loop (North Star Charter §3).
+
 Two tracks run side by side. The world track continues exactly as the blueprint orders it: Folkcraft acceptance, then the Living World Foundation, then destinations and residents. The creature track takes the slot growth already holds as interleaved work. Its first four slices are pure logic, tests and an internal tool, so they touch neither the world scene nor anything the Folkcraft pass is changing. The charter supports this: growth is the feature that most strengthens attachment.
 
 | Slice | What it delivers | Depends on | Acceptance |
@@ -77,6 +79,7 @@ Two tracks run side by side. The world track continues exactly as the blueprint 
 | **G6 · Budling with Starprint** | Blueprint §9's Budling, now expressed from the genome: markings, tail, ears, eyes, Mercury movement and voice, wing buds, legacy creatures growing into their subspecies. Starprint v1 | G4, G5 | §9's trigger is unchanged, and gardens that already meet it grow on reopening. Starprint shows expressed, developing, dormant, conditional and unidentified, with text equivalents, and each trait links to its contact in Our Chart. No raw birth data in any Starprint output. Muted and reduced-motion play work. |
 | **G7 · Conditional expression and observation history** | Moonlit freckles and other conditional traits, driven by the world's existing night, weather, season and real full-moon systems. Dated discoveries recorded in the Starprint | G6 | Each condition triggers only under its rule. The status never implies a dormant variant is guaranteed. History survives reload and sharing. |
 | **G8 · Bloom Day and the Bloom** | §9's cake, party and Bloom, with family wings individualized from the genome's contact-derived patterns | G6, hill and orchard (live) | All existing §9 rules: year-round ingredients, the two-candle and solo rules, symbolic alternatives for uncertain charts. Each family's Bloom identity is preserved, and its pattern reads even with glow reduced. |
+| **Gate · After G6** | A small consented playtest with astrology-minded cozy players, solo players and at least one pair | G6 | Look for players tracing a trait to the chart without being prompted, remembering traits by name, wondering what's still developing, and sharing a Starprint. If those signals appear, G9 and C3 move up. If they don't, refine the Starprint before adding more layers. |
 | **G9 · Codex and basic Laboratory (free)** | Cross-garden notebook, free pair previews, basic resemblance across creatures that share a chart | G5, G8 | Totals come from the shipped library. No page requires a purchase. Hypotheticals are visibly distinct and local-only. Nothing ranks a pair. |
 
 After G9 the creature track rejoins the blueprint's launch path. **§19 Preservation & Recovery** is designed inside G5 and completed before launch, since it shares the save contract. Then come the rebrand and First Impression polish, and the complete free game launches. The North Star validation applies at G6 and again at G8. Watch unfamiliar players, including systems-minded ones: do they remember a trait, can they say why it exists, and do they come back curious about what's developing? Feature count is not the measure.
@@ -91,7 +94,9 @@ Nothing is sold until the free game is complete, launched and showing voluntary 
 
 **C2 · Garden shelf**, $3.99 / $9.99 / $14.99 / $24.99 working prices. It needs G5's container, lightweight globe thumbnails, and §19's free archive and restore.
 
-**C3 · Advanced Genetics Laboratory**, $12.99 account-wide target. It needs G9, and enough depth to justify the price: sandbox, custom hypotheticals, multi-creature comparison, interactive lineage, interaction experiments, saved specimens. "Account-wide" without accounts means "everywhere your receipt is restored."
+These three (Observatory, garden shelf, and a supporter bundle once its contents exist) are the launch commerce set. Everything below them is conditional on evidence of demand and sustainable upkeep.
+
+**C3 · Advanced Genetics Laboratory**, $12.99 account-wide target, if the post-G6 gate shows players want deeper experimentation. It needs G9, and enough depth to justify the price: sandbox, custom hypotheticals, multi-creature comparison, interactive lineage, interaction experiments, saved specimens. "Account-wide" without accounts means "everywhere your receipt is restored."
 
 **C4 · Cosmetic collections and creature accessories.** These depend on systems that are free first and not yet built: the Dressing Nook (§12), the Expanded Wardrobe (§17) and deeper decoration (held for later). A substantial free catalogue has to exist before anything paid sits beside it.
 
@@ -101,7 +106,7 @@ Nothing is sold until the free game is complete, launched and showing voluntary 
 
 ## 7. Decisions that need Serena
 
-Each has a recommendation. None of them is guessed silently into the code.
+Each has a recommendation. On November 27 Serena adopted all ten as provisional working defaults. They should be confirmed on her considered review before the slice that depends on each one is accepted. None of them is guessed silently into the code.
 
 | # | Decision | Recommendation |
 | --- | --- | --- |

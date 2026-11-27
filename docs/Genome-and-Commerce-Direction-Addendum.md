@@ -2,7 +2,7 @@
 
 ## Owner-approved creative and commercial direction
 
-*Recorded from the owner-supplied handoff document (Where Stars Hatch Brainstorm Handoff, .docx) on November 27, 2026, converted to Markdown without editorial change. The owner confirmed approval of every recommendation in it the same day. For the reconciliation with the repository and the proposed sequence, see the [Celestial Genome integration plan](Celestial-Genome-Integration-Plan.md).*
+*Recorded from the owner-supplied handoff document (Where Stars Hatch Brainstorm Handoff, .docx) on November 27, 2026, converted to Markdown without editorial change. It is a brainstorm handoff, not a final specification. On review, Serena kept its core ideas (the Celestial Genome, the twelve subspecies and traceable genetics) and adopted the integration plan's recommendations on scope and order as provisional working defaults, to be confirmed on a considered reading. Where this addendum and the plan differ, follow the plan. For the reconciliation with the repository and the proposed sequence, see the [Celestial Genome integration plan](Celestial-Genome-Integration-Plan.md).*
 
 **November 27, 2026 \| Development handoff for ChatGPT, Claude and future collaborators**
 
