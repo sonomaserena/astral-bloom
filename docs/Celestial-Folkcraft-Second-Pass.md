@@ -73,7 +73,7 @@ All passed against the candidate:
 - Pocket HUD (dev-small, bundle phone, landscape, desktop).
 - Voices and hatching.
 
-The 1440×900 world regression first timed out in birthplace onboarding while four software renderers shared four CPUs. It was rerun alone; its result is recorded in the release notes for this commit. `test-places` could not run here because the container cannot reach GeoNames, so it runs in the checked CI release.
+The 1440×900 world regression first timed out in birthplace onboarding while four software renderers shared four CPUs. Rerun alone, it passed: entry, hatching, all 22 bond-book pages, reload memory, start over, no errors. `test-places` could not run here because the container cannot reach GeoNames, so it runs in the checked CI release.
 
 ## Reference Usage Protocol audit
 
