@@ -1,0 +1,46 @@
+# Meshy Character Pass
+
+**Owner approved, November 27, 2026.** This pass covers the hatchlings, the egg, the residents and a short list of landmarks. They get real sculpted silhouettes from Meshy and keep the game's own felt look. It carries out the §9 growth milestone, the hatchling material pass and the CH-13 egg using the approved wave 1 and wave 2 sheets. Claude leads. ChatGPT can take over at any point by reading this doc and the [credit log](Meshy-Credit-Log.md).
+
+## Why
+
+Every hatchling today is built in `world.js` from spheres and cones wrapped in shell fur. However the spheres are tuned, the creatures read as round. The sheets show sculpted silhouettes: a lop ear with real weight, a pear-shaped sit, cheeks that puff into the muzzle. Those come from sculpting, not from assembling parts. Meshy sculpts the shape and the game supplies everything else.
+
+## The work, in order
+
+There are no dates. Work moves as fast as the owner does.
+
+1. **The bunny family (CH-06): Hatchling, Budling and Bloom.** This goes first and all the way to live, because it proves the whole pipeline: loading, felt, wings, animation, tests and release. The owner checks it on her iPhone. That check is the go-ahead for everything after it.
+2. **The fox (CH-04), the bear (CH-05) and the axolotl (CH-07),** three stages each, plus **the egg (CH-13)**. Each family ships in its own release.
+3. **The residents:** the Angler (CH-01), Mrs. Birdsong (CH-02) and Button (CH-03).
+4. **The landmarks:** the hill telescope, the dock, the Angler's bench, the lanterns and the lantern willows by the pond. Each keeps its current place, size and silhouette role.
+
+These stay in code and are out of scope: grass, flowers, ground cover, the woodland and orchard trees, the globe's terrain and the cottage. The owner accepted the second Folkcraft landscape pass on November 27, the trees change with the seasons in code, and the cottage's rooms come from the chart.
+
+## How each model is made
+
+1. Send only the front, side and back views of the stage being modelled to Meshy's multi-image to 3D, with **mesh only and no texture**. Never send a whole sheet.
+2. Remesh to a light model that runs on an iPhone. Aim for roughly 8,000 to 15,000 triangles for a hatchling and less for small props. Profile on real hardware before raising that.
+3. Rig creatures and residents with Meshy. Props don't need rigs.
+4. Use Meshy's free retries before paying for a new task. Log every task that costs credits in the [credit log](Meshy-Credit-Log.md).
+
+## How the game uses it
+
+- **Loading.** Add the glTF loader that ships with Three.js r149 to `prototype/hatch/vendor/`, matching the existing vendored copy. Models live in `prototype/world/models/` as `.glb` files. They're served as static files beside the bundle, the way the birthplace index is, not inlined into the HTML. Update `tools/build_site.py` and the deploy workflow so the files ship and are checked like the rest of the bundle.
+- **Fallback.** Keep the current sphere-built creature in code. If a model fails to load, the player sees the old hatchling, never an empty cushion.
+- **Look.** Throw away Meshy's materials. Apply the game's own felt material with a short, even nap, visible pale seam stitching and the existing soft toon shading, lavender shadows and night glow. The coat tint still comes from the two egg colours, using the stronger CH-09 tints.
+- **Chart pieces stay in code.** Each wing is a separate mesh, one per player's star colour, with the CH-09 pattern for the pair's contact type. The marking (crescent, freckles, forehead mark, belly star) and the tail shape are still set by the chart engine. Keep the existing trait assignments.
+- **Motion.** Animate the rigged body in code: the ear twitch, the hop, settling down, the sleepy stretch and the CH-08 expressions. That way each hatchling's habits still come from its chart. Respect reduced motion.
+- **Growth.** The off-screen growth from blueprint §9 swaps the Hatchling model for the Budling, and the Budling for the Bloom. Gardens that already meet the trigger grow on reopening.
+
+## Release
+
+Every family goes through the normal checked release with all existing tests, plus new checks that each model loads, that the fallback appears when it doesn't, and that the shipped `.glb` files match what was verified. If any step fails, nothing deploys and the owner hears about it first. Automated render checks never count as the owner's phone playtest.
+
+## Credits
+
+The plan is Meshy Pro, billed monthly: 1,000 credits a month that don't roll over, four free retries per task, and no charge for failed generations. A creature runs about 30 credits (20 for the shape, 5 to remesh, 5 to rig), and the animations cost nothing because they're done in code. The whole pass is estimated at about 775 credits, which fits in one month. If credits run short, stop and ask the owner whether to buy permanent credits or wait for the reset.
+
+## Ownership note
+
+AI-generated shapes may carry weaker copyright protection than hand-made work. The felt material, the chart-driven pieces and the animation are original work in code. Before the creatures are used as the brand's face in marketing, the owner may want to check with a lawyer.

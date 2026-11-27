@@ -9,6 +9,18 @@ The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules.
 - They guide original 3D geometry, materials and animation.
 - The approved blueprint governs whenever a sheet introduces or contradicts a detail.
 
+## Exception · Meshy shapes (owner approved, November 27, 2026)
+
+Code built from basic shapes can't reach the silhouettes these sheets show, so one use of the sheets is now allowed. The front, side and back views of an approved sheet may be sent to Meshy to make a 3D shape for that character, one model at a time. The [Meshy Character Pass](../../Meshy-Character-Pass.md) says how.
+
+What the exception covers:
+
+- Only the turnaround views of the stage being modelled go to Meshy, never a whole sheet, so details drawn elsewhere on the sheet don't slip in unapproved.
+- Meshy makes the shape only. The game dresses it in its own felt material and shading, so no colour or texture from a sheet reaches the game.
+- Wings, chart markings and anything else the charts decide stay as separate pieces drawn or coloured by the game's code.
+
+Everything else above still holds. No sheet pixels, crops, backdrops, overlays or flat pictures go into the game, and the concept art is never shown as the live game.
+
 ## Wave 1 · The first cast, for Living World Foundation (§18)
 
 | Sheet (documentation only) | Transfer into the game | Ignore or defer |
