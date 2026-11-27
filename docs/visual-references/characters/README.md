@@ -1,6 +1,6 @@
 # Character concept targets · index and translation rules
 
-**Status:** CH-01 to CH-13 generated and owner approved, November 27, 2026. CH-14 and CH-15 (second hair and clothing sheets) are briefed but not yet generated. These are concept targets, not gameplay.
+**Status:** all fifteen sheets (CH-01 to CH-15) generated and owner approved, November 27, 2026. This completes the currently planned character concept collection. These are concept targets, not gameplay.
 
 The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules. The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full:
 
@@ -108,13 +108,53 @@ These sheets apply to every family.
 | --- | --- | --- |
 | [CH-10 · Player base and skin tones](CH-10-Player-Base-and-Skin-Tones.png) | The base doll turnaround: big round head, short soft body, mitten hands, felt shoes. Eight skin tones from very light to deep, matching the game's existing eight steps, with blush tuned per tone. Face options: freckles, beauty mark, three brow shapes, optional stubble and beard, round glasses. | The brief asked for five brow shapes and the sheet shows three. Add the rest when building, in the same style. |
 | [CH-11 · Hair](CH-11-Hair.png) | Sixteen styles with real texture and structure: full Afro, Afro puffs, locs, box braids, twists, cornrows, short coily crop, loose curls, bob, soft waves, high ponytail, fade, undercut, shaved head, long straight, two buns. Seven colours, including the game's lilac and rose. The game's existing five styles are all covered. | Straight and short masculine-presenting styles are thin here. CH-14 fills that gap. |
-| [CH-12 · Clothing and accessories](CH-12-Clothing-and-Accessories.png) | Eight outfits in mixed presentations: knit sweater, cardigan with skirt, overalls, waistcoat, sundress, striped tee with shorts, quilted raincoat, winter coat and scarf. Accessories: scarf, bow, beret, sunhat, beanie, the gold star clip (the clip the player already wears), flower clip, round and oval glasses. | Nothing. |
+| [CH-12 · Clothing and accessories](CH-12-Clothing-and-Accessories.png) | Eight outfits in mixed presentations: knit sweater, cardigan with skirt, overalls, waistcoat, sundress, striped tee with shorts, quilted raincoat, winter coat and scarf. Accessories: scarf, bow, beret, sunhat, beanie, the gold star clip (the clip the player already wears), flower clip, round and oval glasses. | No cape is shown, though blueprint §17 lists capes; see [open items](#open-items-for-the-owner). |
+| [CH-14 · Hair, second sheet](CH-14-Hair-Second-Sheet.png) (version B) | See [CH-14 transfer details](#ch-14-transfer-details) below. | See [CH-14 transfer details](#ch-14-transfer-details) below. |
+| [CH-15 · Clothing, second sheet](CH-15-Clothing-Second-Sheet.png) (version B) | See [CH-15 transfer details](#ch-15-transfer-details) below. | See [CH-15 transfer details](#ch-15-transfer-details) below. |
+
+### CH-14 transfer details
+
+**Transfer:**
+
+- Twenty styles, labelled by name only: buzz cut, crew cut, short side part, textured crop with fringe, straight pixie, swept-back short, quiff, middle part with curtain bangs, chin-length bob with blunt fringe, shoulder-length straight, long straight with fringe, wavy shag, wolf cut, low ponytail, top knot, half-up half-down, high-top fade, 360 waves, bantu knots, two-strand twist-out.
+- Five facial-hair options: moustache, goatee, short boxed beard, full beard, sideburns.
+- The yarn-strand treatment for straight hair.
+
+**Owner-noted inaccuracies to disregard:**
+
+- **Colours.** The platinum swatch is missing and the silver-grey swatch is drawn as pale blonde. Keep all ten colours the brief specifies: natural black, soft black-brown, ash brown, chestnut, copper red, golden blonde, platinum, silver-grey, lilac, rose.
+- **Two-strand twist-out.** It is drawn as intact twists. The model shows the defined curl pattern of unravelled two-strand twists.
+
+**Further sheet-versus-brief differences, found in the audit:**
+
+- **Straight styles drawn textured.** Several styles the brief specifies as straight or wavy are drawn with tight curls: buzz cut, crew cut, swept-back short, quiff and wolf cut, and to a lesser degree the curtain-bangs middle part. The brief governs the inventory (owner constraint, November 27), so the models offer these as straight or wavy styles.
+- **Skin tones.** The heads cluster in the medium-brown range.
+
+**Implementation:**
+
+- Preserve the full eight-step skin tone range.
+- Every hairstyle, hair colour and facial-hair option is independently selectable, with no gating by gender or by any other option.
+
+### CH-15 transfer details
+
+**Transfer:**
+
+- Ten outfits in mixed, unlabelled presentations: hoodie with joggers; flannel shirt with jeans; button-up with sweater vest and pleated trousers; turtleneck with corduroy trousers; jumpsuit; pinafore over a striped top; puffer vest over a long-sleeve tee with cargo shorts; track jacket and trousers; pyjamas with slippers; gardening smock with sunhat.
+- Shoes: sneakers, ankle boots, sandals, Mary Janes, wellies, loafers.
+- Accessories: bucket hat, baseball cap, headband, scrunchie, small hoop earrings, pendant necklace, backpack, crossbody satchel, bow tie, suspenders.
+
+**Disregard (owner noted):**
+
+- The typographical artifact in the "Small hoop earrings" label.
+- The gardening smock's resemblance to a pinafore. The model keeps a distinct smock silhouette: a loose, sleeved, front-buttoned or pull-over work garment with pockets, clearly unlike the pinafore.
+
+**Implementation:** maintain the full range of skin tones, hairstyles and presentation combinations from the brief, regardless of how the sheet distributes them. No clothing, shoe or accessory is gendered.
 
 ## Notes for implementation
 
 All the sheets share the game's established face language: dark oval eyes with a highlight, soft blush and simple mouths. They also share its rounded doll proportions, so the rebuild is a material and silhouette upgrade, not a redesign.
 
-Wave 3, with CH-14 and CH-15 to come, covers the player character, the last figure still in the earlier construction.
+Wave 3 (CH-10 to CH-12) and CH-14 and CH-15 cover the player character.
 
 Implementation picks each wave up with its milestone:
 
@@ -124,3 +164,19 @@ Implementation picks each wave up with its milestone:
 - Wave 3 and CH-14 and CH-15 with Expanded Character Wardrobe.
 
 The sheets don't reorder milestones.
+
+**Governing constraints (owner, November 27, 2026):**
+
+- The sheets are approved visual references only.
+- The approved blueprint and the Character Concept Brief stay authoritative for feature scope and customization inventories.
+- No clothing, hairstyle, facial hair or accessory is gender-gated.
+- The Celestial Folkcraft identity and the player character's proportions are preserved.
+
+## Open items for the owner
+
+These came out of the continuity audit on November 27, 2026. They are recorded here, not resolved, because each needs an owner decision.
+
+1. **Runtime geometry and the Meshy exception.** The constraints issued with CH-14 and CH-15 say all runtime geometry, materials and textures must be independently constructed. The owner-approved [Meshy Character Pass](../../Meshy-Character-Pass.md) and the exception above allow turnaround views of approved sheets to be turned into 3D shapes. Do those constraints apply only to the player-character sheets (CH-10 to CH-15), or do they withdraw the Meshy exception?
+2. **Milestone order.** The blueprint lists Living World Foundation (§18) as next, with §9 growth interleaved later. The Meshy Character Pass starts with the hatchlings (§9 growth and the CH-13 egg) and puts the residents third. The blueprint's build order hasn't been updated to reflect that.
+3. **The player character in the Meshy pass.** The Meshy pass covers hatchlings, the egg, residents and landmarks, but doesn't say whether the player character (CH-10 to CH-15) gets Meshy shapes or stays built in code. A code-built player would stand beside sculpted residents.
+4. **Capes.** Blueprint §17 lists capes in the wardrobe, and the CH-12 brief garment list included one, but no approved sheet shows a cape. Capes stay in the inventory without a visual target unless the owner decides otherwise.
