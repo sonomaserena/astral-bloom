@@ -55,3 +55,23 @@ All six are painted the same cream, at chubby game proportions.
 - **Emberfox.** The curled forelock and curled tail drift toward a well-known franchise fox. One upright candle-flame tuft on the head would be more original, and it would echo the Bloom's lit-wick tail tip from blueprint §9.
 
 Bunnies and axolotls already separated by shape in round 1 and can go straight to growth-stage sheets.
+
+## Round 3 · Fixes and growth stages (round closed)
+
+| File | Contents |
+| --- | --- |
+| [CS-07-Sunfox-Mossbear-Fix.png](CS-07-Sunfox-Mossbear-Fix.png) | Revised Sunfox and Mossbear hatchlings, side by side |
+| [CS-08-Fox-Growth-Stages.png](CS-08-Fox-Growth-Stages.png) | Emberfox, Sunfox, Cometfox: Hatchling, Budling, Bloom |
+| [CS-09-Bear-Growth-Stages.png](CS-09-Bear-Growth-Stages.png) | Mountain Bear, Mossbear, Blossom Bear: Hatchling, Budling, Bloom |
+| [CS-10-Bunny-Growth-Stages.png](CS-10-Bunny-Growth-Stages.png) | Silkbunny, Cloudbunny, Twinbunny: Hatchling, Budling, Bloom |
+| [CS-11-Axolotl-Growth-Stages.png](CS-11-Axolotl-Growth-Stages.png) | Pearl, Twilight, Dream Axolotl: Hatchling, Budling, Bloom |
+
+**Outcome.** All twelve subspecies now separate by shape alone, and each stays recognizable across its three stages. The Sunfox reads as a fox again, with pointed ears, a fox tail and a sun-ray mane. The Mossbear's moss cushion and clover sprouts give it its own silhouette line. The Emberfox now carries a single candle flame. The Blooms stay small and round. No anatomical issue blocks G4, and **the concept round is closed** under North Star Charter §4: further illustration would delay higher-priority work.
+
+**Carry these into G4 when the creatures are built in 3D. They don't need more illustration.**
+
+- **Family-wide Bloom traits apply to every subspecies.** Blueprint §9 gives every fox a tail tip glowing like a lit wick, but only the Emberfox shows it here. It gives every bear a small clover crown, but the Mountain Bear has none and the Blossom Bear wears flowers. Each Bloom should keep its subspecies cues and also carry its family's shared trait.
+- **Crowns belong to the bears.** The bunnies and the Mossbear wear flower crowns at Bloom. The clover crown should stay the bear family's signature.
+- **Accessories are not anatomy.** The Silkbunny's ribbon bow and the Twinbunny's star scarf are wardrobe items, which in this game are earned through play (§10, §12). They must not be baked into a subspecies.
+- **Drawn emblems mark where markings go, not what they are.** The stars, clouds, crescents and mountain motifs show where Budling markings appear. In the genome, marking patterns come from each creature's Moon, so emblems like these can't be fixed to a subspecies. Several subspecies also repeat the star motif.
+- **Cloudbunny Bloom.** Feathered wing-shaped ears plus dandelion wings make four wing shapes. Check that silhouette at phone size and simplify if it crowds.
