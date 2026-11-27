@@ -65,6 +65,6 @@ Document outstanding issues and revisit them when they deliver meaningful player
 
 ## 7. Integration status
 
-This standalone document records the agreed priority hierarchy without altering the active Celestial Folkcraft implementation or its acceptance criteria. After that refinement concludes, link this charter from [the development blueprint](Astral-Bloom-Refinement-Blueprint.md) and [AGENTS.md](../AGENTS.md), and apply it to future milestone prioritization. Do not initiate or reorder milestones solely by creating this document.
+The Celestial Folkcraft refinement concluded with owner acceptance on November 27, 2026. This charter is now linked from [the development blueprint](Astral-Bloom-Refinement-Blueprint.md) and [AGENTS.md](../AGENTS.md) and applies to future milestone prioritization. Do not initiate or reorder milestones solely by creating this document.
 
 Related sources: [Visual Production Specification](Celestial-Folkcraft-Visual-Production-Specification.md), [Celestial Folkcraft Reference Usage Protocol](visual-references/celestial-folkcraft/README.md).

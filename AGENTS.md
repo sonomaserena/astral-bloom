@@ -10,6 +10,10 @@ Prefer existing code and minimal changes. Foundry suggestions never override the
 
 Preserve local-first birth data and optional sharing; never transfer player details, access keys, credentials or private logs into the Foundry. Follow existing regression and deployment workflows; distinguish automated browser coverage from physical iPhone Safari verification. Do not claim tests or deployment that did not occur.
 
+## North Star Charter
+
+For milestone prioritisation and art-versus-gameplay tradeoffs, apply the owner-approved [North Star Charter](docs/North-Star-Charter.md): emotional attachment first, compelling gameplay second, artistic excellence third. Its numerical weights remain provisional, a discussion aid only. Record remaining visual polish in a backlog rather than delaying higher-priority milestones.
+
 ## Opt-in autonomous development
 Read [the current client ledger](docs/Autonomous-Development-Ledger.json) and [handoff](docs/Autonomous-Development-Handoff.md) for an explicitly delegated autonomous session. Apply the pinned Foundry protocol linked there. Inactive grants authorize no scheduled product changes. The approved blueprint remains the authority; preserve every release gate and report manual acceptance separately.
 

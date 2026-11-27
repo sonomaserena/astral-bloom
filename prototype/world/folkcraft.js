@@ -356,6 +356,7 @@ function grassTuft() { // curved tapering blades, darker at the root
 }
 function pebble(seed) { // rounded, slightly irregular stepping stone
   const pts = [new T.Vector2(.001, .085), new T.Vector2(.25, .08), new T.Vector2(.4, .06), new T.Vector2(.47, .02), new T.Vector2(.48, -.03), new T.Vector2(.44, -.06), new T.Vector2(.001, -.06)];
+  pts.reverse(); // lathe profiles run bottom to top so faces point outward
   const g = new T.LatheGeometry(pts, 14), pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) { _v.fromBufferAttribute(pos, i); const a = Math.atan2(_v.z, _v.x), k = 1 + (noise3(Math.cos(a) * 1.6 + seed, Math.sin(a) * 1.6, seed) - .5) * .22; pos.setXYZ(i, _v.x * k, _v.y, _v.z * k); }
   g.computeVertexNormals(); return g;

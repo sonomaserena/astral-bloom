@@ -196,7 +196,7 @@ const trees = [], flowers = [];
 // Shared Folkcraft tree materials: felt leaves (seasonal colour lives in vertex paint),
 // grained bark, and per-species geometry variants shared between trees.
 const FOLIAGE_MAT=folkFoliage(new T.MeshToonMaterial({vertexColors:true,gradientMap:ramp,side:T.DoubleSide,map:FC.tex.feltLeaf()}));
-const BARK_MAT=new T.MeshToonMaterial({color:'#a77a5e',gradientMap:ramp,map:(()=>{const t=FC.tex.bark().clone();t.repeat.set(2,1.4);t.needsUpdate=true;return t;})()});
+const BARK_MAT=new T.MeshToonMaterial({color:'#c79a74',gradientMap:ramp,map:(()=>{const t=FC.tex.bark().clone();t.repeat.set(2,1.4);t.needsUpdate=true;return t;})()});
 const FRUIT_GEO=FC.APPLE.clone().scale(.17,.17,.17),STEM_GEO=FC.STEM_LEAF.clone().scale(.17,.17,.17),BLOSSOM_GEO=FC.BLOSSOM_CLUSTER.clone().scale(.24,.24,.24);
 const DETAIL_MAT=new T.MeshToonMaterial({vertexColors:true,gradientMap:ramp,side:T.DoubleSide});
 const treeVariantOf=p=>Math.floor(FC.noise3(p.x*3.1+.5,p.y*3.1+.5,p.z*3.1+.5)*997)%4;
@@ -339,11 +339,11 @@ const pathRibbon=(()=>{
     const p=trailSamples[i],q=trailSamples[Math.min(trailSamples.length-1,i+1)],o=trailSamples[Math.max(0,i-1)],up=p.clone().normalize();
     const tan=q.clone().sub(o);tan.addScaledVector(up,-tan.dot(up)).normalize();const side=new T.Vector3().crossVectors(up,tan).normalize();
     const w=.62+(FC.noise3(p.x*.9,p.y*.9,p.z*.9)-.5)*.35,gap=onPondOrDock(p)||(i>0&&p.distanceTo(o)>1.5);
-    for(const k of [-1,-.55,0,.55,1]){const s=p.clone().addScaledVector(side,k*w).setLength(PR+.014);P.push(s.x,s.y,s.z);A.push(gap?0:1-Math.pow(Math.abs(k),2.2)*(k*k>.9?1:.25));const n=FC.noise3(s.x*2.3,s.y*2.3,s.z*2.3);C.push(.9+n*.1,.86+n*.1,.84+n*.08);}
+    for(const k of [-1,-.55,0,.55,1]){const s=p.clone().addScaledVector(side,k*w).setLength(PR+.02);P.push(s.x,s.y,s.z);A.push(gap?0:1-Math.pow(Math.abs(k),2.2)*(k*k>.9?1:.25));const n=FC.noise3(s.x*2.3,s.y*2.3,s.z*2.3);C.push(.9+n*.1,.86+n*.1,.84+n*.08);}
     if(i>0)for(let k=0;k<4;k++){const a=v-5+k,b=v+k;I.push(a,b,a+1,b,b+1,a+1);}v+=5;
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setAttribute('aEdge',new T.Float32BufferAttribute(A,1));g.setIndex(I);g.computeVertexNormals();
-  const m=new T.MeshToonMaterial({color:'#c8a985',gradientMap:ramp,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+  const m=new T.MeshToonMaterial({color:'#c8a985',gradientMap:ramp,vertexColors:true,transparent:true,depthWrite:false});
   m.onBeforeCompile=sh=>{sh.vertexShader='attribute float aEdge; varying float vEdge;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvEdge=aEdge;');sh.fragmentShader='varying float vEdge;\n'+sh.fragmentShader.replace('#include <output_fragment>','#include <output_fragment>\ngl_FragColor.a *= vEdge * .78;');};
   m.customProgramCacheKey=()=>'folk-path';
   const mesh=new T.Mesh(g,m);mesh.receiveShadow=true;mesh.renderOrder=1;mesh.raycast=()=>{};world.add(mesh);return mesh;
@@ -947,9 +947,9 @@ const clouds=[];
 for(let i=0;i<9;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:FC.tex.cloud(3+i%4),transparent:true,depthWrite:false,fog:false,opacity:.75}));const a=i/9*Math.PI*2+.3,el=.05+((i*7)%5)*.035;sp.position.set(Math.sin(a)*300*Math.cos(el),300*Math.sin(el),-Math.cos(a)*300*Math.cos(el));sp.scale.set(150+(i%3)*40,62+(i%2)*16,1);sp.raycast=()=>{};sky.add(sp);clouds.push(sp);}
 // Astral Horizon: a thin luminous rim around the whole planet, seen mainly at globe zoom.
 const haloU={uC:{value:new T.Color('#c9b8ff')},uA:{value:0}};
-const halo=new T.Mesh(new T.SphereGeometry(PR*1.09,64,48),new T.ShaderMaterial({uniforms:haloU,side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+const halo=new T.Mesh(new T.SphereGeometry(PR*1.1,64,48),new T.ShaderMaterial({uniforms:haloU,side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
   vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-  fragmentShader:'uniform vec3 uC; uniform float uA; varying vec3 vN; varying vec3 vV; void main(){ float f = 1. - abs(dot(vN, vV)); float a = pow(smoothstep(.0, 1., f), 3.) * smoothstep(1., .82, f + .12); gl_FragColor = vec4(uC, a * uA); }'}));
+  fragmentShader:'uniform vec3 uC; uniform float uA; varying vec3 vN; varying vec3 vV; void main(){ float f = 1. - abs(dot(vN, vV)); float fade = 1. - smoothstep(.6, 1., f); float a = smoothstep(.38, .62, f) * fade * fade; gl_FragColor = vec4(uC, a * uA); }'}));
 halo.raycast=()=>{};scene.add(halo);
 function discSprite(draw, size) { const c = document.createElement('canvas'); c.width = c.height = 256; draw(c.getContext('2d')); const s = new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c), transparent:true, depthWrite:false, fog:false})); s.scale.setScalar(size); scene.add(s); return s; }
 const sunDisc = discSprite(x => { const r = x.createRadialGradient(128, 128, 30, 128, 128, 128); r.addColorStop(0, '#fff7d6'); r.addColorStop(.42, '#ffe08a'); r.addColorStop(.48, 'rgba(255,214,120,.5)'); r.addColorStop(1, 'rgba(255,214,120,0)'); x.fillStyle = r; x.fillRect(0, 0, 256, 256); }, 70);
@@ -2405,7 +2405,7 @@ function tick() {
   else{
     placeLocalSky();
     { const ext = 9 + Math.min(1, Math.max(0, (cam.dist - 15) / 25)) * 8, sc = sunLight.shadow.camera; if (Math.abs(sc.right - ext) > .05) { sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.updateProjectionMatrix(); }
-      haloU.uA.value = Math.min(1, Math.max(0, (cam.dist - 18) / 18)) * (.5 + .35 * night); halo.visible = haloU.uA.value > .01; }
+      haloU.uA.value = Math.min(1, Math.max(0, (cam.dist - 18) / 18)) * (.3 + .22 * night); halo.visible = haloU.uA.value > .01; }
     const p=player.root.position,overview=cam.dist>24;
     hill.visible=overview||p.distanceToSquared(hill.position)<22*22;
     orchard.visible=overview||p.distanceToSquared(orchard.position)<22*22;

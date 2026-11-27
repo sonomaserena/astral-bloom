@@ -1,6 +1,6 @@
 # Celestial Folkcraft · Second-pass artistic refinement
 
-**November 27, 2026 · blueprint §17.** Second pass after the owner's iPhone playtest found the first Folkcraft release (bf1dfd5, then c2b4558) too close to the earlier prototype. This pass rebuilt the outdoor world's lighting, botanical forms, ground and landmark surfaces inside the existing vendored Three.js r149 scene. Geography, interactions, saves, sharing, chart logic and the accepted HUD are unchanged. **Live since November 27, 2026:** release run [45996168797](https://github.com/sonomaserena/astral-bloom/actions/runs/45996168797) deployed commit e85d4c925084eec68511ae3199832b3ed235f364 after every lane and the release gate passed. The deploy job verified the live page, the places manifest and a shard byte-for-byte against the verified bundle, and confirmed the health endpoint. **Owner visual acceptance is pending a physical iPhone playtest.**
+**November 27, 2026 · blueprint §17.** Second pass after the owner's iPhone playtest found the first Folkcraft release (bf1dfd5, then c2b4558) too close to the earlier prototype. This pass rebuilt the outdoor world's lighting, botanical forms, ground and landmark surfaces inside the existing vendored Three.js r149 scene. Geography, interactions, saves, sharing, chart logic and the accepted HUD are unchanged. **Live since November 27, 2026:** release run [45996168797](https://github.com/sonomaserena/astral-bloom/actions/runs/45996168797) deployed commit e85d4c925084eec68511ae3199832b3ed235f364 after every lane and the release gate passed. The deploy job verified the live page, the places manifest and a shard byte-for-byte against the verified bundle, and confirmed the health endpoint. **Owner accepted, November 27, 2026.** Serena playtested the live build on iPhone Safari. She confirmed the landscape differences were clearly visible and that seasons, day and night all look good. Her screenshots covered the autumn whole planet, the cottage, the orchard approach and a night globe. Three small follow-ups she agreed to are listed below.
 
 ## What changed in the rendered world
 
@@ -114,3 +114,19 @@ No runtime file references the reference folder, a concept filename, or any imag
   - Per-tree colour variety beyond the four shared variants.
   - Distance-based leaf thinning for the whole-globe view.
   - Seasonal wildflower species.
+
+## Owner playtest follow-ups (November 27)
+
+From Serena's iPhone screenshots:
+
+- **Stepping stones veiled.** The soft path ribbon drew over the stones, leaving faint pale arcs.
+- **Trunks too dark.** They read near-black violet against the autumn crowns.
+- **Night rim too hard.** The Astral Horizon read as a hard purple ring at globe zoom, stronger on a real phone screen than in testing.
+
+Fixes in the follow-up release:
+
+- **Stones:** the cause was not the ribbon. The pebble lathe profile ran top-to-bottom, which turned each stepping stone inside out, so its top was culled and only its rim showed. The profile now runs bottom-to-top. The ribbon also sits on its true height instead of being pulled forward by a polygon offset.
+- **Trunks:** bark is now a warmer, lighter brown (#c79a74 from #a77a5e).
+- **Night rim:** it now peaks just above the planet's surface and fades smoothly outward, at about 60% of its former strength.
+
+All three were confirmed in local renders before release.
