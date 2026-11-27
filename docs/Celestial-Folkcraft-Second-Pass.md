@@ -1,6 +1,6 @@
 # Celestial Folkcraft · Second-pass artistic refinement
 
-**November 27, 2026 · blueprint §17.** Second pass after the owner's iPhone playtest found the first Folkcraft release (bf1dfd5, then c2b4558) too close to the earlier prototype. This pass rebuilt the outdoor world's lighting, botanical forms, ground and landmark surfaces inside the existing vendored Three.js r149 scene. Geography, interactions, saves, sharing, chart logic and the accepted HUD are unchanged. **Owner visual acceptance is pending a physical iPhone playtest.**
+**November 27, 2026 · blueprint §17.** Second pass after the owner's iPhone playtest found the first Folkcraft release (bf1dfd5, then c2b4558) too close to the earlier prototype. This pass rebuilt the outdoor world's lighting, botanical forms, ground and landmark surfaces inside the existing vendored Three.js r149 scene. Geography, interactions, saves, sharing, chart logic and the accepted HUD are unchanged. **Live since November 27, 2026:** release run [45996168797](https://github.com/sonomaserena/astral-bloom/actions/runs/45996168797) deployed commit e85d4c925084eec68511ae3199832b3ed235f364 after every lane and the release gate passed. The deploy job verified the live page, the places manifest and a shard byte-for-byte against the verified bundle, and confirmed the health endpoint. **Owner visual acceptance is pending a physical iPhone playtest.**
 
 ## What changed in the rendered world
 
@@ -69,7 +69,21 @@ I also inspected dusk, morning, rain, mist, all four creature families, the far 
 
 Draw calls fell 15–42%, mainly because flowers went from seven meshes each to six instanced batches, and each tree is now about four calls. Triangle counts include the shadow pass and rose by roughly 25–30%. Software-rendered frame time rose by a similar proportion, because SwiftShader is bound by triangle rasterisation. A real mobile GPU usually cares more about draw calls, but that is unmeasured on hardware. Whole-planet geometry is about 247k tree triangles, 94k grass and 132k other flora (`folkBudget`).
 
-## Technical verification (local, this container)
+## Technical verification
+
+Checked release: run 45996168797 passed every gate.
+
+- Preflight.
+- World regression, 390×844 and 1440×900.
+- Landscape walk.
+- Birthplace search and onboarding.
+- Bundled hill, orchard, chart/two-client, globe map and touch.
+- Pocket HUD, mobile and desktop.
+- Release gate and deploy.
+
+Two earlier attempts were correctly blocked, as described below.
+
+### Local runs (this container)
 
 All passed against the candidate:
 
