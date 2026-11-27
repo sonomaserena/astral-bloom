@@ -291,4 +291,4 @@ The implementation agent reads current blueprint §17, this specification, Visua
 
 For the later handoff, supply: current source revision, brief baseline audit, reference-target index, bounded implementation scope, existing release gate and a concise before/after acceptance table. Update development status only after actual verification and owner acceptance under the existing process.
 
-**Next step:** Create CF-01–CF-06 visual reference compositions. Step 1 is complete as a documentation deliverable; the actual visual refinement remains queued for implementation.
+**Handoff status (November 26):** Eight concept targets (CF-01 through CF-06, with CF-05 and CF-06 split into A/B) have been generated. Follow the [mandatory Reference Usage Protocol and index](visual-references/celestial-folkcraft/README.md) and [ChatGPT-first Implementation Handoff](visual-references/celestial-folkcraft/Implementation-Handoff.md). Concept images may be supplied separately as a documentation archive; verify availability before claiming inspection. Steps 1–3 prepare the implementation; actual visual refinement, checked release and owner acceptance remain pending.
