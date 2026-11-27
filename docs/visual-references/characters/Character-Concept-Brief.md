@@ -1,6 +1,6 @@
 # Where Stars Hatch · Character concept brief
 
-**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **No sheets exist yet.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
+**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **Wave 1 (CH-01 to CH-03) is generated and owner approved; see the [index and translation rules](README.md). Waves 2 and 3 are not generated yet.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
 
 > Every connection creates a different little universe.
 
