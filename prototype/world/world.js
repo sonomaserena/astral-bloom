@@ -2417,11 +2417,21 @@ function tick() {
   // half resolution, a still shadow map and every other frame keep the form responsive
   // and spare the battery. Full quality returns the moment the veil lifts.
   const veiled = active === 'entry' && !$('entry').hidden;
-  if (veiled !== veilState.on) { veilState.on = veiled; renderer.setPixelRatio(veiled ? .5 : Math.min(devicePixelRatio || 1, 2)); resize(); renderer.shadowMap.autoUpdate = !veiled; renderer.shadowMap.needsUpdate = true; }
+  if (veiled !== veilState.on) { veilState.on = veiled; renderer.shadowMap.autoUpdate = !veiled; renderer.shadowMap.needsUpdate = true; }
+  // Adaptive resolution: if frames stay slow (older or warm phones, software rendering),
+  // step the render scale down toward half; step back up once frames are quick again.
+  const now = performance.now(), raw = now - (veilState.last || now); veilState.last = now;
+  veilState.ema += (Math.min(raw, 1000) - veilState.ema) * .1;
+  if (now > veilState.next) {
+    const want = veilState.ema > 42 ? Math.max(.5, veilState.scale * .8) : veilState.ema < 21 ? Math.min(1, veilState.scale * 1.12) : veilState.scale;
+    const target = (veiled ? .5 : want) * Math.min(devicePixelRatio || 1, 2);
+    if (want !== veilState.scale || Math.abs(target - renderer.getPixelRatio()) > .01) { veilState.scale = want; renderer.setPixelRatio(target); resize(); }
+    veilState.next = now + (veilState.ema > 42 ? 900 : 3500);
+  }
   if (!veiled || (veilState.frame++ & 1) === 0) renderer.render(active === 'in' ? inside : scene, camera);
   requestAnimationFrame(tick);
 }
-const veilState = {on:false, frame:0};
+const veilState = {on:false, frame:0, ema:16, scale:1, next:0, last:0};
 
 /* ---------- Our Chart: read-only synastry, separate from discovery and sharing invitations ---------- */
 const chartStyle = document.createElement('style');
@@ -2946,6 +2956,7 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   touchAll:() => { items.forEach(showItem); $('info').hidden = true; },
   faceCamera:() => {},
   // Read-only geometry budget for performance checks: triangles by category (whole planet).
+  renderScale:()=>({scale:veilState.scale,pixelRatio:renderer.getPixelRatio(),frameMs:+veilState.ema.toFixed(1)}),
   folkBudget:()=>{const tri=g=>(g.index?g.index.count:g.attributes.position.count)/3,out={trees:0,grass:0,flora:0,ground:0,other:0,treeCount:trees.length,meshes:0};const inTree=new Set();trees.forEach(t=>t.traverse(o=>inTree.add(o)));
     world.traverse(o=>{if(!o.isMesh||o.userData.isOutline)return;out.meshes++;const n=tri(o.geometry)*(o.isInstancedMesh?o.count:1);if(inTree.has(o))out.trees+=n;else if(o===grassInstances)out.grass+=n;else if(o===groundMesh)out.ground+=n;else if(o.isInstancedMesh)out.flora+=n;else out.other+=n;});
     for(const k in out)out[k]=Math.round(out[k]);return out;}

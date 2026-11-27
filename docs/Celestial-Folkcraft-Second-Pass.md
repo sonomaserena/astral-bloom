@@ -35,6 +35,13 @@ All decorative layout uses its own seeds and runs after the hill, orchard, pond 
 
 New read-only diagnostics: `__world.pose()` places the walker for matched captures, and `__world.folkBudget()` reports triangles by category. The orchard test contract changes from "five foliage spheres per tree" to "one felt crown per tree, hidden in winter". Every other assertion is untouched.
 
+**Responsiveness safeguards.** These were added after the first checked release run. That run's 1440×900 world regression timed out: the busier scene, software-rendered at full desktop size behind onboarding, left the page too slow to respond to clicks. The deploy was correctly blocked.
+
+- Behind the near-opaque welcome veil, the garden now renders at half resolution, every other frame, with a still shadow map.
+- The game also adapts its render resolution. If frames average slower than about 24 fps, it steps the resolution down toward half, and steps back up when frames are quick again.
+
+A capable iPhone at 30–60 fps never triggers the adaptive step. An older or thermally throttled one degrades resolution before it degrades responsiveness. `__world.renderScale()` reports the current scale.
+
 ## Software Foundry consultation
 
 The catalog search covered Three.js, FastNoiseLite, simplex-noise, Mote, Procedural Terrains and Postprocessing. Every relevant record is reference-only, with commercial reuse not cleared. The techniques they point to are seeded noise, atmosphere shells and avoiding a full-screen effect stack on mobile, and all three were written as small original code against the existing r149 build. Postprocessing (bloom) was deliberately not adopted: localised emissive surfaces and sprites give the warm glow without a full-screen pass on iPhone.
