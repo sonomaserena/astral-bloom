@@ -43,6 +43,22 @@ function outline(m, w = .045) {
 }
 function mk(geo, color, o = {}) { const m = new T.Mesh(geo, toon(color, o.mat)); m.castShadow = o.cast !== false; m.receiveShadow = true; if (o.line !== false) outline(m, o.lw); return m; }
 const S = (r, a = 20, b = 14) => new T.SphereGeometry(r, a, b);
+// Small original procedural surface swatches. Neutral modulation preserves the palette;
+// no image files, reference pixels, external fetches or new dependencies.
+const folkTextures={},folkMaterialCache=new WeakMap();
+function folkMaterial(base,kind){
+  let variants=folkMaterialCache.get(base);if(!variants){variants={};folkMaterialCache.set(base,variants);}
+  if(variants[kind])return variants[kind];
+  if(!folkTextures[kind]){
+    const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d'),im=ctx.createImageData(64,64);
+    for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+      const i=(y*64+x)*4,n=kind==='wood'?Math.sin(x*.81+Math.sin(y*.13)*.7)*5+Math.sin(x*.31+y*.045)*4:Math.sin(x*1.7+y*2.9)*3+Math.sin(x*.42-y*.53)*4;
+      const v=Math.max(218,Math.min(255,Math.round(244+n)));im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;
+    }
+    ctx.putImageData(im,0,0);folkTextures[kind]=new T.CanvasTexture(c);
+  }
+  const m=base.clone();m.map=folkTextures[kind];variants[kind]=m;return m;
+}
 
 /* ---------- Light ---------- */
 const hemi = new T.HemisphereLight(0xffffff, 0x8a7aa8, .55); scene.add(hemi);
@@ -100,7 +116,7 @@ const nightGlow = [];
   for(const [y,r] of [[2.93,2.31],[3.35,1.80],[3.77,1.29],[4.19,.78]]){const b=mk(new T.TorusGeometry(r,.025,5,40),'#c47a8b',{line:false,cast:false});b.rotation.x=Math.PI/2;b.position.y=y;cottage.add(b);}
   // round door with a little awning
   const arch = new T.Shape(); arch.moveTo(-.6, 0); arch.lineTo(-.6, 1.1); arch.absarc(0, 1.1, .6, Math.PI, 0, true); arch.lineTo(.6, 0); arch.lineTo(-.6, 0);
-  const door = mk(new T.ExtrudeGeometry(arch, {depth:.14, bevelEnabled:true, bevelSize:.03, bevelThickness:.03, bevelSegments:2, curveSegments:20}), '#b98bd9'); door.position.set(0, .16, 2.3); cottage.add(door);
+  const door = mk(new T.ExtrudeGeometry(arch, {depth:.14, bevelEnabled:true, bevelSize:.03, bevelThickness:.03, bevelSegments:2, curveSegments:20}), '#b98bd9'); door.position.set(0, .16, 2.3);door.material=folkMaterial(door.material,'wood'); cottage.add(door);
   for (const x of [-.22, .22]) { const plank = mk(new T.BoxGeometry(.04, 1.3, .02), '#a679c9', {line:false}); plank.position.set(x, .85, 2.48); cottage.add(plank); }
   const knob = mk(S(.07, 10, 8), '#ffe27a', {line:false}); knob.position.set(.38, .85, 2.5); cottage.add(knob);
   const step = mk(new T.CylinderGeometry(.9, 1, .16, 24), '#e2c7a2'); step.position.set(0, .08, 2.75); cottage.add(step);
@@ -127,7 +143,7 @@ const trees = [], flowers = [];
 // Original procedural forms; no concept artwork is a runtime asset.
 function makeTree(kind,low=false,cultivated=false){
   const g=new T.Group(),trunkC='#9b745b',h=kind==='round'?1.95:kind==='lilac'?1.78:cultivated?1.48:1.6;
-  const trunk=mk(new T.CylinderGeometry(.16,.29,h,10),trunkC,{lw:.025});trunk.position.y=h/2;g.add(trunk);
+  const trunk=mk(new T.CylinderGeometry(.16,.29,h,10),trunkC,{lw:.025});trunk.position.y=h/2;trunk.material=folkMaterial(trunk.material,'wood');g.add(trunk);
   const crown=new T.Group();crown.position.y=h+.08;g.add(crown);
   const colors={blossom:['#e9a4bd','#f5c5cf'],apple:['#8baa66','#a4c17b'],round:['#78995d','#98b47b'],lilac:['#ada0c9','#c8b3d7']}[kind];
   const forms={
@@ -136,7 +152,7 @@ function makeTree(kind,low=false,cultivated=false){
     round:[[0,.65,0,.79,.88,1.34,.88],[-.57,.24,.1,.66,.83,1.03,.83],[.55,.25,-.15,.66,.85,1.08,.85],[.1,.1,.51,.62,.9,.99,.9],[-.1,1.32,-.15,.58,.78,1.15,.78]],
     lilac:[[0,.55,0,.85,1.05,.8,1.05],[-.68,-.12,.15,.65,.65,1.38,.74],[.65,-.14,-.15,.66,.68,1.44,.77],[.03,-.24,.68,.61,.64,1.39,.69],[-.2,-.01,-.65,.62,.71,1.3,.72]]
   }[kind];
-  for(const [x,y,z,r,sx,sy,sz] of forms){const b=mk(S(r,low?12:18,low?9:14),colors[crown.children.length%2],{lw:.022});b.position.set(x*(cultivated?1.10:1),y,z);b.scale.set(sx,sy,sz);b.userData.treeRole='foliage';crown.add(b);}
+  for(const [x,y,z,r,sx,sy,sz] of forms){const b=mk(S(r,low?12:18,low?9:14),colors[crown.children.length%2],{lw:.022});b.position.set(x*(cultivated?1.10:1),y,z);b.scale.set(sx,sy,sz);b.userData.treeRole='foliage';b.material=folkMaterial(b.material,'felt');crown.add(b);}
   if(cultivated){for(const side of [-1,1]){const b=mk(new T.CylinderGeometry(.055,.13,1.08,8),trunkC,{lw:.02});b.position.set(side*.34,h+.18,0);b.rotation.z=-side*.72;g.add(b);}const b=mk(new T.CylinderGeometry(.045,.105,.86,8),trunkC,{lw:.02});b.position.set(.03,h+.12,.29);b.rotation.x=.76;g.add(b);}
   if(kind==='apple'||kind==='blossom')for(let i=0;i<6;i++){const a=i*1.047+.35,r=cultivated?.18:kind==='apple'?.145:.10;const f=mk(S(r,10,8),kind==='apple'?'#c96872':'#fff1ec',{line:false});f.position.set(Math.cos(a)*(cultivated?1.36:1.02),cultivated?.10+Math.sin(i*2)*.22:.18+Math.sin(i*2)*.30,Math.sin(a)*(cultivated?1.05:.91));f.scale.set(1,.94,1);f.userData.treeRole=kind==='apple'?'fruit':'blossom';if(cultivated){const stem=mk(new T.CylinderGeometry(.022,.032,.11,5),'#815f43',{line:false,cast:false});stem.position.y=r+.035;stem.rotation.z=.22;stem.userData.fruitDetail=true;f.add(stem);}crown.add(f);}
   g.userData={crown,kind,shake:0,occlusion:0};return g;
@@ -146,7 +162,7 @@ for (const [th, ph, k, s] of [[17, 58, 'blossom', 1.05], [21, 118, 'apple', 1], 
 }
 // pond with lily pads
 const pond = new T.Group();
-{ const water = new T.Mesh(new T.CircleGeometry(2.1, 40), new T.MeshToonMaterial({color:'#9fd6ea', gradientMap:ramp})); water.rotation.x = -Math.PI / 2; water.position.y = .03; water.receiveShadow = true; pond.add(water);
+{ const water = new T.Mesh(new T.CircleGeometry(2.1, 40), new T.MeshToonMaterial({color:'#87bdbd', gradientMap:ramp})); water.rotation.x = -Math.PI / 2; water.position.y = .03; water.receiveShadow = true; pond.add(water);
   const rim = mk(new T.TorusGeometry(2.1, .14, 8, 40), '#e2d6c4', {cast:false}); rim.rotation.x = Math.PI / 2; pond.add(rim);
   for (const [x, z, r] of [[.6, .4, .32], [-.7, -.3, .26], [.1, -.9, .22]]) { const p = mk(new T.CylinderGeometry(r, r, .03, 16, 1, false, .3, 5.8), '#8cc97a', {cast:false}); p.position.set(x, .06, z); pond.add(p); }
   const lily = mk(S(.1, 10, 8), '#ffd1e0', {line:false}); lily.position.set(.6, .14, .4); pond.add(lily);
@@ -170,7 +186,7 @@ for (let i = 0; i < 12; i++) {
   const x = .92 + i * .2;
   const plank = dockPart(dock, new T.BoxGeometry(.194, .10, 1.4),
     ['#bf9067', '#cf9f72', '#c89970'][i % 3], x, dockTop(x) - .05, .98);
-  if (x > 2.05) plank.rotation.z = -.47;
+  plank.material=folkMaterial(plank.material,'wood');if (x > 2.05) plank.rotation.z = -.47;
 }
 for (const x of [1.0, 2.0]) for (const z of [.40, 1.55]) {
   dockPart(dock, new T.CylinderGeometry(.085, .10, .72, 8), '#83604d', x, -.10, z);
@@ -671,6 +687,26 @@ orchardDetail(2,g=>{dockPart(g,new T.BoxGeometry(.94,.10,.38),orchardWood,0,.34,
 orchardDetail(3,g=>{for(const x of [-.4,.4])dockPart(g,new T.CylinderGeometry(.045,.06,.48,6),'#927253',x,.24,0);for(const y of [.18,.34])dockPart(g,new T.BoxGeometry(.82,.065,.07),orchardWood,0,y,0);});
 {const m=new T.Matrix4(),p=new T.Vector3(),q=new T.Quaternion(),sc=new T.Vector3();for(let i=0;i<grassPoints.length;i++){if(grassPoints[i].distanceToSquared(orchard.position)>25)continue;grassInstances.getMatrixAt(i,m);m.decompose(p,q,sc);sc.y*=.56;m.compose(p,q,sc);grassInstances.setMatrixAt(i,m);}grassInstances.instanceMatrix.needsUpdate=true;}
 orchard.traverse(o=>{o.userData.orchard=true;});
+// Small non-interactive botanical clusters in existing quiet spaces. Separate seed;
+// never consume layout randomness or change hit targets/obstacles/landmark positions.
+const folkPlants=[];
+{
+  const rnd=landscapeRandom(261126),leafGeo=S(.15,8,6),leafMat=folkMaterial(toon('#8ea66d'),'felt');
+  const mossGeo=S(.22,8,6),mossMat=folkMaterial(toon('#78955d'),'felt');
+  const leaves=new T.InstancedMesh(leafGeo,leafMat,260),moss=new T.InstancedMesh(mossGeo,mossMat,100),d=new T.Object3D();
+  let lc=0,mc=0;
+  const sites=trees.filter((_,i)=>i%3===0).map(t=>t.position.clone()).concat(orchardSite.rows.map(p=>p.clone()));
+  for(const p of sites){
+    const up=p.clone().normalize(),side=new T.Vector3().crossVectors(Math.abs(up.y)>.9?new T.Vector3(1,0,0):UP,up).normalize(),cross=new T.Vector3().crossVectors(up,side);
+    for(let i=0;i<4;i++){
+      const a=rnd()*Math.PI*2,dist=1.1+rnd()*.45,q=p.clone().addScaledVector(side,Math.cos(a)*dist).addScaledVector(cross,Math.sin(a)*dist).setLength(PR);
+      if(nearTrail(q,1.05)||onPondOrDock(q)||q.distanceTo(cottage.position)<3.4||q.distanceTo(hillStand)<2||q.distanceTo(hillApproach)<1.5||q.distanceTo(orchard.position)<1.3)continue;
+      if(mc<100){d.position.copy(q).setLength(PR+.06);d.quaternion.setFromUnitVectors(UP,q.clone().normalize());d.scale.set(1.1,.42,.85);d.updateMatrix();moss.setMatrixAt(mc++,d.matrix);}
+      for(let j=0;j<3&&lc<260;j++){const b=j*2.094;d.position.copy(q).addScaledVector(side,Math.cos(b)*.15).addScaledVector(cross,Math.sin(b)*.15).setLength(PR+.12);d.quaternion.setFromUnitVectors(UP,d.position.clone().normalize());d.rotateY(b);d.scale.set(.75,.46,1.35);d.updateMatrix();leaves.setMatrixAt(lc++,d.matrix);}
+    }
+  }
+  leaves.count=lc;moss.count=mc;leaves.receiveShadow=moss.receiveShadow=true;world.add(leaves,moss);folkPlants.push(leaves,moss);
+}
 obstacles.push({p:orchardSite.signPoint.clone(),r:.42});
 let orchardKnown=false;
 function updateOrchard(){
@@ -1582,8 +1618,9 @@ const groundBase = groundMesh.geometry.attributes.color.array.slice();
 let seasonApplied = null;
 function applySeason(se) {
   if (se === seasonApplied) return; seasonApplied = se;
-  for(const tr of trees){setCanopyFade(tr,0);let i=0;tr.userData.crown.children.forEach(b=>{if(b.userData.treeRole==='foliage'){const base=toon(SEASON_TREES[se][tr.userData.kind][i++%2]);b.userData.folkBase=base;b.visible=!(tr.userData.orchardApple&&se==='winter');b.material=base;}else{b.visible=se!=='winter';if(tr.userData.orchardApple){b.material=toon(se==='spring'?'#fff0ec':se==='summer'?'#a7c77e':'#d96960');b.scale.setScalar(se==='spring'?.62:se==='summer'?.83:1);b.children.forEach(c=>{if(c.userData.fruitDetail)c.visible=se!=='spring';});}}});}
+  for(const tr of trees){setCanopyFade(tr,0);let i=0;tr.userData.crown.children.forEach(b=>{if(b.userData.treeRole==='foliage'){const base=folkMaterial(toon(SEASON_TREES[se][tr.userData.kind][i++%2]),'felt');b.userData.folkBase=base;b.visible=!(tr.userData.orchardApple&&se==='winter');b.material=base;}else{b.visible=se!=='winter';if(tr.userData.orchardApple){b.material=toon(se==='spring'?'#fff0ec':se==='summer'?'#a7c77e':'#d96960');b.scale.setScalar(se==='spring'?.62:se==='summer'?.83:1);b.children.forEach(c=>{if(c.userData.fruitDetail)c.visible=se!=='spring';});}}});}
   orchardStoredFruit.forEach(f=>{f.visible=se==='autumn'||se==='winter';});
+  folkPlants.forEach((m,i)=>{m.material.color.set(({spring:['#a2b985','#88a56a'],summer:['#8ea66d','#78955d'],autumn:['#bc9a66','#a49161'],winter:['#d2dbd3','#b9c8c5']})[se][i]);});
   const col = groundMesh.geometry.attributes.color, tint = new T.Color({spring:'#b2e69c', summer:'#9ed78c', autumn:'#cbd486', winter:'#eef3ff'}[se]), k = {spring:.25, summer:0, autumn:.35, winter:.7}[se];
   for (let i = 0; i < col.count; i++) { const c = new T.Color(groundBase[i * 3], groundBase[i * 3 + 1], groundBase[i * 3 + 2]).lerp(tint, k); col.setXYZ(i, c.r, c.g, c.b); }
   col.needsUpdate = true;
@@ -2650,6 +2687,7 @@ window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value
   hillState:()=>({position:hill.position.toArray(),stand:hillStand.toArray(),bank:hillSite.bank.toArray(),index:hillSite.index,score:hillSite.score,head:bird.head.getWorldPosition(new T.Vector3()).toArray(),lens:hillTube.localToWorld(hillLens.clone()).toArray(),known:hillKnown}),
   hillTapProbe:(x,y)=>{const h=pickTap(x,y);return {hill:!!h?.object.userData.hill,birdsong:!!h?.object.userData.birdsong,canvas:document.elementFromPoint(x,y)===canvas};},
   orchardState:()=>({position:orchard.position.toArray(),index:orchardSite.index,known:orchardKnown,score:orchardSite.score,clearance:orchardSite.clearance,pathClear:orchardSite.pathClear,signPath:orchardSite.signPath,sign:orchardSign.localToWorld(new T.Vector3(0,1.31,0)).toArray(),trees:orchardTrees.map(tr=>({position:tr.position.toArray(),kind:tr.userData.kind,fruitVisible:tr.userData.crown.children.filter(m=>m.userData.treeRole==='fruit').every(m=>m.visible),fruitColor:tr.userData.crown.children.find(m=>m.userData.treeRole==='fruit').material.color.getHexString()}))}),
+  folkcraftState:()=>({treeKinds:[...new Set(trees.map(t=>t.userData.kind))],fruitCount:orchardTrees.map(t=>t.userData.crown.children.filter(m=>m.userData.treeRole==='fruit').length),storedFruit:orchardStoredFruit.filter(m=>m.visible).length,foliage:orchardTrees.map(t=>t.userData.crown.children.filter(m=>m.userData.treeRole==='foliage'&&m.visible).length),faded:trees.filter(t=>t.userData.occlusion>0).length,fill:globeFill.intensity,plants:folkPlants.map(m=>m.count),season:seasonApplied}),
   orchardTapProbe:(x,y)=>{const h=pickTap(x,y);return {orchard:!!h?.object.userData.orchard,canvas:document.elementFromPoint(x,y)===canvas};},
   landscape:()=>{
     const p=player.root.position,seen=(v,checkTrees=false)=>{
