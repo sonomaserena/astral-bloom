@@ -80,7 +80,9 @@ All passed against the candidate:
 - Pocket HUD (dev-small, bundle phone, landscape, desktop).
 - Voices and hatching.
 
-The 1440×900 world regression first timed out in birthplace onboarding while four software renderers shared four CPUs. Rerun alone, it passed: entry, hatching, all 22 bond-book pages, reload memory, start over, no errors. `test-places` could not run here because the container cannot reach GeoNames, so it runs in the checked CI release.
+The 1440×900 world regression first timed out in birthplace onboarding while four software renderers shared four CPUs. Rerun alone, it passed: entry, hatching, all 22 bond-book pages, reload memory, start over, no errors. The second checked release (run 45988639524) failed the landscape walk at waypoint 3. On the first tap, the wandering companion stood on the target. Both of the test's fallback camera swings (±0.65 rad) then hit original trees, cloudblossom #6 and woodland #12. A probe confirmed that the baseline build hits the same two trees at the same swings, so this was a timing exposure the old test always had. The walk's retry now taps the same aim again once a wanderer moves, before swinging. The genuine-tap requirement and the arrival tolerance are unchanged.
+
+`test-places` could not run here because the container cannot reach GeoNames, so it runs in the checked CI release.
 
 ## Reference Usage Protocol audit
 
