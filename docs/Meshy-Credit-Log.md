@@ -14,11 +14,17 @@ Credits left: 1,000
 
 ## Estimate for the whole pass
 
+These are listed in the order the work happens.
+
 | Group | Credits |
 | --- | --- |
-| Twelve hatchling stages (four families, three stages each) | about 360 |
-| Wing sets for four families | about 100 |
+| Four Hatchling stages (one per family) | about 120 |
 | The egg | about 25 |
 | The Angler, Mrs. Birdsong and Button | about 90 |
+| Eight Budling and Bloom stages | about 240 |
+| Wing sets for four families | about 100 |
 | About eight landmarks | about 200 |
-| **Total** | **about 775** |
+| **Subtotal so far** | **about 775** |
+| The player character (base body; hair and clothing approach not yet decided) | to estimate when wardrobe work starts |
+
+The first three groups (about 235 credits) cover everything players can see today and fit easily in one month.

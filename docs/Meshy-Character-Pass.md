@@ -1,6 +1,6 @@
 # Meshy Character Pass
 
-**Owner approved, November 27, 2026.** This pass covers the hatchlings, the egg, the residents and a short list of landmarks. They get real sculpted silhouettes from Meshy and keep the game's own felt look. It carries out the §9 growth milestone, the hatchling material pass and the CH-13 egg using the approved wave 1 and wave 2 sheets. Claude leads. ChatGPT can take over at any point by reading this doc and the [credit log](Meshy-Credit-Log.md).
+**Owner approved, November 27, 2026.** This pass covers the hatchlings, the egg, the residents and a short list of landmarks. They get real sculpted silhouettes from Meshy and keep the game's own felt look. It covers the hatchling material pass, the CH-13 egg, the residents, the §9 growth stages, landmarks and the player character, using the approved character sheets. Claude leads. ChatGPT can take over at any point by reading this doc and the [credit log](Meshy-Credit-Log.md).
 
 ## Why
 
@@ -10,10 +10,14 @@ Every hatchling today is built in `world.js` from spheres and cones wrapped in s
 
 There are no dates. Work moves as fast as the owner does.
 
-1. **The bunny family (CH-06): Hatchling, Budling and Bloom.** This goes first and all the way to live, because it proves the whole pipeline: loading, felt, wings, animation, tests and release. The owner checks it on her iPhone. That check is the go-ahead for everything after it.
-2. **The fox (CH-04), the bear (CH-05) and the axolotl (CH-07),** three stages each, plus **the egg (CH-13)**. Each family ships in its own release.
-3. **The residents:** the Angler (CH-01), Mrs. Birdsong (CH-02) and Button (CH-03).
-4. **The landmarks:** the hill telescope, the dock, the Angler's bench, the lanterns and the lantern willows by the pond. Each keeps its current place, size and silhouette role.
+The order follows what players actually see. Every garden has a hatchling and an egg today, but nothing grows yet, so the Budling and Bloom wait for the growth system (§9). Owner approved, November 27, 2026.
+
+1. **The Hatchling stage of all four families:** fox (CH-04), bear (CH-05), bunny (CH-06) and axolotl (CH-07). The first one goes all the way to live on its own, because it proves the whole pipeline: loading, felt, chart tint, animation, tests and release. Start with the family the owner's own garden hatches, so she sees it on her iPhone straight away. Her check is the go-ahead for the other three, which can share a release.
+2. **The egg (CH-13),** which every new player meets first, with the approved petal opening.
+3. **The residents, timed to Living World Foundation (§18):** the Angler (CH-01), Mrs. Birdsong (CH-02) and Button (CH-03).
+4. **The Budling and Bloom of all four families, with their wing sets,** alongside the §9 growth work, when the game can show them.
+5. **The landmarks:** the hill telescope, the dock, the Angler's bench, the lanterns and the lantern willows by the pond. Each keeps its current place, size and silhouette role.
+6. **The player character (CH-10 to CH-15),** with Expanded Character Wardrobe, so the player matches the sculpted cast. The base body comes from Meshy. Whether hair and clothing are separate Meshy pieces or built in code is decided when that work starts; hair, colours, facial hair and clothing stay independently selectable and never gender-gated.
 
 These stay in code and are out of scope: grass, flowers, ground cover, the woodland and orchard trees, the globe's terrain and the cottage. The owner accepted the second Folkcraft landscape pass on November 27, the trees change with the seasons in code, and the cottage's rooms come from the chart.
 

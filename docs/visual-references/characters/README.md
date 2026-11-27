@@ -158,12 +158,14 @@ Wave 3 (CH-10 to CH-12) and CH-14 and CH-15 cover the player character.
 
 Implementation picks each wave up with its milestone:
 
+- The Hatchling stages (wave 2) first, then the egg (CH-13).
 - Wave 1 with Living World Foundation.
-- Wave 2 with §9 growth and the hatchling material pass.
-- CH-13 with the hatching scene and opening polish.
+- The Budling and Bloom stages (wave 2) with §9 growth.
 - Wave 3 and CH-14 and CH-15 with Expanded Character Wardrobe.
 
-The sheets don't reorder milestones.
+The [Meshy Character Pass](../../Meshy-Character-Pass.md) sets this order.
+
+
 
 **Governing constraints (owner, November 27, 2026):**
 
@@ -178,6 +180,6 @@ The sheets don't reorder milestones.
 These came out of the continuity audit on November 27, 2026. They are recorded here, not resolved, because each needs an owner decision.
 
 1. **Runtime geometry and the Meshy exception.** *Resolved November 27, 2026:* the owner confirmed Meshy is used. The constraint about independent construction applies to materials and textures, not to Meshy shapes made under the exception.
-2. **Milestone order.** The blueprint lists Living World Foundation (§18) as next, with §9 growth interleaved later. The Meshy Character Pass starts with the hatchlings (§9 growth and the CH-13 egg) and puts the residents third. The blueprint's build order hasn't been updated to reflect that.
-3. **The player character in the Meshy pass.** The Meshy pass covers hatchlings, the egg, residents and landmarks, but doesn't say whether the player character (CH-10 to CH-15) gets Meshy shapes or stays built in code. A code-built player would stand beside sculpted residents.
+2. **Milestone order.** *Resolved November 27, 2026:* the owner approved the reordered Meshy pass. The order is: Hatchling stages, the egg, the residents with Living World Foundation, Budling and Bloom with §9 growth, landmarks, then the player character. The blueprint's build order is updated to match.
+3. **The player character in the Meshy pass.** *Resolved November 27, 2026:* the player character gets a Meshy base body with Expanded Character Wardrobe. The approach for hair and clothing is decided when that work starts.
 4. **Capes.** Blueprint §17 lists capes in the wardrobe, and the CH-12 brief garment list included one, but no approved sheet shows a cape. Capes stay in the inventory without a visual target unless the owner decides otherwise.
