@@ -1,6 +1,6 @@
 # Where Stars Hatch · Character concept brief
 
-**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **All fifteen sheets (CH-01 to CH-15) are generated and owner approved; see the [index and translation rules](README.md), which also records the owner-approved Meshy exception and open items.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
+**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **CH-01 to CH-15 are generated and owner approved, and CH-16 (capes) is briefed but not yet generated; see the [index and translation rules](README.md), which also records the owner-approved Meshy exception and open items.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
 
 > Every connection creates a different little universe.
 
@@ -363,6 +363,26 @@ This sheet was added by the owner for more wardrobe range. It mixes everyday, co
 
 **Prompt:**
 > Original wardrobe sheet for a cozy handcrafted storybook game: ten rounded doll-like characters matching the attached approved sheets, with varied skin tones and hairstyles, each in a different hand-made outfit: hoodie with joggers; flannel shirt with jeans; button-up shirt with sweater vest and pleated trousers; turtleneck with corduroy trousers; a jumpsuit; a pinafore over a striped top; a puffer vest over a long-sleeve tee with cargo shorts; a track jacket with track trousers; cozy pyjamas with slippers; a gardening smock with a sunhat. Presentations are mixed and never labelled by gender. Below, a labelled shoes row: sneakers, ankle boots, sandals, Mary Janes, wellies, loafers. Then a labelled accessories row: bucket hat, baseball cap, headband, scrunchie, small hoop earrings, pendant necklace, backpack, crossbody satchel, bow tie, suspenders. Small embroidered star, moon and leaf details, visible stitching, matte felt, knit, denim-look and cotton textures, soft warm outlines, plain warm parchment background (#FFF3DF). No logos or text on clothing. Original designs, not based on any existing brand or franchise. Caption: "CH-15 · Clothing, second sheet — concept target, not gameplay".
+
+### CH-16 · Capes
+
+This sheet was added by the owner on November 27, 2026. Blueprint §17 lists capes in the wardrobe, but none of the first fifteen sheets shows one. Like the rest of the wardrobe, capes are for anyone and never gender-gated.
+
+**Sheet:**
+
+- **Six capes, each worn by a different doll** with varied skin tones, hairstyles and presentations:
+  - a short felt capelet with a ribbon tie;
+  - a hooded wool cloak;
+  - a midnight-blue cape embroidered with stars and a crescent;
+  - a knitted shawl-cape with fringe;
+  - a quilted rain cape;
+  - a petal-edged spring cape.
+- **A detail row:** clasps and ties (wooden toggle, brass star clasp, ribbon bow, button loop), plus one cape in a back view and one mid-twirl.
+
+**Exclude:** superhero, vampire or royal capes; wizard robes; religious or ceremonial vestments; logos.
+
+**Prompt:**
+> Original wardrobe sheet for a cozy handcrafted storybook game: six rounded doll-like characters matching the attached approved sheets, with varied skin tones, hairstyles and presentations, never labelled by gender, each wearing a different hand-made cape: a short felt capelet with a ribbon tie; a hooded wool cloak; a midnight-blue cape embroidered with small stars and a crescent moon; a knitted shawl-cape with fringe; a quilted rain cape; a spring cape with petal-shaped edges. Below, a labelled detail row of clasps and ties (wooden toggle, brass star clasp, ribbon bow, button loop), plus one cape shown from the back and one mid-twirl. Visible stitching, matte felt, knit and quilted cotton textures, soft warm outlines, gentle even studio light, plain warm parchment background (#FFF3DF). No superhero, vampire, royal, wizard or religious styles; no logos. Original designs, not based on any existing game or franchise. Caption: "CH-16 · Capes — concept target, not gameplay".
 
 ## After generating
 
