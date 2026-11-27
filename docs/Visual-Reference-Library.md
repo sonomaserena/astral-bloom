@@ -43,6 +43,8 @@ This library assigns each influence a particular artistic responsibility. Use th
 - **Certificate, cottage keepsakes, Bond Book, Field Journal and Our Chart:** VR06, VR08, VR09, VR10. Use original illustrations, paper and textiles; preserve chart accuracy, readable labels and existing sharing/privacy choices.
 - **Garden Orrery and signature celestial experiences:** VR07, VR10, VR11, with VR04 for planetary intimacy. Express actual chart-linked connections through original tactile objects and visual stories; preserve the approved release boundaries for the Observatory.
 
+Character concept targets (CH-01 to CH-12, not yet generated) are briefed in [the Character Concept Brief](visual-references/characters/Character-Concept-Brief.md). Wave 1 covers the first cast for Living World Foundation, wave 2 the hatchlings for growth, and wave 3 the player wardrobe.
+
 ## 4. Reference use in development
 
 1. Read the applicable approved blueprint subsection and inspect current implementation before designing. Select one lead reference and, when useful, one or two supporting references for the particular scene, object or interface.
