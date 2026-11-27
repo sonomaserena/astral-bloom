@@ -2413,9 +2413,15 @@ function tick() {
     flowers.forEach((o,i)=>{o.visible=(overview||p.distanceToSquared(o.position)<18*18)&&(seasonApplied==='winter'?i%6===0:seasonApplied==='autumn'?i%2===0:true);});
   }
   updateCanopyOcclusion(dt);
-  renderer.render(active === 'in' ? inside : scene, camera);
+  // Behind the welcome screen's near-opaque veil the garden only needs to turn gently:
+  // half resolution, a still shadow map and every other frame keep the form responsive
+  // and spare the battery. Full quality returns the moment the veil lifts.
+  const veiled = active === 'entry' && !$('entry').hidden;
+  if (veiled !== veilState.on) { veilState.on = veiled; renderer.setPixelRatio(veiled ? .5 : Math.min(devicePixelRatio || 1, 2)); resize(); renderer.shadowMap.autoUpdate = !veiled; renderer.shadowMap.needsUpdate = true; }
+  if (!veiled || (veilState.frame++ & 1) === 0) renderer.render(active === 'in' ? inside : scene, camera);
   requestAnimationFrame(tick);
 }
+const veilState = {on:false, frame:0};
 
 /* ---------- Our Chart: read-only synastry, separate from discovery and sharing invitations ---------- */
 const chartStyle = document.createElement('style');
