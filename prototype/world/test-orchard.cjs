@@ -28,6 +28,9 @@ const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
   await p.goto('http://127.0.0.1:8765/dist/index.html',{waitUntil:'commit',timeout:120000});
   await wait(()=>window.__world&&__world.state.active==='out');
   await p.evaluate(()=>{__world.setHour(13);__world.preview('s-summer');});
+  await wait(()=>__world.folkcraftState().season==='summer');
+  const folk=()=>p.evaluate(()=>__world.folkcraftState());
+  const initialFolk=await folk();assert.deepEqual(initialFolk.treeKinds.slice().sort(),['apple','blossom','lilac','round']);assert.deepEqual(initialFolk.fruitCount,[6,6,6,6]);assert(initialFolk.plants.every(n=>n>0),'clustered plants present');assert(initialFolk.foliage.every(n=>n===5));
   const o=await orchard(),route=(await world()).route;
   assert.equal(o.trees.length,4);assert(o.trees.every(t=>t.kind==='apple'));
   assert(o.index>=16&&o.index<=20);assert(o.pathClear>1.6,'tree trunks encroach on path');assert(o.signPath>.85,'sign encroaches on path');assert(o.clearance>1.4,'orchard trees collide with original trees');
@@ -57,8 +60,16 @@ const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
   for(const [season,visible,color] of [['spring',true,'fff0ec'],['autumn',true,'d96960'],['winter',false,null]]){
    await p.evaluate(s=>__world.preview('s-'+s),season);
    await wait(([v,col])=>__world.orchardState().trees.every(t=>t.fruitVisible===v&&(!col||t.fruitColor===col)),[visible,color]);
+   await wait(s=>__world.folkcraftState().season===s,season);
+   const f=await folk();assert(f.foliage.every(n=>n===(season==='winter'?0:5)),'seasonal canopy state');assert.equal(f.storedFruit,season==='autumn'||season==='winter'?5:0,'seasonal basket display');assert.deepEqual((await orchard()).trees.map(t=>t.position),o.trees.map(t=>t.position),'season must not relocate trees');
    await shot('orchard-'+season);
   }
+  // Wide view must restore foliage rather than leave trees faded. Restore the
+  // ordinary camera before running the existing touch/map acceptance.
+  await p.evaluate(()=>{__world.preview('s-summer');__world.setHour(22);__world.cam.tDist=40;});
+  await wait(()=>__world.cam.dist>=24&&__world.folkcraftState().faded===0&&__world.folkcraftState().season==='summer');
+  await shot('folkcraft-orchard-night-globe');
+  await p.evaluate(()=>{__world.setHour(13);__world.cam.tDist=15;});await wait(()=>Math.abs(__world.cam.dist-15)<.1);
   await button('#map-btn');await wait(()=>document.querySelector('#globe-map').open);
   const m=(await map()).markers.find(m=>m.id==='orchard');assert.equal(m.name,'Orchard');assert.deepEqual(m.position,o.position);
   const marker=p.locator('[data-map-marker="orchard"]');assert(Math.abs(Number(await marker.getAttribute('data-x'))-m.x)<1e-6);
