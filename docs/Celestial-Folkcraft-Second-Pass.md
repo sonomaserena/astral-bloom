@@ -130,3 +130,19 @@ Fixes in the follow-up release:
 - **Night rim:** it now peaks just above the planet's surface and fades smoothly outward, at about 60% of its former strength.
 
 All three were confirmed in local renders before release.
+
+## Cottage interior material pass (November 27)
+
+This was requested by the owner after acceptance. Blueprint §17 permits it as a material refinement of the existing room. No object, layout, label, thread, tap target or floor rule changed; the certificate, keepsakes, Dressing Nook and Orrery stay with their own milestones.
+
+- **Floor:** honey floorboards with grain, knots and pegs.
+- **Rug:** a braided folk rug with stitched coils, leaf sprigs and twelve pearl dots.
+- **Walls:** plaster, with painted-timber pillars, caps and arches.
+- **Nooks:** each wainscot is painted boards in its house colour, with a wooden rail; each nook floor is a felt mat in its house colour.
+- **Windows:** wooden frames with mullions.
+- **Hearth:** a ring of rounded pale stones around an ash bed, bark logs, and a soft glow that flickers with the firelight.
+- **Hatchling bed:** felt, with a woven cushion.
+- **Stairs:** grained wood.
+- **Chart furniture:** a felt-fibre finish on matte surfaces. Colours, glowing parts and interactions are unchanged.
+
+The interior light is slightly warmer, with the hearth a little brighter and reaching further. Rendered locally at night, at wide and close range; the same 20 furniture pieces were present with no errors.

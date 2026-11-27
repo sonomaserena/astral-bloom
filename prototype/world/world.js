@@ -1042,10 +1042,10 @@ $('family').addEventListener('change', e => { if (!bond || active === 'hatch' ||
 /* ---------- Inside the cottage: a round room, twelve alcoves, one for each house ---------- */
 const inside = new T.Scene(); inside.background = new T.Color('#2f2536');
 const R_IN = 7, WALL_H = 3.1;
-const inHemi = new T.HemisphereLight(0xfff1e0, 0x6b5070, .5); inside.add(inHemi);
+const inHemi = new T.HemisphereLight(0xfff0de, 0x7a5a72, .52); inside.add(inHemi);
 const inKey = new T.DirectionalLight(0xffe9d0, .42); inKey.position.set(5, 14, 8); inKey.castShadow = true; inKey.shadow.mapSize.set(2048, 2048);
 Object.assign(inKey.shadow.camera, {left:-10, right:10, top:10, bottom:-10, near:1, far:40}); inKey.shadow.bias = -.002; inside.add(inKey);
-const hearthLight = new T.PointLight(0xffa35c, .55, 9, 2); hearthLight.position.set(0, 1.6, 0); inside.add(hearthLight);
+const hearthLight = new T.PointLight(0xffa35c, .7, 11, 2); hearthLight.position.set(0, 1.6, 0); inside.add(hearthLight);
 const polarIn = (r, deg, y = 0) => new T.Vector3(r * Math.cos(deg * Math.PI / 180), y, -r * Math.sin(deg * Math.PI / 180));
 const ROOM_TINTS = ['#ffd3de', '#ffe9b8', '#cdeedc', '#ddd2f7', '#ffd9c4', '#cfe4f7', '#f7d3ea', '#e0efc0', '#ffe2c4', '#c9ebef', '#e9d6fb', '#fbe7a6'];
 const ROOM = [['Front door', 'how each of you shows up'], ['Pantry', 'what you treasure'], ['Mail nook', 'everyday talk'], ['Hearthside', 'home and comfort'], ['Playroom', 'fun and flirting'], ['Workshop', 'routines and care'],
@@ -1060,46 +1060,60 @@ function textSprite(lines, w = 300, h = 90) {
   const s = new T.Sprite(new T.SpriteMaterial({map:tex, transparent:true, depthTest:true})); s.scale.set(w / 150, h / 150, 1); return s;
 }
 {
-  const planks = canvasTex(512, 512, (g, w, h) => { const cols = ['#e8c49a', '#e2bb90', '#edcca4', '#dfb68a']; for (let i = 0; i < 16; i++) { g.fillStyle = cols[i % 4]; g.fillRect(0, i * 32, w, 32); g.fillStyle = 'rgba(120,80,60,.25)'; g.fillRect(0, i * 32, w, 2); const off = (i * 137) % 400; g.fillRect(off, i * 32, 2, 32); g.fillRect((off + 230) % 512, i * 32, 2, 32); } });
+  // Honey floorboards with grain, knots and pegs, drawn from code.
+  const planks = canvasTex(512, 512, (g, w, h) => { const cols = ['#e6c196', '#ddb487', '#eac9a0', '#d9ae80'], r = FC.rng(5); for (let i = 0; i < 12; i++) { const y0 = i * 512 / 12, bh = 512 / 12; g.fillStyle = cols[i % 4]; g.fillRect(0, y0, w, bh);
+    g.strokeStyle = 'rgba(140,96,62,.16)'; g.lineWidth = 1.4; for (let k = 0; k < 5; k++) { const yy = y0 + 6 + k * (bh - 12) / 4; g.beginPath(); g.moveTo(0, yy); for (let x = 0; x <= w; x += 32) g.lineTo(x, yy + Math.sin(x * .02 + i + k) * 2.2); g.stroke(); }
+    g.fillStyle = 'rgba(110,70,48,.35)'; g.fillRect(0, y0, w, 2.2); const off = (i * 137) % 400; for (const x of [off, (off + 230) % 512]) { g.fillRect(x, y0, 2.2, bh); g.fillStyle = 'rgba(110,70,48,.45)'; g.beginPath(); g.arc(x + 9, y0 + bh * .3, 2.4, 0, 7); g.arc(x + 9, y0 + bh * .7, 2.4, 0, 7); g.fill(); g.fillStyle = 'rgba(110,70,48,.35)'; }
+    if (r() < .5) { const kx = r() * w, ky = y0 + bh * (.3 + r() * .4); g.strokeStyle = 'rgba(120,80,52,.35)'; for (const rr of [3, 6, 9]) { g.beginPath(); g.ellipse(kx, ky, rr * 1.8, rr * .7, 0, 0, 7); g.stroke(); } } } });
   planks.repeat.set(4, 4);
   const floor = new T.Mesh(new T.CircleGeometry(R_IN + 1.45, 72), new T.MeshToonMaterial({map:planks, gradientMap:ramp})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.userData.floor = true; room.add(floor);
-  const rugTex = canvasTex(512, 512, (g) => { const cs = ['#f6b8c8', '#f9dfa8', '#c7b6ef', '#b9e2cb', '#f6b8c8']; cs.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(256, 256, 250 - i * 48, 0, 7); g.fill(); }); g.fillStyle = '#fff'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.arc(256 + Math.cos(a) * 200, 256 + Math.sin(a) * 200, 9, 0, 7); g.fill(); } });
+  // A braided folk rug: stitched coils, leaf sprigs and twelve pearl dots.
+  const rugTex = canvasTex(512, 512, (g) => { const cs = ['#eeaabd', '#f3d39a', '#bfaee6', '#aed6bd', '#eeaabd', '#f3d39a', '#bfaee6', '#f6e6d2']; cs.forEach((c, i) => { const rr = 250 - i * 31; g.fillStyle = c; g.beginPath(); g.arc(256, 256, rr, 0, 7); g.fill(); g.strokeStyle = 'rgba(90,60,80,.22)'; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = 'rgba(255,250,240,.55)'; g.setLineDash([7, 6]); g.lineWidth = 2.4; g.beginPath(); g.arc(256, 256, rr - 15, 0, 7); g.stroke(); g.setLineDash([]); });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.fillStyle = '#fff8ee'; g.beginPath(); g.arc(256 + Math.cos(a) * 218, 256 + Math.sin(a) * 218, 8, 0, 7); g.fill();
+      const b = a + Math.PI / 12, x = 256 + Math.cos(b) * 155, y = 256 + Math.sin(b) * 155; g.strokeStyle = '#7f9e63'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - Math.cos(b) * 12, y - Math.sin(b) * 12); g.lineTo(x + Math.cos(b) * 12, y + Math.sin(b) * 12); g.stroke(); g.fillStyle = '#8fae72'; for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + Math.cos(b + d * 1.2) * 6, y + Math.sin(b + d * 1.2) * 6, 6, 3, b + d * .8, 0, 7); g.fill(); } } });
   const rug = new T.Mesh(new T.CircleGeometry(3, 48), new T.MeshToonMaterial({map:rugTex, gradientMap:ramp})); rug.rotation.x = -Math.PI / 2; rug.position.y = .015; rug.receiveShadow = true; rug.userData.floor = true; room.add(rug);
   // hearth: a stone ring, little logs, flickering flames, a copper hood
-  const ring = mk(new T.TorusGeometry(.85, .24, 10, 28), '#d6cbe0'); ring.rotation.x = Math.PI / 2; ring.position.y = .22; room.add(ring);
-  for (let i = 0; i < 3; i++) { const log = mk(new T.CylinderGeometry(.1, .1, 1, 8), '#9b6b55'); log.rotation.set(Math.PI / 2, i * 1.05, 0); log.position.y = .2; room.add(log); }
+  { const stones = new T.InstancedMesh(FC.mossStone(71), folk('#e3d9df', 'stone'), 14), d = new T.Object3D(), r = FC.rng(71);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; d.position.set(Math.cos(a) * .88, .05, Math.sin(a) * .88); d.rotation.set(0, a + r(), 0); d.scale.set(.5 + r() * .12, .55 + r() * .2, .42); d.updateMatrix(); stones.setMatrixAt(i, d.matrix); }
+    stones.castShadow = stones.receiveShadow = true; room.add(stones);
+    const ash = new T.Mesh(new T.CircleGeometry(.72, 24), toon('#6b5560')); ash.rotation.x = -Math.PI / 2; ash.position.y = .03; room.add(ash); }
+  for (let i = 0; i < 3; i++) { const log = mk(new T.CylinderGeometry(.1, .1, 1, 8), '#9b6b55'); log.material = BARK_MAT; log.rotation.set(Math.PI / 2, i * 1.05, 0); log.position.y = .2; room.add(log); }
+  { const glow = new T.Sprite(new T.SpriteMaterial({map:FC.tex.glow(), color:'#ffb066', transparent:true, depthWrite:false, blending:T.AdditiveBlending, opacity:.55})); glow.scale.setScalar(2.4); glow.position.y = .7; glow.raycast = () => {}; room.add(glow); room.userData.hearthGlow = glow; }
   const flames = [];
   for (const [x, z, s, c] of [[0, 0, 1, '#ffb347'], [.15, .1, .7, '#ffe27a'], [-.15, -.05, .75, '#ff8a5c']]) { const f = new T.Mesh(new T.ConeGeometry(.22 * s, .7 * s, 10), new T.MeshBasicMaterial({color:c})); f.position.set(x, .45 * s + .2, z); room.add(f); flames.push(f); }
   room.userData.flames = flames;
   // the creature's bed by the fire
-  const bed = mk(new T.TorusGeometry(.5, .2, 10, 24), '#fff0f4'); bed.rotation.x = Math.PI / 2; bed.position.set(1.9, .18, 1.0); room.add(bed);
-  const pillow = mk(new T.CylinderGeometry(.48, .48, .1, 24), '#ffd3de', {line:false}); pillow.position.set(1.9, .1, 1.0); room.add(pillow);
+  const bed = mk(new T.TorusGeometry(.5, .2, 10, 24), '#fff0f4'); bed.material = folk('#f7e6ee', 'felt'); bed.rotation.x = Math.PI / 2; bed.position.set(1.9, .18, 1.0); room.add(bed);
+  const pillow = mk(new T.CylinderGeometry(.48, .48, .1, 24), '#ffd3de', {line:false}); pillow.material = folk('#f6c6d4', 'weave'); pillow.position.set(1.9, .1, 1.0); room.add(pillow);
   // walls: pillars at the cusps, an arched alcove for each house
   const wallM = '#fff1dc', trim = '#e9c9a6';
   for (let h = 0; h < 12; h++) {
     const cusp = 180 + 30 * h, a = cusp + 15;
     const pg = new T.Group(); pg.userData.angle = cusp; room.add(pg); sectors.push(pg);
     const doorPillar = cusp === 270, stairPillar = cusp === 450 || cusp === 90;
-    const pillar = mk(new T.BoxGeometry(doorPillar ? 1.7 : 1.15, WALL_H, .55), wallM); pillar.position.copy(polarIn(R_IN + .2, cusp, WALL_H / 2)); pillar.rotation.y = (cusp + 90) * Math.PI / 180; pg.add(pillar);
-    const cap = mk(new T.BoxGeometry(doorPillar ? 1.8 : 1.25, .16, .65), trim); cap.position.copy(polarIn(R_IN + .2, cusp, WALL_H)); cap.rotation.y = pillar.rotation.y; pg.add(cap);
+    const pillar = mk(new T.BoxGeometry(doorPillar ? 1.7 : 1.15, WALL_H, .55), wallM); pillar.material = folk('#f0dcc2', 'wood'); pillar.position.copy(polarIn(R_IN + .2, cusp, WALL_H / 2)); pillar.rotation.y = (cusp + 90) * Math.PI / 180; pg.add(pillar);
+    const cap = mk(new T.BoxGeometry(doorPillar ? 1.8 : 1.25, .16, .65), trim); cap.material = folk('#c9a27c', 'wood'); cap.position.copy(polarIn(R_IN + .2, cusp, WALL_H)); cap.rotation.y = pillar.rotation.y; pg.add(cap);
     if (doorPillar) { const arch = new T.Shape(); arch.moveTo(-.5, 0); arch.lineTo(-.5, 1.25); arch.absarc(0, 1.25, .5, Math.PI, 0, true); arch.lineTo(.5, 0); arch.lineTo(-.5, 0);
-      const d = mk(new T.ExtrudeGeometry(arch, {depth:.1, bevelEnabled:true, bevelSize:.025, bevelThickness:.025, bevelSegments:2, curveSegments:16}), '#b98bd9'); d.position.copy(polarIn(R_IN - .1, cusp, 0)); d.rotation.y = (cusp + 90) * Math.PI / 180 + Math.PI; d.userData.doorIn = true; pg.add(d); room.userData.door = d; }
+      const d = mk(new T.ExtrudeGeometry(arch, {depth:.1, bevelEnabled:true, bevelSize:.025, bevelThickness:.025, bevelSegments:2, curveSegments:16}), '#b98bd9'); d.material = folk('#a98ad0', 'wood'); d.position.copy(polarIn(R_IN - .1, cusp, 0)); d.rotation.y = (cusp + 90) * Math.PI / 180 + Math.PI; d.userData.doorIn = true; pg.add(d); room.userData.door = d; }
     const ag = new T.Group(); ag.userData.angle = a; room.add(ag); sectors.push(ag);
-    const back = mk(new T.CylinderGeometry(R_IN + 1.35, R_IN + 1.35, WALL_H, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), wallM, {mat:{side:T.DoubleSide}, line:false}); back.position.y = WALL_H / 2; ag.add(back);
-    const wains = mk(new T.CylinderGeometry(R_IN + 1.3, R_IN + 1.3, .9, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), ROOM_TINTS[h], {mat:{side:T.DoubleSide}, line:false}); wains.position.y = .45; ag.add(wains);
-    for (const s of [-1, 1]) { const side = mk(new T.BoxGeometry(.2, WALL_H, 1.5), wallM); side.position.copy(polarIn(R_IN + .65, a + s * 11.5, WALL_H / 2)); side.rotation.y = (a + s * 11.5 + 90) * Math.PI / 180; ag.add(side); }
+    const back = mk(new T.CylinderGeometry(R_IN + 1.35, R_IN + 1.35, WALL_H, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), wallM, {mat:{side:T.DoubleSide}, line:false}); back.material = folk('#fbecd8', 'plaster', {side:T.DoubleSide}); back.position.y = WALL_H / 2; ag.add(back);
+    const wains = mk(new T.CylinderGeometry(R_IN + 1.3, R_IN + 1.3, .9, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), ROOM_TINTS[h], {mat:{side:T.DoubleSide}, line:false}); wains.material = folk(ROOM_TINTS[h], 'wood', {side:T.DoubleSide}); wains.position.y = .45; ag.add(wains);
+    const rail = mk(new T.CylinderGeometry(R_IN + 1.28, R_IN + 1.28, .07, 14, 1, true, (90 + a - 12) * Math.PI / 180, 24 * Math.PI / 180), '#c9a27c', {mat:{side:T.DoubleSide}, line:false, cast:false}); rail.material = folk('#c9a27c', 'wood', {side:T.DoubleSide}); rail.position.y = .92; ag.add(rail);
+    for (const s of [-1, 1]) { const side = mk(new T.BoxGeometry(.2, WALL_H, 1.5), wallM); side.material = folk('#fbecd8', 'plaster'); side.position.copy(polarIn(R_IN + .65, a + s * 11.5, WALL_H / 2)); side.rotation.y = (a + s * 11.5 + 90) * Math.PI / 180; ag.add(side); }
     const archR = R_IN * Math.sin(11 * Math.PI / 180);
-    const archM = mk(new T.TorusGeometry(archR, .1, 8, 24, Math.PI), trim); archM.position.copy(polarIn(R_IN - .02, a, 1.7)); archM.rotation.y = (a + 90) * Math.PI / 180; ag.add(archM);
-    const alcFloor = new T.Mesh(new T.RingGeometry(R_IN - .35, R_IN + 1.3, 16, 1, (a - 11) * Math.PI / 180, 22 * Math.PI / 180), toon(ROOM_TINTS[h])); alcFloor.rotation.x = -Math.PI / 2; alcFloor.position.y = .02; alcFloor.receiveShadow = true; alcFloor.userData.floor = true; ag.add(alcFloor);
+    const archM = mk(new T.TorusGeometry(archR, .1, 8, 24, Math.PI), trim); archM.material = folk('#c9a27c', 'wood'); archM.position.copy(polarIn(R_IN - .02, a, 1.7)); archM.rotation.y = (a + 90) * Math.PI / 180; ag.add(archM);
+    const alcFloor = new T.Mesh(new T.RingGeometry(R_IN - .35, R_IN + 1.3, 16, 1, (a - 11) * Math.PI / 180, 22 * Math.PI / 180), folk(ROOM_TINTS[h], 'felt')); alcFloor.rotation.x = -Math.PI / 2; alcFloor.position.y = .02; alcFloor.receiveShadow = true; alcFloor.userData.floor = true; ag.add(alcFloor);
     const glass = new T.Mesh(new T.CircleGeometry(.42, 24), new T.MeshBasicMaterial({color:'#bfe0ff'})); glass.position.copy(polarIn(R_IN + 1.3, a, 2.05)); glass.lookAt(0, 2.05, 0); ag.add(glass); inWindows.push(glass.material);
-    const frame = mk(new T.TorusGeometry(.45, .07, 8, 24), '#ffffff'); frame.position.copy(glass.position); frame.lookAt(0, 2.05, 0); ag.add(frame);
+    const frame = mk(new T.TorusGeometry(.45, .07, 8, 24), '#ffffff'); frame.material = folk('#e9d2b6', 'wood'); frame.position.copy(glass.position); frame.lookAt(0, 2.05, 0); ag.add(frame);
+    for (const rz of [0, Math.PI / 2]) { const bar = mk(new T.BoxGeometry(.045, .82, .03), '#d9c3a8', {line:false, cast:false}); bar.position.copy(glass.position).multiplyScalar(.997); bar.lookAt(0, 2.05, 0); bar.rotateZ(rz); ag.add(bar); }
     const sign = textSprite(['', ROOM[h][0]]); sign.position.copy(polarIn(R_IN - .2, a, WALL_H + .35)); sign.userData.house = h + 1; ag.add(sign); signs.push(sign);
   }
   // spiral stairs by the wall at the top of the chart
   const stairs = new T.Group(); stairs.position.copy(polarIn(R_IN - 1.5, 90)); room.add(stairs); room.userData.stairs = stairs;
-  stairs.add(mk(new T.CylinderGeometry(.1, .1, 3.6, 10), '#c99c86'));
+  stairs.add(mk(new T.CylinderGeometry(.1, .1, 3.6, 10), '#c99c86')); stairs.children[0].material = folk('#b98d72', 'wood');
   stairs.children[0].position.y = 1.8;
-  for (let i = 0; i < 12; i++) { const st = mk(new T.BoxGeometry(1.1, .1, .42), i % 2 ? '#e8c49a' : '#dfb68a'); st.position.set(Math.cos(i * .55) * .58, .25 + i * .27, -Math.sin(i * .55) * .58); st.rotation.y = i * .55; stairs.add(st); }
+  for (let i = 0; i < 12; i++) { const st = mk(new T.BoxGeometry(1.1, .1, .42), i % 2 ? '#e8c49a' : '#dfb68a'); st.material = folk(i % 2 ? '#e6c196' : '#d9ae80', 'wood'); st.position.set(Math.cos(i * .55) * .58, .25 + i * .27, -Math.sin(i * .55) * .58); st.rotation.y = i * .55; stairs.add(st); }
   stairs.traverse(o => { o.userData.stairs = true; });
 }
 const STAIRS_SPOT = polarIn(R_IN - 3, 90), DOOR_IN = polarIn(R_IN - 1, 270);
@@ -1231,7 +1245,9 @@ function furnishFloor(owner) {
     list.sort((p, q) => p.lon - q.lon).forEach((it, k) => {
       const [r, da] = slots[k % slots.length], g = buildItem(it.planet, coat[it.who]); g.scale.setScalar(1.45);
       g.position.copy(polarIn(r - (k >= slots.length ? .8 : 0), a + da)); g.rotation.y = (a + 90) * Math.PI / 180 + Math.PI;
-      const entry = Object.assign({group:g, index:items.length}, it); g.traverse(o => { o.userData.item = entry.index; });
+      const entry = Object.assign({group:g, index:items.length}, it); g.traverse(o => { o.userData.item = entry.index;
+        // Folkcraft finish: a soft felt-fibre grain on matte furniture surfaces; colours, glow and taps unchanged.
+        if (o.isMesh && !o.userData.isOutline && o.material && o.material.isMeshToonMaterial && !o.material.map && !o.material.transparent && o.material.emissive.getHex() === 0) o.material = folkMaterial(o.material, 'felt'); });
       furnish.add(g); items.push(entry);
     });
   }
@@ -2393,7 +2409,7 @@ function tick() {
   } else {
     items.forEach(it => it.group.userData.anim && it.group.userData.anim(t));
     room.userData.flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 9 + i * 2) * .15 + Math.sin(t * 23 + i) * .06; });
-    hearthLight.intensity = .55 + Math.sin(t * 11) * .05 + Math.sin(t * 7.3) * .04;
+    hearthLight.intensity = .7 + Math.sin(t * 11) * .05 + Math.sin(t * 7.3) * .04; room.userData.hearthGlow.material.opacity = .45 + Math.sin(t * 9) * .05 + Math.sin(t * 5.1) * .04;
     beads.forEach(b => { b.material.color.offsetHSL(0, 0, 0); b.scale.setScalar(.85 + .3 * Math.abs(Math.sin(t * 2 + b.userData.ph))); });
     // warm, indoor light for the fur
     SUN_DIR.set(.35, 1, .45).normalize(); FUR_LIGHT.value.setRGB(.62, .52, .42); FUR_AMB.value.setRGB(.5, .44, .46);
