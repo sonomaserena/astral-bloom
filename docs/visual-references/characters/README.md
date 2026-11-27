@@ -1,6 +1,6 @@
 # Character concept targets · index and translation rules
 
-**Status:** waves 1 and 2 and CH-13 (the egg) generated and owner approved, November 27, 2026. Wave 3 (player character) not yet generated. These are concept targets, not gameplay.
+**Status:** CH-01 to CH-13 generated and owner approved, November 27, 2026. CH-14 and CH-15 (second hair and clothing sheets) are briefed but not yet generated. These are concept targets, not gameplay.
 
 The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules. The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full:
 
@@ -102,16 +102,25 @@ These sheets apply to every family.
 - Two stars, one in each player's colour, spiralling down with braided trails.
 - The egg never hints at which family is inside.
 
+## Wave 3 · The player character, for Expanded Character Wardrobe
+
+| Sheet (documentation only) | Transfer into the game | Ignore or defer |
+| --- | --- | --- |
+| [CH-10 · Player base and skin tones](CH-10-Player-Base-and-Skin-Tones.png) | The base doll turnaround: big round head, short soft body, mitten hands, felt shoes. Eight skin tones from very light to deep, matching the game's existing eight steps, with blush tuned per tone. Face options: freckles, beauty mark, three brow shapes, optional stubble and beard, round glasses. | The brief asked for five brow shapes and the sheet shows three. Add the rest when building, in the same style. |
+| [CH-11 · Hair](CH-11-Hair.png) | Sixteen styles with real texture and structure: full Afro, Afro puffs, locs, box braids, twists, cornrows, short coily crop, loose curls, bob, soft waves, high ponytail, fade, undercut, shaved head, long straight, two buns. Seven colours, including the game's lilac and rose. The game's existing five styles are all covered. | Straight and short masculine-presenting styles are thin here. CH-14 fills that gap. |
+| [CH-12 · Clothing and accessories](CH-12-Clothing-and-Accessories.png) | Eight outfits in mixed presentations: knit sweater, cardigan with skirt, overalls, waistcoat, sundress, striped tee with shorts, quilted raincoat, winter coat and scarf. Accessories: scarf, bow, beret, sunhat, beanie, the gold star clip (the clip the player already wears), flower clip, round and oval glasses. | Nothing. |
+
 ## Notes for implementation
 
 All the sheets share the game's established face language: dark oval eyes with a highlight, soft blush and simple mouths. They also share its rounded doll proportions, so the rebuild is a material and silhouette upgrade, not a redesign.
 
-Once the residents and hatchlings match these sheets, the player character will be the last figure in the earlier construction. Wave 3 of the brief covers it.
+Wave 3, with CH-14 and CH-15 to come, covers the player character, the last figure still in the earlier construction.
 
 Implementation picks each wave up with its milestone:
 
 - Wave 1 with Living World Foundation.
 - Wave 2 with §9 growth and the hatchling material pass.
 - CH-13 with the hatching scene and opening polish.
+- Wave 3 and CH-14 and CH-15 with Expanded Character Wardrobe.
 
 The sheets don't reorder milestones.

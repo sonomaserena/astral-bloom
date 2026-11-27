@@ -1,6 +1,6 @@
 # Where Stars Hatch · Character concept brief
 
-**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **Waves 1 and 2 (CH-01 to CH-09) and CH-13 are generated and owner approved; see the [index and translation rules](README.md). Wave 3 (CH-10 to CH-12) is not generated yet.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
+**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **CH-01 to CH-13 are generated and owner approved; see the [index and translation rules](README.md). CH-14 (hair, second sheet) and CH-15 (clothing, second sheet) were added November 27 and are not generated yet.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
 
 > Every connection creates a different little universe.
 
@@ -310,6 +310,59 @@ No item is labelled by gender.
 
 **Prompt:**
 > Original wardrobe sheet for a cozy handcrafted storybook game: eight rounded doll-like characters with varied skin tones and hairstyles, each in a different hand-made outfit: a chunky knit sweater with trousers, a cardigan over a blouse with a skirt, denim-look felt overalls, a waistcoat with a loose shirt, a sundress, shorts with a striped tee, a quilted raincoat with boots, and a winter coat with scarf and knit hat. Presentations are mixed and unlabelled by gender. Add an accessories row: scarf, bow, beret, sunhat, beanie, a gold star hair clip, flower clip, and round and oval glasses. Embroidered star and leaf details, visible stitching, matte felt-knit-cotton textures, soft warm outlines, plain parchment background (#FFF3DF). Original designs, not based on any existing brand or franchise. Caption: "CH-12 · Clothing and accessories — concept target, not gameplay".
+
+### CH-14 · Hair, second sheet
+
+This sheet was added by the owner after reviewing CH-11, which skews toward textured and longer styles. It fills two gaps:
+
+- **Straight and wavy hair** at every length.
+- **Short, sharp cuts** that a player wanting a masculine-presenting look would reach for. CH-11 had few of these outside textured hair.
+
+It also adds a few more textured styles and a small facial-hair row.
+
+The goal is that a player of any background (Black, white, East Asian, South Asian, Latine, Middle Eastern, Indigenous, mixed) can find hair that feels like theirs in any presentation.
+
+**Rules:**
+
+- **No gender labels anywhere.** Label styles only by name.
+- **Show styles on varied faces.** Some short cuts carry stubble, some long styles don't, and many heads carry neither.
+- **One shared face language.** Every head uses the same doll face: dark oval eyes, blush, small smile. Varied skin tones across the grid, with no exaggerated or stereotyped features.
+
+**Sheet:**
+
+- **Grid of about twenty heads in three-quarter view.**
+  - Straight and wavy styles: buzz cut, crew cut, short side part, textured crop with a fringe, straight pixie, swept-back short, quiff, middle part with curtain bangs, chin-length straight bob with a blunt fringe, shoulder-length straight, long straight with a fringe, wavy shag, wolf cut, low ponytail, top knot, half-up half-down.
+  - More texture: high-top fade, 360 waves, bantu knots, two-strand twist-out.
+- **Facial-hair row:** moustache, goatee, short boxed beard, full beard, sideburns.
+- **Colour strip:** natural black, soft black-brown, ash brown, chestnut, copper red, golden blonde, platinum, silver-grey, lilac, rose.
+
+**Prompt:**
+> Original hair-style sheet for a cozy handcrafted storybook game: a grid of twenty round doll heads in three-quarter view, matching the attached approved sheets (dark oval eyes with white highlights, soft blush, small smile, matte felt skin), with skin tones varied from very light to very deep across the grid and no exaggerated or stereotyped features. Each has a sculpted yarn-and-wool hairstyle, labelled by name only, never by gender: buzz cut, crew cut, short side part, textured crop with fringe, straight pixie, swept-back short, quiff, middle part with curtain bangs, chin-length bob with blunt fringe, shoulder-length straight, long straight with fringe, wavy shag, wolf cut, low ponytail, top knot, half-up half-down, high-top fade, 360 waves, bantu knots, two-strand twist-out. Some of the short styles wear light stubble; most heads have none. Below, a labelled row of five facial-hair options on the same doll face: moustache, goatee, short boxed beard, full beard, sideburns. Then a labelled strip of hair colours as yarn balls: natural black, soft black-brown, ash brown, chestnut, copper red, golden blonde, platinum, silver-grey, lilac, rose. Straight hair is drawn as smooth sleek yarn strands; textured hair is drawn with care for real structure. Matte yarn textures, soft warm outlines, plain warm parchment background (#FFF3DF). Original designs. Caption: "CH-14 · Hair, second sheet — concept target, not gameplay".
+
+### CH-15 · Clothing, second sheet
+
+This sheet was added by the owner for more wardrobe range. It mixes everyday, cozy, smart, sporty and seasonal looks, and adds shoes, bags and small accessories. Presentations are mixed and never labelled by gender: any outfit can go on any player.
+
+**Sheet:**
+
+- **Ten full-figure outfits** on varied skin tones and hairstyles (including some from CH-14):
+  - hoodie with joggers;
+  - flannel shirt with jeans;
+  - button-up shirt with a sweater vest and pleated trousers;
+  - turtleneck with corduroy trousers;
+  - a jumpsuit;
+  - a pinafore over a striped top;
+  - a puffer vest over a long-sleeve tee with cargo shorts;
+  - a track jacket with track trousers;
+  - cozy pyjamas with slippers;
+  - a gardening smock with a sunhat.
+- **Shoes row:** sneakers, ankle boots, sandals, Mary Janes, wellies, loafers.
+- **Accessories row:** bucket hat, baseball cap, headband, scrunchie, small hoop earrings, a pendant necklace, backpack, crossbody satchel, bow tie, suspenders.
+
+**Exclude:** brand logos or slogans, sexualised clothing, real-world uniforms and religious or ceremonial garments (those deserve their own careful design if ever wanted).
+
+**Prompt:**
+> Original wardrobe sheet for a cozy handcrafted storybook game: ten rounded doll-like characters matching the attached approved sheets, with varied skin tones and hairstyles, each in a different hand-made outfit: hoodie with joggers; flannel shirt with jeans; button-up shirt with sweater vest and pleated trousers; turtleneck with corduroy trousers; a jumpsuit; a pinafore over a striped top; a puffer vest over a long-sleeve tee with cargo shorts; a track jacket with track trousers; cozy pyjamas with slippers; a gardening smock with a sunhat. Presentations are mixed and never labelled by gender. Below, a labelled shoes row: sneakers, ankle boots, sandals, Mary Janes, wellies, loafers. Then a labelled accessories row: bucket hat, baseball cap, headband, scrunchie, small hoop earrings, pendant necklace, backpack, crossbody satchel, bow tie, suspenders. Small embroidered star, moon and leaf details, visible stitching, matte felt, knit, denim-look and cotton textures, soft warm outlines, plain warm parchment background (#FFF3DF). No logos or text on clothing. Original designs, not based on any existing brand or franchise. Caption: "CH-15 · Clothing, second sheet — concept target, not gameplay".
 
 ## After generating
 
