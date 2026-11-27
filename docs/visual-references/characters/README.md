@@ -1,6 +1,6 @@
 # Character concept targets · index and translation rules
 
-**Status:** wave 1 generated and owner approved, November 27, 2026. These are concept targets, not gameplay.
+**Status:** waves 1 and 2 and CH-13 (the egg) generated and owner approved, November 27, 2026. Wave 3 (player character) not yet generated. These are concept targets, not gameplay.
 
 The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules. The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full:
 
@@ -46,10 +46,60 @@ The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules.
 - His scale on the hat: small enough to perch comfortably.
 - The pose row as animation targets: a quick head tilt, a puffed scolding chirp, carrying a sealed letter, clutching a pebble with a guilty look, flight, and sleep with a drooping tuft.
 
+## Wave 2 · Hatchlings, for the growth milestone (§9) and the hatchling material pass
+
+These sheets apply to every family.
+
+- **Material.** Plush felt with a short, even nap and visible pale seam stitching replaces the spiky shell fur.
+- **Kept from the current game.** Round chubby proportions with a big head, dark oval eyes with a highlight, and soft blush.
+- **Growth.** Each family grows Hatchling, then Budling with fuller ears and tail, a faint crescent marking and two felt wing buds, then Bloom.
+- **Wings.** One wing in each player's star colour, and a soft glow after dark.
+
+| Sheet (documentation only) | Transfer into the game | Ignore or defer |
+| --- | --- | --- |
+| [CH-04 · Fox family](CH-04-Fox-Family.png) | Apricot felt with a cream bib and a white tail tip. Bloom ember-moth wings with stitched moon and star motifs, and a tail tip that glows like a lit wick. Poses: curious head tilt, pounce, sweeping tail. | Nothing. |
+| [CH-05 · Bear family](CH-05-Bear-Family.png) | Honey felt with stitched round ears and a cream snout and bib. Bloom pressed-leaf wings with stitched veins, and a clover crown. Poses: broad soft paws, slow deliberate step, big stretch. | The puffy tail is drawn larger than a bear's; keep it small, as CH-09's "short tail" shows. |
+| [CH-06 · Bunny family](CH-06-Bunny-Family.png) | Pearl felt with pink inner ears. Upright ears as a Hatchling that flop fully as a Budling and Bloom. Dandelion-fluff wings, with seeds drifting at night. Poses: ear twitch, gentle hop, settling down. | Nothing. |
+| [CH-07 · Axolotl family](CH-07-Axolotl-Family.png) | Rose felt with three leafy frills on each side and a tapered tail. Bloom frills stretched into translucent gauzy veils; it drifts more than it flies. Poses: happy wiggle, splash, frills fanned out. | Nothing. |
+| [CH-08 · Hatchling expressions](CH-08-Hatchling-Expressions.png) | The eight states, carried by eyes, brows, ears or frills and blush, plus each family's sleepy stretch, which is the welcome-back moment. | "Determined" brows read close to cross; soften them toward resolve when animating. The game never shows a hatchling upset with the player. |
+| [CH-09 · What the charts change](CH-09-What-the-Charts-Change.png) | See [CH-09 transfer details](#ch-09-transfer-details) below. | Wing colours on the trine, sextile, square and opposition examples: in the game, each wing is always one player's colour (blueprint §9), and the contact sets only the *pattern*. |
+
+### CH-09 transfer details
+
+- Coat tinting from the two egg colours. The sheet shows stronger tints, including blue-grey and sage bears, than the game's current light 22% tint. That is the approved direction, but the family stays recognisable.
+- Markings: crescent patch, freckle spots, forehead mark, belly star.
+- Tails: short, curled, long sweep.
+- Wing patterns by contact type:
+  - conjunction: half spots that join into one whole spot when folded;
+  - trine: flowing vines;
+  - sextile: stitched moons and stars;
+  - square: knotted floral, crossed but lovely;
+  - opposition: mirrored moons.
+
+## CH-13 · The egg, for the hatching scene and opening polish (§7)
+
+| Sheet (documentation only) | Transfer into the game | Ignore or defer |
+| --- | --- | --- |
+| [CH-13 · The Egg and the Meeting of Two Stars](CH-13-The-Egg.png) | See [CH-13 transfer details](#ch-13-transfer-details) below. | The small cottage in the vignette is scenery: the real hatching happens at the existing spot by the door. |
+
+### CH-13 transfer details
+
+- A plush felt egg whose two chart colours spiral together, with stitched seams and pale speckle stitching.
+- Three warmings: glow and wobble, a stitched crack, then light through the seams.
+- The **petal opening** at the hatch, owner approved, replacing the current burst into pieces.
+- Two stars, one in each player's colour, spiralling down with braided trails.
+- The egg never hints at which family is inside.
+
 ## Notes for implementation
 
-All three sheets share the game's established face language: dark oval eyes with a highlight, soft blush and simple mouths. They also share its rounded doll proportions, so the rebuild is a material and silhouette upgrade, not a redesign.
+All the sheets share the game's established face language: dark oval eyes with a highlight, soft blush and simple mouths. They also share its rounded doll proportions, so the rebuild is a material and silhouette upgrade, not a redesign.
 
-Once the residents match these sheets, the player character and the hatchling will be the remaining figures in the earlier construction. Waves 2 and 3 of the brief cover them.
+Once the residents and hatchlings match these sheets, the player character will be the last figure in the earlier construction. Wave 3 of the brief covers it.
 
-Implementation picks this wave up with Living World Foundation. The sheets don't reorder milestones.
+Implementation picks each wave up with its milestone:
+
+- Wave 1 with Living World Foundation.
+- Wave 2 with §9 growth and the hatchling material pass.
+- CH-13 with the hatching scene and opening polish.
+
+The sheets don't reorder milestones.
