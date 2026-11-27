@@ -1,6 +1,6 @@
 # Where Stars Hatch · Character concept brief
 
-**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **Wave 1 (CH-01 to CH-03) is generated and owner approved; see the [index and translation rules](README.md). Waves 2 and 3 are not generated yet.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
+**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **Wave 1 (CH-01 to CH-03) is generated and owner approved; see the [index and translation rules](README.md). Waves 2 and 3, and CH-13 (the egg), are not generated yet.** It sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
 
 > Every connection creates a different little universe.
 
@@ -232,6 +232,36 @@ The wing patterns other than the conjunction are open design decisions in the sa
 
 **Prompt:**
 > Original variation sheet for a cozy handcrafted storybook game: a plush honey-felt bear-like creature shown as small labelled figures demonstrating how two people's birth charts change it: (1) the same baby creature tinted by four different pairs of soft colours; (2) four markings (crescent patch, freckle spots, forehead mark, belly star); (3) three tail shapes (short, curled, long sweep); (4) five pairs of fairy wings with embroidered patterns: a conjunction pattern where each wing holds half a spot that joins when folded, plus four labelled "proposal" patterns for trine, sextile, square and opposition using circles, paired stars, arcs and fine threads. Matte felt, soft outlines, plain parchment background (#FFF3DF). Original design. Caption: "CH-09 · What the charts change — concept target, not gameplay".
+
+### CH-13 · The Egg and the Meeting of Two Stars
+
+This sheet comes after the hatchling sheets so its felt and stitching match what it hatches into. It supports the hatching scene now and the "Meeting of Two Stars" signature experience and opening polish (§7, §17) later. It's numbered CH-13 so the existing sheet numbers stay put.
+
+**Established (current game):**
+
+- Two stars, one in each person's star colour, fall from the real sky over the garden by the cottage door. They spiral around each other as they descend, leaving trails.
+- They meet and land as one egg, with a soft flash and a little bounce.
+- The egg carries both colours, one person's at its base and the other's at its top, with pale speckles.
+- The player warms it three times. Each warming makes it wobble and adds a crack; the hints read "It wiggled! Keep it warm…" and "Almost… one more."
+- On the third warming the shell bursts in a flash and the hatchling appears.
+- The egg looks the same whatever family is inside. It must never reveal fox, bear, bunny or axolotl.
+
+**Sheet:**
+
+- **The egg as a system.** The same felt-and-stitch egg in four different colour pairs, labelled *"example colours; set by each garden's charts"*. The two colours braid or spiral together, two becoming one, rather than sitting in flat bands.
+- **The three warmings.** A faint inner glow and a wobble; a stitched crack; light leaking through the stitched seams.
+- **The hatch moment.** The shell opens in a flash of light, with nothing visible inside. A petal-like opening may be shown, labelled *"proposal"*, since the current game bursts the shell into pieces.
+- **The Meeting of Two Stars.** Two small glowing stars in the example colours, spiralling around each other as they fall, their trails braiding before they meet.
+- **Material swatches:** felt shell, embroidery thread, the speckle stitching, and the glow.
+
+**Exclude:**
+
+- Dragon or dinosaur eggs, scales, nests of straw, and baskets.
+- Any creature silhouette, ear, tail or frill showing through the shell.
+- Cracked-eggshell realism, and yolk.
+
+**Prompt:**
+> Original prop and moment sheet for a cozy handcrafted storybook game: "The Egg", a round plush felt egg with visible stitched seams, in which two soft colours spiral and braid together from base to top, scattered with small pale embroidered speckle stitches. Matte felt and embroidery thread textures, soft warm outlines, gentle even studio light, plain warm parchment background (#FFF3DF). Rows: (1) the same egg in four different colour pairs (peach and sage, rose and lavender, honey and teal, coral and mint), labelled "example colours; set by each garden's charts"; (2) three warming stages, labelled "warm 1", "warm 2" and "warm 3": a faint inner glow with a little wobble, then a stitched zigzag crack, then warm light leaking through the stitched seams; (3) the hatch moment, the shell opening in a soft flash of light with nothing visible inside, plus a second version where the shell opens like felt petals, labelled "proposal"; (4) a small rounded indigo night vignette of two glowing stars, one peach and one sage, spiralling around each other as they fall, their light trails braiding together above a tiny felt garden. Material swatches: felt shell, embroidery thread, speckle stitch, soft glow. The egg must never hint at which creature is inside: no ears, tails, scales or silhouettes. Original design, not based on any existing game or franchise. Caption: "CH-13 · The Egg and the Meeting of Two Stars — concept target, not gameplay".
 
 ## Wave 3 · The player character, for Expanded Character Wardrobe
 
