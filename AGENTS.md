@@ -15,3 +15,7 @@ Read [the current client ledger](docs/Autonomous-Development-Ledger.json) and [h
 
 ## Verification and release
 Follow normal development, full verification and deployment. The owner's latest November 26 instruction withdraws the resource-conservation default; do not introduce usage-driven delays, batching requirements or workflow restructuring unless explicitly requested. Preserve existing regression and release gates. No new autonomous grant is implied.
+
+## Celestial Folkcraft visual development
+
+For the §17 world refinement and any later review, read the [Visual Production Specification](docs/Celestial-Folkcraft-Visual-Production-Specification.md), [mandatory reference-only protocol](docs/visual-references/celestial-folkcraft/README.md), and [implementation handoff](docs/visual-references/celestial-folkcraft/Implementation-Handoff.md). The eight concept illustrations are documentation-only, even if supplied as an attachment instead of repository files; never use their pixels, crops, overlays or derivatives as runtime art or substitute them for original interactive 3D implementation. Preserve geography and approved scope. Follow the existing checked release and distinguish owner playtest from agent render inspection. ChatGPT leads the current pass; Claude is optional for specific later refinements.
