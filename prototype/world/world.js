@@ -1374,11 +1374,16 @@ $('restart').addEventListener('click', () => { voices.stop(); try { localStorage
 
 /* ---------- Two births in, everything else follows ---------- */
 const CITIES = window.AB_CITIES;
-for (const sel of ['a-city', 'b-city']) { const s = $(sel); CITIES.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = c[0]; s.appendChild(o); }); }
-$('a-city').value = CITIES.findIndex(c => c[0] === 'San Francisco, CA'); $('b-city').value = CITIES.findIndex(c => c[0] === 'New York, NY');
-for (const p of ['a', 'b']) $(p + '-notime').addEventListener('change', e => { $(p + '-time').disabled = e.target.checked; });
+const places=window.AB_PLACES;
+const placeFields={};
+for(const p of ['a','b']){
+  const resetTime=()=>{const n=$(p+'-time-occurrence');n.replaceChildren(new Option('Choose the earlier or later occurrence',''));$(p+'-time-choice').hidden=true;$(p+'-birth-error').textContent='';};
+  placeFields[p]=places.mount(p,resetTime);
+  for(const k of ['date','time'])$(p+'-'+k).addEventListener('input',resetTime);
+  $(p+'-notime').addEventListener('change',e=>{$(p+'-time').disabled=e.target.checked;resetTime();});
+}
 const SAMPLE = {a:{name:'You', date:'1994-04-21', time:'08:15', city:CITIES.findIndex(c => c[0] === 'Los Angeles, CA')}, b:{name:'Them', date:'1992-11-03', time:'22:40', city:CITIES.findIndex(c => c[0] === 'New York, NY')}};
-const toBirth = p => { const c = CITIES[p.city]; return {name:p.name, date:p.date, time:p.time, city:{name:c[0], lat:c[1], lon:c[2], tz:c[3]}}; };
+const toBirth=places.toBirth;
 function setBond(a, b) {
   NAME_A = a.name || 'You'; NAME_B = b.name || 'Them';
   chartA = AB.chart(toBirth(a)); chartB = AB.chart(toBirth(b));
@@ -1387,8 +1392,26 @@ function setBond(a, b) {
   buildPages(); updateBookButton(); computeWeather();
 }
 function readForm() {
-  const r = p => ({name:($(p + '-name').value || '').trim() || (p === 'a' ? 'You' : 'Them'), date:$(p + '-date').value, time:$(p + '-notime').checked ? '' : $(p + '-time').value, city:+$(p + '-city').value});
-  return {a:r('a'), b:r('b')};
+  function read(p) {
+    const date=$(p+'-date').value, unknown=$(p+'-notime').checked, time=unknown?'':$(p+'-time').value, error=$(p+'-birth-error');
+    const fail=(msg,id)=>{error.textContent=msg;$(p+'-'+id).focus();return null;};
+    error.textContent='';
+    if(!date)return fail('Please add a birth date.','date');
+    if(!unknown&&!time)return fail('Enter a birth time or select “I don’t know the time”.','time');
+    if(!placeFields[p].require())return null;
+    const city=placeFields[p].get();let options;
+    try{options=AB.localCandidates(date,time||'12:00',city.tz);}catch(_){return fail('This time zone could not be resolved on this browser. Check the selected location.','city');}
+    if(!options.length)return fail('That local date or clock time did not occur in this time zone. Check the date/time; if the time is unknown, select that option.','date');
+    let chosen=options[0];
+    const sel=$(p+'-time-occurrence'), wrap=$(p+'-time-choice');
+    if(time&&options.length>1){
+      if(wrap.hidden){sel.replaceChildren(new Option('Choose the earlier or later occurrence',''));options.forEach((o,i)=>sel.add(new Option((i===0?'Earlier occurrence':i===options.length-1?'Later occurrence':'Occurrence '+(i+1))+' · '+AB.offsetLabel(o.offset),o.utc)));wrap.hidden=false;}
+      chosen=options.find(o=>o.utc===sel.value);
+      if(!chosen)return fail('This clock time occurred more than once. Choose the occurrence from the options.','time-occurrence');
+    }else wrap.hidden=true;
+    return {name:($(p+'-name').value||'').trim()||(p==='a'?'You':'Them'),date,time,city,utc:chosen.utc};
+  }
+  const a=read('a');if(!a)return null;const b=read('b');return b?{a,b}:null;
 }
 function begin(pair) {
   hillKnown=false;birdTalkCount=0;orchardKnown=false;
@@ -1398,7 +1421,7 @@ function begin(pair) {
   $('entry').hidden = true; document.body.classList.remove('entering');
   if (savedLook) { saved.look = savedLook; save(); startHatchScene(); } else openLook(() => startHatchScene());
 }
-$('births').addEventListener('submit', e => { e.preventDefault(); const f = readForm(); if (!f.a.date || !f.b.date) { (f.a.date ? $('b-date') : $('a-date')).focus(); say('Please add both birth dates.'); return; } begin(f); });
+$('births').addEventListener('submit', e => { e.preventDefault(); const f = readForm(); if(f) begin(f); });
 $('sample').addEventListener('click', () => begin(SAMPLE));
 
 /* ---------- Hatching by the door, under the real sky ---------- */

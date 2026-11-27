@@ -20,17 +20,20 @@ jobs:
             node --check "$file"
           done
           node --input-type=module --check < server/worker.js
-          python3 -m py_compile tools/build_site.py
+          python3 -m py_compile tools/build_site.py prototype/world/build_places.py
       - name: Build the site once and record candidate provenance
         run: |
           set -euo pipefail
           python3 tools/build_site.py
+          python3 prototype/world/build_places.py --output dist/places-data
           mkdir -p "$RUNNER_TEMP/release-bundle"
-          cp dist/index.html "$RUNNER_TEMP/release-bundle/index.html"
+          cp -a dist/index.html dist/places-data "$RUNNER_TEMP/release-bundle/"
           cd "$RUNNER_TEMP/release-bundle"
           printf '%s\n' "$GITHUB_SHA" > source-sha
-          sha256sum index.html > SHA256SUMS
-          cat source-sha SHA256SUMS
+          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          cat source-sha
+          cat places-data/manifest.json
+          wc -l SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: release-bundle-${{ github.sha }}-${{ github.run_attempt }}
@@ -100,17 +103,26 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           cd "$RUNNER_TEMP/release-bundle"
           test "$(cat source-sha)" = "$GITHUB_SHA"
-          test "$(wc -l < SHA256SUMS)" -eq 1
-          grep -Ex '[0-9a-f]{64}  index.html' SHA256SUMS
-          sha256sum --check --strict SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
+          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
+          sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
+          cp -a "$RUNNER_TEMP/release-bundle/places-data" dist/
       - name: Start isolated lane HTTP server
         run: |
           set -euo pipefail
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/astral-bloom-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/prototype/world/index.html >/dev/null
+      - name: Worldwide birthplace data and onboarding regression
+        env:
+          WORLD_BUNDLE_PREBUILT: '1'
+        run: |
+          set -euo pipefail
+          node prototype/world/test-places.cjs
+          (cd dist && sha256sum --check --strict "$RUNNER_TEMP/release-bundle/SHA256SUMS" >/dev/null)
       - name: Bundled hill regression
         env:
           WORLD_BUNDLE_PREBUILT: '1'
@@ -172,11 +184,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           cd "$RUNNER_TEMP/release-bundle"
           test "$(cat source-sha)" = "$GITHUB_SHA"
-          test "$(wc -l < SHA256SUMS)" -eq 1
-          grep -Ex '[0-9a-f]{64}  index.html' SHA256SUMS
-          sha256sum --check --strict SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
+          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
+          sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
+          cp -a "$RUNNER_TEMP/release-bundle/places-data" dist/
       - name: Start isolated lane HTTP server
         run: |
           set -euo pipefail

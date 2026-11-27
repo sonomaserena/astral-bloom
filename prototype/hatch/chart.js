@@ -66,11 +66,40 @@ function localToUTC(dateStr, timeStr, timeZone) {
   return new Date(utc);
 }
 
+
+// New entry uses a round-trip wall-clock resolver and stores the chosen UTC
+// instant. Legacy saves continue using localToUTC unchanged.
+function utcParts(y,m,d,h=0,min=0,s=0) {
+  const t=new Date(0);t.setUTCFullYear(y,m-1,d);t.setUTCHours(h,min,s,0);return t.getTime();
+}
+function wallOffset(utcMs, timeZone) {
+  const f=new Intl.DateTimeFormat('en-US',{timeZone,calendar:'gregory',numberingSystem:'latn',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p=Object.fromEntries(f.formatToParts(new Date(utcMs)).map(x=>[x.type,x.value]));
+  return utcParts(+p.year,+p.month,+p.day,+p.hour,+p.minute,+p.second)-utcMs;
+}
+function localCandidates(dateStr,timeStr,timeZone) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)||!/^\d{2}:\d{2}$/.test(timeStr))return [];
+  const [y,m,d]=dateStr.split('-').map(Number),[h,min]=timeStr.split(':').map(Number);
+  if(y<1||m<1||m>12||d<1||d>31||h>23||min>59)return [];
+  const wall=utcParts(y,m,d,h,min), check=new Date(wall);
+  if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d)return [];
+  // Observe offsets on both sides of possible transitions, including
+  // half-hour shifts, date-line jumps and historical second offsets.
+  const offsets=new Set();
+  for(let hours=-36;hours<=36;hours+=6)offsets.add(wallOffset(wall+hours*3600000,timeZone));
+  return [...offsets].map(offset=>wall-offset).filter(ms=>ms+wallOffset(ms,timeZone)===wall).sort((a,b)=>a-b).map(ms=>({utc:new Date(ms).toISOString(),offset:(wall-ms)/1000}));
+}
+function offsetLabel(seconds) {
+  const sign=seconds<0?'−':'+',n=Math.abs(seconds),pad=x=>String(x).padStart(2,'0');
+  return 'UTC'+sign+pad(Math.floor(n/3600))+':'+pad(Math.floor(n/60)%60)+(n%60?':'+pad(n%60):'');
+}
+
 // ---------- One natal chart ----------
 function chart(birth) {
   const A = root.Astronomy;
   const known = !!birth.time;
-  const when = localToUTC(birth.date, known ? birth.time : '12:00', birth.city.tz);
+  const when = birth.utc ? new Date(birth.utc) : localToUTC(birth.date, known ? birth.time : '12:00', birth.city.tz);
+  if (!Number.isFinite(when.getTime())) throw new Error('Invalid resolved birth instant');
   const lon = {};
   for (const p of PLANETS) lon[p] = norm(A.Ecliptic(A.GeoVector(BODY[p], when, true)).elon);
   let asc = null;
@@ -182,5 +211,5 @@ function transits(A, B, date) {
   return out.sort((a, b) => b.score - a.score);
 }
 
-root.AstroBloom = {transits, quirk, PLANETS, GLYPH, SIGNS, SIGN_GLYPH, PLANET, HOUSE, chart, synastry, creature, aspectLine, poss, localToUTC, signElement};
+root.AstroBloom = {transits, quirk, PLANETS, GLYPH, SIGNS, SIGN_GLYPH, PLANET, HOUSE, chart, synastry, creature, aspectLine, poss, localToUTC, localCandidates, offsetLabel, signElement};
 })(typeof window !== 'undefined' ? window : globalThis);

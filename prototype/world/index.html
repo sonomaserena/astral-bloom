@@ -65,6 +65,14 @@ body.entering .top,body.entering .dock,body.entering .bookbtn,body.hatching .boo
 #entry input[type=text],#entry input[type=date],#entry input[type=time],#entry select{width:100%;min-height:44px;border-radius:12px;border:2px solid #eadff7;background:#fff;padding:6px 10px;font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #entry .check{display:flex;gap:8px;align-items:center;font-weight:600}
+.place-results{margin-top:5px;max-height:205px;overflow:auto;overscroll-behavior:contain;background:#fff;border:2px solid #eadff7;border-radius:12px}
+.place-result{padding:8px 10px;min-height:44px;cursor:pointer;border-bottom:1px solid #eee6f7;overflow-wrap:anywhere}
+.place-result:last-child{border-bottom:0}.place-result[aria-selected="true"],.place-result:hover{background:#f1e8ff}
+.place-result strong,.place-result small{display:block}.place-result small{font-size:.78rem;color:#63566e}
+.place-status,.birth-error{margin:5px 0;font-size:.82rem;overflow-wrap:anywhere}.birth-error{color:#8b3645}.birth-error:empty,.place-status:empty{display:none}
+.place-retry{font-size:.8rem;min-height:44px;padding:0 4px}.place-manual{font-size:.84rem;margin:2px 0 8px}.place-manual summary{cursor:pointer;min-height:44px;display:list-item;padding:9px 0;font-weight:700}
+.place-manual p{margin:4px 0}#entry input[aria-invalid="true"]{border-color:#b35c6c}#entry .place-manual .chip{min-height:44px}
+#entry .place-credit a{color:#594475;text-decoration:underline}
 .go{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0 6px}
 .big{min-height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;font-family:var(--title);font-weight:700;font-size:1.15rem;
   background:linear-gradient(180deg,#ffd0bf,#ffa48f);color:#4a2b2b;box-shadow:0 5px 0 #e07f6d,0 10px 22px rgba(224,127,109,.35)}
@@ -211,17 +219,44 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
           <label for="a-name">Name</label><input id="a-name" type="text" placeholder="You" maxlength="18" autocomplete="off">
           <div class="two"><div><label for="a-date">Birth date</label><input id="a-date" type="date" required></div><div><label for="a-time">Birth time</label><input id="a-time" type="time" value="12:00"></div></div>
           <label class="check"><input type="checkbox" id="a-notime"> I don't know the time</label>
-          <label for="a-city">Born in</label><select id="a-city"></select>
+          <label for="a-city">Born in</label>
+          <input id="a-city" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="a-city-results" aria-describedby="a-city-status" placeholder="Type a city or town" maxlength="100" autocomplete="off" spellcheck="false">
+          <div id="a-city-results" class="place-results" role="listbox" aria-label="Matching birthplaces" hidden></div>
+          <p id="a-city-status" class="place-status" role="status">Type at least two letters, then choose your birthplace.</p>
+          <button id="a-city-retry" type="button" class="link place-retry">Retry search</button>
+          <details id="a-city-manual" class="place-manual"><summary>Can't find your birthplace?</summary>
+            <p>Use exact coordinates and the local IANA time zone if you know them. An incorrect location can change your chart.</p>
+            <label for="a-manual-name">Place, region and country</label><input type="text" id="a-manual-name" maxlength="160" autocomplete="off">
+            <div class="two"><div><label for="a-manual-lat">Latitude</label><input type="text" inputmode="decimal" id="a-manual-lat" placeholder="35.78"></div><div><label for="a-manual-lon">Longitude</label><input type="text" inputmode="decimal" id="a-manual-lon" placeholder="-78.64"></div></div>
+            <label for="a-manual-tz">IANA time zone</label><input type="text" id="a-manual-tz" placeholder="America/New_York" maxlength="100" autocapitalize="none" spellcheck="false">
+            <p id="a-manual-error" class="place-status" role="alert"></p><button id="a-manual-use" type="button" class="chip">Use exact location</button>
+          </details>
+          <div id="a-time-choice" hidden><label for="a-time-occurrence">This clock time happened twice. Which occurrence?</label><select id="a-time-occurrence"><option value="">Choose the earlier or later occurrence</option></select></div>
+          <p id="a-birth-error" class="birth-error" role="alert"></p>
         </fieldset>
         <fieldset class="person"><legend><span class="dot" style="background:#c9a0ff"></span>Second person</legend>
           <label for="b-name">Name</label><input id="b-name" type="text" placeholder="Them" maxlength="18" autocomplete="off">
           <div class="two"><div><label for="b-date">Birth date</label><input id="b-date" type="date" required></div><div><label for="b-time">Birth time</label><input id="b-time" type="time" value="12:00"></div></div>
           <label class="check"><input type="checkbox" id="b-notime"> I don't know the time</label>
-          <label for="b-city">Born in</label><select id="b-city"></select>
+          <label for="b-city">Born in</label>
+          <input id="b-city" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="b-city-results" aria-describedby="b-city-status" placeholder="Type a city or town" maxlength="100" autocomplete="off" spellcheck="false">
+          <div id="b-city-results" class="place-results" role="listbox" aria-label="Matching birthplaces" hidden></div>
+          <p id="b-city-status" class="place-status" role="status">Type at least two letters, then choose your birthplace.</p>
+          <button id="b-city-retry" type="button" class="link place-retry">Retry search</button>
+          <details id="b-city-manual" class="place-manual"><summary>Can't find your birthplace?</summary>
+            <p>Use exact coordinates and the local IANA time zone if you know them. An incorrect location can change your chart.</p>
+            <label for="b-manual-name">Place, region and country</label><input type="text" id="b-manual-name" maxlength="160" autocomplete="off">
+            <div class="two"><div><label for="b-manual-lat">Latitude</label><input type="text" inputmode="decimal" id="b-manual-lat" placeholder="35.78"></div><div><label for="b-manual-lon">Longitude</label><input type="text" inputmode="decimal" id="b-manual-lon" placeholder="-78.64"></div></div>
+            <label for="b-manual-tz">IANA time zone</label><input type="text" id="b-manual-tz" placeholder="America/New_York" maxlength="100" autocapitalize="none" spellcheck="false">
+            <p id="b-manual-error" class="place-status" role="alert"></p><button id="b-manual-use" type="button" class="chip">Use exact location</button>
+          </details>
+          <div id="b-time-choice" hidden><label for="b-time-occurrence">This clock time happened twice. Which occurrence?</label><select id="b-time-occurrence"><option value="">Choose the earlier or later occurrence</option></select></div>
+          <p id="b-birth-error" class="birth-error" role="alert"></p>
         </fieldset>
       </div>
       <div class="go"><button class="big" type="submit">Let them meet ✦</button><button class="link" type="button" id="sample">or try a sample couple</button></div>
-      <p class="fine">Everything is calculated and kept on this device; nothing is sent anywhere. Astrology here is for play and reflection, never a verdict on anyone.</p>
+      <p class="fine">Charts are calculated and kept on this device unless you choose to share a garden. Birthplace search loads a small index from this game's server; names, birth dates and times are not sent for lookup. Astrology here is for play and reflection, never a verdict on anyone.</p>
+      <p class="fine place-credit">Place data: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, adapted for search). Coverage is broad rather than exhaustive; historical time-zone records, especially before 1970, may be incomplete.</p>
     </form>
   </div>
 </section>

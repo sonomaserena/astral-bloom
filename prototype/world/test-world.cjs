@@ -12,6 +12,10 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
   try {
     for (const [w, h] of (process.env.SIZES || '390x844,1440x900').split(',').map(s => s.split('x').map(Number))) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, timezoneId: 'America/Los_Angeles' });
+      await ctx.route('**/places-data/*.json',r=>r.fulfill({json:[
+        [1,'San Francisco','California','United States',37.77,-122.42,'America/Los_Angeles',800000,['san francisco'],'US CA',''],
+        [2,'New York','New York','United States',40.71,-74.01,'America/New_York',8000000,['new york'],'US NY','']
+      ]}));
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1') && !r.url().endsWith('/api/health')) errors.push(r.status() + ' ' + r.url()); });
@@ -22,6 +26,8 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await shot(page, `r-entry-${w}`);
       await page.fill('#a-name', 'Serena'); await page.fill('#a-date', '1994-04-21'); await page.fill('#a-time', '08:15');
       await page.fill('#b-name', 'Jules'); await page.fill('#b-date', '1992-11-03'); await page.fill('#b-time', '22:40');
+      await page.fill('#a-city','San Francisco');await page.locator('#a-city-results [role=option]').first().click();
+      await page.fill('#b-city','New York');await page.locator('#b-city-results [role=option]').first().click();
       await page.click('#births button[type=submit]');
       // your look comes next on a first visit
       await page.locator('#look').waitFor({ state: 'visible' });

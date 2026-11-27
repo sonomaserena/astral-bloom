@@ -53,11 +53,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           cd "$RUNNER_TEMP/release-bundle"
           test "$(cat source-sha)" = "$GITHUB_SHA"
-          test "$(wc -l < SHA256SUMS)" -eq 1
-          grep -Ex '[0-9a-f]{64}  index.html' SHA256SUMS
-          sha256sum --check --strict SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
+          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
+          sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
+          cp -a "$RUNNER_TEMP/release-bundle/places-data" dist/
       - name: Make sure the garden tables exist
         if: steps.secrets.outputs.ready == 'true'
         env:
@@ -78,11 +80,15 @@ jobs:
           for i in $(seq 1 12); do
             if curl -fLsS --compressed "$base/?build=$GITHUB_SHA" -o /tmp/astral-live.html &&
                cmp -s dist/index.html /tmp/astral-live.html &&
+               curl -fLsS --compressed "$base/places-data/manifest.json?build=$GITHUB_SHA" -o /tmp/astral-live-places.json &&
+               cmp -s dist/places-data/manifest.json /tmp/astral-live-places.json &&
+               curl -fLsS --compressed "$base/places-data/00.json?build=$GITHUB_SHA" -o /tmp/astral-live-shard.json &&
+               cmp -s dist/places-data/00.json /tmp/astral-live-shard.json &&
                curl -fsS "$base/api/health" | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"] is True'; then
               sha256sum dist/index.html /tmp/astral-live.html
               exit 0
             fi
             sleep 5
           done
-          echo "::error::The live Worker did not serve the exact verified build and healthy API."
+          echo "::error::The live Worker did not serve the exact verified page, birthplace index probe and healthy API."
           exit 1

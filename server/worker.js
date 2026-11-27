@@ -1,5 +1,5 @@
 /* Astral Bloom garden server (Cloudflare Worker + D1).
-   Only used when someone taps "Invite them": solo play never talks to this server.
+   Birth details are sent to the garden API only when someone explicitly invites; solo place search loads public static data.
    Each garden has two keys, one for the person who entered the births (A) and one for the
    person they invited (B). Keys travel in the invite link and are stored here only as hashes. */
 
@@ -33,9 +33,25 @@ function cleanBirth(p) {
   if (!p || typeof p !== 'object') return null;
   const date = str(p.date, 10), time = str(p.time, 5);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (time && !/^\d{2}:\d{2}$/.test(time))) return null;
-  const city = Number.isInteger(p.city) && p.city >= 0 && p.city < 1000 ? p.city : null;
-  if (city === null) return null;
-  return {name: str(p.name, 18).trim() || 'Someone', date, time, city};
+  const name=str(p.name,18).trim()||'Someone';
+  // Old numeric indices remain intact: existing gardens must not be recalculated.
+  if(Number.isInteger(p.city)&&p.city>=0&&p.city<1000)return {name,date,time,city:p.city};
+  const c=p.city;
+  if(!c||typeof c!=='object'||Array.isArray(c)||typeof c.name!=='string'||!c.name.trim()||c.name.length>300||
+    typeof c.lat!=='number'||!Number.isFinite(c.lat)||Math.abs(c.lat)>90||
+    typeof c.lon!=='number'||!Number.isFinite(c.lon)||Math.abs(c.lon)>180||
+    typeof c.tz!=='string'||c.tz.length>100||!/^(?:UTC|[A-Za-z_+\-0-9]+(?:\/[A-Za-z_+\-0-9]+)+)$/.test(c.tz))return null;
+  try{new Intl.DateTimeFormat('en-US',{timeZone:c.tz}).format(0);}catch(_){return null;}
+  const utc=p.utc;
+  if(typeof utc!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(utc))return null;
+  const instant=Date.parse(utc),wall=Date.parse(date+'T'+(time||'12:00')+':00.000Z');
+  if(!Number.isFinite(instant)||!Number.isFinite(wall)||new Date(instant).toISOString()!==utc||Math.abs(instant-wall)>26*3600000)return null;
+  // The source device resolved the actual occurrence. Retain its exact
+  // instant rather than reinterpreting it with the server's tzdb revision.
+  const city={name:c.name,lat:c.lat,lon:c.lon,tz:c.tz};
+  if(['geonames','manual','legacy'].includes(c.source))city.source=c.source;
+  if(typeof c.id==='string'&&/^\d{1,12}$/.test(c.id))city.id=c.id;
+  return {name,date,time,city,utc};
 }
 function cleanLook(l) {
   if (!l || typeof l !== 'object') return null;
