@@ -34,3 +34,24 @@ The Bloom wing materials match blueprint §9: ember-moth fox wings with a lit ta
 - **Missing test.** Round 1 shows silhouettes for Bloom forms only. Hatchling silhouettes, the hardest case, are untested.
 
 **Round 2 brief.** Hatchlings only, at game proportions. Show all three subspecies of each family in the same neutral colour, so that only shape distinguishes them, with a hatchling silhouette row beneath.
+
+## Round 2 · Same-colour hatchling shape tests
+
+| File | Family | Subspecies, left to right |
+| --- | --- | --- |
+| [CS-05-Bear-Hatchlings-Shape-Test.png](CS-05-Bear-Hatchlings-Shape-Test.png) | Bear | Mountain Bear, Mossbear, Blossom Bear |
+| [CS-06-Fox-Hatchlings-Shape-Test.png](CS-06-Fox-Hatchlings-Shape-Test.png) | Fox | Emberfox, Sunfox, Cometfox |
+
+All six are painted the same cream, at chubby game proportions.
+
+**Settled as shapes.** The Mountain Bear (shaggy coat and curled horn-tufts), the Blossom Bear (four-petal flower ears) and the Cometfox (one long swept ear, star mark, spiral comet tail) are each unmistakable in silhouette.
+
+**Needs one fix:**
+- **Sunfox.** Round ears and a petal collar make it a round blob that reads as a bear cub or lion, and its silhouette nearly matches the Mossbear's. It should keep pointed fox ears and a visible fox tail, with a mane of pointed sun-ray tufts rather than petals.
+- **Mossbear.** Its leaf collar repeats the Blossom Bear's petal collar. Moss should read as a soft, lumpy mound along the back with clover sprouts, so its silhouette line is bumpy rather than its outline being collared.
+- **Petal collars.** Reserve them for the Blossom Bear alone.
+
+**Optional:**
+- **Emberfox.** The curled forelock and curled tail drift toward a well-known franchise fox. One upright candle-flame tuft on the head would be more original, and it would echo the Bloom's lit-wick tail tip from blueprint §9.
+
+Bunnies and axolotls already separated by shape in round 1 and can go straight to growth-stage sheets.
