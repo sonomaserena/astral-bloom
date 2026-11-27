@@ -1,6 +1,6 @@
 # Celestial Genome · Integration plan
 
-**November 27, 2026 · Recommendations provisionally adopted by the owner as working defaults; she will confirm them on a considered reading.** Agents may plan and prepare against them. Treat any slice's implementation, and every item in §7, as still subject to her review and acceptance in the normal way. This plan reconciles the owner-approved [Genome and Commerce Direction Addendum](Genome-and-Commerce-Direction-Addendum.md) with the repository at `1242bab` (the same commit the addendum's author reviewed), the [Refinement Blueprint](Astral-Bloom-Refinement-Blueprint.md), the [North Star Charter](North-Star-Charter.md) and the [Celestial Folkcraft specification](Celestial-Folkcraft-Visual-Production-Specification.md). The creative direction is approved. What this document proposes, and what still needs Serena's review, is the order of work, the architecture, and a short list of decisions. It changes no code, starts no milestone and reorders nothing in the blueprint's build order. The Celestial Folkcraft second pass remains the active milestone, awaiting the owner's iPhone playtest.
+**November 27, 2026 · Owner-approved.** Serena approved this plan's recommendations, sequence and §7 decisions in full. As with every approved direction in this project, each slice's implementation still goes through the normal verification, release and owner playtest acceptance. This plan reconciles the owner-approved [Genome and Commerce Direction Addendum](Genome-and-Commerce-Direction-Addendum.md) with the repository at `1242bab` (the same commit the addendum's author reviewed), the [Refinement Blueprint](Astral-Bloom-Refinement-Blueprint.md), the [North Star Charter](North-Star-Charter.md) and the [Celestial Folkcraft specification](Celestial-Folkcraft-Visual-Production-Specification.md). The creative direction is approved. What this document proposes, and what still needs Serena's review, is the order of work, the architecture, and a short list of decisions. It changes no code, starts no milestone and reorders nothing in the blueprint's build order. The Celestial Folkcraft second pass remains the active milestone, awaiting the owner's iPhone playtest.
 
 ## 1. What the game's creature actually is today
 
@@ -64,7 +64,7 @@ The Codex has an ethical problem that needs solving at design time. One garden i
 
 ## 5. Development sequence
 
-**Revised emphasis (adopted November 27).** The heart of this direction is Serena's: a real celestial genome and twelve recognizable subspecies whose traits players can trace back to the two charts. That core is the priority, and it reaches players through growth. The Starprint is its first player-facing form, and also the cheapest test of the owner's hypothesis that astrology-minded cozy players will be drawn in by decoding their creature. The larger research layer (Codex, Lineage Atlas, free and Advanced Laboratories) stays approved in spirit but waits behind a playtest gate after G6, so it is built in response to evidence rather than ahead of it. The aim is a creature players can't stop looking at, never a compulsion loop (North Star Charter §3).
+**Revised emphasis (approved November 27).** The heart of this direction is Serena's: a real celestial genome and twelve recognizable subspecies whose traits players can trace back to the two charts. That core is the priority, and it reaches players through growth. The Starprint is its first player-facing form, and also the cheapest test of the owner's hypothesis that astrology-minded cozy players will be drawn in by decoding their creature. The larger research layer (Codex, Lineage Atlas, free and Advanced Laboratories) stays approved in spirit but waits behind a playtest gate after G6, so it is built in response to evidence rather than ahead of it. The aim is a creature players can't stop looking at, never a compulsion loop (North Star Charter §3).
 
 Two tracks run side by side. The world track continues exactly as the blueprint orders it: Folkcraft acceptance, then the Living World Foundation, then destinations and residents. The creature track takes the slot growth already holds as interleaved work. Its first four slices are pure logic, tests and an internal tool, so they touch neither the world scene nor anything the Folkcraft pass is changing. The charter supports this: growth is the feature that most strengthens attachment.
 
@@ -104,9 +104,9 @@ These three (Observatory, garden shelf, and a supporter bundle once its contents
 
 **Later, not launch blockers:** Celestial Society membership, personalized physical goods (print-on-demand first, with print files generated on the device and consent for any personal detail), standard subspecies merchandise, and generational breeding.
 
-## 7. Decisions that need Serena
+## 7. Decisions (approved as recommended)
 
-Each has a recommendation. On November 27 Serena adopted all ten as provisional working defaults. They should be confirmed on her considered review before the slice that depends on each one is accepted. None of them is guessed silently into the code.
+Each has a recommendation. On November 27 Serena approved all ten as recommended. They are settled decisions for the slices that depend on them.
 
 | # | Decision | Recommendation |
 | --- | --- | --- |
