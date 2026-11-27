@@ -1,0 +1,93 @@
+# Celestial Folkcraft · Second-pass artistic refinement
+
+**November 27, 2026 · blueprint §17.** Second pass after the owner's iPhone playtest found the first Folkcraft release (bf1dfd5, then c2b4558) too close to the earlier prototype. This pass rebuilt the outdoor world's lighting, botanical forms, ground and landmark surfaces inside the existing vendored Three.js r149 scene. Geography, interactions, saves, sharing, chart logic and the accepted HUD are unchanged. **Owner visual acceptance is pending a physical iPhone playtest.**
+
+## What changed in the rendered world
+
+**Light and shadow.** Shadows now keep 46% of the key light, so they fall as soft lavender pools rather than black shapes (one shader-chunk patch, applied before any material compiles). The key light follows the real sun or moon compass direction but is held at least 54° high by day and 58° at night, so tree shadows pool beneath crowns instead of streaking across paths. The sun and moon discs, phase and labels stay astronomically placed. A gentler six-step filtered ramp replaces the hard three-step toon bands. Night is moonlit indigo, with cool hemisphere fill, a soft cool rim on foliage, and small warm pools from the windows, the door lantern, the dock lantern and a new table lantern on the hill. The dock and door point lights are shorter and quadratic, so they glow locally instead of washing out the ground. At globe zoom, the key and sky fill swing toward the viewer, like a lamp over a tabletop diorama, and a thin Astral Horizon rim (§17) appears around the planet. A normal-offset shadow bias removes the self-shadow banding that streaked the curved globe.
+
+**Botanical forms.** Every tree is rebuilt from original procedural geometry: a swept, tapering trunk with root flare and branches reaching into the crown, and a crown of lumpy felt masses covered in stitched felt leaf cards. Leaves carry the crown's soft volume normal on both faces, plus baked depth shading. The four species now differ in silhouette:
+
+- **Orchard apple:** wide, low and cultivated.
+- **Cloudblossom:** billowing, with blossom clusters.
+- **Woodland:** tall and tiered.
+- **Lantern willow:** a dome with hanging leaf curtains.
+
+Geometry variants are shared between trees. Seasonal colour is repainted into vertex colour, so one foliage material serves the whole planet. Orchard apples are lathe-turned, with a stem and leaf. In spring they become blossom clusters, in summer small green fruit, in autumn red, and in winter the orchard is bare with a stored-fruit basket. Winter crowns elsewhere carry snow on their upward faces.
+
+**Ground and flora.** The ground has painted meadow patches baked into its vertices, plus a triplanar felt-fibre texture, so there's no UV pinch at the cottage pole. A soft earthen path ribbon runs under rounded, irregular stepping stones. Grass tufts are curved, tapering blades, darker at the root and shorter overall. Low meadow grass surrounds the orchard and hill. Flowers are now three instanced folk kinds: daisies, bellflowers and lavender spikes. Each original flower spot is kept as an anchor, so ladybugs, seasonal rules and the Blooming weather still work. Flower colonies, moonleaf shrubs, mushroom clusters (with a faint glow after dark), clover beds, mossy stones and pond reeds fill the quiet stretches in composed groups. Two or three lantern willows lean over the far pond bank, and up to 46 extra woodland trees fill the sparse stretches of both hemispheres.
+
+**Landmarks.**
+
+- **Cottage:** scalloped shingle roof with a flared eave, plaster walls with set stones, a stone footing and door arch, painted plank door with brass bands, window mullions, a climbing vine with white flowers, lavender pots, a doormat, and a bracket lantern.
+- **Dock and pond:** the pond is teal, deepening toward its centre, with drifting ripple light and faint night sparkle. A mossy stone bank, notched felt lily pads and pink lilies surround it. The dock lantern has a frame, and rope wraps the posts.
+- **Stargazing Hill:** the telescope is now honey brass, with the same silhouette. The table gets a lantern, a throw on the chair, and a low wildflower ring that leaves the approach and sky open.
+- **Orchard:** a woven basket with cloth, a rounded bench, two fence runs, and a hand-lettered sign.
+- **Sky:** pearl-blue by day, peach and lavender at dusk, indigo at night, with a warm horizon band, soft painted clouds, and stars of varied size that breathe slowly. The twinkle is skipped with reduced motion.
+
+**Foreground canopy.** Obstructing crowns now fade with an opaque stipple (screen-door) pattern rather than alpha transparency, so there's no translucent ghost disc and no sorting artefact. Faded foliage still lets taps through. The fade restores on wide view, on season change and on reload.
+
+## Rendering decisions
+
+The new builders live in `prototype/world/folkcraft.js`: original seeded noise, canvas-drawn tileable textures (felt leaf, felt, bark, wood grain, stone, meadow, plaster, shingles, weave, glow, clouds), the swept trunk, the species crowns and the instanced flora. `tools/build_site.py` inlines it and the workflow syntax-checks it. No new dependency, external asset or network fetch was added.
+
+All decorative layout uses its own seeds and runs after the hill, orchard, pond and cottage sites are fixed. The original tree, flower and grass random streams are consumed exactly as before, so landmark positions, route, map markers and the orchard and hill site selection are unchanged. New decoration is never a tap target, and every new tree registers its collision obstacle.
+
+New read-only diagnostics: `__world.pose()` places the walker for matched captures, and `__world.folkBudget()` reports triangles by category. The orchard test contract changes from "five foliage spheres per tree" to "one felt crown per tree, hidden in winter". Every other assertion is untouched.
+
+## Software Foundry consultation
+
+The catalog search covered Three.js, FastNoiseLite, simplex-noise, Mote, Procedural Terrains and Postprocessing. Every relevant record is reference-only, with commercial reuse not cleared. The techniques they point to are seeded noise, atmosphere shells and avoiding a full-screen effect stack on mobile, and all three were written as small original code against the existing r149 build. Postprocessing (bloom) was deliberately not adopted: localised emissive surfaces and sprites give the warm glow without a full-screen pass on iPhone.
+
+## Evidence (agent render inspection, not owner acceptance)
+
+Matched captures of the same synthetic fixture (charts A/B, 390×844 touch viewport, Los Angeles time zone, same pose, hour, season and camera), from the baseline (c2b4558 plus the capture helper) and from this candidate:
+
+- [Cottage, day and night](gameplay-evidence/folkcraft-second-pass/plate-cottage.jpg)
+- [Whole planet, day and night](gameplay-evidence/folkcraft-second-pass/plate-globe.jpg)
+- [Autumn orchard and dock at night](gameplay-evidence/folkcraft-second-pass/plate-places.jpg)
+- [Woodland and hill](gameplay-evidence/folkcraft-second-pass/plate-wild.jpg)
+- [Winter orchard and autumn planet](gameplay-evidence/folkcraft-second-pass/plate-seasons.jpg)
+
+I also inspected dusk, morning, rain, mist, all four creature families, the far side, the orchard close-up, spring and summer, and the cottage interior. The interior's radial layout, threads and labels are unchanged.
+
+**Measured in headless Chromium with software WebGL (SwiftShader).** This is not representative of iPhone frame rates.
+
+| View | Draw calls before → after | Triangles before → after |
+| --- | --- | --- |
+| Cottage, day | 613 → 458 | 340k → 431k |
+| Orchard, day | 548 → 449 | 346k → 399k |
+| Woodland, day | 359 → 259 | 321k → 415k |
+| Whole globe, night | 1,345 → 787 | 445k → 584k |
+
+Draw calls fell 15–42%, mainly because flowers went from seven meshes each to six instanced batches, and each tree is now about four calls. Triangle counts include the shadow pass and rose by roughly 25–30%. Software-rendered frame time rose by a similar proportion, because SwiftShader is bound by triangle rasterisation. A real mobile GPU usually cares more about draw calls, but that is unmeasured on hardware. Whole-planet geometry is about 247k tree triangles, 94k grass and 132k other flora (`folkBudget`).
+
+## Technical verification (local, this container)
+
+All passed against the candidate:
+
+- World regression, 390×844.
+- Landscape acceptance walk: coverage, both hemispheres, cottage horizon, lantern sightline, frog clue.
+- Bundled hill, orchard (seasons, sign touch, map, return home), and chart/two-client.
+- Globe map (all viewports) and map touch.
+- Pocket HUD (dev-small, bundle phone, landscape, desktop).
+- Voices and hatching.
+
+The 1440×900 world regression first timed out in birthplace onboarding while four software renderers shared four CPUs. It was rerun alone; its result is recorded in the release notes for this commit. `test-places` could not run here because the container cannot reach GeoNames, so it runs in the checked CI release.
+
+## Reference Usage Protocol audit
+
+The eight concept plates were studied as documentation only. The three UUID files were identified by the titles printed on each plate: CB8E74AD is CF-05A, The Lantern Dock; D2D0004B is CF-06B, The Four Seasons; E1C52C1E is CF-02, The Enchanted Woodland.
+
+No runtime file references the reference folder, a concept filename, or any image. `folkcraft.js` loads nothing, and every texture is drawn by code at startup. The built `dist/index.html` contains no CF filename and no PNG data URI. The only image paths in the runtime are the pre-existing chart-export and paper-grain SVGs. Excluded depicted details were not built: waterfall, stream, arch, boat or boathouse, banners, door star emblem, new structures, wardrobe, oversized moon, and nebula or constellation overlays. Automated path checks supplement, and cannot replace, this source inspection.
+
+## Remaining limitations and backlog
+
+- **Physical iPhone Safari is untested.** Frame rate, thermals and the stipple fade's look at retina density need the owner's playtest.
+- **Night now trades the old wide warm dock spill for small local pools.** The planet reads better, but some drama is lost. A slightly warmer cottage glow at globe zoom is an easy follow-up.
+- **The concept plates are far denser than this.** Density was kept moderate for mobile and walking clearance. The charter's guidance applies: further cosmetic polish goes in the backlog rather than delaying the next gameplay milestone.
+- **Low camera near the cottage.** A low camera right beside the cottage can sit against the roof. This is existing camera behaviour (the baseline frames it the same way); camera collision is outside this milestone.
+- **Possible follow-ups, if the playtest asks for them:**
+  - Per-tree colour variety beyond the four shared variants.
+  - Distance-based leaf thinning for the whole-globe view.
+  - Seasonal wildflower species.

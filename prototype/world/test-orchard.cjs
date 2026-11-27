@@ -30,7 +30,7 @@ const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
   await p.evaluate(()=>{__world.setHour(13);__world.preview('s-summer');});
   await wait(()=>__world.folkcraftState().season==='summer');
   const folk=()=>p.evaluate(()=>__world.folkcraftState());
-  const initialFolk=await folk();assert.deepEqual(initialFolk.treeKinds.slice().sort(),['apple','blossom','lilac','round']);assert.deepEqual(initialFolk.fruitCount,[6,6,6,6]);assert(initialFolk.plants.every(n=>n>0),'clustered plants present');assert(initialFolk.foliage.every(n=>n===5));
+  const initialFolk=await folk();assert.deepEqual(initialFolk.treeKinds.slice().sort(),['apple','blossom','lilac','round']);assert.deepEqual(initialFolk.fruitCount,[6,6,6,6]);assert(initialFolk.plants.every(n=>n>0),'clustered plants present');assert(initialFolk.foliage.every(n=>n===1),'one felt crown per orchard tree');
   const o=await orchard(),route=(await world()).route;
   assert.equal(o.trees.length,4);assert(o.trees.every(t=>t.kind==='apple'));
   assert(o.index>=16&&o.index<=20);assert(o.pathClear>1.6,'tree trunks encroach on path');assert(o.signPath>.85,'sign encroaches on path');assert(o.clearance>1.4,'orchard trees collide with original trees');
@@ -61,7 +61,7 @@ const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
    await p.evaluate(s=>__world.preview('s-'+s),season);
    await wait(([v,col])=>__world.orchardState().trees.every(t=>t.fruitVisible===v&&(!col||t.fruitColor===col)),[visible,color]);
    await wait(s=>__world.folkcraftState().season===s,season);
-   const f=await folk();assert(f.foliage.every(n=>n===(season==='winter'?0:5)),'seasonal canopy state');assert.equal(f.storedFruit,season==='autumn'||season==='winter'?5:0,'seasonal basket display');assert.deepEqual((await orchard()).trees.map(t=>t.position),o.trees.map(t=>t.position),'season must not relocate trees');
+   const f=await folk();assert(f.foliage.every(n=>n===(season==='winter'?0:1)),'seasonal canopy state');assert.equal(f.storedFruit,season==='autumn'||season==='winter'?5:0,'seasonal basket display');assert.deepEqual((await orchard()).trees.map(t=>t.position),o.trees.map(t=>t.position),'season must not relocate trees');
    await shot('orchard-'+season);
   }
   // Wide view must restore foliage rather than leave trees faded. Restore the

@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          for file in prototype/world/world.js prototype/world/places.js prototype/hatch/chart.js prototype/world/test-*.cjs prototype/hatch/test-hatch.cjs; do
+          for file in prototype/world/world.js prototype/world/folkcraft.js prototype/world/places.js prototype/hatch/chart.js prototype/world/test-*.cjs prototype/hatch/test-hatch.cjs; do
             node --check "$file"
           done
           node --input-type=module --check < server/worker.js
