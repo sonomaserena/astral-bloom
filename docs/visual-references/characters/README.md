@@ -171,12 +171,13 @@ The sheets don't reorder milestones.
 - The approved blueprint and the Character Concept Brief stay authoritative for feature scope and customization inventories.
 - No clothing, hairstyle, facial hair or accessory is gender-gated.
 - The Celestial Folkcraft identity and the player character's proportions are preserved.
+- Materials and textures are always the game's own: no sheet pixels reach the game. 3D shapes may come from Meshy under the exception above, which the owner confirmed on November 27, 2026.
 
 ## Open items for the owner
 
 These came out of the continuity audit on November 27, 2026. They are recorded here, not resolved, because each needs an owner decision.
 
-1. **Runtime geometry and the Meshy exception.** The constraints issued with CH-14 and CH-15 say all runtime geometry, materials and textures must be independently constructed. The owner-approved [Meshy Character Pass](../../Meshy-Character-Pass.md) and the exception above allow turnaround views of approved sheets to be turned into 3D shapes. Do those constraints apply only to the player-character sheets (CH-10 to CH-15), or do they withdraw the Meshy exception?
+1. **Runtime geometry and the Meshy exception.** *Resolved November 27, 2026:* the owner confirmed Meshy is used. The constraint about independent construction applies to materials and textures, not to Meshy shapes made under the exception.
 2. **Milestone order.** The blueprint lists Living World Foundation (§18) as next, with §9 growth interleaved later. The Meshy Character Pass starts with the hatchlings (§9 growth and the CH-13 egg) and puts the residents third. The blueprint's build order hasn't been updated to reflect that.
 3. **The player character in the Meshy pass.** The Meshy pass covers hatchlings, the egg, residents and landmarks, but doesn't say whether the player character (CH-10 to CH-15) gets Meshy shapes or stays built in code. A code-built player would stand beside sculpted residents.
 4. **Capes.** Blueprint §17 lists capes in the wardrobe, and the CH-12 brief garment list included one, but no approved sheet shows a cape. Capes stay in the inventory without a visual target unless the owner decides otherwise.
