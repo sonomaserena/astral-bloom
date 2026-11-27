@@ -59,7 +59,7 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/$
     // Jules's view uses "you" for Jules and Serena's name for Serena
     await B.click('#book-btn'); assert.match(await B.locator('#book-pages').innerText(), /Serena/); await shot(B, 's-book-B'); await B.click('#book-close');
     // a reload on Jules's phone remembers the shared garden
-    await B.reload(); await B.waitForTimeout(2500); await until(B, () => __world.share.on); 
+    await B.reload(); await B.waitForTimeout(2500); await until(B, () => __world.share.on); assert.equal(await B.locator('#gift-btn').evaluate(n=>n.hidden),false,'gift action enabled after restoring guest session'); assert.equal(await B.locator('#shared-on').evaluate(n=>n.hidden),false); assert.equal(await B.locator('#invite').evaluate(n=>n.hidden),true); 
     // Serena deletes the shared garden; Jules's phone notices
     await A.click('#book-btn'); await A.click('#close-garden'); await A.click('#close-garden');
     await until(A, () => !__world.share.on, 30000);

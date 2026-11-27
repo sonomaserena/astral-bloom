@@ -1859,7 +1859,7 @@ async function api(method, path, data) {
   try { const r = await fetch('/api/health', {cache:'no-store'}); share.available = r.ok && (await r.json()).ok === true; } catch (e) { share.available = false; }
   renderShareControls();
   if (share.available && pendingJoin) joinGarden(pendingJoin.id, pendingJoin.key);
-  else if (share.available && saved && saved.share) { Object.assign(share, saved.share, {on:true}); share.other = share.me === 'A' ? 'B' : 'A'; shareSync(true); }
+  else if (share.available && saved && saved.share) { Object.assign(share, saved.share, {on:true}); share.other = share.me === 'A' ? 'B' : 'A'; renderShareControls(); shareSync(true); }
 })();
 const pendingJoin = (() => { const q = new URLSearchParams(location.search), id = q.get('g'), key = q.get('k'); if (!id || !key) return null; history.replaceState(null, '', location.pathname); return {id, key}; })();
 
