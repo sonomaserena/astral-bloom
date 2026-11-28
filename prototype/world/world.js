@@ -1934,7 +1934,7 @@ function eggMaterial(color, U, H, side) {
   if (!gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, uLining * (.86 + .18 * nap), .3);`)
       .replace('#include <output_fragment>', `outgoingLight += uRim * uRimK * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.5) * diffuseColor.rgb;
   outgoingLight += diffuseColor.rgb * uNight * .12;
-  outgoingLight += vec3(1., .8, .5) * uGlow * (gl_FrontFacing ? .16 : .32);
+  outgoingLight += vec3(1., .8, .5) * uGlow * (gl_FrontFacing ? .16 : .2);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .78, .36), vSeam * .55); outgoingLight = mix(outgoingLight, vec3(1.15, .86, .42), vSeam * .6);
 #include <output_fragment>`);
   };
@@ -1995,8 +1995,9 @@ function buildFeltEgg(cA, cB) {
   const core = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#ffe2a6', transparent:true, depthWrite:false, blending:T.AdditiveBlending, opacity:0}));
   core.position.y = EGG_LIFT + H * .42; core.scale.setScalar(.8); core.raycast = () => {};
   const pivot = new T.Group(); pivot.add(mesh, core);
-  // Fold each petal: untwist above the hinge, then tilt it outward about its own hinge line. The tilt grows along the
-  // petal, from none at the hinge to the full approved angle at the tip, so the petals flare like a lotus instead of lying flat.
+  // Fold each petal: untwist above the hinge, then tilt it outward about its own hinge line. The tilt builds slowly along
+  // the petal, from none at the hinge to the full approved angle at the tip, so the lower walls stay upright in a deep cup
+  // and only the tips flare. As it opens, the upper petal also widens a little, so it reads round rather than spiky.
   const yh = S.hinge * H, vH = P.vOf(yh), rH = prof(vH).r, AO = S.open.angle * Math.PI / 180, bend = H - yh;
   const axis = bands.map(p => { const th = (p + .5) * D + TW * vH; return [Math.sin(th), Math.cos(th)]; });
   const vRest = new Float32Array(pet.length); for (let i = 0; i < pet.length; i++) vRest[i] = P.vOf(rest[3 * i + 1]) - vH;
@@ -2009,8 +2010,8 @@ function buildFeltEgg(cA, cB) {
       if (y0 <= yh || k <= 0) { a[o] = x0; a[o + 1] = y0; a[o + 2] = z0; continue; }
       const un = -TW * S.open.untwist * k * vRest[i], cu = Math.cos(un), su = Math.sin(un), x = x0 * cu + z0 * su, z = z0 * cu - x0 * su;
       const [nx, nz] = axis[p], hx = nx * rH, hz = nz * rH, dy = y0 - yh, dr = (x - hx) * nx + (z - hz) * nz, tx = x - hx - nx * dr, tz = z - hz - nz * dr;
-      const al = AO * k * Math.min(1, dy / bend), ca = Math.cos(al), sa = Math.sin(al), dr2 = dr * ca + dy * sa;
-      a[o] = hx + nx * dr2 + tx; a[o + 1] = yh + dy * ca - dr * sa; a[o + 2] = hz + nz * dr2 + tz;
+      const f = Math.min(1, dy / bend), al = AO * k * Math.pow(f, 2.4), wide = 1 + .5 * k * Math.min(1, f * 1.6), ca = Math.cos(al), sa = Math.sin(al), dr2 = dr * ca + dy * sa;
+      a[o] = hx + nx * dr2 + tx * wide; a[o + 1] = yh + dy * ca - dr * sa; a[o + 2] = hz + nz * dr2 + tz * wide;
     }
     geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
   };
@@ -2090,7 +2091,7 @@ function hatchTick(dt) {
       const k = Math.min(1, (tt - T0) / EGG_T.open), e = k * k * (3 - 2 * k);
       E.pivot.rotation.z = 0; E.open.fill(.045 + .955 * e);
       E.U.glow.value = .7 - .25 * e; E.U.seam.value.fill(.9 * (1 - e));
-      E.core.material.opacity = .9 - .35 * e; E.core.scale.setScalar(.8 + .3 * e); E.core.position.y = EGG_LIFT + E.H * (.42 + .08 * e);
+      E.core.material.opacity = .9 - .55 * e; E.core.scale.setScalar(.8 + .1 * e); E.core.position.y = EGG_LIFT + E.H * (.42 + .08 * e);
     }
     E.pose();
     if (tt >= T2) { const f = Math.min(1, (tt - T2) / .7); h.flash.material.opacity = .85 * (1 - f); h.flash.scale.setScalar(reduce ? 3 : 1 + f * 4); }
