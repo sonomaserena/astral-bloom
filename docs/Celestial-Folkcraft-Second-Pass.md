@@ -146,3 +146,11 @@ This was requested by the owner after acceptance. Blueprint §17 permits it as a
 - **Chart furniture:** a felt-fibre finish on matte surfaces. Colours, glowing parts and interactions are unchanged.
 
 The interior light is slightly warmer, with the hearth a little brighter and reaching further. Rendered locally at night, at wide and close range; the same 20 furniture pieces were present with no errors.
+
+## Follow-up releases accepted (November 28)
+
+Release 36 (stepping stones, warmer trunks, softer night rim) and release 37 (cottage interior) are live. Serena playtested both on iPhone Safari and reported that everything works well. Her screenshots showed:
+
+- the stepping-stone path restored by the cottage, in the egg-warming scene;
+- the autumn whole planet with its softer rim;
+- the new interior: floorboards, the braided rug, the stone hearth and the felt bed.
