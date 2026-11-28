@@ -521,12 +521,14 @@
           "front"
         ],
         "boxes": {},
-        "note": "No crop boxes until Serena chooses the approach. CH-13 has no turnaround: its four top-row eggs are the same front view in four colourways, so if the egg goes to Meshy it goes as one front view only (the top-left egg; never a warming, the hatch moment or a swatch). The recommended approach builds the egg in code and needs no crops; see step 3 in docs/Meshy-Character-Pass.md."
+        "note": "No crops: Serena chose on 2026-11-28 to build the egg in code, so it never goes to Meshy. CH-13 has no turnaround anyway (its top-row eggs are one front view in four colourways). ChatGPT writes workshop/staging/egg/spec.json instead; see the handoff doc."
       },
       "rig": "none",
       "history": [
-        "2026-11-28 registered as planned; approach (code-built or Meshy front view, no rig) awaits Serena"
-      ]
+        "2026-11-28 registered as planned; approach (code-built or Meshy front view, no rig) awaits Serena",
+        "2026-11-28 Serena approved building the egg in code (\"I approve your recommendations\"); no crops or credits. ChatGPT writes spec.json next."
+      ],
+      "source": "code"
     }
   }
 }
