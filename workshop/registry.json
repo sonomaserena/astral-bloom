@@ -625,7 +625,7 @@
       "label": "Button (CH-03)",
       "kind": "resident",
       "resident": "button",
-      "status": "generated",
+      "status": "remeshed",
       "sheet": {
         "path": "docs/visual-references/characters/CH-03-Button.png",
         "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
@@ -673,7 +673,8 @@
         "2026-11-28 rig_note updated to describe the implemented local articulation pathway.",
         "2026-11-28 generate submitted (01a222fd)",
         "2026-11-28 generate succeeded, 20 credits",
-        "2026-11-28 remesh submitted (01a222fe)"
+        "2026-11-28 remesh submitted (01a222fe)",
+        "2026-11-28 remesh succeeded, 5 credits"
       ],
       "approvals": {
         "crops": {
@@ -724,9 +725,22 @@
         },
         "remesh": {
           "task": "01a222fe-2d69-76f0-947f-7ccbc2c32cf4",
-          "status": "submitted",
-          "date": "2026-11-28"
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
         }
+      },
+      "base": {
+        "path": "workshop/staging/resident-button/base.glb",
+        "sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+        "bytes": 488904,
+        "note": "unrigged remeshed model from Meshy; articulate builds model.glb from it"
+      },
+      "model": {
+        "path": "workshop/staging/resident-button/base.glb",
+        "sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+        "bytes": 488904
       }
     }
   }
