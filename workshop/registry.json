@@ -231,7 +231,7 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "crops-approved",
+      "status": "generated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
@@ -262,7 +262,20 @@
       },
       "target_triangles": 12000,
       "rig": "quadruped",
-      "meshy": {},
+      "meshy": {
+        "generate": {
+          "task": "01a22093-e115-7378-9db1-826d497a5b34",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a22094-8ab7-709a-a54d-1503532739a4",
+          "status": "submitted",
+          "date": "2026-11-28"
+        }
+      },
       "approvals": {
         "crops": {
           "by": "Serena",
@@ -294,7 +307,10 @@
         "2026-11-28 planned",
         "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
         "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes.",
-        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded."
+        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded.",
+        "2026-11-28 generate submitted (01a22093)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a22094)"
       ]
     },
     "hatchling-bunny": {

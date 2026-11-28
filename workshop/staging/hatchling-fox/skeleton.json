@@ -1,0 +1,349 @@
+{
+  "asset": "hatchling-fox",
+  "model_sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
+  "joint_count": 15,
+  "space": "model bind pose: +Y up, face toward +Z (same as manifest and renders)",
+  "mesh_bounds": {
+    "min": [
+      -0.726,
+      -0.952,
+      -0.943
+    ],
+    "max": [
+      0.729,
+      0.951,
+      0.95
+    ]
+  },
+  "joints_outside_mesh_bounds": [],
+  "roots": [
+    "joint_01"
+  ],
+  "unused_joints": [],
+  "joints": [
+    {
+      "joint": "joint_01",
+      "parent": "purebind_armature",
+      "children": [
+        "joint_02"
+      ],
+      "position": [
+        0.006,
+        -0.636,
+        0.096
+      ],
+      "weight_share_pct": 0.56,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_02",
+      "parent": "joint_01",
+      "children": [
+        "joint_03",
+        "joint_06",
+        "joint_09"
+      ],
+      "position": [
+        0.006,
+        -0.733,
+        -0.06
+      ],
+      "weight_share_pct": 3.79,
+      "dominant_vertices": 78,
+      "dominant_region": {
+        "min": [
+          -0.296,
+          -0.952,
+          -0.247
+        ],
+        "max": [
+          0.303,
+          -0.84,
+          0.243
+        ],
+        "centroid": [
+          -0.017,
+          -0.925,
+          -0.111
+        ]
+      }
+    },
+    {
+      "joint": "joint_03",
+      "parent": "joint_02",
+      "children": [],
+      "position": [
+        0.006,
+        -0.948,
+        0.2
+      ],
+      "weight_share_pct": 0.03,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_04",
+      "parent": "joint_05",
+      "children": [],
+      "position": [
+        0.013,
+        -0.554,
+        -0.751
+      ],
+      "weight_share_pct": 1.41,
+      "dominant_vertices": 54,
+      "dominant_region": {
+        "min": [
+          -0.096,
+          -0.641,
+          -0.943
+        ],
+        "max": [
+          0.119,
+          -0.419,
+          -0.899
+        ],
+        "centroid": [
+          0.024,
+          -0.538,
+          -0.92
+        ]
+      }
+    },
+    {
+      "joint": "joint_05",
+      "parent": "joint_06",
+      "children": [
+        "joint_04"
+      ],
+      "position": [
+        0.006,
+        -0.554,
+        -0.647
+      ],
+      "weight_share_pct": 0.16,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_06",
+      "parent": "joint_02",
+      "children": [
+        "joint_05"
+      ],
+      "position": [
+        0.006,
+        -0.636,
+        -0.312
+      ],
+      "weight_share_pct": 9.65,
+      "dominant_vertices": 1359,
+      "dominant_region": {
+        "min": [
+          -0.309,
+          -0.947,
+          -0.934
+        ],
+        "max": [
+          0.324,
+          -0.254,
+          -0.244
+        ],
+        "centroid": [
+          0.013,
+          -0.56,
+          -0.593
+        ]
+      }
+    },
+    {
+      "joint": "joint_07",
+      "parent": "joint_08",
+      "children": [
+        "joint_11",
+        "joint_13",
+        "joint_15"
+      ],
+      "position": [
+        0.006,
+        0.144,
+        0.394
+      ],
+      "weight_share_pct": 11.19,
+      "dominant_vertices": 1146,
+      "dominant_region": {
+        "min": [
+          -0.616,
+          -0.247,
+          0.361
+        ],
+        "max": [
+          0.594,
+          0.625,
+          0.95
+        ],
+        "centroid": [
+          -0.004,
+          0.236,
+          0.707
+        ]
+      }
+    },
+    {
+      "joint": "joint_08",
+      "parent": "joint_09",
+      "children": [
+        "joint_07"
+      ],
+      "position": [
+        0.006,
+        0.152,
+        0.096
+      ],
+      "weight_share_pct": 2.79,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_09",
+      "parent": "joint_02",
+      "children": [
+        "joint_08"
+      ],
+      "position": [
+        0.006,
+        -0.636,
+        0.096
+      ],
+      "weight_share_pct": 30.29,
+      "dominant_vertices": 4438,
+      "dominant_region": {
+        "min": [
+          -0.639,
+          -0.952,
+          -0.438
+        ],
+        "max": [
+          0.657,
+          0.527,
+          0.608
+        ],
+        "centroid": [
+          0.009,
+          -0.389,
+          0.138
+        ]
+      }
+    },
+    {
+      "joint": "joint_10",
+      "parent": "joint_11",
+      "children": [],
+      "position": [
+        0.006,
+        0.122,
+        0.914
+      ],
+      "weight_share_pct": 0.01,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_11",
+      "parent": "joint_07",
+      "children": [
+        "joint_10"
+      ],
+      "position": [
+        0.006,
+        0.077,
+        0.869
+      ],
+      "weight_share_pct": 0.01,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_12",
+      "parent": "joint_13",
+      "children": [],
+      "position": [
+        0.511,
+        0.672,
+        0.141
+      ],
+      "weight_share_pct": 0.85,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_13",
+      "parent": "joint_07",
+      "children": [
+        "joint_12"
+      ],
+      "position": [
+        0.377,
+        0.404,
+        0.096
+      ],
+      "weight_share_pct": 18.29,
+      "dominant_vertices": 2648,
+      "dominant_region": {
+        "min": [
+          0.005,
+          -0.103,
+          -0.315
+        ],
+        "max": [
+          0.729,
+          0.95,
+          0.516
+        ],
+        "centroid": [
+          0.47,
+          0.508,
+          0.168
+        ]
+      }
+    },
+    {
+      "joint": "joint_14",
+      "parent": "joint_15",
+      "children": [],
+      "position": [
+        -0.507,
+        0.694,
+        0.141
+      ],
+      "weight_share_pct": 0.7,
+      "dominant_vertices": 0
+    },
+    {
+      "joint": "joint_15",
+      "parent": "joint_07",
+      "children": [
+        "joint_14"
+      ],
+      "position": [
+        -0.366,
+        0.404,
+        0.096
+      ],
+      "weight_share_pct": 20.27,
+      "dominant_vertices": 2867,
+      "dominant_region": {
+        "min": [
+          -0.726,
+          -0.114,
+          -0.306
+        ],
+        "max": [
+          0.007,
+          0.951,
+          0.521
+        ],
+        "centroid": [
+          -0.472,
+          0.52,
+          0.167
+        ]
+      }
+    }
+  ],
+  "note": "dominant_vertices = vertices whose largest skin weight is this joint; weight_share_pct = share of all skin weight. Anatomical labels are for the reviewer to assign."
+}
