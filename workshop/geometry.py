@@ -386,10 +386,18 @@ def render(path, out_png, view='front', size=640, title=None, marks=None):
     pos, tris, _ = Glb(path).mesh()
     d, (ia, ib), (sa, sb) = VIEWS[view]
     k = [i for i in range(3) if d[i]][0]
-    span = max(max(abs(p[ia]) for p in pos), max(abs(p[ib]) for p in pos)) * 1.12
+    # A model centred on the origin (the hatchlings, Button) is drawn around the origin, exactly as before.
+    # One standing on y = 0 (the humanoids) is drawn around its own middle, so it fills the frame; the grid
+    # and labels still read true model coordinates.
+    us, vs = [p[ia] * sa for p in pos], [p[ib] * sb for p in pos]
+    cu, cv = (min(us) + max(us)) / 2, (min(vs) + max(vs)) / 2
+    reach = max(max(abs(u) for u in us), max(abs(v) for v in vs))
+    if max(abs(cu), abs(cv)) <= 0.1 * reach:
+        cu = cv = 0.0
+    span = max(max(abs(u - cu) for u in us), max(abs(v - cv) for v in vs)) * 1.12
     sc, ss = size / (2 * span), 2
     S = size * ss
-    to = lambda p: ((p[ia] * sa * sc + size / 2) * ss, (size / 2 - p[ib] * sb * sc) * ss)
+    to = lambda p: (((p[ia] * sa - cu) * sc + size / 2) * ss, (size / 2 - (p[ib] * sb - cv) * sc) * ss)
     lx, ly, lz = -d[0] * 0.75 + 0.3, -d[1] * 0.75 + 0.55, -d[2] * 0.75  # a headlight from the viewer, a little above and right
     ln0 = math.sqrt(lx * lx + ly * ly + lz * lz)
     light = (lx / ln0, ly / ln0, lz / ln0)
@@ -409,28 +417,34 @@ def render(path, out_png, view='front', size=640, title=None, marks=None):
     img = Image.new('RGB', (S, S), (236, 230, 220))
     dr = ImageDraw.Draw(img)
     step = 0.1
-    g = -math.floor(span / step) * step
-    while g <= span + 1e-9:
-        x = (g * sc + size / 2) * ss
-        y = (size / 2 - g * sc) * ss
-        col = (205, 120, 120) if abs(g) < 1e-9 else (214, 206, 196)
-        dr.line([(x, 0), (x, S)], fill=col, width=1 if abs(g) > 1e-9 else 2)
-        dr.line([(0, y), (S, y)], fill=col, width=1 if abs(g) > 1e-9 else 2)
-        g += step
+    gx = math.ceil((cu - span) / step) * step
+    gy = math.ceil((cv - span) / step) * step
+    while gx <= cu + span + 1e-9 or gy <= cv + span + 1e-9:
+        if gx <= cu + span + 1e-9:
+            x = ((gx - cu) * sc + size / 2) * ss
+            dr.line([(x, 0), (x, S)], fill=(205, 120, 120) if abs(gx) < 1e-9 else (214, 206, 196), width=1 if abs(gx) > 1e-9 else 2)
+        if gy <= cv + span + 1e-9:
+            y = (size / 2 - (gy - cv) * sc) * ss
+            dr.line([(0, y), (S, y)], fill=(205, 120, 120) if abs(gy) < 1e-9 else (214, 206, 196), width=1 if abs(gy) > 1e-9 else 2)
+        gx += step
+        gy += step
     for _, poly, v in sorted(faces, key=lambda f: f[0]):
         dr.polygon(poly, fill=(v, v, v - 6))
     for m in marks or []:
-        x, y = (m[0] * sc + size / 2) * ss, (size / 2 - m[1] * sc) * ss
+        x, y = ((m[0] - cu) * sc + size / 2) * ss, (size / 2 - (m[1] - cv) * sc) * ss
         dr.ellipse([x - 8, y - 8, x + 8, y + 8], outline=(200, 40, 90), width=4)
     img = img.resize((size, size), Image.LANCZOS)
     dr = ImageDraw.Draw(img)
     axes = {'front': 'right = +X, up = +Y', 'back': 'right = -X, up = +Y', 'side': 'right = -Z, up = +Y', 'top': 'right = +X, up = +Z'}[view]
-    g = -math.floor(span / 0.2) * 0.2
-    while g <= span + 1e-9:
-        x, y = g * sc + size / 2, size / 2 - g * sc
-        dr.text((x + 2, size - 14), f'{g:+.1f}', fill=(120, 100, 90))
-        dr.text((2, y + 1), f'{g:+.1f}', fill=(120, 100, 90))
-        g += 0.2
+    gx = math.ceil((cu - span) / 0.2) * 0.2
+    gy = math.ceil((cv - span) / 0.2) * 0.2
+    while gx <= cu + span + 1e-9 or gy <= cv + span + 1e-9:
+        if gx <= cu + span + 1e-9:
+            dr.text(((gx - cu) * sc + size / 2 + 2, size - 14), f'{gx:+.1f}', fill=(120, 100, 90))
+        if gy <= cv + span + 1e-9:
+            dr.text((2, size / 2 - (gy - cv) * sc + 1), f'{gy:+.1f}', fill=(120, 100, 90))
+        gx += 0.2
+        gy += 0.2
     dr.text((8, 6), f"{title or ''} {view} ({axes}; grid 0.1 model units)".strip(), fill=(70, 50, 60))
     img.quantize(96).save(out_png, optimize=True)  # small enough to commit
     return out_png
