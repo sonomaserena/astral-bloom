@@ -526,9 +526,38 @@
       "rig": "none",
       "history": [
         "2026-11-28 registered as planned; approach (code-built or Meshy front view, no rig) awaits Serena",
-        "2026-11-28 Serena approved building the egg in code (\"I approve your recommendations\"); no crops or credits. ChatGPT writes spec.json next."
+        "2026-11-28 Serena approved building the egg in code (\"I approve your recommendations\"); no crops or credits. ChatGPT writes spec.json next.",
+        "2026-11-28 owner explicitly approved CH-13 procedural egg specification; ready for Claude Code implementation and subsequent visual approval. No Meshy credits authorized or spent."
       ],
-      "source": "code"
+      "source": "code",
+      "approvals": {
+        "spec": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "Approved: CH-13 egg spec.",
+          "path": "workshop/staging/egg/spec.json",
+          "values": {
+            "aspect": 1.24,
+            "taper": 0.16,
+            "bands": 8,
+            "twist": 0.46,
+            "puff": 0.05,
+            "cord": {
+              "width": 0.038,
+              "height": 0.02
+            },
+            "speckle": {
+              "per_band": 14,
+              "size": 0.011
+            },
+            "hinge": 0.23,
+            "open": {
+              "angle": 72,
+              "untwist": 0.82
+            }
+          }
+        }
+      }
     }
   }
 }
