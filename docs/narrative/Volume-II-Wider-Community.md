@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 1 of 11 residents owner-approved · November 28, 2026.**
+**In development · 2 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -158,13 +158,163 @@ A small intimate bed near the cottage, composed underlying structure with room f
 
 **Sources:** [Blueprint §§10, 11, 17–19](../Astral-Bloom-Refinement-Blueprint.md), [Charter](../North-Star-Charter.md), [character brief](../visual-references/characters/Character-Concept-Brief.md), [visual production specification](../Celestial-Folkcraft-Visual-Production-Specification.md), [world](../../prototype/world/world.js), [voices](../../prototype/world/voices.js), and [Volume I](Volume-I-Founding-Residents.md).
 
+## 2. The Cartographer · An afternoon without directions
+
+Trails · Documenting the globe and delivering the illustrated map
+
+**Owner approved November 28, 2026.** Complete characterization approved without requested refinements. Visual details, exact travel patterns, synthesis and future reciprocal characterization remain open.
+
+The Cartographer is sitting beside the trail when the Gardener comes along.
+
+“I'm going round the long way,” the Gardener says.
+
+The Cartographer folds their map. “Mind if I come?”
+
+They walk together. At the first turning, the Cartographer raises a hand to indicate the way ahead, then lowers it. The Gardener has already chosen a direction.
+
+A little farther along, the Cartographer spots something they have never noticed before. They have walked this trail hundreds of times.
+
+“Fancy that.”
+
+For the rest of the walk, the Gardener goes first.
+
+### A. Character identity
+
+**Established:** The Cartographer documents the globe, travels its trails and delivers the illustrated map. Clover frequently asks them questions. The existing practical globe map precedes their arrival; its illustrated cartographic folio refinement inherits navigation, live landmark positions and discovery rules.
+
+**Portrait.** Approachable, self-assured, sociable and adaptable, with an excellent sense of direction, steady purposeful movement and an unexpectedly competitive streak. They recognize places from bends, trees and roof angles; enjoy arriving somewhere familiar from an unfamiliar direction; and like people who walk slowly for interesting reasons. They value how differently people experience a place. Their strength is making unfamiliar surroundings approachable; their weakness is automatically assuming responsibility for shared activities. They express affection through accompanying people, remembering preferred routes and accommodating pace.
+
+Their emotional desire is for someone to invite them along without expecting them to lead. They love their work and take genuine satisfaction in helping people find their way, yet wonder whether others enjoy their company independently of their usefulness. They have grown accustomed to choosing where to go and when to turn back. When invited socially, they put their work away with unusual alacrity. They can have a fulfilling independent walk too; the player owes them no companionship.
+
+**Contradiction.** They want to experience the world through someone else's decisions and instinctively supply directions. They sometimes end up leading an outing they wanted to follow. They recognize the habit, occasionally leaving space ahead so another resident takes the lead. Their development concerns the social responsibility they assume; the Gardener's concerns aesthetic control.
+
+**History.** As a child they walked with their uncle and his husband. The uncle chose destinations; his husband chose lunch stops. One afternoon they spent longer eating sandwiches beside a path than walking. Their uncle thought they had hardly gone anywhere; the child thought it a splendid outing. They learned navigation to go farther, eventually becoming someone others relied on. No named or on-screen relatives required. Ordinary queer family recollections need no familiarity gate.
+
+**Independent tastes.** Tabletop games, especially dice and dominoes; small friendly competitions; elaborate sandwiches; stories of minor disasters; amateur dramatics and wholeheartedly poor performances; spontaneous invitations; naps in a warm spot. They like chance games because their usual competence offers little advantage; can lose cheerfully unless told they were never likely to win. Prefer diagonally cut sandwiches, fillings that stay in, sitting for lunch, comfortable familiar shoes, companions who stop without announcing why. Dislike being asked to adjudicate rules when they'd rather play. They sometimes call an ordinary afternoon an expedition because of the food they brought. Never guilt a player for seeking directions. No recreational game system, lunch inventory or social obligation follows.
+
+### B. Conversational identity
+
+Clear, easy familiarity, practical forward rhythm: concrete observation followed by a detail or invitation. Sociable and mobile compared with the Angler; less qualifying than Birdsong, less aesthetic than the Gardener. Can initiate or continue another's talk. Proposed invented-note voice: clear medium pitch, forward cadence, shorter practical notes and longer warm contours for laughter/excitement; synthesis open.
+
+| Circumstance | Illustrative dialogue |
+| --- | --- |
+| Greeting | “Hello there. Out for a walk?” |
+| Familiar | “Good to see you. Which way have you come?” |
+| Concentrating | “Hang on. Let me get this folded.” |
+| Excited | “Oh, I've never seen it from here before.” |
+| Uncertain | “I know where we are. I'm less certain what we're looking at.” |
+| Affection | “I enjoy walking with you.” |
+| Frustration | “I've folded the wrong bit underneath again.” |
+| Competitive | “Best of three, surely.” |
+| Embarrassed | “There I go again. You were choosing.” |
+| Delight | “You've already decided? Excellent. I'll come.” |
+| Rest | “I'm having my lunch. Everything else can manage for a minute.” |
+| Disappointment | “I was rather looking forward to a game.” |
+| Return | “Hello! Lovely day for a wander.” |
+
+Ordinary examples: “I came past the orchard this morning. There's a lovely patch of shade on that side.” / “My uncle taught me dominoes. His husband insists he did. They're both quite wrong about how good I am.” Later familiarity may reveal recreational interests and the pleasure of being taken along. The Angler observes, pauses, admits; Birdsong considers, investigates, qualifies; Gardener describes, evaluates, reconsiders; Cartographer locates, relates, continues.
+
+### C. Humor
+
+They measure personal journeys by domestic rewards, with the authority they apply to geography. Efficient paths may offer little pleasure; good sandwiches justify longer walks. Their competitive streak also makes chance games funny.
+
+- “I took the long way home yesterday. Had a biscuit that needed finishing.”
+- “I've brought two sandwiches. One of them's for considerably farther away.”
+- “You can get there quite quickly from here. I've done it. Didn't enjoy it nearly as much.”
+- “I do enjoy a game of chance. Particularly when chance behaves itself.”
+- “They won six times. I was having an extraordinarily consistent afternoon.”
+- “Everyone asked me which way we were going. I'd rather hoped somebody else had thought of something.”
+- “I came out for some exercise. I've found a very good place to recover from the idea.”
+- “I put too much filling in this one. I'm going to have to approach it from two directions.”
+
+Situational beats: another resident points and they instinctively point too, then lower their hand; they explain a strategy for a chance game and a neighbor reminds them of the rules; an extended lunch occupies the entire ambient scene. Remain genuinely competent; never give wrong directions, conceal essential destinations or sabotage navigation for a joke. Use ordinary conversations between distinct jokes.
+
+### D. Independent daily life
+
+| Context | Independent activity | Illustrative line |
+| --- | --- | --- |
+| Morning | Walk existing trail | “I like coming this way early.” |
+| Late morning | Observe familiar landmark from different angle | “There's the roof. You can see it quite well from here.” |
+| Afternoon | Review map or rest | “I'm pleased with how this bit's coming along.” |
+| Lunch | Rest | “I think I'll sit here a little longer.” |
+| Rain | Use existing shelter | “I was going rather farther than this.” |
+| Breeze | Hold/fold map if represented | “I've got all the corners this time.” |
+| Spring | Notice actual seasonal growth | “There's considerably more colour along here now.” |
+| Summer | Walk slowly or rest in shade | “A good place to stop, this.” |
+| Autumn | Watch actual leaves | “I've been following the leaves for a while.” |
+| Winter | Inspect visible footprints or snow | “It's particularly lovely out here today.” |
+| Evening | Look at visible illuminated landmarks | “I always like seeing the cottage lights from here.” |
+| Social outing | Accompany another resident | Contextual talk or silence. |
+
+Actual full-moon reflection: “I came round this side to have a look. Worth the walk.” Actual mist, if cottage visibility supports it: “You see the cottage a little later from here today.” No predictions or sky-dependent navigation reliability. Initially favor cottage, dock, hill and orchard; Moon Garden and expanded destinations as available. No fixed circuit or schedule gate. The review's illustrative movement diagram was explicitly noncanonical and does not establish geography.
+
+### E. Conversational Curiosity
+
+Passing: pause at a real landmark, look back, continue; occasionally “Ah. There it is.” Ordinary tap: “Hello there. Having a good wander?” Practical map help remains available. Optional zero/one/occasionally two questions in receptive contexts; no tap rerolls.
+
+| Question | Eligibility and response |
+| --- | --- |
+| What's your favourite walk? | Trail or rest. “Depends who I'm with. My uncle liked getting somewhere. His husband liked stopping for lunch.” Pause. “I think I've inherited a bit of both.” |
+| What makes a good expedition? | After walking/lunch conversation. “Good company. Something to eat. Preferably somewhere to sit when we've finished getting there.” Later at rest: “I've found the sitting-down part of today's expedition.” |
+| Do you always decide where everyone goes? | Personally witnessed resident-led outing. “Usually. I've got a dreadful habit of volunteering before anybody asks.” Smile. “Sometimes it's rather nice to hear where we're going after we've started.” On another actually witnessed outing: “I had a lovely walk. Had absolutely no responsibility for it.” No player-led outing mechanic. |
+| What do you do when you're not walking? | Quiet rest. “I like a game. Dominoes, dice, that sort of thing. Unfortunately, I also like winning.” |
+| Are you good at games? | Heard recreational topic. “I'm extremely good at asking for another round.” |
+| Why did you start making maps? | Relevant mapping talk. “I kept finding lovely places and having a terrible time explaining where they were.” Glance toward trail. “Then I started drawing them. Much easier to show somebody the turning.” Later: “I still enjoy the drawing part. Particularly when I get to put a little roof on something.” |
+| Do you ever get lost? | Ordinary map/walking conversation. “Oh, occasionally I've gone considerably farther than I intended.” Amused. “Usually because I was enjoying myself.” |
+| Did you enjoy your walk? | Actually witnessed outing. Contextual response, including the responsibility-free line when appropriate. |
+
+Remember personally heard family walks, expedition preferences, games, map origin, following-others disclosure and actual witnessed outings. A missed question confers no knowledge. No private topic transfers between players. Long absence: “Hello again. Going anywhere in particular?” No attendance requirement.
+
+### F. Relationships
+
+**Gardener.** Companionable walks, differing perspective. Gardener: “I particularly like that tree from this side.” Cartographer: “That's funny. I've always drawn it from the other side.” Gardener: “Have a look from here.” Cartographer moves beside them: “Oh, yes. That's quite a different tree.” The Gardener sometimes leads; their stops expose overlooked details. Preserves approved aesthetic characterization.
+
+**Angler.** Comfortable silence and pleasant stops. Cartographer: “I was going round the pond.” Angler: “Still going?” Cartographer: “Eventually.” They settle nearby. Never disclose the Angler's private tune.
+
+**Mrs. Birdsong.** Professional respect (sky and landscape), everyday social amusement. “You could have come up the shorter way.” / “I did consider it.” / “And?” / “I had an apple.” She looks at them. “Wanted to finish it.” She resumes knitting. All household mystery restrictions remain absolute.
+
+**Button.** Familiar travelers with different priorities. Button examines an eligible loose object; Cartographer pauses: “What's caught your eye?” Button tilts his head. Cartographer looks briefly and moves on. Button is independent, not an assistant or guide. No gift interference or spoken translation.
+
+**Clover.** Established frequent questions about geography. Cartographer enjoys answering; sometimes Clover may choose an investigation and invite them along, which they particularly enjoy. Reciprocal development remains open until Clover's approval.
+
+**Hatchlings and player.** Enjoy watching hatchlings choose their own routes or stop at objects; “Taking your own route, are you?” only for actual behavior. Accommodate movement without forcing speed, posing, route or new commands. Newcomer gets reliable map help, familiar visitor may hear games, lunches and the pleasure of ordinary company; identical navigation access throughout.
+
+**Future relationship directions, reciprocal details open:** Mothkeeper (day/night experiences of trails), Juniper (orchard visits, season), Bramble (practical craftsmanship), Mallow (good lunch), Peregrine (different travel motivations), Nettle (respect for secluded surroundings).
+
+### G. Emotional and gameplay contribution
+
+A familiar mobile resident makes already-known routes feel inhabited. Their independent interests, friendships and humor remain relevant after geography is fully discovered. Geographic familiarity, social variety, personal curiosity and companionship deepen existing systems. Refinement Filter: individual desire and relationships strengthen attachment; existing exploration and map gain contextual life; clear reliable directions improve usability. No formal friendship stages, tour mechanics, additional map or new buildings.
+
+**Look Closer:** usual place: “Somewhere along the trails. I do like a wander.” Actual resting activity: “Having a particularly leisurely lunch.” Personally heard interests/history: “I enjoy a game of dominoes.” / “My uncle chose the destinations. His husband chose the lunch stops.” / “Sometimes I like letting somebody else choose the way.” No secret slots or undisclosed details.
+
+**Visual direction:** rounded Celestial Folkcraft doll, practical soft traveling layers with visible stitching, comfortable shoes, compact active silhouette and a possible folded illustrated map or worn satchel. Use established trail edges, benches and clearings for rests. Exact age, skin tone, hair, outfit, props and silhouette remain open; visual references were atmospheric only. No dedicated house, map shop or headquarters.
+
+### H. Narrative implementation handoff
+
+| Surface | Required behavior |
+| --- | --- |
+| Activity states | Walking, observing real landmark, reviewing map if prop available, resting, conversing, accompanying in eligible authored encounter. Reuse resident system. |
+| Gestures | Point, look back, turn to resident, lower map, sit, resume walk; descriptions if assets unavailable. No one-off animation needed. |
+| Map | Existing pocket toolbar Map, rotation, Find me, live landmark coordinates and discovery rules remain accessible regardless of resident location or familiarity. Illustrated folio extends existing system; no second map. Respect shared position privacy. |
+| Reliable guidance | When available: “I've been drawing the places around here. Might be useful when you're out walking.” / “You can find yourself on it whenever you like.” / “There's plenty to see if you follow the paths. Take whichever way interests you.” Only geometry-supported directions, no undiscovered spoilers. |
+| Eligibility | Occasional ambient acknowledgment, ordinary tap always, fewer personal questions during review, intermittent at rest, no overlap with social scene. Actual witnessed/heard callbacks. |
+| Memory and repeats | Authored topic IDs, flags and cooldowns; no instant rerolls; suppress repeated punchlines, missed topics recur, no old-save assumed disclosure. Player-scoped topics, garden-scoped map discoveries as authorized; recover subject to privacy and deletion rules. |
+| Accessibility | Readable navigation and directions, reduced-motion stable pose/text, no sound dependency, forced camera, path obstruction or required pace matching. |
+| Dependencies | Living World Foundation, illustrated folio and expanded residents at approved milestones. No changes to build order. |
+
+**Acceptance:** open map without resident; pass without dialogue; get reliable guidance on ordinary tap; select personal question at rest; witness independent social encounter and receive later eligible callback. Check equal navigation for unfamiliar/familiar players, privacy, silent and reduced-motion play, recovery and undiscovered landmark handling. After fully exploring the world, would the player still enjoy meeting them?
+
+**Read-only reconciliation:** current practical globe map has live geographic markers; no implemented Cartographer found in reviewed source. No live tests were conducted. Characterization was original development using the Fiction Workshop framework; no additional literary reading or billable specialist session was undertaken.
+
+**Sources:** [Blueprint](../Astral-Bloom-Refinement-Blueprint.md), [world documentation](../../prototype/world/README.md), [map implementation](../../prototype/world/world.js#L3246-L3313), [Volume I](Volume-I-Founding-Residents.md) and the approved Gardener entry above.
+
 ## Running decision record
 
 | Resident | Status |
 | --- | --- |
 | 1. The Gardener | Owner approved November 28, 2026; complete characterization, no requested refinements. Visual specifics and reciprocal future-cast details remain open. |
-| 2. The Cartographer | Next for owner review |
-| 3. The Mothkeeper | Pending development |
+| 2. The Cartographer | Owner approved November 28, 2026; complete characterization, no requested refinements. Visual specifics, travel patterns and reciprocal future-cast details remain open. |
+| 3. The Mothkeeper | Next for owner review |
 | 4. Juniper | Pending development |
 | 5. Bramble | Pending development |
 | 6. Clover | Pending development |
@@ -174,4 +324,4 @@ A small intimate bed near the cottage, composed underlying structure with room f
 | 10. Nettle | Pending development |
 | 11. Wisp | Pending development |
 
-Deferred: separate garden buildings, gardening minigames, clothing quests, new collectibles and dedicated one-off animations. No unapproved resident content belongs in this file. Volume III follows completion of individual profiles.
+Deferred: separate garden buildings, gardening minigames, clothing quests, new collectibles, dedicated one-off animations, playable tabletop games, guided tours, map shop and second map system. No unapproved resident content belongs in this file. Volume III follows completion of individual profiles.
