@@ -1,6 +1,6 @@
 # Character concept targets · index and translation rules
 
-**Status:** all fifteen sheets (CH-01 to CH-15) generated and owner approved, November 27, 2026. This completes the currently planned character concept collection. These are concept targets, not gameplay.
+**Status:** all sixteen sheets (CH-01 to CH-16) generated and owner approved; CH-16 was approved November 28, 2026. This completes the currently planned character concept collection. These are concept targets, not gameplay.
 
 The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules. The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full:
 
@@ -111,6 +111,7 @@ These sheets apply to every family.
 | [CH-12 · Clothing and accessories](CH-12-Clothing-and-Accessories.png) | Eight outfits in mixed presentations: knit sweater, cardigan with skirt, overalls, waistcoat, sundress, striped tee with shorts, quilted raincoat, winter coat and scarf. Accessories: scarf, bow, beret, sunhat, beanie, the gold star clip (the clip the player already wears), flower clip, round and oval glasses. | No cape is shown, though blueprint §17 lists capes; see [open items](#open-items-for-the-owner). |
 | [CH-14 · Hair, second sheet](CH-14-Hair-Second-Sheet.png) (version B) | See [CH-14 transfer details](#ch-14-transfer-details) below. | See [CH-14 transfer details](#ch-14-transfer-details) below. |
 | [CH-15 · Clothing, second sheet](CH-15-Clothing-Second-Sheet.png) (version B) | See [CH-15 transfer details](#ch-15-transfer-details) below. | See [CH-15 transfer details](#ch-15-transfer-details) below. |
+| [CH-16 · Capes](CH-16-Capes.png) | Six capes for anyone: a felt capelet with a ribbon tie, a hooded wool cloak, a midnight-blue cape embroidered with stars and a crescent, a fringed knitted shawl-cape, a quilted rain cape and a petal-edged spring cape. Fastenings: wooden toggle, brass star clasp, ribbon bow, button loop. The back view and mid-twirl are motion targets for how a cape swings. | The rain cape is drawn close to a buttoned coat; keep it reading as a cape, open at the sides. |
 
 ### CH-14 transfer details
 
@@ -154,14 +155,14 @@ These sheets apply to every family.
 
 All the sheets share the game's established face language: dark oval eyes with a highlight, soft blush and simple mouths. They also share its rounded doll proportions, so the rebuild is a material and silhouette upgrade, not a redesign.
 
-Wave 3 (CH-10 to CH-12) and CH-14 and CH-15 cover the player character.
+Wave 3 (CH-10 to CH-12), CH-14, CH-15 and CH-16 cover the player character.
 
 Implementation picks each wave up with its milestone:
 
 - The Hatchling stages (wave 2) first, then the egg (CH-13).
 - Wave 1 with Living World Foundation.
 - The Budling and Bloom stages (wave 2) with §9 growth.
-- Wave 3 and CH-14 and CH-15 with Expanded Character Wardrobe.
+- Wave 3, CH-14, CH-15 and CH-16 with Expanded Character Wardrobe.
 
 The [Meshy Character Pass](../../Meshy-Character-Pass.md) sets this order.
 
@@ -182,4 +183,4 @@ These came out of the continuity audit on November 27, 2026. They are recorded h
 1. **Runtime geometry and the Meshy exception.** *Resolved November 27, 2026:* the owner confirmed Meshy is used. The constraint about independent construction applies to materials and textures, not to Meshy shapes made under the exception.
 2. **Milestone order.** *Resolved November 27, 2026:* the owner approved the reordered Meshy pass. The order is: Hatchling stages, the egg, the residents with Living World Foundation, Budling and Bloom with §9 growth, landmarks, then the player character. The blueprint's build order is updated to match.
 3. **The player character in the Meshy pass.** *Resolved November 27, 2026:* the player character gets a Meshy base body with Expanded Character Wardrobe. The approach for hair and clothing is decided when that work starts.
-4. **Capes.** *Resolved November 27, 2026:* the owner added a CH-16 capes sheet to the brief. It is not yet generated.
+4. **Capes.** *Resolved:* the owner added CH-16 to the brief on November 27 and approved the sheet on November 28, 2026.
