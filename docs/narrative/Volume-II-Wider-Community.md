@@ -1,11 +1,11 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 2 of 11 residents owner-approved · November 28, 2026.**
+**In development · 3 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
-**Decision record:** On November 28 the owner explicitly approved the Gardener's complete characterization without requested refinements. The visual design and reciprocal characterization of future residents remain open as specified in the approved profile. The following is the finalized editorial consolidation of that profile.
+**Canon precedence and continuity correction (November 28, 2026).** The owner previously approved all eleven wider-cast designs, specifications, dispositions and relationships in the expanded brief and then all eleven sheets. Although the default branch initially exposed only CH-01–16, the complete approved CH-17–27 materials were located on `claude/laughing-einstein-dogrfb`, pinned at `12557972ac71c1b00f57259d2cf44033aa49c5d2`. Consult the [expanded Character Concept Brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md), [approved transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md) and [Resident Studio Handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md) before every remaining profile; read the individual approved specification and inspect its sheet when available. The brief's formerly proposed details are approved canon. Preserve their identities, ages, skin tones, hairstyles, clothes, silhouettes, gestures, relationships, prop boundaries, exclusions and transfer exceptions. Narrative elaborations supplement those decisions; conflicts require explicit owner review. No resident is assigned a fixed pronoun by the visual handoff; the owner refers to the Mothkeeper as she/her in narrative discussion, which may be used here without imposing a game-wide pronoun assignment. No art, model or gameplay change is authorized. All three narrative approvals are preserved. This correction was explicitly requested by the owner.
 
 ## 1. The Gardener · The pleasure of an unexpected colour
 
@@ -29,7 +29,7 @@ A little later, they return to the same spot to have another look. Nobody has pl
 
 **Established gameplay:** The Gardener is introduced with the Moon Garden, a small bed by the cottage. A planting blooms in the colour of the Moon's sign on the day of planting; the accumulating zodiac bed records visits. Planting when the Moon crosses either person's natal Moon produces a rare double bloom. Growth takes a little real time and nothing dies. The actual game state governs all planting conditions.
 
-**Portrait.** The Gardener is aesthetically adventurous, quietly opinionated, composed and attentive, with a quietly spirited temperament and flashes of genuine excitement. They take the appearance of ordinary things surprisingly seriously. They notice a sleeve, the space between windows and a cloud's colour before rain. They can spend an unreasonable amount of time choosing between almost identical colours and then fall in love with something wildly different. They are warm in company, sometimes stubborn and mildly competitive about matters of taste. They recognize possibilities in overlooked things, value beauty and individual expression, remember other people's preferences and make thoughtful allowances. Their investment in how things ought to look can get the better of them.
+**Portrait.** The Gardener is warm, patient, quietly delighted by small things and a gentle show-off, as established in CH-17. They are aesthetically adventurous, quietly opinionated, composed and attentive, with a quietly spirited temperament and flashes of genuine excitement. Their aesthetic stubbornness is limited to small matters of taste; their patience with living things and visitors remains characteristic. They take the appearance of ordinary things surprisingly seriously. They notice a sleeve, the space between windows and a cloud's colour before rain. They can spend an unreasonable amount of time choosing between almost identical colours and then fall in love with something wildly different. They are warm in company, sometimes stubborn and mildly competitive about matters of taste. They recognize possibilities in overlooked things, value beauty and individual expression, remember other people's preferences and make thoughtful allowances. Their investment in how things ought to look can get the better of them.
 
 Their desire is the freedom to be a little extravagant. They have become good at choosing what suits a particular place, occasion or person. They understand balance and restraint and can make something lovely from very little. Their private tastes are considerably less restrained: extravagant clothing, dramatic colour combinations, unnecessary decorative flourishes and objects with very little practical merit. They once owned a pair of extraordinarily bright shoes. They loved them in the shop and at home and spent a morning trying to persuade themselves they were suitable for gardening. They wore them exactly once. They still think about those shoes.
 
@@ -63,7 +63,7 @@ The Angler notices what happened and quietly felt; Mrs. Birdsong considers its e
 
 ### C. Humor
 
-Disproportionate aesthetic conviction: they apply considerable seriousness to small matters of taste, usually without realizing how amusing their intensity is. They can concede the main point of an argument and remain adamant about a cup. Use the following sparsely, surrounded by ordinary talk.
+Disproportionate aesthetic conviction: they apply considerable seriousness to small matters of taste, usually without realizing how amusing their intensity is. Preserve the established gentle botanical showmanship: a theatrical pause before a long botanical-sounding name, followed by an accessible “or just the purple one.” Use only appropriate names and clear guidance; the joke is their delight in showing off, not misinformation. Both comedic registers express their particular enthusiasm. They can concede the main point of an argument and remain adamant about a cup. Use the following sparsely, surrounded by ordinary talk.
 
 - “I've always liked that little dish. Couldn't tell you what it's for. I hope nobody finds out.”
 - “I nearly bought a yellow coat once. I went home to think about it and bought a yellow cushion instead. It was a very disappointing compromise.”
@@ -123,7 +123,7 @@ Store personally heard topics (shoe origin, reason, clothing interest, colour co
 
 **Hatchlings and player.** They appreciate real coat colours and independent behaviour without ranking families, colours, genetics or chart-derived traits. “You look very comfortable there,” if the hatchling actually settles. No forced pose or participation. A newcomer receives ordinary welcome and useful guidance; familiar company may learn their tastes and witness growing confidence. Silence is sufficient.
 
-**Future reciprocal development.** Cartographer: visual composition of maps and landmarks. Mothkeeper: garden after dark. Juniper: orchard colours, differing arrangement preferences. Bramble: crafted wooden finishes. Mallow: presentation of baked goods. These are approved directional possibilities from the Gardener's side; specific reciprocal characterization remains open until the relevant resident is reviewed. Other relationships remain open.
+**Future reciprocal development.** Cartographer: visual composition of maps and landmarks. Mothkeeper: established exchange of notes on night-blooming flowers and moth visits; garden after dark. Juniper: orchard colours, differing arrangement preferences. Bramble: crafted wooden finishes. Mallow: presentation of baked goods. These are approved directional possibilities from the Gardener's side; specific reciprocal characterization remains open until the relevant resident is reviewed. Other relationships remain open.
 
 ### G. Emotional and gameplay contribution
 
@@ -135,14 +135,14 @@ The Gardener gives the changing Moon Garden a recognizable human sensibility: sp
 
 ### Moon Garden and visual direction
 
-A small intimate bed near the cottage, composed underlying structure with room for the player's colourful irregularity. Gently curved legible flower borders, felt flowers, warm painted wood, mossy stones and established Celestial Folkcraft materials. Player-grown flowers carry the strongest changing colour. Keep walking, planting and inspection accessible; provide a plausible tending/observing position and restrained night illumination. Existing asset vocabulary first. These are design directions for later concept work, not approved new structures or a fixed layout. Rounded felt-doll character silhouette, practical thoughtfully assembled clothes, one expressive colour accent, visible stitching and readable standing/crouching/observing poses. Age, skin tone, hair, exact outfit and silhouette remain open. No separate Gardener cottage, greenhouse, flower shop or workshop. No asset commissioning.
+A small intimate bed near the cottage, composed underlying structure with room for the player's colourful irregularity. Gently curved legible flower borders, felt flowers, warm painted wood, mossy stones and established Celestial Folkcraft materials. Player-grown flowers carry the strongest changing colour. Keep walking, planting and inspection accessible; provide a plausible tending/observing position and restrained night illumination. Existing asset vocabulary first. These are design directions for later concept work, not approved new structures or a fixed layout. **Approved CH-17 appearance:** fifties, deep warm-brown skin (step 8), laugh lines, softly rounded cheeks and broad unhurried smile. Sturdy build, short silver-streaked coils under an indigo cotton head wrap with cream moon dots, knotted on top with tails behind. Rust-terracotta chunky knit, sleeves pushed to elbows; marigold canvas apron with deep pockets, scalloped hem and tiny indigo embroidered moon phases; clay-brown trousers and sage felt clogs on painted-wood soles. Preserve the knotted wrap, broad apron and trowel-pocket silhouette; separate wrap, trowel, copper watering can and seed tray. Apron part of body unless hem needs separate rigging. Materials: knit, canvas, quilted cotton, painted wood and copper. The sheet reads younger than specified: retain fifties through silver coils and posture. Exclude oversized gloves, scarecrow or witch/herbalist styling and real zodiac text or symbols on clothing. The bright-shoes story remains autobiographical, with no redesign or new wardrobe requirement. [CH-17](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-17-The-Gardener.png). No separate Gardener cottage, greenhouse, flower shop or workshop. No asset commissioning.
 
 ### H. Narrative implementation handoff
 
 | Surface or dependency | Narrative behavior |
 | --- | --- |
 | Reusable activities | Tending scene plants, observing, resting, conversing, walking, social encounters; no gardening simulation. |
-| Gestures | Crouch/lean, straighten, folded arms or resting equivalent, look side-to-side, indicate flower, relaxed idle, small open-handed excitement. Reuse existing gestures; readable equivalent if unavailable. |
+| Gestures | Preserve CH-17 upright/open lean, two fingertips to soil then nod, head tilt at bloom, pat a plant goodbye; hum while tending scenery, straighten apron, shade eyes toward sky. Planting/watering/kneeling, seed tray, upturned bucket with tea, raised eyebrow at seed packet and bloom held to light are approved pose targets. Expressions: broad delight, mock-solemn weed, tender seedling, theatrical naming pause. Supplement with crouch, straighten, compare sightlines and open-handed delight where supported. No player-owned plant mutation; reuse existing gestures and readable equivalents. |
 | Eligibility | Occasional passing gesture, ordinary tap in all states, few personal questions while concentrating, zero/one/occasionally two at receptive moments, actual-state reactions to growth/double bloom, witnessed/heard callbacks. No competing speech. |
 | Reliable guidance | Keep planting help independent of questions: “The colour comes from the sign the Moon is in when you plant.” / “Give it a little time. It'll come through.” / “When the Moon passes one of your birth Moons, a planting can give you two flowers.” Return reassurance: “Everything's quite all right. Have a look whenever you like.” Actual engine supplies conditions and actions. |
 | Ownership | Autonomous tending never plants, moves, replaces, recolours, harvests or removes player-owned flowers; use decorative scenery or state-neutral gestures. Shared planting follows garden ownership; private topics stay player-scoped. No interference with gifts. |
@@ -152,7 +152,7 @@ A small intimate bed near the cottage, composed underlying structure with room f
 
 **Phone acceptance:** In solo play with Voices off, observe, approach, understand planting, plant when eligible and leave without opening a personal question. Test dismissal, rapid taps, re-encounter and personally heard callback. A second player must not inherit a personal disclosure. Check actual lunar states, seasons, silent/reduced-motion, long absence, authorized recovery, plant ownership and normal navigation. Ordinary visits should still reveal a recognizable person.
 
-**Read-only reconciliation at approval:** The Gardener and Moon Garden were approved but not identified in playable interaction code; no Gardener concept or dedicated voice was found. The current founding interaction model still contains the obsolete unsolicited Birdsong lines; Volume I already specifies their retirement during Conversational Curiosity. These findings are not implementation changes or live test results.
+**Read-only reconciliation at approval:** The Gardener and Moon Garden were approved but not identified in playable interaction code; no dedicated voice was found. CH-17 is approved and was subsequently located on the wider-cast branch; the earlier statement about a missing concept was incorrect. The current founding interaction model still contains the obsolete unsolicited Birdsong lines; Volume I already specifies their retirement during Conversational Curiosity. These findings are not implementation changes or live test results.
 
 **Literary observation and provenance.** Elizabeth von Arnim's *Elizabeth and Her German Garden*, May 7th entry, reveals personal sensibility through enjoyment of a place, unusual preferences and domestic expectations. The Fiction Workshop catalog located the work; its direct reading endpoint hit a rate limit, so the opening chapter was retrieved through GitHub. The Gardener's personality, shoe story, dialogue and relationships are original. [Opening chapter](https://github.com/standardebooks/elizabeth-von-arnim_elizabeth-and-her-german-garden/blob/master/src/epub/text/chapter-1.xhtml). No billable Inner Workshop session was run.
 
@@ -162,7 +162,7 @@ A small intimate bed near the cottage, composed underlying structure with room f
 
 Trails · Documenting the globe and delivering the illustrated map
 
-**Owner approved November 28, 2026.** Complete characterization approved without requested refinements. Visual details, exact travel patterns, synthesis and future reciprocal characterization remain open.
+**Owner approved November 28, 2026.** Complete characterization approved without requested refinements. CH-18 visual design and signature behavior are established. Exact travel patterns, voice synthesis and additional reciprocal characterization remain open.
 
 The Cartographer is sitting beside the trail when the Gardener comes along.
 
@@ -182,7 +182,7 @@ For the rest of the walk, the Gardener goes first.
 
 **Established:** The Cartographer documents the globe, travels its trails and delivers the illustrated map. Clover frequently asks them questions. The existing practical globe map precedes their arrival; its illustrated cartographic folio refinement inherits navigation, live landmark positions and discovery rules.
 
-**Portrait.** Approachable, self-assured, sociable and adaptable, with an excellent sense of direction, steady purposeful movement and an unexpectedly competitive streak. They recognize places from bends, trees and roof angles; enjoy arriving somewhere familiar from an unfamiliar direction; and like people who walk slowly for interesting reasons. They value how differently people experience a place. Their strength is making unfamiliar surroundings approachable; their weakness is automatically assuming responsibility for shared activities. They express affection through accompanying people, remembering preferred routes and accommodating pace.
+**Portrait.** Precise, playful and a little vain about straight lines, as established in CH-18. Approachable, self-assured, sociable and adaptable, with an excellent sense of direction, a long purposeful stride and an unexpectedly competitive streak. They recognize places from bends, trees and roof angles; enjoy arriving somewhere familiar from an unfamiliar direction; and like people who walk slowly for interesting reasons. They value how differently people experience a place. Their strength is making unfamiliar surroundings approachable; their weakness is automatically assuming responsibility for shared activities. They express affection through accompanying people, remembering preferred routes and accommodating pace.
 
 Their emotional desire is for someone to invite them along without expecting them to lead. They love their work and take genuine satisfaction in helping people find their way, yet wonder whether others enjoy their company independently of their usefulness. They have grown accustomed to choosing where to go and when to turn back. When invited socially, they put their work away with unusual alacrity. They can have a fulfilling independent walk too; the player owes them no companionship.
 
@@ -216,7 +216,7 @@ Ordinary examples: “I came past the orchard this morning. There's a lovely pat
 
 ### C. Humor
 
-They measure personal journeys by domestic rewards, with the authority they apply to geography. Efficient paths may offer little pleasure; good sandwiches justify longer walks. Their competitive streak also makes chance games funny.
+They measure personal journeys by domestic rewards, with the authority they apply to geography. Efficient paths may offer little pleasure; good sandwiches justify longer walks. Their competitive streak also makes chance games funny. Retain the approved round-world joke, “All my straight lines come back around,” and their pleasure in a perfect line. Use sparingly alongside the domestic-expedition humor.
 
 - “I took the long way home yesterday. Had a biscuit that needed finishing.”
 - “I've brought two sandwiches. One of them's for considerably farther away.”
@@ -275,7 +275,7 @@ Remember personally heard family walks, expedition preferences, games, map origi
 
 **Button.** Familiar travelers with different priorities. Button examines an eligible loose object; Cartographer pauses: “What's caught your eye?” Button tilts his head. Cartographer looks briefly and moves on. Button is independent, not an assistant or guide. No gift interference or spoken translation.
 
-**Clover.** Established frequent questions about geography. Cartographer enjoys answering; sometimes Clover may choose an investigation and invite them along, which they particularly enjoy. Reciprocal development remains open until Clover's approval.
+**Clover.** Established frequent questions about geography. Cartographer answers patiently, with great dignity and mostly at length; sometimes Clover may choose an investigation and invite them along, which they particularly enjoy. Reciprocal development remains open until Clover's approval.
 
 **Hatchlings and player.** Enjoy watching hatchlings choose their own routes or stop at objects; “Taking your own route, are you?” only for actual behavior. Accommodate movement without forcing speed, posing, route or new commands. Newcomer gets reliable map help, familiar visitor may hear games, lunches and the pleasure of ordinary company; identical navigation access throughout.
 
@@ -287,14 +287,14 @@ A familiar mobile resident makes already-known routes feel inhabited. Their inde
 
 **Look Closer:** usual place: “Somewhere along the trails. I do like a wander.” Actual resting activity: “Having a particularly leisurely lunch.” Personally heard interests/history: “I enjoy a game of dominoes.” / “My uncle chose the destinations. His husband chose the lunch stops.” / “Sometimes I like letting somebody else choose the way.” No secret slots or undisclosed details.
 
-**Visual direction:** rounded Celestial Folkcraft doll, practical soft traveling layers with visible stitching, comfortable shoes, compact active silhouette and a possible folded illustrated map or worn satchel. Use established trail edges, benches and clearings for rests. Exact age, skin tone, hair, outfit, props and silhouette remain open; visual references were atmospheric only. No dedicated house, map shop or headquarters.
+**Approved CH-18 appearance:** forties, olive-tan skin (step 5), narrow thoughtful face, level brows and pleased half-smile. Sleek straight blue-black hair in one long side braid with two pencils tucked in. Tallest of the cast, slim for a doll, with a long stride (relative height to be confirmed by Workshop). Cream cotton shirt with rolled sleeves, pond-teal felt surveyor's vest with stitched pockets and sienna piping, cuffed dark-indigo trousers and ankle boots, long cream scarf embroidered with curved meridians and no text. Map tube across back, folio held to chest, trailing scarf. Separate tube, ribbon-tied folio, brass compass, two pencils and scarf tails; vest and satchel straps part of body. Felt, cotton, waxed-canvas look, brass, paper. Exclude pith helmets, monocles, flags, real-world map text or coastlines. Use approved globe geography. The earlier compact silhouette and unspecified appearance are withdrawn. [CH-18](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-18-The-Cartographer.png). Use established trail edges, benches and clearings for rests. No dedicated house, map shop or headquarters.
 
 ### H. Narrative implementation handoff
 
 | Surface | Required behavior |
 | --- | --- |
 | Activity states | Walking, observing real landmark, reviewing map if prop available, resting, conversing, accompanying in eligible authored encounter. Reuse resident system. |
-| Gestures | Point, look back, turn to resident, lower map, sit, resume walk; descriptions if assets unavailable. No one-off animation needed. |
+| Gestures | Preserve CH-18 upright chin slightly lifted, thumb measuring horizon, pencil tapped against lip, turning folio to show drawing; pace distance, check compass then trust feet, sharpen pencil. Sketch at trail marker, unroll map, walk with eyes on sky, hand over finished sheet; measured squint, pleased perfect-line flush, patient exasperation at questions, fond smile at unmapped detail. Supplement with point, look back, turn, lower map, sit and resume walk; descriptions if unavailable. No one-off animation needed. |
 | Map | Existing pocket toolbar Map, rotation, Find me, live landmark coordinates and discovery rules remain accessible regardless of resident location or familiarity. Illustrated folio extends existing system; no second map. Respect shared position privacy. |
 | Reliable guidance | When available: “I've been drawing the places around here. Might be useful when you're out walking.” / “You can find yourself on it whenever you like.” / “There's plenty to see if you follow the paths. Take whichever way interests you.” Only geometry-supported directions, no undiscovered spoilers. |
 | Eligibility | Occasional ambient acknowledgment, ordinary tap always, fewer personal questions during review, intermittent at rest, no overlap with social scene. Actual witnessed/heard callbacks. |
@@ -304,18 +304,168 @@ A familiar mobile resident makes already-known routes feel inhabited. Their inde
 
 **Acceptance:** open map without resident; pass without dialogue; get reliable guidance on ordinary tap; select personal question at rest; witness independent social encounter and receive later eligible callback. Check equal navigation for unfamiliar/familiar players, privacy, silent and reduced-motion play, recovery and undiscovered landmark handling. After fully exploring the world, would the player still enjoy meeting them?
 
-**Read-only reconciliation:** current practical globe map has live geographic markers; no implemented Cartographer found in reviewed source. No live tests were conducted. Characterization was original development using the Fiction Workshop framework; no additional literary reading or billable specialist session was undertaken.
+**Read-only reconciliation:** current practical globe map has live geographic markers; no implemented Cartographer found in reviewed source. CH-18 is owner-approved and was subsequently located on the wider-cast branch. No live tests were conducted. Characterization was original development using the Fiction Workshop framework; no additional literary reading or billable specialist session was undertaken.
 
 **Sources:** [Blueprint](../Astral-Bloom-Refinement-Blueprint.md), [world documentation](../../prototype/world/README.md), [map implementation](../../prototype/world/world.js#L3246-L3313), [Volume I](Volume-I-Founding-Residents.md) and the approved Gardener entry above.
+
+## 3. The Mothkeeper · The other half of the day
+
+Lanternwood · Nocturnal naturalist · CH-19
+
+**Owner decision:** All nine narrative areas approved November 28, 2026. Owner requested verification of the established appearance before finalization, supplied CH-19 and authorized the continuity correction. No redesign. The earlier visual suggestions and claim that no concept existed are withdrawn. Her newly approved narrative interests and emotional desire coexist with the established soft-spoken, dry, unhurried, sleepy-looking disposition. Cheerfulness describes her outlook, expressed through small smiles, dry remarks and occasional wide delight; it does not replace her delivery or motion.
+
+The Mothkeeper has just finished breakfast. It is nearly dark.
+
+She is brushing a few crumbs from her sleeve when a moth settles on the side of a lantern. She leans closer.
+
+“Oh, you're early.”
+
+The moth remains where it is.
+
+“Good. I could do with the company.”
+
+A little while later, the Mothkeeper returns to her breakfast, which has gone considerably colder than she intended. She seems perfectly content with the evening.
+
+### A. Character identity
+
+**Established canon.** Nocturnal naturalist introduced after Gardener and Cartographer, associated with Lanternwood, moth evenings and nocturnal gatherings. Soft-spoken, dry, unhurried, dislikes bright noon and says so sadly, delights in anything that glows. Shares night hours with Mrs. Birdsong's telescope evenings and trades notes with the Gardener on night-blooming flowers. These are approved in the expanded brief.
+
+**Portrait.** Cheerful in outlook, independently minded, composed, hospitable and comfortable alone. Her welcoming nature is quiet rather than effusive; much of her amusement is expressed through a sleepy half-smile and a dry line. She is fresh in purpose at dusk even when her habitual posture and face look sleepy. Enthusiasm occasionally interrupts her ordinary domestic routines. Her strengths are making nighttime surroundings approachable and noticing small wildlife; she is vulnerable to having her waking hours regarded as an extension of someone else's day. Affection comes through sharing ordinary pleasures, making space in routines and thoughtful invitations.
+
+**Emotional desire:** a morning of her own. She enjoys waking with a whole stretch of time ahead, getting dressed, breakfast, planning and ordinary beginnings, often as the lanterns come on. She appreciates being asked “What are you doing today?” when her evening is beginning. She is fulfilled independently of the player.
+
+**Contradiction:** she wants an unhurried beginning and is readily distracted by interesting wildlife. Breakfast can go cold while she watches a moth. Later, she may choose to finish toast before investigating: “I'll have a look in a minute. I've only just buttered this.” No player reassurance, attendance or schedule alteration needed.
+
+**History and interests.** As a child she disliked early mornings, becoming alert and full of ideas when others put slippers on. Her interest in nighttime creatures became a satisfying occupation during hours she already loved. No tragic or magical explanation. She enjoys breakfast foods (toast, marmalade, porridge), informal dancing, decorative handwriting, handmade cards, warm layers, small celebrations and language jokes about overlapping schedules. She knows several dances badly and one rather well; she sometimes mixes their steps. She likes thick marmalade, warm socks, carefully addressed envelopes, the first lantern, sleeping with daylight at the curtains. Dislikes bright noon and being halfway dressed when something interesting appears. These are conversational preferences, no new minigames, items, calendars or compulsory nighttime visits.
+
+### B. Conversational identity
+
+Soft-spoken, warm, dry, plain and unhurried. Gentle buoyancy can come through a short amused phrase or a rare bright smile, while her ordinary cadence remains quiet. Domestic vocabulary: just getting started, first thing, a little later, before breakfast, plenty of time, only just got up. Avoid catchphrases and cryptic mystical language. Proposed invented-note voice: warm middle register, rounded and gently spaced; occasional slight upward contour for delight. No audio commissioning. Distinguish from Wisp's mysterious identity.
+
+| Context | Illustrative dialogue |
+| --- | --- |
+| Dusk welcome | “Good morning! Lovely evening, isn't it?” |
+| Ordinary | “Hello. I'm just getting settled.” |
+| Familiar | “Oh, good. I've got a whole evening ahead of me.” |
+| Concentrating | “A moment. It's just about to settle.” |
+| Excited, actual two moths | “Oh, splendid! There are two of them tonight.” |
+| Uncertain | “I couldn't see its wings properly. I'll have another look if it comes back.” |
+| Affection | “It's lovely having you here.” |
+| Frustration | “I've got one sleeve on. Everything can wait another minute.” |
+| Embarrassment | “You may have caught the unfortunate middle of my dance.” |
+| Disappointment | “Quiet evening for moths. Plenty else to enjoy, though.” |
+| Rest | “I'm taking my time this morning.” |
+| Delight | “What a lovely thing to happen before breakfast.” |
+| Return | “Hello again! Have you had a pleasant day?” |
+
+Other everyday subjects: toast thickness, birthdays, writing, blankets and embarrassing domestic incidents. “I made a birthday card rather early once. By the time the birthday came round, I'd forgotten where I'd put it.” / “I've discovered that I quite like going to bed while it's raining.” All visible/event references require actual or appropriately authored context.
+
+### C. Humor
+
+Ordinary consequences of living on a different clock, delivered dryly and sincerely. She enjoys the discrepancy, but nocturnal living is an accepted part of community life. Preserve the established sleepy gestures and dry comments about noon without making her lazy, incompetent or chronically exhausted.
+
+- “I do love this time of morning. Everybody's finished making a noise.”
+- “Mrs. Birdsong invited me for supper. I had toast beforehand. One shouldn't turn up terribly hungry.”
+- “I overslept yesterday. Woke up just as the owls were getting organized.”
+- “Someone told me I'd missed half the day. I was about to begin the other half.”
+- “I got up before sunset. Very ambitious of me. I went straight back to bed.”
+- “I can do the second half beautifully. Getting there is rather conspicuous.”
+- “I made the address so handsome that I nearly forgot to write the letter.”
+- “I like a small occasion. There's much less washing up.”
+- “I know the steps. It's their order that occasionally escapes me.”
+
+Secondary register: genuine quiet delight in modest achievements, e.g. “Well done! That's practically an occasion,” after a difficult sleeve is finished. Situational beats: different breakfast hours with Cartographer; premature wildlife investigation then return to finish a routine; a brief unfinished dance only if reusable motions support it. No compulsory dancing or elaborate custom animation.
+
+### D. Independent daily life
+
+| Context | Activity and example |
+| --- | --- |
+| Daylight | Rest, quiet domestic activity or occasional early appearance. “You're up considerably earlier than I am, usually.” |
+| Late afternoon | Prepare. “I've just got myself organized.” |
+| Dusk | Breakfast, sit under a tree, begin observations. “Lovely start to the day.” |
+| Night | Observe actual moths, hang lantern, tend approved luminous scenery, watch sky. “There's been quite a bit of activity here.” |
+| Quiet night | Rest, write in notebook by lantern light, enjoy surroundings. “I'm having a rather leisurely evening.” |
+| Late night | Break, visit an available resident, fold notebook. “I've decided I've done enough for a while.” |
+| Dawn | Wind down. “I do like seeing the light come back.” |
+| Rain | Appropriate shelter or alternative observation. “Good weather for being comfortably indoors.” |
+| Clear full moon | Actual visible moonlight. “There's a lovely light on everything tonight.” |
+| Cold | Warm layers. “I'm particularly pleased with these socks.” |
+
+Actual falling stars: “Oh, there goes another. I've had a rather spectacular beginning to my day.” No suitable wildlife: “Quiet out here tonight. I think I'll enjoy it.” Flexible tendencies rather than fixed visiting hours. Keep approved signature activity of slowly lifting arms, holding still for moths to settle on her sleeves; moths remain independent wildlife, never collectible or owned. No continuous offline simulation. Quiet nights with no special encounters remain worthwhile.
+
+### E. Conversational Curiosity
+
+Passing: lean toward actual moth by lantern, “Lovely markings on that one,” then continue observing; ordinary tap “Hello! Having a pleasant evening?” At rest: “I've only just finished breakfast. Come and have a little sit if you like.” Wildlife guidance remains independent. Most visits have no question; offer zero, one or occasionally two contextual questions. No tap rerolls or mandatory participation.
+
+| Question | Context and response |
+| --- | --- |
+| Why do you stay awake at night? | Daily-routine talk. “I've always liked being awake at this time. Even when I was little, I'd suddenly think of all sorts of things I wanted to do just as everybody else was putting their slippers on.” Smile. “I've made quite a nice arrangement of it now.” |
+| What do you like about nighttime? | Receptive encounter, alternate daylight eligibility. “Oh, the beginning of it, particularly. Getting dressed, coming outside, deciding what I'm going to do.” Pause. “I like having a whole day ahead of me.” |
+| What's your favourite breakfast? | Domestic conversation. “Toast with quite a lot of marmalade. I like to eat it slowly.” Pause. “I'm particularly bad at that part.” Later, actual quiet routine: “I'll have a look in a minute. I've only just buttered this.” |
+| Were you dancing? | Witnessed eligible movement or heard dance topic. “I was attempting to. I know a perfectly good dance, but I've learnt the middle of another one.” Amused. “They meet rather unexpectedly.” Later: “I've worked out which dance that middle belongs to. Unfortunately, I don't know the beginning.” |
+| What are you writing? | Actual notebook activity or authored reference. “A little note. I spent a considerable amount of time getting the first letter right.” Pleased. “I've got another twenty-three to go before I've actually said anything.” Later: “I wrote a very short note yesterday. I'm particularly pleased with how little effort it took.” |
+| Where do the moths go during the day? | Approved question; relevant observation or naturalist conversation. “Some find a sheltered place beneath a leaf or against a tree. They're surprisingly easy to walk past when they're sitting still. Others are quite happy flying about in daylight.” Later: “There's one resting over there, if you'd like a look,” only when actual eligible wildlife is present. |
+| Are you celebrating something? | Occasion talk. “Oh, nothing terribly grand. I finished something I'd been meaning to finish for ages.” Pleased. “I thought that deserved a little breakfast.” Later: “I've had a lovely beginning to the day.” |
+| What do you do during the day? | Routine conversation; authored answers about sleeping, quiet domestic activity, occasional early appearances. |
+| Do you ever get tired of looking at moths? | Quiet rest or naturalist talk; contextual response about her independent interests. |
+
+Remember personally heard childhood, beginnings, breakfast, dancing, handwriting and celebrations, and actually witnessed wildlife/social moments. Private player-scoped dialogue is distinct from Field Journal discovery rules. A missed or dismissed question confers no knowledge. Long absence: “Hello again! I've just got up. Lovely to see you,” only when appropriate; or “Come and have a look, if you've a minute.” No missed-night commentary.
+
+### F. Relationships
+
+**Gardener.** Established exchange of notes on night-blooming flowers and moth visits. Complementary attention to plants and changing light. “I was particularly fond of that colour this afternoon.” / “You should see it a little later.” / “Does it change?” / “Quite a bit. I like it best when the lantern comes on.” / “Well, I'll have another look.” Actual suitable plant/light required. May quietly encourage extravagant clothing where an appropriate conversation or item supports it: “Oh, you should wear that. I'd be delighted to see it coming down the path.” Do not disclose private shoe story.
+
+**Cartographer.** Familiar trails at different hours. “I came along here quite early this morning.” / “Oh, I came along here quite early this morning, too.” / “Did you?” / “Probably several hours after you.” She may choose an ordinary evening walk and invite them, preserving their wish to follow. No guided-tour mechanic.
+
+**Mrs. Birdsong.** Established overlap with telescope evenings. “Would you like a little tea before you go to bed?” / “I've only just got up.” / “Oh. Breakfast tea, then.” Ordinary family talk, wildlife and sky observations. Absolute household mystery restrictions; no sightings, hints, corroboration or indirect revelations.
+
+**Angler.** Companionable observation at dusk. “Much happening?” / “A little.” / “Lovely.” They remain at the water; no private tune disclosures.
+
+**Button.** He tucks one foot beneath himself; “You've finished already?” He settles. “Very sensible.” No waking him, literal chirp translation or gift interference.
+
+**Hatchlings.** Notice actual sleep, chart-linked habits or environmental interest. “You've found a comfortable spot.” / “Oh, look at you. Wide awake.” Future fox Bloom ember-moth wings, only after actual growth: “Oh, what lovely markings. Look at the edges of those wings.” No prediction before reveal, family ranking, transformation initiation or required wildlife interaction. Equal affection for all families.
+
+**Player.** Ordinary welcome and useful help; familiarity reveals breakfast, handwriting, dancing and beginnings. Her fulfillment does not depend on attendance.
+
+**Additional future directions:** Juniper at overlap between orchard morning and end of her day; Bramble lantern craftsmanship; Mallow breakfast; Peregrine music and informal dancing; Fern small environmental details; Nettle quiet coexistence; Wisp nighttime surroundings with distinct identity. Preserve already approved reciprocal specifications and defer further development to those residents.
+
+### G. Emotional and gameplay contribution
+
+Lanternwood gains a recognizable, welcoming social presence during the night. Ordinary domestic pleasure makes quiet nighttime visits worthwhile even without discoveries. Her interests establish familiarity and belonging for players on different schedules. Gameplay: support existing wildlife, Field Journal, resident activities and Conversational Curiosity; no new systems. Usability: dependable, readable contextual wildlife guidance.
+
+**Look Closer:** Usual place: “Lanternwood. I rather like it when the evening gets going.” Actual current activity: “Just beginning my day.” / “There's been quite a bit of activity around the lanterns.” Personally heard preferences: “Toast with plenty of marmalade.” / “I know most of a perfectly good dance.” / “I've always liked having a whole evening ahead of me.” No undisclosed information or secret slots.
+
+**Lanternwood direction:** intimate woodland, warm amber lanterns, deep lavender shadows, soft felt woodland textures, gentle approved luminous plants, legible moth silhouettes and restrained movement, clear paths, accessible contrast, pleasant daylight presentation, appropriate existing resting features and optional quiet atmosphere. No added residence, museum, sanctuary, laboratory, observatory or new location.
+
+**Approved CH-19 appearance:** thirties, deep cool-brown skin (step 7), soft round cheeks, heavy-lidded dark oval eyes, sleepy half-smile. Waist-length locs gathered low with plum velvet ribbon and beads resembling moth eyespots. Tall soft build with long arms, slight stoop and head tipped as if listening. Long wide-sleeved twilight-indigo felt coat (#34365F family), pearl-grey lining embroidered with tiny moths, raised sleeves form moth-wing silhouette. Dusty-plum knit, soft grey trousers, felt slippers. Separate painted-glass lantern on long hooked pole, small notebook, ribbon and beads. Split coat hem and integral sleeve cut. Felt, brushed wool, velvet, painted glass, pewter. Indigo side/back views govern over lighter grey-gold front; game renders glow; ignore overlapping label. Exclude bats, vampires, witches, costume capes, oversized moth drawings and companion in turnaround. No actual wings. [CH-19](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-19-The-Mothkeeper.png). The owner-supplied image directly confirms the approved visual reference.
+
+### H. Narrative implementation handoff
+
+| Surface | Required behavior |
+| --- | --- |
+| Activity | Preparing, observing, resting, conversing, walking, authored social encounter. Approved hanging lantern, tending luminous scene plant, watching sky, sitting under tree, folding notebook. No full eating/sleep simulation. |
+| Gestures | Preserve slow stoop, raised arms and stillness for moths, cupped hand around lantern, yawn behind sleeve, gentle sway, one raised finger counting, leaning on pole nearly dozing, notebook writing. Expressions: hushed wonder, sleepy contentment, quiet apology at dozing, rare wide smile at moth. Reuse lean, straighten, wave, settle and turn where appropriate. Optional dance only if reusable; no special commission. |
+| Eligibility | Dusk beginnings, night observations, alternate ordinary daytime availability; actual wildlife/state required for specific lines. Quiet domestic/social alternative if absent. No competing dialogue or required time window. |
+| Reliable guidance | “There, by the lantern. Have a look at the wings.” only for actual creature; absent: “Nothing there at the moment. There'll be other opportunities to have a look.” General: “Some of the little creatures are much easier to see after dark.” Essential help independent of personal questions and schedules. |
+| Discovery and ownership | No fake journal entry, forced hatchling interaction, capture/removal of player objects, alteration of Moon Garden plantings, gift interference, upsetting predation/injury/death or new wildlife ownership. Existing Field Journal interactions govern. |
+| Repeats and memory | Authored controlled variation, avoid repeated clock jokes, intermittent questions, no rapid rerolls, dismiss freely, recur later, personally heard/witnessed callbacks only, scoped to player, eligible recovery subject to privacy/deletion. |
+| Accessibility | Readable labels, contrast, inspection targets, silent and reduced-motion alternatives. No sound-only, tiny-motion-only or colour-only discovery. No narrow night-only personal topics; use existing time-preview framework as applicable, no new time control. |
+| Dependencies | Living World Foundation, Lanternwood, environmental wildlife, ambient encounters, future Bloom growth. No milestone reorder. |
+
+**Acceptance:** solo muted visit with independent activity, ordinary tap, actual wildlife guidance, optional question and freedom to leave. Later domestic question and callback after long absence. Check meaningful daylight/night opportunities, actual-state wildlife lines, visibility, reduced motion, shared privacy, authorized recovery, no missed-night pressure. Ordinary night without discoveries remains enjoyable.
+
+**Reconciliation:** The original visual concept and disposition are now incorporated; new cheerfulness is an inner outlook with quiet delivery, not a replacement for the dry and unhurried style. No new design, prop, motion requirement or pronoun gate. Exact scheduling, synthesis and additional reciprocal development remain open. Original narrative development using Fiction Workshop characterization framework; no external literary reading or paid specialist run. Current main implementation already contains butterflies, fireflies, ladybugs, frog and snails; Lanternwood and Mothkeeper/moth interactions remain future scope in reviewed code. No live test or implementation performed.
+
+**Sources:** [CH-19 approved brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-19--the-mothkeeper), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world implementation](../../prototype/world/world.js), Volume I and preceding Volume II entries.
 
 ## Running decision record
 
 | Resident | Status |
 | --- | --- |
-| 1. The Gardener | Owner approved November 28, 2026; complete characterization, no requested refinements. Visual specifics and reciprocal future-cast details remain open. |
-| 2. The Cartographer | Owner approved November 28, 2026; complete characterization, no requested refinements. Visual specifics, travel patterns and reciprocal future-cast details remain open. |
-| 3. The Mothkeeper | Next for owner review |
-| 4. Juniper | Pending development |
+| 1. The Gardener | Owner approved November 28, 2026; complete characterization, no requested refinements. CH-17 restored; additional reciprocal future-cast details remain open. |
+| 2. The Cartographer | Owner approved November 28, 2026; complete characterization, no requested refinements. CH-18 restored; exact travel patterns and additional reciprocal future-cast details remain open. |
+| 3. The Mothkeeper | Owner approved November 28, 2026; CH-19 verification requested and resolved by owner-supplied sheet and approved branch. Complete characterization reconciled. |
+| 4. Juniper | Next for owner review; consult approved CH-20 before development. |
 | 5. Bramble | Pending development |
 | 6. Clover | Pending development |
 | 7. Mallow | Pending development |
