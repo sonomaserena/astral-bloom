@@ -523,8 +523,10 @@ const SCULPT_FAMILY = {
     model:'models/hatchling-axolotl.glb',
     fit:{height:1.32, span:1.58, floor:-.793},
     // The CH-07 rose felt, deeper on the frills, paler on the belly; then the CH-09 tint from both egg colours.
+    // Each star colour gets its own place and a strong share, as in the other families: the first
+    // colours the body, the second the frills and belly (at 30% the first nearly cancelled into cream).
     coat:{base:'#e98ea6', frill:'#d65b7e', belly:'#f4bfcb', stitch:'#fff3ea', blush:'#ff6f94', freckle:'#b4486a'},
-    tint:{base:['A', .3], frill:['B', .3], belly:['A', .14]},
+    tint:{base:['A', .6], frill:['B', .6], belly:['B', .4]},
     zones:[
       {color:'belly', amount:.8, mask:[['z', .1, .3], ['y', -.18, -.36], ['ax', .3, .14]]},
       {color:'frill', amount:1, noStitch:true, mask:[['ell', 1.0, 1.1, [0, .17, .36], [.54, .46, .62]], ['y', -.3, -.18], ['ax', .3, .3]]}],
@@ -532,7 +534,34 @@ const SCULPT_FAMILY = {
     face:{eyes:[.27, .2], cheeks:[.4, .04], mouth:[.032, .1], freckles:[[0, .14], [.07, .11], [-.06, .1]], spots:[[.12, .05, 1], [-.16, -.08, .8], [.04, -.25, .7], [-.05, .22, .9]]},
     bones:{head:'head', chest:'chest', tail:['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'], nub:'tail2', ridge:[1, 4],
       sway:{left:['head_03', 'head_09', 'ear.L_01'], right:['head_06', 'head_12', 'ear.R_01']},
-      legs:[['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]]}}
+      legs:[['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]]}},
+  fox:{ // The CH-04 russet felt with cream belly, muzzle and tail tip; legless seated rig, so only the ear tips sway. From workshop/staging/hatchling-fox/manifest.json
+    model:'models/hatchling-fox.glb',
+    fit:{height:1.32, span:1.9026, floor:-.9519},
+    coat:{base:'#D99258', belly:'#F4DEBA', muzzle:'#F6DCB9', inner:'#E8B38C', tip:'#FFF3DF', nose:'#604038', stitch:'#FFF3EA', blush:'#E98C91', freckle:'#A95B49'},
+    tint:{base:['A', .55], belly:['B', .45], muzzle:['B', .28], inner:['B', .55]},
+    zones:[{color:'belly', amount:.93, mask:[['z', .16, .37], ['-y', .27, .4], ['x', -.33, -.2], ['-x', -.33, -.2]]}, {color:'muzzle', amount:.92, mask:[['z', .39, .68], ['y', -.28, -.14], ['-y', -.23, -.1]]}, {color:'inner', amount:.9, noStitch:true, mask:[['ax', .32, .43], ['y', .44, .6], ['z', .04, .24]]}, {color:'tip', amount:1, noStitch:true, mask:[['-z', .68, .84], ['-y', .2, .35]]}, {color:'nose', amount:1, noStitch:true, mask:[['z', .924, .944], ['x', -.078, -.047], ['-x', -.078, -.047], ['y', .065, .1], ['-y', -.18, -.14]]}],
+    stitch:{width:[.006, .014], freq:16, amount:.45, face:[['z', .52, .52], ['y', -.25, -.25], ['-y', -.55, -.55]]},
+    face:{eyes:[.25, .15], cheeks:[.43, -.025], mouth:[.036, .015], freckles:[[0, .03], [.05, 0], [-.05, 0]], spots:[[.12, .18, 1], [-.16, .08, .8], [.04, -.1, .7], [-.05, .28, .9]]},
+    bones:{head:'joint_08', chest:'joint_09', tail:['joint_06', 'joint_05', 'joint_04'], nub:'joint_05', ridge:[1, 3], sway:{left:['joint_14'], right:['joint_12']}, legs:[]}},
+  bear:{ // The CH-05 honey felt with cream belly and muzzle; feet step (hindFoot), ears stay still. From workshop/staging/hatchling-bear/manifest.json
+    model:'models/hatchling-bear.glb',
+    fit:{height:1.32, span:1.9012, floor:-.9524},
+    coat:{base:'#C6955B', belly:'#F3DFBB', muzzle:'#F4DBB7', inner:'#96623E', tip:'#F5DEBD', nose:'#604038', stitch:'#FFF3EA', blush:'#E58D8D', freckle:'#9A6043'},
+    tint:{base:['A', .55], belly:['B', .45], muzzle:['B', .28], inner:['B', .4]},
+    zones:[{color:'belly', amount:.95, mask:[['z', .2, .43], ['-y', .18, .32], ['x', -.32, -.2], ['-x', -.32, -.2]]}, {color:'muzzle', amount:.94, mask:[['z', .64, .79], ['x', -.29, -.2], ['-x', -.29, -.2], ['y', -.04, .04], ['-y', -.46, -.36]]}, {color:'inner', amount:.9, noStitch:true, mask:[['ax', .32, .47], ['x', -.72, -.62], ['-x', -.72, -.62], ['y', .45, .59], ['-y', -.88, -.78], ['z', -.01, .11]]}, {color:'tip', amount:.95, noStitch:true, mask:[['-z', .7, .85], ['-y', .2, .35]]}, {color:'nose', amount:1, noStitch:true, mask:[['z', .924, .943], ['x', -.075, -.045], ['-x', -.075, -.045], ['y', .265, .3], ['-y', -.39, -.35]]}],
+    stitch:{width:[.006, .014], freq:16, amount:.45, face:[['z', .52, .52], ['y', -.13, -.13], ['-y', -.55, -.55]]},
+    face:{eyes:[.27, .32], cheeks:[.47, .17], mouth:[.043, .2], freckles:[[0, .225], [.05, .195], [-.05, .195]], spots:[[.12, .18, 1], [-.16, .08, .8], [.04, -.1, .7], [-.05, .28, .9]]},
+    bones:{head:'joint_08', chest:'joint_09', tail:['joint_06', 'joint_05', 'joint_04'], nub:'joint_05', ridge:[1, 3], sway:{left:[], right:[]}, legs:[['hindFoot.L', 1], ['hindFoot.R', -1]]}},
+  bunny:{ // The CH-06 cream felt with pink inner ears; the middle ear joints sway, never the roots. From workshop/staging/hatchling-bunny/manifest.json
+    model:'models/hatchling-bunny.glb',
+    fit:{height:1.32, span:1.9029, floor:-.952},
+    coat:{base:'#F2E7D5', belly:'#FFF5E7', inner:'#E9AAA9', tip:'#FFF8EE', nose:'#C77F85', stitch:'#E8D5C4', blush:'#ED9BA2', freckle:'#B88076'},
+    tint:{base:['A', .5], belly:['B', .45], inner:['B', .55]},
+    zones:[{color:'belly', amount:.93, mask:[['z', .18, .38], ['-y', .43, .54], ['x', -.3, -.15], ['-x', -.3, -.15]]}, {color:'inner', amount:.9, noStitch:true, mask:[['ax', .27, .39], ['x', -.68, -.59], ['-x', -.68, -.59], ['y', .29, .47], ['z', -.1, .035]]}, {color:'tip', amount:1, noStitch:true, mask:[['-z', .65, .76], ['-y', .5, .66]]}, {color:'nose', amount:1, noStitch:true, mask:[['z', .805, .815], ['x', -.075, -.045], ['-x', -.075, -.045], ['y', -.075, -.04], ['-y', -.02, .015]]}],
+    stitch:{width:[.006, .014], freq:16, amount:.45, face:[['z', .52, .52], ['y', -.42, -.42], ['-y', -.55, -.55]]},
+    face:{eyes:[.28, .045], cheeks:[.43, -.14], mouth:[.038, -.12], freckles:[[0, -.085], [.05, -.115], [-.05, -.115]], spots:[[.12, .18, 1], [-.16, .08, .8], [.04, -.1, .7], [-.05, .28, .9]]},
+    bones:{head:'joint_24', chest:'joint_07', tail:['joint_06', 'joint_05'], nub:'joint_05', ridge:[1, 2], sway:{left:['joint_26'], right:['joint_29']}, legs:[['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]]}}
 };
 const HATCHLING_MODEL = Object.fromEntries(Object.entries(SCULPT_FAMILY).map(([f, c]) => [f, c.model]));
 const sculpt = {}; // family -> {state:'loading'|'ready'|'failed', url, buffer, error}

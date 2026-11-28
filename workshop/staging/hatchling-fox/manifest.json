@@ -3,7 +3,7 @@
   "label": "Fox Hatchling (CH-04)",
   "kind": "hatchling",
   "family": "fox",
-  "status": "validated",
+  "status": "integrated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
@@ -81,7 +81,7 @@
   },
   "credits_spent": 30,
   "file": {
-    "path": "/home/user/astral-bloom/workshop/staging/hatchling-fox/model.glb",
+    "path": "/home/user/astral-bloom/prototype/world/models/hatchling-fox.glb",
     "sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
     "bytes": 784356
   },

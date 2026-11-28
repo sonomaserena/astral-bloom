@@ -3,7 +3,7 @@
   "label": "Bear Hatchling (CH-05)",
   "kind": "hatchling",
   "family": "bear",
-  "status": "validated",
+  "status": "integrated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
@@ -81,7 +81,7 @@
   },
   "credits_spent": 30,
   "file": {
-    "path": "/home/user/astral-bloom/workshop/staging/hatchling-bear/model.glb",
+    "path": "/home/user/astral-bloom/prototype/world/models/hatchling-bear.glb",
     "sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
     "bytes": 864752
   },
@@ -187,6 +187,14 @@
     {
       "check": "swaying bones move at most 30 vertices outside their own region",
       "pass": true
+    },
+    {
+      "check": "stepping legs stretch at most 25 edges past twice their length",
+      "pass": true,
+      "detail": {
+        "1": 7,
+        "-1": 8
+      }
     },
     {
       "check": "head and chest bones each carry part of the body",
@@ -720,7 +728,16 @@
         "left": [],
         "right": []
       },
-      "legs": []
+      "legs": [
+        [
+          "hindFoot.L",
+          1
+        ],
+        [
+          "hindFoot.R",
+          -1
+        ]
+      ]
     }
   },
   "approvals": {
@@ -748,6 +765,12 @@
           250
         ]
       }
+    },
+    "shape": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner explicitly approved corrected bear and bunny shapes following round-two review. Shape approval only; rerun manifest with updated hindFoot.L/R mapping and confirm functional leg validation before integration.",
+      "model_sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277"
     }
   },
   "generated": "2026-11-28"

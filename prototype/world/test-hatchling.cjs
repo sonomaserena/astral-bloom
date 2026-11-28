@@ -1,5 +1,5 @@
-// Sculpted hatchling and Look Closer regression (Meshy Character Pass, step 1; blueprint §17).
-// Checks that the model loads and wears the game's felt, that the built creature stays when the
+// Sculpted hatchling and Look Closer regression (Meshy Character Pass, Hatchling stage; blueprint §17).
+// Checks that every family's model loads and wears the game's felt, that the built creature stays when the
 // model can't load, that the shipped .glb is byte-for-byte the verified one, and that Look Closer
 // opens from a real "Look closer" tap and from press-and-hold, pauses the world, turns and zooms,
 // respects reduced motion and closes again while an ordinary tap keeps its meaning.
@@ -16,16 +16,23 @@ if(BUNDLED)assert(fs.existsSync('dist/index.html'),'verified bundle missing');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const MODEL='models/hatchling-axolotl.glb';
 const source=fs.readFileSync(path.join('prototype/world',MODEL));
+// Every Hatchling-stage family is sculpted. Bones are each reviewed rig's own count (workshop registry limits).
+const FAMILIES={axolotl:49,fox:15,bear:17,bunny:30};
+const MODELS=Object.keys(FAMILIES).map(f=>`models/hatchling-${f}.glb`);
 // An axolotl garden (water is the strongest element) with freckles and a spiky tail.
 const AXOLOTL={a:{name:'Serena',date:'1994-04-21',time:'08:15',city:0},b:{name:'Sam',date:'1990-03-05',time:'12:00',city:1},hatched:true,journal:[],found:[],tapped:[]};
-const OTHER={a:{name:'A',date:'1994-04-21',time:'08:15',city:0},b:{name:'B',date:'1990-01-01',time:'12:00',city:1},hatched:true,journal:[],found:[],tapped:[]};
+// Gardens that hatch the other families, each with two different star colours.
+const pair=(date,time)=>({a:{name:'Serena',date:'1994-04-21',time:'08:15',city:0},b:{name:'Sam',date,time,city:1},hatched:true,journal:[],found:[],tapped:[]});
+const GARDEN={fox:[pair('1985-02-11','03:00'),'freckles'],bear:[pair('1985-01-11','03:00'),'blush'],bunny:[pair('1989-10-11','03:00'),'blush']};
 (async()=>{
  if(BUNDLED){
-  // The release bundle carries the model beside the page and tells the page its hash.
-  const shipped=fs.readFileSync(path.join('dist',MODEL));
-  assert.equal(sha(shipped),sha(source),'dist model must be the committed model');
-  if(process.env.RELEASE_SUMS){const sums=fs.readFileSync(process.env.RELEASE_SUMS,'utf8');assert(sums.split('\n').includes(sha(shipped)+'  '+MODEL),'model missing from verified SHA256SUMS');}
-  assert(fs.readFileSync('dist/index.html','utf8').includes(`'${MODEL}':'${sha(shipped)}'`),'bundle must name the model hash');
+  // The release bundle carries every model beside the page and tells the page their hashes.
+  for(const M of MODELS){
+   const shipped=fs.readFileSync(path.join('dist',M));
+   assert.equal(sha(shipped),sha(fs.readFileSync(path.join('prototype/world',M))),'dist model must be the committed model: '+M);
+   if(process.env.RELEASE_SUMS){const sums=fs.readFileSync(process.env.RELEASE_SUMS,'utf8');assert(sums.split('\n').includes(sha(shipped)+'  '+M),'model missing from verified SHA256SUMS: '+M);}
+   assert(fs.readFileSync('dist/index.html','utf8').includes(`'${M}':'${sha(shipped)}'`),'bundle must name the model hash: '+M);
+  }
  } else execFileSync('python3',['tools/build_site.py'],{stdio:'inherit'});
  const browser=await chromium.launch({headless:true,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const open=async(data,opts={})=>{
@@ -108,13 +115,26 @@ const OTHER={a:{name:'A',date:'1994-04-21',time:'08:15',city:0},b:{name:'B',date
   assert(await f.p.evaluate(()=>__world.openSpotlight()),'Look Closer works with the fallback');await f.p.waitForTimeout(600);
   s=await f.s();assert(s.open&&!s.sculpted,'stage shows the built creature');await shot(f.p,'fallback-look-closer');
   await f.p.click('#spot-close');assert.deepEqual(f.errors,[],'no page errors with fallback');await f.c.close();
-  // 5. Families without a sculpt yet keep their built creature and fetch nothing.
-  const o=await open(OTHER);await o.p.waitForTimeout(1500);h=await o.h();
-  assert(h.family!=='axolotl'&&!h.sculpted&&h.model===null&&o.models.length===0,'no model for '+h.family);await o.c.close();
+  // 5. The fox, bear and bunny gardens hatch their own sculpted families, dressed the same way.
+  for(const [fam,[data,markings]] of Object.entries(GARDEN)){
+   const o=await open(data),M=`models/hatchling-${fam}.glb`,src=sha(fs.readFileSync(path.join('prototype/world',M)));
+   await o.p.waitForFunction(()=>{const h=__world.hatchling();return h.sculpted||(h.model&&h.model.state==='failed');},null,{timeout:90000,polling:250});
+   h=await o.h();
+   assert.equal(h.family,fam);assert.equal(h.model.state,'ready',fam+': '+h.model.error);assert(h.sculpted&&h.visible,fam+' sculpted in the garden');
+   assert(h.model.triangles>=8000&&h.model.triangles<=15000,fam+' light model: '+h.model.triangles);assert.equal(h.model.bones,FAMILIES[fam],fam+' reviewed rig');
+   assert.equal(h.traits.markings,markings,fam+' chart markings');
+   const ft=await o.p.evaluate(()=>__world.hatchlingMaterials());assert(String(ft.coat)==='felt-coat-'+fam&&ft.textures===0,fam+' felt: '+JSON.stringify(ft));
+   assert(o.models.length>=1&&o.models.every(m=>m.status===200&&m.hash===src&&m.url.includes(M)),fam+' served model matches the committed file: '+JSON.stringify(o.models));
+   if(BUNDLED){assert.equal(h.hashes[M],src);assert(o.models.every(m=>m.url.includes('?v='+src.slice(0,16))),fam+' hashed model URL');}
+   await o.p.waitForTimeout(1200);assert((await o.h()).visible,fam+' still standing after moving');await shot(o.p,fam+'-garden');
+   assert(await o.p.evaluate(()=>__world.openSpotlight()),fam+' Look Closer');await o.p.waitForFunction(()=>__world.spotlight().sculpted,null,{timeout:30000});
+   let s5=await o.s();assert(new RegExp(fam,'i').test(s5.notes),fam+' notebook names the family');await o.p.waitForTimeout(800);await shot(o.p,fam+'-look-closer');
+   await o.p.click('#spot-close');assert.deepEqual(o.errors,[],fam+': no page errors');await o.c.close();
+  }
   // 6. Reduced motion: no camera swoops; views change at once.
   const r=await open(AXOLOTL,{reduce:true});await r.p.waitForFunction(()=>__world.hatchling().sculpted,null,{timeout:90000});
   await r.p.evaluate(()=>__world.openSpotlight());await r.p.click('[data-spot-view="face"]');
   assert.equal((await r.s()).zoom,1,'instant face view');await r.p.click('#spot-close');assert.deepEqual(r.errors,[]);await r.c.close();
-  console.log(`PASS sculpted hatchling (${BUNDLED?'bundle':'source'}): model, felt, chart pieces, fallback, verified .glb, Look Closer`);
+  console.log(`PASS sculpted hatchlings (${BUNDLED?'bundle':'source'}): axolotl, fox, bear and bunny models, felt, chart pieces, fallback, verified .glb, Look Closer`);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -3,7 +3,7 @@
   "label": "Bunny Hatchling (CH-06)",
   "kind": "hatchling",
   "family": "bunny",
-  "status": "validated",
+  "status": "integrated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
@@ -81,7 +81,7 @@
   },
   "credits_spent": 30,
   "file": {
-    "path": "/home/user/astral-bloom/workshop/staging/hatchling-bunny/model.glb",
+    "path": "/home/user/astral-bloom/prototype/world/models/hatchling-bunny.glb",
     "sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
     "bytes": 783488
   },
@@ -752,6 +752,12 @@
           255
         ]
       }
+    },
+    "shape": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner explicitly approved corrected bear and bunny shapes following round-two review. Shape approval only; rerun manifest with corrected-model specification before integration.",
+      "model_sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da"
     }
   },
   "generated": "2026-11-28"

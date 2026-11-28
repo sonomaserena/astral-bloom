@@ -120,7 +120,7 @@
       "kind": "hatchling",
       "family": "fox",
       "stage": "Hatchling",
-      "status": "validated",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
         "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
@@ -219,16 +219,20 @@
         "2026-11-28 rig submitted (01a2208e)",
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-27 owner approved visual shape of staged fox; status remains rigged pending functional rig and spec validation.",
-        "2026-11-28 validated"
+        "2026-11-28 validated",
+        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-fox.glb (sha256 unchanged)"
       ],
       "model": {
-        "path": "workshop/staging/hatchling-fox/model.glb",
+        "path": "prototype/world/models/hatchling-fox.glb",
         "sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
         "bytes": 784356
       },
       "limits": {
         "bones_min": 15,
         "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
+      },
+      "integration": {
+        "world_js": "SCULPT_FAMILY.fox"
       }
     },
     "hatchling-bear": {
@@ -236,7 +240,7 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "shape-approved",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
@@ -336,10 +340,11 @@
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-28 local edit (bear_paws.py): added hind thigh and foot joints (hindThigh.L/R, hindFoot.L/R) and leg skin weights; mesh unchanged; new model sha256 d8904835cb6f",
         "2026-11-28 validated",
-        "2026-11-27 owner approved corrected bear shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks."
+        "2026-11-27 owner approved corrected bear shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks.",
+        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bear.glb (sha256 unchanged)"
       ],
       "model": {
-        "path": "workshop/staging/hatchling-bear/model.glb",
+        "path": "prototype/world/models/hatchling-bear.glb",
         "sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
         "bytes": 864752
       },
@@ -355,6 +360,9 @@
       "limits": {
         "bones_min": 17,
         "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
+      },
+      "integration": {
+        "world_js": "SCULPT_FAMILY.bear"
       }
     },
     "hatchling-bunny": {
@@ -362,7 +370,7 @@
       "kind": "hatchling",
       "family": "bunny",
       "stage": "Hatchling",
-      "status": "shape-approved",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
         "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
@@ -462,10 +470,11 @@
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-28 validated",
         "2026-11-28 local edit (bunny_sprig.py): removed the unintended sprig on the back above the tail; rig and skin weights unchanged; new model sha256 808dada7949b",
-        "2026-11-27 owner approved corrected bunny shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks."
+        "2026-11-27 owner approved corrected bunny shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks.",
+        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bunny.glb (sha256 unchanged)"
       ],
       "model": {
-        "path": "workshop/staging/hatchling-bunny/model.glb",
+        "path": "prototype/world/models/hatchling-bunny.glb",
         "sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
         "bytes": 783488
       },
@@ -481,6 +490,9 @@
       "limits": {
         "bones_min": 30,
         "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
+      },
+      "integration": {
+        "world_js": "SCULPT_FAMILY.bunny"
       }
     }
   }
