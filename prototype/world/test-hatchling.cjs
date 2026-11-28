@@ -65,7 +65,7 @@ const GARDEN={fox:[pair('1985-02-11','03:00'),'freckles'],bear:[pair('1985-01-11
   // 2. An ordinary tap keeps its meaning: a hop and a bubble, with a "Look closer" link beside it.
   // The hatchling wanders, so aim again whenever a tap lands beside it.
   let tapped=false;
-  for(let i=0;i<6&&!tapped;i++){const xy=await target(w);assert(xy,'hatchling visible for a tap');await w.p.touchscreen.tap(...xy);await w.p.waitForTimeout(900);tapped=await w.p.evaluate(()=>__world.lastTap)==='creature';}
+  for(let i=0;i<6&&!tapped;i++){await w.p.evaluate(()=>__world.petStill(4));await w.p.waitForTimeout(250);const xy=await target(w);assert(xy,'hatchling visible for a tap');await w.p.touchscreen.tap(...xy);await w.p.waitForTimeout(900);tapped=await w.p.evaluate(()=>__world.lastTap)==='creature';}
   assert(tapped,'a real tap reaches the hatchling');
   assert.equal((await w.s()).open,false,'a tap never opens Look Closer');
   assert(await w.p.isVisible('#bubble'),'bubble after tap');
@@ -94,7 +94,8 @@ const GARDEN={fox:[pair('1985-02-11','03:00'),'freckles'],bear:[pair('1985-01-11
   assert(await w.p.isVisible('#hud-bottom'),'HUD back');
   // 3. Press and hold on the hatchling opens Look Closer too; Escape closes it.
   const cdp2=await w.c.newCDPSession(w.p);let held=false;
-  for(let i=0;i<6&&!held;i++){const xy=await target(w);assert(xy,'hatchling visible for press-and-hold');
+  // The hatchling pauses (as it does between strolls) so slow software rendering can't walk it out from under the finger.
+  for(let i=0;i<6&&!held;i++){await w.p.evaluate(()=>__world.petStill(4));await w.p.waitForTimeout(250);const xy=await target(w);assert(xy,'hatchling visible for press-and-hold');
    await cdp2.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:xy[0],y:xy[1]}]});await w.p.waitForTimeout(900);await cdp2.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    await w.p.waitForTimeout(300);held=(await w.s()).open;}
   assert(held,'press-and-hold opens Look Closer');
