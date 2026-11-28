@@ -48,7 +48,7 @@ Move the existing pond, dock, angler, lily pads, and frog together. The walk sho
 | Live, owner accepted | **Leave a Gift UI Correction (§15)** | Move the obstructing shared-garden action into collapsible Controls. |
 | Live, owner accepted | **Global Birthplace Search & Birth Data Accuracy (§16)** | Remove the hardcoded city limitation before hatching. |
 | Live, owner accepted | **Celestial Folkcraft World Refinement (§17)** | Material, lighting, orchard, vegetation and visibility standards for the existing world; second pass live November 27, 2026. |
-| Next | **Meshy Character Pass, first steps** ([plan](Meshy-Character-Pass.md)) | Owner approved November 27, 2026. Sculpted Hatchling stage for all four families, then the egg. These are what every player sees today. Budling and Bloom models wait for §9 growth. |
+| Next | **Meshy Character Pass, first steps** ([plan](Meshy-Character-Pass.md)) | Owner approved November 27, 2026. Sculpted Hatchling stage for all four families, then the egg. These are what every player sees today. Budling and Bloom models wait for §9 growth. The spotlight stage and the hatchling's Look Closer page ship with the first hatchling. |
 | Then | **Living World Foundation (§18)** | Reusable resident activity, interaction, scheduling and encounter systems; validate with the first cast and Button. |
 | Following | **Expanded Destinations & Residents; Ambient Encounters & Conversations; Environmental Interactivity & Wildlife (§18)** | Build out the community and exploration network in coherent slices. |
 | Interleaved | **Expanded Character Wardrobe; Little Universe & Photo Mode; audiovisual identity (§17)** | Integrate with keepsakes, growth, Our Song and opening polish; preserve current controls and map. |
@@ -231,6 +231,43 @@ Preserve accepted toolbar/layout, readable Nunito/Baloo 2 and cream/lavender/mul
 Morning pearl-blue/gold, afternoon warm and clear, dusk peach/lavender lanterns, night indigo and moonlit foliage; maintain nighttime visibility with ambient light floor and selective highlights. Keep astronomically informed sun/moon and symbolic weather distinctly labeled from enduring synastry. Everyday sky, variable atmospheric weather, occasional meteors/auroras/full moons, meaningful personalized symbolism. **Astral Horizon**: subtle warm dawn/pearl-violet night rim, especially in Little Universe. Localized glow rather than heavy global bloom or constant sparkle. Gentle leaves/petals, chimney smoke/curtains/lanterns, pond ripples/lilies, insects/grass, telescope and stellar motion; support reduced motion and silent play. Location soundscapes: orchard leaves and birds, pond water/frogs, cottage fire/wood footsteps/clock, wind, stone footsteps and night crickets; keep independent optional voices and audio controls. Build **Our Song** from two chart phrases, recurring as music-box hatching, sparse exploration, warm piano/plucked cottage, airy hill, full Bloom celebration and bedtime lullaby; hard aspects change phrasing/harmony without value ranking. Quiet Together: resting with hatchling or another player in composed scenes with natural sounds.
 
 Signature experiences: Little Universe Portrait (live whole globe, warm cottage, visible landmarks as geometry permits); Meeting of Two Stars (two trails fold into egg with braided music and gentle reveal); Cottage Window; When the Pond Holds the Moon (real full-moon discovery, reflective pond and quiet companion reaction); Birth of Wings (candle flames echo hatching, botanical petals open, first flight, full theme); Garden's Memory Constellation (approved later paid Observatory, luminous threads/engraved rings/illustrated memory). Keep the free night sky and all growth complete. Family-specific footprints in snow or soft ground accompany approved return scenes. Promotional images should faithfully depict actual play. Prioritize three flagship share compositions: **Little Universe Portrait**, **Birth of Wings**, and **Inhabitable Chart** (a readable overhead view of the radial cottage with its real planetary furniture and selected aspect threads). The third is a capture composition within the existing camera and chart systems, not a separate game mode. Certificates and other approved keepsakes use the same export language. Make each standalone image legible at phone/social-feed size, with a discreet Where Stars Hatch mark after name clearance and an optional public create-your-own-garden URL or accompanying share text. Follow §13 for privacy; private invitation tokens must never enter public outputs. Save locally and allow ordinary sharing without requiring a public profile or social network. Test real exported images, muted/reduced-motion play and privacy defaults; any platform-specific sharing enhancement remains optional.
+
+#### The spotlight stage · The Dressing Table and Look Closer
+
+**Owner approved November 28, 2026.** This is one small lit stage, built once and used two ways. The busy world softly dims (and pauses, the way the map does), and a character steps onto a round felt rug in a warm pool of light against a plain backdrop: parchment by day, indigo at night.
+
+- **Turning and zooming.** Drag to turn the character all the way round. Pinch from full body to face. Quick views for Face, Full and Back.
+- **Reduced motion.** It avoids camera swoops.
+- **Voices.** Each character's voice plays once on arrival, respecting the Voices mute.
+
+**The Dressing Table** is where the player changes how they look. It realises §17's "customization as wardrobe/dressing table".
+
+- **Tabs.** Choices sit in a bottom tray: Skin, Face, Hair, Hair colour, Clothes, Accessories, Capes.
+- **Independent choices.** Every option is independent and none is labelled or gated by gender, per the approved character sheets CH-10 to CH-16.
+- **Reactions.** Changes show instantly with small reactions: a twirl for a cape, a pat of new hair, a nudge of glasses. The hatchling sometimes wanders in to watch.
+- **"Done"** walks the character back into the world dressed.
+- **Where it opens.**
+  - After the births on a first visit, replacing the current "Your look" screen.
+  - From Controls.
+  - From the mirror in the Dressing Nook (§12), where the same stage dresses the hatchling.
+
+**Look Closer** is where anyone simply admires a character, without editing. It realises §17's "Look Closer" mode.
+
+- **Who.** The hatchling, the player's own character, each resident, and the other player in a shared garden.
+- **The way in.** A "Look closer" link on the existing tap bubbles and speech cards, plus press-and-hold on any character. Ordinary taps keep their current meaning.
+- **The info page.** Beside the turning character sits a page styled like the field journal's naturalist notebook. What it holds depends on who it is:
+  - **The hatchling:** name, family, growth stage, hatch date, the two star colours of its coat, and its markings and tail, each with a warm line on what in the charts made it. **See the connection** opens the real aspect in Our Chart, giving §5 a permanent home. Also its quirks, its favourite spot, its current mood, faint silhouettes of its future stages, and the optional pronouns and free renaming from §13.
+  - **Residents:** a portrait page in their own voice: who they are, where they usually are, what they're doing today, and things they've told the player. It fills in as the player gets to know them.
+  - **Players:** appearance and outfit only. Never birth details, relationship labels or anything private.
+
+No stats, numbers, ratings, rarity or anything to max out: it is a place to enjoy someone, not to score them.
+
+**Sequencing.**
+
+- The shared stage and a first Look Closer page for the hatchling ship with the first Meshy hatchling, the moment worth seeing from every angle.
+- Resident pages follow with Living World Foundation.
+- The full Dressing Table, with the complete wardrobe, ships with Expanded Character Wardrobe.
+- Look Closer can later supply the portrait for the Certificate of Hatching (§4) and a starting frame for Photo Mode.
 
 #### Implementation and sequencing
 
