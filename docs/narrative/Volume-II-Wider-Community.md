@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 9 of 11 residents owner-approved · November 28, 2026.**
+**In development · 10 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -1381,6 +1381,162 @@ Acceptance: independent actual observation, pass freely, ordinary tap, nonoccupa
 
 Sources: [CH-25 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-25--fern), [CH-25 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-25-Fern.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
+## 10. Nettle · You can stay a little longer
+
+Secluded neighbor · Garden gate · CH-26
+
+**Owner approved November 28, 2026.** Complete narrative characterization without requested refinements. CH-26's established identity, behavior, design, relationships and transfer instructions remain binding; narrative development only.
+
+Nettle is straightening the garden gate. Somewhere along the trail, Peregrine begins playing. Nettle examines the latch, moves one earmuff aside and taps a foot. Bramble walks past.
+
+“Nice afternoon.”
+
+“Suppose so.”
+
+Bramble glances toward the trail. “Good tune.”
+
+“Hadn't noticed.”
+
+Bramble continues walking. Nettle waits until they have gone, then resumes tapping their foot.
+
+### A. Character identity
+
+**Established:** Secluded human neighbor in their sixties, prickly but lovable, brusque, guarded and secretly soft; grumbles at visitors then leaves a gift on the gatepost. Privately enjoys Peregrine's music from a distance, pretends otherwise. The slow friendship. Preserve CH-26's crossed arms, turned-away posture, earmuff nudged aside, foot tapping then stopping when noticed, brief coat opening, tending window box, pulling weed, straightening gate, peering around hedge, gift placement and tea rest; tight frown, caught-out flush, barely-there smile, deep private contentment. No redesign, threatening pose or hermit cliché.
+
+**Portrait:** Has established a satisfying independent life; values privacy, predictable surroundings, deciding when to have company. Observant, remembers people's habits and needs. Sometimes finds others exhausting but cares more than admits. Guarded, particular, quietly affectionate; selectively sociable, deliberate and contained, animated by private pleasures. Strength is remembering and respecting needs; weakness concealing enjoyment of company; occasionally worries accepting company creates unsustainable expectations. Affection through remembered details, quiet consideration, practical gestures and understated invitations.
+
+**Emotional desire:** Wants companionship that leaves room for solitude. Enjoys a short voluntary visit and pleasant shared experience before each continues their day. Initial “Only just sat down.” Visitor acknowledges and leaves; later “Suppose you've got time for a little sit.” Invitations meaningful because freely offered. Solitude remains legitimate; no player duty.
+
+**Contradiction:** Wants others to understand occasional company is welcome but often discourages encounters they would enjoy. Becomes comfortable expressing invitations: “Going somewhere, are you?” / “You can stay a minute, if you like.” / “I've put the kettle on. Thought you might be passing.” No obligatory transformation, surrender of boundaries or social expectation.
+
+**History:** As a younger person enjoyed gatherings, particularly preparations and quiet moments before arrivals/after departures; arranging familiar objects, helping and chatting with someone in a quiet corner. Gradually arranged life around own preferences. Secluded garden offers familiar routines and voluntary company. No traumatic estrangement, loss or named relatives required.
+
+**Independent interests:** Sentimental stories, reunions and affectionate endings; mending clothing, delicate decorative embroidery, weather observations, traditional sweets, brief thoughtful correspondence, privately enjoyed music. “Read something rather silly yesterday.” / “Very good ending, though.” / “I've read the ending twice. Checking something.” Likes tea as preferred, familiar objects in place, quiet visitors, notes, satisfying endings, distant music, owning their afternoon. Dislikes elaborate surprise social arrangements, publicizing preferences or repeated questions while concentrating. May call a considerate gift a spare. No book, mending, correspondence or food system. Their reserve never authorizes persistence after refusal; no favors, attendance or loneliness responsibility.
+
+### B. Conversational identity
+
+Brief direct practical sentences, understated invitations: “There's another chair.” / “Kettle's still warm.” Qualifies, deflects, quietly invites; differs from Bramble's ceremonial indignation because Nettle regulates personal space. Occasional unmistakable warmth: “That was nice.” / “Come again sometime.” Can express ordinary firm enjoyment: “Oh, that's my favourite.” / “Very good book, that.”
+
+| Circumstance | Illustrative line |
+| --- | --- |
+| Greeting | “Afternoon.” |
+| Familiar | “Oh. It's you.” |
+| Concentrating | “Just doing something.” |
+| Delight | “Rather nice, actually.” |
+| Uncertainty | “Haven't decided yet.” |
+| Affection | “Thought you might like that.” |
+| Frustration | “Oh, leave it a minute.” |
+| Embarrassment | “Wasn't doing anything in particular.” |
+| Pride | “Came out quite well.” |
+| Gratitude | “Kind of you.” |
+| Invitation | “You can stay, if you like.” |
+| Privacy request | “I'm having a quiet afternoon.” |
+| Return | “Hello. Pleasant out, isn't it?” |
+
+### C. Humor
+
+Transparent denial of ordinary enjoyment, specific detail betraying apparent indifference; sometimes deliberately amusing. Never treat genuine boundary as a joke or invitation to disregard it.
+
+- “Couldn't tell you what they were playing. Quite liked the second bit, though.” (private disclosure eligibility only)
+- “It's been very peaceful today. Had some rather good company.”
+- “Ridiculous ending. Read it three times.”
+- “Had one spare. Seemed a shame to keep both.”
+- “Didn't realize we'd been talking that long.” / “Suppose it was interesting.”
+- “I'm quite flexible. Provided things are done properly.”
+- “Was going that way anyway.”
+- “Everybody's entitled to a pleasant afternoon.”
+
+Situational beats: tapping foot to actual Peregrine music, stops when noticed, resumes after visitor leaves; approved gatepost parcel as convenient extra; supposedly ordinary book, surprisingly enthusiastic recall; initially unnecessary company then sufficient tea for another person. Clearly distinguish freely offered invitations from requests for privacy.
+
+### D. Independent daily life
+
+| Context | Activity |
+| --- | --- |
+| Morning | Check gate, tend approved plants. |
+| Late morning | Water window box, observe garden. |
+| Afternoon | Tea, reading or quiet personal interest. |
+| Quiet afternoon | Mending, story recollection, observation. |
+| Dusk | Finish activity and enjoy light. |
+| Rain | Shelter and listen to weather. |
+| Wind | Check familiar outdoor objects. |
+| Spring | Returning growth. |
+| Summer | Comfortable shade. |
+| Autumn | Falling leaves and seasonal changes. |
+| Winter | Quiet domestic activities and rest. |
+
+Occasional visits to pond, quiet trail, Bramble or other available locations. “Fancied a little walk.” / “Rather pleasant here.” Private listening independent of player, actual Peregrine performance only, earmuff/foot gestures. Full life without music. Actual meteor: “Saw one just now.” / “Quite something.” No new lore, predictions, location or schedule gate.
+
+### E. Conversational Curiosity
+
+Most selective humanoid rhythm; brief passing acknowledgment, nod or “Afternoon.” Ordinary tap: “Hello. Having a wander?” Less receptive: “I'm having a quiet afternoon.” No follow-on personal prompt after boundary. Essential information and environmental interactions remain independent. Zero, one, occasionally two contextual questions.
+
+| Question/thread | Eligibility and response |
+| --- | --- |
+| Why do you live out here? | Established blueprint question, receptive personal encounter. “Like it out here.” / “Can hear myself think. Things are where I left them. Plenty to keep me occupied.” / “Rather suits me.” Later: “I've always liked having a little place to myself.” No tragic origin. |
+| Do you like music? | Player happened to witness eligible listening during actual performance, later receptive moment. “Some of it.” / “Peregrine plays rather nicely.” / “Don't suppose they need telling.” Later after explicit disclosure and supported event: “They played a particularly good one the other day.” No confrontation, reporting or public exposure. |
+| Did you leave that there? | Actual witnessed eligible gatepost parcel. “Yes.” / “Thought somebody might like it.” or “Had one spare.” No new gift economy, inventory or claim system. State-neutral unless actual recipient separately authorized. |
+| What are you reading? | Actual reading or previous discussion. “A story.” / “Somebody's gone back somewhere they haven't been for years.” / “Quite good.” Later: “Finished that story. Good ending.” / “Everybody turned up.” Fictional book, no new history. |
+| What do you like doing in the afternoons? | Quiet rest. “Depends on the afternoon.” / “Sometimes I read. Sometimes I do a little work.” / “Sometimes I sit here.” Later: “Having a particularly good afternoon today. Haven't done much.” |
+| An invitation | Eligible independent encounter: “There's room here, if you want it.” Neighbor settles or declines. Later receptive player encounter: “You can stay a little longer, if you like.” No timed sitting, required reply or threshold; player can leave immediately. |
+| Have you always liked living somewhere quiet? / What's your favourite thing about the garden? / Are you having a nice afternoon? | Prior personal conversation, actual garden activity, ordinary receptive encounter respectively; appropriate authored responses. |
+
+Remember personally heard garden explanation, witnessed listening separately from explicit musical disclosure, actual parcel, stories, quiet routines and experienced invitation per player. No inferred or shared private knowledge. Missed topics recur, never instant reroll or visit grinding. Return: “Hello. Lovely weather we've been having,” only supported; otherwise “Oh, hello. Having a nice wander?” No guilt, missed gift or neglected invitation.
+
+### F. Relationships
+
+**Peregrine:** established devoted hidden listener, respectful distance. Actual performance ends, Nettle apparently occupied, next tune begins, earmuff aside; neither speaks. Later private acknowledgment: “That one was rather good.” / “Thank you.” / “The middle bit, particularly.” Peregrine smiles; both continue. No public announcement, gossip or forced acknowledgment. Private listening spot never publicized.
+
+**Bramble:** uncomplicated companionship and familiar things. “Mind if I sit?” / “Chair's there.” Bramble sits. “Kettle's still warm.” / “Lovely.” Supports Bramble's pleasure in ordinary consideration and Nettle's autonomous company. Enjoys terrible jokes with barely concealed smile.
+
+**Angler:** quiet pond company. “Quiet today.” / “Mm.” Nettle settles. “Nice.” Nod. Private homemade tune protected and distinct from Peregrine.
+
+**Gardener:** particular preferences and aesthetic disagreement. “I thought a little more colour might be lovely.” / “Quite enough colour already.” / “Perhaps.” Later “That purple one's rather nice.” No unauthorized changes to Nettle's garden or player plants.
+
+**Cartographer:** respects secluded surroundings and invitations. “Having a pleasant afternoon?” / “Very.” / “Good.” Continues. Later “Going far?” / “Haven't quite decided.” / “There's time for a cup of tea, then.” Map remains reliable, no hidden gate to navigation.
+
+**Mothkeeper:** quiet independent routines. “Lovely and quiet out here.” / “Usually is.” She settles, Nettle drinks tea. “Pleasant, isn't it?” Preserve her unhurried dry manner.
+
+**Mallow:** thoughtful preparation and surprising tastes. “I've tried something a little unusual.” / “Have you?” Mallow explains. “Might be quite nice, that.” Mallow smiles. No tasting mechanic.
+
+**Juniper:** affection across different social energy. “I've had the most wonderful afternoon!” / “Have you?” Listens. “Sounds rather good, actually.” Juniper grins. Occasional deliberately short visit appreciated; both preserve personality.
+
+**Mrs. Birdsong:** stories and endings. “Did you enjoy the ending?” / “Very much.” / “I thought it was a little predictable.” / “That's what I liked about it.” Household mystery restrictions absolute.
+
+**Clover:** age-appropriate ordinary companionship and boundaries. “Can I have a look at this?” / “From there, certainly.” Clover observes eligible object. “There's another little bit underneath.” Clover delights, Nettle returns to activity. No caregiving or compulsory mentoring.
+
+**Fern:** familiar object and elaborate description. “A particularly distinguished little object.” / “Had it for years.” / “I thought it might have a history.” / “Mostly sits there.” Fern delighted.
+
+**Button:** mild exasperation, “What are you looking at?” Head tilt. “Thought so.” No translation or forced response. Gatepost parcel never eligible theft merely unattended; existing gifts protected.
+
+**Hatchlings:** quiet welcome to actual independent rest; “Comfortable there?” / “Lovely little thing.” No forced petting, response or trait override; equal affection all families.
+
+**Player:** brief ordinary acknowledgment, optional familiar conversations, literary interests, considerate gestures, private musical discovery and freely offered invitation. No duty, persistence after refusal or required acceptance.
+
+### G. Emotional and gameplay contribution
+
+Affectionate independence, slow familiarity and intimate observational discovery. Early recognition of routines, later personal interests and music, occasional welcome; no formal stages or unlock thresholds. Secluded gate, performances, ambient community, Conversational Curiosity and ordinary activities gain emotional depth. Refinement Filter: attachment through meaningful freely offered invitations; gameplay through optional observational details; usability through clear boundaries and reliable ordinary help.
+
+Look Closer: “Out here, generally. Suits me.” / “Having a quiet afternoon.” / “Very fond of a good ending.” / “I like having a little place to myself.” / “Peregrine plays rather nicely.” Last line only after this player personally heard explicit disclosure; witnessing foot tap alone cannot confirm private feelings. Actual activity and disclosed information only.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activity | Tending, checking gate, resting, walking, listening, approved gift gesture, conversing and social encounter; reuse CH-26 and shared system. |
+| Eligibility | Passing acknowledgment, ordinary tap, suppress personal prompts on privacy request, receptive rest, actual music, witnessed listening for later question, explicit disclosure for private callback, actual parcel for gift dialogue. |
+| Slow friendship | Authored contextual variation and personally experienced continuity, no numeric score, grinding, repeated approach after refusal, gifts/favors/purchases, mandatory visits or essential information withheld. |
+| Gift protections | Approved state-neutral scene parcel unless actual recipient separately authorized; no ambiguous ownership, duplication, Button interference or theft of gifts. |
+| Music privacy | Distinguish witnessed behavior and explicit voluntary disclosure. No gossip, revealing dialogue or directing players toward secluded listening spot. |
+| Memory/repeats | Authored IDs, cooldowns, controlled variation, no instant reroll, missed topics recur; player-scoped privacy and authorized recovery. No penalties. |
+| Accessibility | Readable dialogue, stable poses and neutral contextual descriptions; no reliance on hearing music or tiny foot motion. Silent, reduced-motion, complete solo. |
+| Dependencies | Living World Foundation, Expanded Destinations & Residents, secluded garden gate, actual ambient encounters and Peregrine performance. No reorder. |
+
+Acceptance: independent activity; ordinary tap; request for solitude and departure without penalty; nonmusic interest; eligible private listening; voluntary disclosure; invitation without grinding; gift ownership and private memory; silent/reduced-motion and solo. Does invitation feel meaningful while solitude remains fully respected?
+
+**Reconciliation:** CH-26 brief, transfer instructions, approval handoff, blueprint, Volume II and relevant world source reviewed. Nettle and secluded gate are future approved content. Sheet reference and detailed specification available; binary not directly inspected. No appearance decisions, live gameplay tests, art, code or deployment changes.
+
+Sources: [CH-26 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-26--nettle), [CH-26 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-26-Nettle.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -1394,7 +1550,7 @@ Sources: [CH-25 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 7. Mallow | Owner approved November 28, 2026; complete narrative characterization. CH-22 preserved. |
 | 8. Peregrine | Owner approved November 28, 2026; complete narrative characterization. CH-24 preserved. |
 | 9. Fern | Owner approved November 28, 2026; complete narrative characterization. CH-25 preserved. |
-| 10. Nettle | Next for owner review; approved CH-26 governs. |
-| 11. Wisp | Pending development |
+| 10. Nettle | Owner approved November 28, 2026; complete narrative characterization. CH-26 preserved. |
+| 11. Wisp | Next for owner review; approved CH-27 governs. |
 
 Deferred: separate garden buildings, gardening minigames, clothing quests, new collectibles, dedicated one-off animations, playable tabletop games, guided tours, map shop and second map system. No unapproved resident content belongs in this file. Volume III follows completion of individual profiles.
