@@ -656,7 +656,7 @@
       },
       "target_triangles": 8000,
       "rig": "none",
-      "rig_note": "Owner approved custom procedural animation instead of Meshy auto-rigging on 2026-11-28. Keep 8,000 target triangles. Use an unrigged generated/remeshed base with local articulation (custom skeleton or independently articulated components) for head, wings, tuft and body motion; exact implementation to be determined by Claude Code before production. Existing workshop.py produce always attempts Meshy rig after remesh, and rejects rig=none at that step. Claude Code must establish a compatible generation/remesh-only and local articulation/validation path before any paid production; do not run the existing full produce flow or spend credits until owner authorization.",
+      "rig_note": "Owner approved custom procedural animation instead of Meshy auto-rigging on 2026-11-28. Implemented as the workshop's local articulation pathway (workshop/PROTOCOL.md, 'Local articulation'): `workshop.py produce` sends only generate and remesh, downloads the unrigged base to staging/resident-button/base.glb and stops at remeshed; ChatGPT writes spec.json from workshop/templates/button-spec.json (ten joints: body, chest, head, tuft.1, tuft.2, wing.L/R, tail, foot.L/R; beak and chest sockets); `workshop.py articulate resident-button` then builds the skeleton locally, checks 22 motions and 7 transitions and writes the manifest. Full wing articulation is required; if the fused sculpt can't fly cleanly, the wing joints become attach-only for procedural wings. Meshy's rigger is never called for this asset.",
       "limits": {
         "tri_min": 6000,
         "tri_max": 10000,
@@ -669,7 +669,8 @@
         "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
         "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
         "2026-11-28 Serena approved custom procedural animation for Button instead of Meshy auto-rigging; rig set to none to block Meshy auto-rig. Claude Code must establish the compatible local articulation and validation path before paid production; no Meshy authorized.",
-        "2026-11-28 local articulation pathway added to the workshop (main 343f6b6): produce sends only generate and remesh for rig none; `workshop.py articulate` builds the ten-joint skeleton from spec.json (template workshop/templates/button-spec.json). Validation window 6,000-10,000 triangles, ten joints. No Meshy authorized."
+        "2026-11-28 local articulation pathway added to the workshop (main 343f6b6): produce sends only generate and remesh for rig none; `workshop.py articulate` builds the ten-joint skeleton from spec.json (template workshop/templates/button-spec.json). Validation window 6,000-10,000 triangles, ten joints. No Meshy authorized.",
+        "2026-11-28 rig_note updated to describe the implemented local articulation pathway."
       ],
       "approvals": {
         "crops": {
