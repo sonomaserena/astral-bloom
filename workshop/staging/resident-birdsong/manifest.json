@@ -3,7 +3,7 @@
   "label": "Mrs. Birdsong (CH-02)",
   "kind": "resident",
   "family": null,
-  "status": "rigged",
+  "status": "validated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
@@ -86,24 +86,24 @@
   },
   "credits_spent": 30,
   "file": {
-    "path": "/tmp/claude-0/-home-user/af2d8156-7e06-5f1e-9ec1-4a2873b097bb/scratchpad/prod-birdsong/workshop/staging/resident-birdsong/model.glb",
-    "sha256": "cea3f5c8c4250cdb99f82a341e147394d7b03bc98822aeb18f3e2e4c196859e9",
-    "bytes": 1600480
+    "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong/model.glb",
+    "sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
+    "bytes": 1524596
   },
   "geometry": {
     "triangles": 12518,
     "vertices": 21240,
     "bounds_min": [
-      -0.0056,
+      -0.5553,
       0.0,
-      -0.0044
+      -0.4433
     ],
     "bounds_max": [
-      0.0056,
-      0.017,
-      0.0044
+      0.5553,
+      1.7,
+      0.4433
     ],
-    "height": 0.017,
+    "height": 1.7,
     "floor_y": 0.0,
     "facing": "check: the +Z end sits lower than the -Z end"
   },
@@ -136,28 +136,7 @@
       "RightToeBase"
     ],
     "bone_count": 24,
-    "rotated_rest_bones": [
-      "Hips",
-      "Spine",
-      "Head",
-      "headfront",
-      "LeftShoulder",
-      "LeftArm",
-      "LeftForeArm",
-      "LeftHand",
-      "RightShoulder",
-      "RightArm",
-      "RightForeArm",
-      "RightHand",
-      "LeftUpLeg",
-      "LeftLeg",
-      "LeftFoot",
-      "LeftToeBase",
-      "RightUpLeg",
-      "RightLeg",
-      "RightFoot",
-      "RightToeBase"
-    ],
+    "rotated_rest_bones": [],
     "weights": true
   },
   "clean": {
@@ -165,7 +144,7 @@
     "textures": 0,
     "images": 0,
     "vertex_colours": false,
-    "animations": 1,
+    "animations": 0,
     "attributes": [
       "JOINTS_0",
       "NORMAL",
@@ -192,15 +171,8 @@
     },
     {
       "check": "bones rest unrotated (the game animates from identity)",
-      "pass": false,
-      "detail": [
-        "Hips",
-        "Spine",
-        "Head",
-        "headfront",
-        "LeftShoulder",
-        "LeftArm"
-      ]
+      "pass": true,
+      "detail": []
     },
     {
       "check": "no textures or images (the game supplies all colour)",
@@ -213,7 +185,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 1600480
+      "detail": 1524596
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -230,7 +202,7 @@
       "pass": true
     }
   ],
-  "ok": false,
+  "ok": true,
   "landmarks": {},
   "articulation": null,
   "motions": null,

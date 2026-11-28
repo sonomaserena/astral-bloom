@@ -605,7 +605,7 @@
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "rigged",
+      "status": "validated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
@@ -646,7 +646,9 @@
         "2026-11-28 remesh submitted (01a222fe)",
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 rig submitted (01a222ff)",
-        "2026-11-28 rig succeeded, 5 credits"
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-28 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 ab7e5fdf44c8",
+        "2026-11-28 validated"
       ],
       "approvals": {
         "crops": {
@@ -705,9 +707,19 @@
       },
       "model": {
         "path": "workshop/staging/resident-birdsong/model.glb",
-        "sha256": "cea3f5c8c4250cdb99f82a341e147394d7b03bc98822aeb18f3e2e4c196859e9",
-        "bytes": 1600480
-      }
+        "sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
+        "bytes": 1524596
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-28",
+          "script": "workshop/fixes/humanoid_rest.py",
+          "what": "normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged",
+          "target": "model",
+          "from_sha256": "cea3f5c8c4250cdb99f82a341e147394d7b03bc98822aeb18f3e2e4c196859e9",
+          "to_sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170"
+        }
+      ]
     },
     "resident-button": {
       "label": "Button (CH-03)",
