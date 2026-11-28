@@ -199,6 +199,12 @@
               250
             ]
           }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-27",
+          "note": "Owner approved the fox visual shape after ChatGPT's four-view review. Rig acceptance remains conditional on functional deformation and completed spec validation; no integration authorized yet.",
+          "model_sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d"
         }
       },
       "history": [
@@ -211,7 +217,8 @@
         "2026-11-28 remesh submitted (01a2208e)",
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 rig submitted (01a2208e)",
-        "2026-11-28 rig succeeded, 5 credits"
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-27 owner approved visual shape of staged fox; status remains rigged pending functional rig and spec validation."
       ],
       "model": {
         "path": "workshop/staging/hatchling-fox/model.glb",
