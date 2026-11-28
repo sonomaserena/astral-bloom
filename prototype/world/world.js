@@ -524,9 +524,10 @@ const SCULPT_FAMILY = {
     fit:{height:1.32, span:1.58, floor:-.793},
     // The CH-07 rose felt, deeper on the frills, paler on the belly; then the CH-09 tint from both egg colours.
     // Each star colour gets its own place and a strong share, as in the other families: the first
-    // colours the body, the second the frills and belly (at 30% the first nearly cancelled into cream).
+    // colours the body, the second the frills and belly. Rose sits opposite most star colours, so it
+    // takes a larger share than the other families for sage to read as sage (at 30% it went cream).
     coat:{base:'#e98ea6', frill:'#d65b7e', belly:'#f4bfcb', stitch:'#fff3ea', blush:'#ff6f94', freckle:'#b4486a'},
-    tint:{base:['A', .6], frill:['B', .6], belly:['B', .4]},
+    tint:{base:['A', .7], frill:['B', .7], belly:['B', .45]},
     zones:[
       {color:'belly', amount:.8, mask:[['z', .1, .3], ['y', -.18, -.36], ['ax', .3, .14]]},
       {color:'frill', amount:1, noStitch:true, mask:[['ell', 1.0, 1.1, [0, .17, .36], [.54, .46, .62]], ['y', -.3, -.18], ['ax', .3, .3]]}],
@@ -2582,8 +2583,9 @@ function spotBackdrop() { return new T.Color('#f3e7cf').lerp(new T.Color('#2d2b5
 function spotScene() {
   if (spot.scene) return;
   const sc = spot.scene = new T.Scene(); spot.cam = new T.PerspectiveCamera(34, 1, .05, 60);
-  sc.add(new T.HemisphereLight('#fff6ea', '#a898cc', .5));
-  const key = new T.SpotLight('#ffe7c2', .78, 0, .62, .65); key.position.set(1.6, 6, 3.2); key.target.position.set(0, .4, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0006; sc.add(key, key.target);
+  // Softer and less golden than the first stage, which washed the felt out and pulled every coat toward yellow.
+  sc.add(new T.HemisphereLight('#fbf6ef', '#a898cc', .42));
+  const key = new T.SpotLight('#fff0dc', .64, 0, .62, .65); key.position.set(1.6, 6, 3.2); key.target.position.set(0, .4, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0006; sc.add(key, key.target);
   const fill = new T.DirectionalLight('#d9ccff', .2); fill.position.set(-3, 2, -2); sc.add(fill);
   // The round felt rug with a pale blanket stitch around its edge.
   const rug = new T.Mesh(new T.CylinderGeometry(1.55, 1.6, .06, 56), new T.MeshToonMaterial({color:'#c98fa6', gradientMap:ramp, map:FC.tex.felt()})); rug.position.y = .03; rug.receiveShadow = true; sc.add(rug);
