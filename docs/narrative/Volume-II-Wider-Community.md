@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 6 of 11 residents owner-approved · November 28, 2026.**
+**In development · 7 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -930,6 +930,160 @@ Acceptance: independent exploration/sketching, pass freely, ordinary response, g
 
 Sources: [CH-23 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-23--clover), [CH-23 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-23-Clover.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [North Star Charter](../North-Star-Charter.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
+## 7. Mallow · Something a little different
+
+Quiet experimental baker · Little Bakery · CH-22
+
+**Owner approved November 28, 2026.** Complete narrative characterization, no requested refinements. Approved CH-22 identity, gestures, design, relationships and transfer boundaries remain binding. This is narrative development only.
+
+Mallow has made a pastry. They take a very small bite, consider it, and take another.
+
+Juniper appears. “Oh! What have you made?”
+
+“Something different.”
+
+“Different how?”
+
+“There's a little pepper in it.”
+
+“PEPPER?”
+
+Mallow glances down at the tray. Juniper takes a bite. A moment passes.
+
+“Oh, that's lovely!”
+
+Mallow smiles. “There's quite a lot more pepper in the next one.”
+
+### A. Character identity
+
+**Established:** Quiet experimental baker at the Little Bakery; shy, careful, secretly adventurous, says little and bakes boldly, brightens when someone tries something odd. Juniper supplies apples; Mallow is somewhat in awe of Juniper's noise. Autumn apple pastries are an established local tradition. Preserve CH-22's tray offer with eyes averted then peek, tiny nibble/head tilt, flour dusting that makes it worse, window peek, recipe notes, kneading, rolling, stirring, oven checking and tasting. Shy hope, scrunched focus, delighted surprise, private grin at a successful strange idea. The bowl, table and window frame in sheet are scenery, not components. No redesign or new art decisions.
+
+**Portrait:** Considerable appetite for experimentation, unexpected combinations and outcomes not entirely predictable; quiet social disposition, sometimes rehearses ordinary greetings, enjoys gatherings in small doses and slow-developing conversation. Reserved, attentive, gentle concentration with private excitement. Strong opinions and unconventional tastes emerge through familiarity. Strength is creative experimentation and careful observation; weakness is understating preferences; sometimes worries an unusual preference will make someone uncomfortable. Affection through thoughtful preparation, remembered details and shared discoveries.
+
+**Emotional desire:** Wants somebody to enjoy being surprised by them. Quiet and agreeable, with strong preferences, unconventional interests and mischievous imagination. Delights when someone discovers an unexpected side of them through baking, frightening stories, an adventurous walk or a dry joke. “I thought you might find that funny.” Wants to be known in their entirety without obligation for the player to validate them.
+
+**Contradiction:** Enjoys surprises but apologizes for their own distinctive creations or opinions, qualifying something already considered carefully. Early: “I made something a bit unusual. You needn't try it.” Later: “I've made something unusual. I'm rather pleased with it.” Quiet temperament remains; development means more comfortable expression, not changing their social nature.
+
+**History and interests:** As a child listened to adventure stories during ordinary domestic activities, fascinated by unfamiliar experiences within familiar surroundings. Enjoyed combining everyday things and remembers someone's delight at an unusual early creation. Baking grew from this satisfaction. No new named relatives, places or dramatic origin. Independent interests: suspenseful adventure stories with alarming passages and ingenious escapes, unfamiliar walking routes, surprising melodies, pleasing/peculiar words, riddles, rainy walks, quiet practical jokes. Likes rain while reading, finishing a story before sleep, sincere opinions and unexpected combinations; dislikes hurried creative decisions. Sometimes spends longer introducing an idea than developing it. Competitive about riddles with a private smile. “I had to stop reading for a little while last night.” / “It was getting particularly good.” Fictional stories only, no horror gameplay or lore. No new system or player duty. Competent adult with independent boundaries.
+
+### B. Conversational identity
+
+Gentle economical speech, pauses before personal opinions; carefully considered remarks even on absurd subjects. Casually introduces bold details: “I went for a little walk yesterday.” / “Got quite thoroughly lost for a while. It was lovely.” Fictional recreational recollection, no incorrect navigation or dangerous scene. Can express firm opinions: “Oh, I much prefer the frightening ones.” / “I'd put considerably more ginger in it.” Voice differentiation: considers, offers, quietly surprises. Shy hope without mandatory hesitation.
+
+| Circumstance | Illustrative line |
+| --- | --- |
+| Greeting | “Oh, hello. Lovely to see you.” |
+| Familiar | “I've been hoping somebody would come by.” |
+| Concentrating | “Just a little longer.” |
+| Excitement | “Oh! It worked.” |
+| Uncertainty | “I think it might need something else.” |
+| Affection | “I thought you might like this.” |
+| Frustration | “That came out rather differently.” |
+| Embarrassment | “Oh. I didn't mean to say that quite so loudly.” |
+| Pride | “I'm quite pleased with it.” |
+| Mischief | “There's a little surprise in that one.” |
+| Disclosure | “I've always liked a slightly frightening story.” |
+| Rest | “I thought I'd do absolutely nothing for a while.” |
+| Return | “Hello again. I've had a few ideas since we last spoke.” |
+
+### C. Humor
+
+Unexpectedly adventurous confession: quiet, composed delivery of bold opinions or experiments, sometimes deliberately surprising people. Shyness alone is not the joke. Harmless experiments; no upsetting food reactions.
+
+- “I thought it needed something. It turned out to need considerably less of what I'd already put in it.”
+- “I do like a story where somebody makes a really questionable decision.”
+- “I had a lovely peaceful evening. Read something absolutely dreadful.”
+- “I made two versions. This one's the sensible one.”
+- “I went out in the rain. Got very wet. I'd been rather hoping to.”
+- “I know the answer.” Smile. “I'm enjoying this bit.”
+- “Oh, thank you. I'd been privately thinking the same thing.”
+- “I can usually tell when Juniper's coming. Gives me time to finish what I'm saying to myself.”
+
+Situational beats: second pastry more adventurous than first; alarming fictional story recommendation; quiet riddle champion waiting while neighbors guess; approved flour-dusting gesture spreads flour farther. Use actual eligible scene props, no player tasting or new asset requirement.
+
+### D. Independent daily life
+
+| Context | Activity |
+| --- | --- |
+| Morning | Prepare baking and consider idea. |
+| Late morning | Roll, knead or check approved baking activity. |
+| Afternoon | Taste, record observation or rest. |
+| Quiet afternoon | Read, enjoy riddle, consider independent interest. |
+| Dusk | Finish work or walk. |
+| Rain | Read, observe weather or take appropriate walk. |
+| Spring | Consider seasonal flavors and enjoy growth. |
+| Summer | Outdoor breaks. |
+| Autumn | Established apple pastries. |
+| Winter | Warm food, stories and quiet company. |
+| Social | Share observation, welcome neighbor, offer eligible scene pastry. |
+
+Occasionally leaves bakery for dock, clearing or available trail without a particular plan: “I haven't been this way for a while.” / “Thought I'd see what was here.” Actual rain: “I rather like being out in this.” or “Everything smells a little different after the rain.” Actual meteor: “Oh. I hadn't expected that.” / “I'm glad I came out.” No new weather unlock, celestial prediction or schedule gate.
+
+### E. Conversational Curiosity
+
+Passing: tiny bite of eligible pastry, head tilt, “Oh. That's interesting.” Ordinary tap: “Hello. I've just been trying something,” when supported; otherwise ordinary welcome. Zero, one or occasionally two optional questions. Reliable information independent of personal conversation.
+
+| Question or thread | Eligibility and response |
+| --- | --- |
+| What were you trying earlier? | Personally witnessed experiment: “I've been trying something a little different.” / “I'm not quite sure what everybody will make of it.” Later: “I was wondering what would happen if I put something quite unexpected into an ordinary pastry.” / “It came out rather well, actually.” Another supported experiment: “I've tried something even stranger this time.” / “I think it's my favourite.” No required tasting, evaluation or purchase. |
+| What do you like reading? | Quiet recreational encounter. “Adventure stories, mostly.” / “Especially the ones where something rather alarming happens.” / “I like finding out how everybody gets out of it.” Later: “I've started a particularly good story. Somebody's just heard a noise they probably ought to ignore.” / “I hope they don't.” |
+| Where are you going? | Actual outing. “I'm not quite sure.” / “I thought I'd enjoy finding out.” Later: “I found a lovely place to sit the other day.” Only mention an eligible discovered location. |
+| Are you good at riddles? | Prior recreational interest. “Sometimes.” / “I particularly like knowing one nobody else has worked out yet.” Later authored event: “I've heard a very good riddle. Juniper's thought of three answers so far.” / “None of them's quite right.” No puzzle tracking or reward. |
+| Do you like surprises? | Receptive personal talk. “Oh, very much.” / “I rather like surprising other people, too.” Later when personally heard and context supports it: “I thought that might surprise you.” |
+| What's your favourite thing you've made? | Personal preference conversation. “It changes quite often.” / “Usually it's something I wasn't entirely sure would work.” Later actual successful experiment: “I think I've got a new favourite.” |
+| What are you making? / How do you think of these things? | Actual baking or experimental context, truthful authored response. |
+
+Remember personally heard/witnessed experiments, stories, outings, riddles, enjoyment of surprise and favorite creations per player. Missed topics recur; no private memory transfer, instant rerolls, daily reset or guilt. Return: “Hello again. I've been trying a few different things.” Appropriate callback only when grounded.
+
+### F. Relationships
+
+**Juniper:** established apple supply, shyness around noise, genuine enjoyment of company. Preserve previously approved exchange: “What are you making today?” / “I'm trying something a little different.” / “Oh, brilliant! What is it?” / “I'm still deciding.” / “Oh, even better!” Mallow smiles. Juniper sometimes allows room for explanation. New outing exchange: “I was thinking of going for a little walk.” / “We could take the long way.” / “How long?” / “Quite long.” Juniper grins. Both appreciate imagination, no dependence or ingredient gate.
+
+**Bramble:** direct praise and quiet consideration. “Very good, that.” Mallow smiles. “Wouldn't mind another.” / “I thought you might.” Remembers ordinary food preferences; no store transaction or player duty.
+
+**Gardener:** aesthetic interest and experimentation. “That's a rather unusual colour.” / “Yes.” / “Was that what you intended?” / “Eventually.” / “I rather like it.” Mallow smiles.
+
+**Cartographer:** recreational exploration and lunch. “Would you like to come for a walk?” / “Certainly. Where are we going?” / “I thought we'd find out.” / “Excellent.” Cartographer puts map away; preserves enjoyment of accompanying someone without leading.
+
+**Mothkeeper:** breakfast at differing hours, stories, small celebrations and taking time. “I've only just had breakfast.” / “Oh. What did you have?” / “Toast.” / “I tried putting a little cinnamon in some yesterday.” / “Was it good?” / “Very.” No nighttime bakery requirement; retain her dry, unhurried temperament.
+
+**Mrs. Birdsong:** fiction and contrasting conversational styles. “Was it a nice story?” / “Oh, yes.” / “What happened?” / “They heard something moving upstairs.” / “What was it?” / “I haven't got that far.” Birdsong interested. No household mystery references.
+
+**Clover:** stories, inventive questions and riddles. “I've made another story about my detective!” / “Oh?” / “He's got a really difficult case this time.” / “Does he solve it?” / “I haven't decided.” / “Good.” Clover puzzled. “I rather like the difficult bit.” Age-appropriate community companionship; fictional detective only.
+
+**Angler:** quiet company. “Mind if I sit here?” / “Plenty of room.” Mallow settles. “It's lovely here.” Angler nods. Private tune protected.
+
+**Button:** appreciates actual curiosity, “Found something interesting, have you?” Bird independent, nonverbal gestures/chirps. No food theft, feeding or protected gift interference.
+
+**Hatchlings:** quiet welcome, genuine observed behavior. “Oh, hello, little one.” / “You've found something interesting.” No feeding, dietary system, forced activity or chart override; equal affection across families.
+
+**Player:** gentle ordinary companionship, later unconventional tastes, dry humor and adventurous interests. No expectation of reassurance or obligatory tasting, transaction or attention.
+
+### G. Emotional and gameplay contribution
+
+Domestic comfort and imaginative adventurousness; Little Bakery has recognizable social life, with Mallow also independently present elsewhere. Familiarity may reveal creative surprise and personal delight; no formal stages. Approved bakery, autumn pastries, orchard supply, conversational memory, ambient encounters and occasional exploration gain depth. Refinement Filter: attachment through distinctive tastes and desire to surprise; gameplay depth through contextual independent activity; usability through gentle readable ordinary interactions.
+
+**Bloom Day:** Preserve §9 recipe card, chart-derived ingredients, cottage woodstove, candles, participating residents and transformation. Mallow's occupational identity does not introduce new role, service, requirement or shortcut. Cake is not their signature pastry.
+
+Look Closer: “The bakery, mostly. I do like going out for a little wander.” / “Trying something a little different.” / “I've always liked a slightly frightening story.” / “I rather like walking in the rain.” / “I like surprising people.” Actual activity and personally disclosed facts only.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activity | Baking, experimenting, preparing, resting, walking, conversing, social encounter; approved CH-22 gestures and shared system. No asset, animation inventory or simulation expansion. |
+| Eligibility | Occasional passing observation, ordinary tap, fewer personal questions concentrating, intermittent at rest, actual experiment/outing/weather, personally witnessed continuation. |
+| Ownership and scope | No recipe grinding, extra journal, restaurant management, food currency, required tasting/purchase/delivery, hatchling feeding or Bloom progression changes. State-neutral scene props; protect player gifts and ingredients. |
+| Memory/repeats | Controlled authored variation, contextual topic IDs/cooldowns, no immediate repeated experiment joke or tap reroll, dismissed topics recur, personally heard/witnessed player-scoped memory and authorized recovery. |
+| Accessibility | Readable quiet dialogue and stable reduced-motion gestures. No subtle expression or sound required for essential information. |
+| Dependencies | Living World Foundation, Expanded Destinations & Residents, actual bakery, Juniper and seasonal/ambient encounters; no reorder. |
+
+Acceptance: independent activity, ordinary tap and free departure, personal conversation outside baking, adventurous interest, reciprocal social scene, grounded callback, unchanged Bloom Day progression, silent/reduced-motion and complete solo. Does familiarity reveal a more adventurous person than initially expected?
+
+**Reconciliation:** CH-22 brief, transfer instructions, approval handoff, blueprint, Volume II and relevant world source reviewed; Mallow and bakery remain approved future content. Binary sheet not directly inspected, reference and detailed specification available. No physical design decisions, literary research, live gameplay tests, art, code or deployment changes.
+
+Sources: [CH-22 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-22--mallow), [CH-22 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-22-Mallow.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §§9,18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -940,8 +1094,8 @@ Sources: [CH-23 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 4. Juniper | Owner approved November 28, 2026; complete narrative characterization. CH-20 preserved. |
 | 5. Bramble | Owner approved November 28, 2026; complete narrative characterization. CH-21 preserved. |
 | 6. Clover | Owner approved November 28, 2026; complete narrative characterization. CH-23 preserved. |
-| 7. Mallow | Next for owner review; approved CH-22 governs. |
-| 8. Peregrine | Pending development |
+| 7. Mallow | Owner approved November 28, 2026; complete narrative characterization. CH-22 preserved. |
+| 8. Peregrine | Next for owner review; approved CH-24 governs. |
 | 9. Fern | Pending development |
 | 10. Nettle | Pending development |
 | 11. Wisp | Pending development |
