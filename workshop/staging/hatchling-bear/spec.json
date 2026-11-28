@@ -1,0 +1,326 @@
+{
+  "about": "PROVISIONAL visual/rig specification for bear; source GLB SHA-256 6fb4b496c7956fdef70e21ae450de8547a3a0487417c84a1884989fd4d81022e. Not release authorization. Revalidate after any model edit.",
+  "landmarks": {
+    "eye": {
+      "view": "front",
+      "at": [
+        0.27,
+        0.32
+      ],
+      "mirror": true
+    },
+    "cheek": {
+      "view": "front",
+      "at": [
+        0.47,
+        0.17
+      ],
+      "mirror": true
+    },
+    "mouth": {
+      "view": "front",
+      "at": [
+        0.043,
+        0.2
+      ],
+      "mirror": true
+    },
+    "nose": {
+      "view": "front",
+      "at": [
+        0,
+        0.32
+      ]
+    },
+    "crown": {
+      "view": "top",
+      "at": [
+        0,
+        0.25
+      ]
+    },
+    "tail_root": {
+      "view": "side",
+      "at": [
+        0.48,
+        -0.65
+      ]
+    },
+    "tail_tip": {
+      "view": "top",
+      "at": [
+        0,
+        -0.85
+      ]
+    },
+    "ear_inner": {
+      "view": "front",
+      "at": [
+        0.52,
+        0.65
+      ],
+      "mirror": true
+    },
+    "bib": {
+      "view": "front",
+      "at": [
+        0,
+        -0.42
+      ]
+    }
+  },
+  "game": {
+    "model": "models/hatchling-bear.glb",
+    "fit": {
+      "height": 1.32
+    },
+    "coat": {
+      "base": "#C6955B",
+      "belly": "#F3DFBB",
+      "muzzle": "#F4DBB7",
+      "inner": "#96623E",
+      "tip": "#F5DEBD",
+      "nose": "#604038",
+      "stitch": "#FFF3EA",
+      "blush": "#E58D8D",
+      "freckle": "#9A6043"
+    },
+    "tint": {
+      "base": [
+        "A",
+        0.55
+      ],
+      "belly": [
+        "B",
+        0.45
+      ],
+      "muzzle": [
+        "B",
+        0.28
+      ],
+      "inner": [
+        "B",
+        0.4
+      ]
+    },
+    "zones": [
+      {
+        "color": "belly",
+        "amount": 0.95,
+        "mask": [
+          [
+            "z",
+            0.2,
+            0.43
+          ],
+          [
+            "-y",
+            0.18,
+            0.32
+          ],
+          [
+            "-ax",
+            -0.32,
+            -0.2
+          ]
+        ]
+      },
+      {
+        "color": "muzzle",
+        "amount": 0.94,
+        "mask": [
+          [
+            "z",
+            0.64,
+            0.79
+          ],
+          [
+            "-ax",
+            -0.29,
+            -0.2
+          ],
+          [
+            "y",
+            -0.04,
+            0.04
+          ],
+          [
+            "-y",
+            -0.46,
+            -0.36
+          ]
+        ]
+      },
+      {
+        "color": "inner",
+        "amount": 0.9,
+        "noStitch": true,
+        "mask": [
+          [
+            "ax",
+            0.32,
+            0.47
+          ],
+          [
+            "-ax",
+            -0.72,
+            -0.62
+          ],
+          [
+            "y",
+            0.45,
+            0.59
+          ],
+          [
+            "-y",
+            -0.88,
+            -0.78
+          ],
+          [
+            "z",
+            -0.01,
+            0.11
+          ]
+        ]
+      },
+      {
+        "color": "tip",
+        "amount": 0.95,
+        "noStitch": true,
+        "mask": [
+          [
+            "-z",
+            0.7,
+            0.85
+          ],
+          [
+            "-y",
+            0.2,
+            0.35
+          ]
+        ]
+      },
+      {
+        "color": "nose",
+        "amount": 1,
+        "noStitch": true,
+        "mask": [
+          [
+            "z",
+            0.924,
+            0.943
+          ],
+          [
+            "-ax",
+            -0.075,
+            -0.045
+          ],
+          [
+            "y",
+            0.265,
+            0.3
+          ],
+          [
+            "-y",
+            -0.39,
+            -0.35
+          ]
+        ]
+      }
+    ],
+    "stitch": {
+      "width": [
+        0.006,
+        0.014
+      ],
+      "freq": 16,
+      "amount": 0.45,
+      "face": [
+        [
+          "z",
+          0.52,
+          0.52
+        ],
+        [
+          "y",
+          -0.13,
+          -0.13
+        ],
+        [
+          "-y",
+          -0.55,
+          -0.55
+        ]
+      ]
+    },
+    "face": {
+      "eyes": [
+        0.27,
+        0.32
+      ],
+      "cheeks": [
+        0.47,
+        0.17
+      ],
+      "mouth": [
+        0.043,
+        0.2
+      ],
+      "freckles": [
+        [
+          0,
+          0.225
+        ],
+        [
+          0.05,
+          0.195
+        ],
+        [
+          -0.05,
+          0.195
+        ]
+      ],
+      "spots": [
+        [
+          0.12,
+          0.18,
+          1
+        ],
+        [
+          -0.16,
+          0.08,
+          0.8
+        ],
+        [
+          0.04,
+          -0.1,
+          0.7
+        ],
+        [
+          -0.05,
+          0.28,
+          0.9
+        ]
+      ]
+    },
+    "bones": {
+      "head": "joint_08",
+      "chest": "joint_09",
+      "tail": [
+        "joint_06",
+        "joint_05",
+        "joint_04"
+      ],
+      "nub": "joint_05",
+      "ridge": [
+        1,
+        3
+      ],
+      "sway": {
+        "left": [],
+        "right": []
+      },
+      "legs": []
+    }
+  }
+}
