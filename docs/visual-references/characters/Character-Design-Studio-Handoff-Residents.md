@@ -4,7 +4,7 @@
 
 ## What to do
 
-1. **Wait for owner approval of the proposed designs.** Everything labelled *Proposed* in the brief is creative judgment, not canon. Generate no sheet until the owner has approved the character, or amended it.
+1. **Owner approval recorded (November 28, 2026).** The owner approved every proposed design and decision below, with no amendments or conditions. Everything labelled *Proposed* in the brief is now canon. Sheet-by-sheet visual approval still happens as each concept sheet is generated.
 2. **Generate in queue order.** P1 first (CH-17 to CH-20), then P2 (CH-21 to CH-25), then P3 (CH-26, CH-27). The [production queue](Character-Concept-Brief.md#production-queue--ch-17-to-ch-27) gives the milestone behind each.
 3. **Build each prompt** from the standard opening and closing frame plus that character's paragraph, all in the brief.
 4. **Anchor on CH-01, CH-02 and CH-03.** Attach them to each generation. Keep the face language, rounded doll proportions, matte felt, visible stitching, soft warm outlines, parchment ground (#FFF3DF) and serif labels.
@@ -19,7 +19,7 @@
 - **Inclusion:** presentation is never gender-labelled; skin spans the eight steps across the cast; no stereotyped features. No resident has assigned pronouns.
 - **Exclusions per character** are listed in the brief. Mr. Birdsong is never drawn.
 
-## Decisions awaiting the owner
+## Decisions approved by the owner (November 28, 2026, no provisions)
 
 1. **The proposed designs for all eleven characters**, or per-character amendments. This is the main approval.
 2. **Titles without personal names** for the Gardener, Cartographer and Mothkeeper. Keep them as titles, like the Angler, or add names?

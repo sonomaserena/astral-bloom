@@ -1,6 +1,6 @@
 # Where Stars Hatch · Character concept brief
 
-**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **All sixteen sheets (CH-01 to CH-16) are generated and owner approved; see the [index and translation rules](README.md), which also records the owner-approved Meshy exception and open items.** On November 28, 2026 the brief was expanded to specify the remaining cast, CH-17 to CH-27 ([waves 4 to 6](#waves-4-to-6--the-rest-of-the-cast-for-the-milestones-after-living-world-foundation)); those sheets are specified but not yet generated, and their proposed designs await owner approval. The brief sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
+**Prepared November 27, 2026.** This is a brief for generating character concept targets, in the same spirit as the eight Celestial Folkcraft environment plates. **All sixteen sheets (CH-01 to CH-16) are generated and owner approved; see the [index and translation rules](README.md), which also records the owner-approved Meshy exception and open items.** On November 28, 2026 the brief was expanded to specify the remaining cast, CH-17 to CH-27 ([waves 4 to 6](#waves-4-to-6--the-rest-of-the-cast-for-the-milestones-after-living-world-foundation)); those sheets are specified but not yet generated. The owner approved all their proposed designs and decisions the same day, with no conditions. The brief sets no new scope, features or approval gates; the approved blueprint governs every character decision named here.
 
 > Every connection creates a different little universe.
 
@@ -393,7 +393,7 @@ This sheet was added by the owner on November 27, 2026. Blueprint §17 lists cap
 The blueprint settles each character's *function* and a few facts about their lives. It does not settle faces, clothes or temperaments. Everything below is therefore split in two:
 
 - **Established** facts come from the approved blueprint (section noted) or the approved sheets CH-01 to CH-03. They are canon.
-- **Proposed** details are creative judgment made for this brief. They are not canon until the owner approves them. The [handoff](Character-Design-Studio-Handoff-Residents.md) lists every decision that needs a yes.
+- **Proposed** details were creative judgment made for this brief. The owner approved all of them on November 28, 2026, with no conditions, so they are now canon. The [handoff](Character-Design-Studio-Handoff-Residents.md) lists the decisions.
 
 Three rules apply to the whole cast:
 
@@ -471,7 +471,7 @@ Characters are queued by when players first meet them and when their function is
 
 ## Character specifications · CH-17 to CH-27
 
-Each entry separates **Established** facts from **Proposed** details. Proposed details are not canon until the owner approves them.
+Each entry separates **Established** facts from **Proposed** details. Proposed details were approved by the owner on November 28, 2026.
 
 ### CH-17 · The Gardener
 

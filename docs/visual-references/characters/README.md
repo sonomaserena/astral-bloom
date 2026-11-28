@@ -1,6 +1,6 @@
 # Character concept targets · index and translation rules
 
-**Status:** all sixteen sheets (CH-01 to CH-16) generated and owner approved; CH-16 was approved November 28, 2026. These sixteen complete the first planned collection. On November 28, 2026 the [brief](Character-Concept-Brief.md) was expanded to specify the remaining cast as CH-17 to CH-27 (waves 4 to 6, below); those sheets are specified, awaiting owner approval of the proposed designs, and not yet generated. These are concept targets, not gameplay.
+**Status:** all sixteen sheets (CH-01 to CH-16) generated and owner approved; CH-16 was approved November 28, 2026. These sixteen complete the first planned collection. On November 28, 2026 the [brief](Character-Concept-Brief.md) was expanded to specify the remaining cast as CH-17 to CH-27 (waves 4 to 6, below); those sheets are specified, their proposed designs owner approved, and not yet generated. These are concept targets, not gameplay.
 
 The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules. The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full:
 
@@ -151,23 +151,23 @@ These sheets apply to every family.
 
 **Implementation:** maintain the full range of skin tones, hairstyles and presentation combinations from the brief, regardless of how the sheet distributes them. No clothing, shoe or accessory is gendered.
 
-## Waves 4 to 6 · The rest of the cast (specified, sheets not yet generated)
+## Waves 4 to 6 · The rest of the cast (specified and design approved, sheets not yet generated)
 
 Full specifications, the Established/Proposed split and prompts are in the [brief](Character-Concept-Brief.md#character-specifications--ch-17-to-ch-27). The handoff for the Character Design Studio is [here](Character-Design-Studio-Handoff-Residents.md). No sheet files exist yet, so there are no transfer or ignore decisions to record. Add them here as each sheet is approved.
 
 | Sheet | Character | Milestone | Priority | Status |
 | --- | --- | --- | --- | --- |
-| CH-17 | The Gardener | Moon garden (§10), after the first cast (§11) | P1 | Specified |
-| CH-18 | The Cartographer | Illustrated map folio (§17), after the first cast (§11) | P1 | Specified |
-| CH-19 | The Mothkeeper | Lanternwood (§11, §18) | P1 | Specified |
-| CH-20 | Juniper | Orchard residents (§18) | P1 | Specified |
-| CH-21 | Bramble | Bramble's Workshop (§18) | P2 | Specified |
-| CH-22 | Mallow | Little Bakery (§18) | P2 | Specified |
-| CH-23 | Clover | Expanded Destinations & Residents (§18) | P2 | Specified |
-| CH-24 | Peregrine | Wandering Path and orchard music (§18) | P2 | Specified |
-| CH-25 | Fern | Mushroom Hollow (§18) | P2 | Specified |
-| CH-26 | Nettle | Secluded garden gate, ambient encounters (§18) | P3 | Specified |
-| CH-27 | Wisp | Far-side mysteries, Moonmirror Clearing (§18) | P3 | Specified |
+| CH-17 | The Gardener | Moon garden (§10), after the first cast (§11) | P1 | Design approved |
+| CH-18 | The Cartographer | Illustrated map folio (§17), after the first cast (§11) | P1 | Design approved |
+| CH-19 | The Mothkeeper | Lanternwood (§11, §18) | P1 | Design approved |
+| CH-20 | Juniper | Orchard residents (§18) | P1 | Design approved |
+| CH-21 | Bramble | Bramble's Workshop (§18) | P2 | Design approved |
+| CH-22 | Mallow | Little Bakery (§18) | P2 | Design approved |
+| CH-23 | Clover | Expanded Destinations & Residents (§18) | P2 | Design approved |
+| CH-24 | Peregrine | Wandering Path and orchard music (§18) | P2 | Design approved |
+| CH-25 | Fern | Mushroom Hollow (§18) | P2 | Design approved |
+| CH-26 | Nettle | Secluded garden gate, ambient encounters (§18) | P3 | Design approved |
+| CH-27 | Wisp | Far-side mysteries, Moonmirror Clearing (§18) | P3 | Design approved |
 
 Mr. Birdsong has no sheet by design (§11).
 
