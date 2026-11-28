@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 3 of 11 residents owner-approved · November 28, 2026.**
+**In development · 4 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -458,6 +458,161 @@ Lanternwood gains a recognizable, welcoming social presence during the night. Or
 
 **Sources:** [CH-19 approved brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-19--the-mothkeeper), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world implementation](../../prototype/world/world.js), Volume I and preceding Volume II entries.
 
+## 4. Juniper · An excellent idea, if they can remember it
+
+Orchard keeper · CH-20
+
+**Owner approved November 28, 2026**, complete characterization, no requested refinements. CH-20's already approved identity, appearance, behavior, components, exclusions and relationships remain binding; this entry develops narrative only.
+
+Juniper is counting apples.
+
+“Sixteen, seventeen, eighteen—oh, hello!”
+
+Nobody is there. A butterfly has passed through the orchard.
+
+“Where was I?”
+
+They look down at the basket. “Seventeen feels about right.”
+
+A little later, Mrs. Birdsong passes along the trail. Juniper waves with their entire arm.
+
+“I've had a wonderful idea!”
+
+“What is it?”
+
+Juniper opens their mouth. They look at the basket. They look at Mrs. Birdsong.
+
+“Oh, it'll come back. How are you?”
+
+Mrs. Birdsong stops for a chat. The apples can wait.
+
+### A. Character identity
+
+**Established:** Warm, cheerful, scattered, loud with delight, never cross for long; forgets their own pockets. Orchard keeper, supplies Mallow with apples, cheerfully suspects Button, enjoys sparring with Mrs. Birdsong. CH-20's whole-arm wave, interrupted count, pocket-patting, heel rocking, rubbing apple on sleeve, chasing a rolling apple, discovering pencil in hair, basket work and peering into trees remain characteristic. Preserve the approved late-twenties character and all art/behavior transfer rules without redesign.
+
+**Portrait:** Enormous appetite for everyday life; generous enthusiasm, rapid associations, immediate curiosity, expressive and spontaneous. Can interrupt their own thought and eventually reconnect. Excellent practical knowledge of the orchard, its trees and seasonal changes. Improvises and recognizes possibilities; enjoys encouraging others and remembering what makes them happy. Disorganization never implies unintelligence or threatens responsibilities, guidance or ingredients.
+
+**Emotional desire:** Wants somebody to take one of their ideas seriously. Enjoys making neighbors laugh, yet occasionally feels their worthwhile thoughts are dismissed or lost before they finish explaining. Sometimes someone remembers an unfinished thought and asks them to continue: “Oh! You remembered that?” Their satisfaction comes from sharing something they care about, without being required to become orderly or restrained. No player reassurance or responsibility.
+
+**Contradiction:** Wants others to consider their ideas but often abandons their own explanations before the interesting part. Sometimes dismisses an idea because explaining it became difficult. Gradually becomes comfortable returning to unfinished thoughts: “I've remembered what I was going to tell you! It's quite interesting, actually.”
+
+**History and tastes:** As a child, made things from ordinary objects, blanket tents, invented ceremonies and games. One game became several versions when children stopped following the rules; Juniper loved the afternoon. Affection for orchard grew through changing seasons, tangible work and sharing the harvest. No named relatives or childhood locations required. Independent interests: improvised games, shadow puppets, adventure stories with ingenious escapes, picnics, swimming/paddling as an ordinary interest, wordless comedy, unconventional uses for familiar objects. Enjoys food held in one hand, windy afternoons without anything important to carry, clever stories; dislikes needlessly complicated instructions or enforced stillness. Sometimes rehearses an explanation before a conversation that takes another direction. No new minigames, swimming mechanic or invention system.
+
+### B. Conversational identity
+
+Momentum, short enthusiastic observations, interjections, self-interruption and spontaneous reconnection. Occasional “Oh!”, “Wait”, “I've just remembered”, “Come and see”, “Where was I?” without catchphrase quotas. Distinct from Birdsong's investigative interruptions. A quieter sustained register when absorbed: “That tree's always the first one I look at in spring. You can tell quite a lot from its branches before the leaves come through.” Proposed original-note voice: short buoyant phrases, pauses and cadence changes; synthesis remains technical.
+
+| Circumstance | Illustrative dialogue |
+| --- | --- |
+| Greeting | “Hello! Lovely to see you.” |
+| Familiar | “Oh, good! I was hoping to tell somebody this.” |
+| Excitement | “Look! Look at that!” |
+| Concentrating | “Twenty-three. Twenty-four. Please don't say anything for a moment.” |
+| Distracted | “I've forgotten what I was doing. It'll be something obvious.” |
+| Uncertainty | “I've got two explanations. One of them's quite good.” |
+| Affection | “I'm glad you came this way.” |
+| Frustration | “Oh, for goodness' sake. I've done it again.” |
+| Embarrassment | “It's in my hand, isn't it?” |
+| Pride | “I'm quite pleased with that, actually.” |
+| Vulnerability | “I had something rather good to say. I don't think I explained it very well.” |
+| Quiet company | “Shall we sit for a bit? My feet have had a very busy morning.” |
+
+Voice differentiation: discovers, exclaims, digresses, reconnects. Leave room for ordinary conversation and deliberate wit.
+
+### C. Humor
+
+Enthusiastic improvisation when intentions meet shifting attention and surroundings; enjoys the joke, sometimes deliberately invents one. Established physical comedy: pats pockets for object in hand, interrupted count, mock suspicion of Button, discovers pencil in hair; use the approved poses, no bespoke animation. Examples:
+
+- “I've counted them three times. We've had three very good harvests.”
+- “I remembered where I put it yesterday. Unfortunately, I'd already moved it.”
+- “I've made a little list. There was something I particularly wanted to put on it.”
+- “I thought of a wonderful way to carry everything at once. I've also discovered why people make two trips.”
+- “Where was I? Oh, never mind. This is better.”
+- “I've remembered the beginning! We're making progress.”
+- “He's got a very innocent expression for somebody I've never actually accused of anything.”
+- “I've been meaning to sit down all afternoon. Every time I tried, something happened.”
+
+Preserve adult responsibility, respect, practical intelligence and moments when another resident laughs at a deliberately funny observation. No repeated incompetence gag.
+
+### D. Independent daily life
+
+| Context | Activity |
+| --- | --- |
+| Early morning | Examine trees, prepare for work. |
+| Morning | Carry basket, attend to seasonal orchard activity. |
+| Late morning | Count eligible scene fruit, occasionally lose count. |
+| Afternoon | Rest, visit a neighbor, think through an idea. |
+| Dusk | Finish activity, enjoy surroundings. |
+| Rain | Shelter, watch rain or converse. |
+| Wind | Observe moving branches, mock indignation toward a branch. |
+| Spring | Observe blossoms: “There they are! I've been looking forward to those blossoms.” |
+| Summer | Attend developing fruit: “They're coming along beautifully. I've been keeping an eye on them.” |
+| Autumn | Harvest and apple-pastry tradition: “Oh, this is my favourite bit. Everything smells wonderful.” |
+| Winter | Attend stored fruit, quiet trees: “There's still plenty to enjoy out here. It's rather lovely when it's quiet.” |
+| Social | Ordinary exchanges or practical observations. |
+
+Occasional visits to dock and other established outdoor locations. Quiet thought: “I've nearly worked something out.” Pause. “Give me another moment.” Genuine meteor: “Oh! Did you see that one?” Then “I'm going to stay here for a bit.” Actual state governs, no new celestial system or schedules tied to attendance. Approved year-round ingredient availability remains authoritative.
+
+### E. Conversational Curiosity
+
+Passing: whole-arm wave during counting, “Hello!” Look back: “Oh, dear.” Ordinary tap: “Hello! Having a nice wander? I've been out here most of the morning,” only if activity supports it. Essential guidance independent of personal questions. Most encounters brief, optional; zero, one, occasionally two eligible questions.
+
+| Topic / question | Eligibility and authored answer |
+| --- | --- |
+| What were you going to tell me? | Personally heard unfinished thought: “I've thought of something rather good.” Appropriate distraction: “Oh! Hang on. What was I saying?” Later: “You remembered!” / “I was thinking about the orchard in winter. Everybody notices it when the apples are out. I quite like being able to see the shape of the branches.” / “You can see a lot more of them then.” Subsequent orchard callback: “I've been looking at those branches again. I think I've found my favourite tree.” |
+| What do you do for fun? | Quiet/recreational encounter. “I like making up games. I used to invent them all the time when I was little.” / “I remember one that became much better after everybody stopped listening to the rules.” Later: “I've thought of another game. I've only got the interesting part so far.” |
+| Who planted the orchard? | Orchard conversation, approved blueprint question. Proposed answer approved here: “It was here before I started looking after it. I've always rather liked that.” / “There's something lovely about getting to look after something somebody planted years ago.” Original planter remains unspecified; avoid establishing one. Reconcile if later history is authored. |
+| Which tree is your favourite? | Tree observation. “Oh, that depends. There's one I particularly like in spring. Another one has a lovely shape when the leaves come off.” / “I'm very fond of all of them, actually.” Later, actual tree: “Look at those branches. Lovely, aren't they?” |
+| Being understood | Receptive quiet disclosure: “Sometimes I have something quite interesting to say, and by the time I've finished explaining it, I've forgotten the interesting bit.” / “It's annoying when that happens.” After personally heard completed idea: “I was pleased I managed to tell you about that.” |
+| What happened to your pencil? | Witnessed approved gesture. “I've got it.” / “Which is good news, because I've been looking for it.” Later: “I've put my pencil somewhere very sensible today.” |
+| Do you ever finish your lists? / Why do you like the orchard? / What makes a good apple? | Relevant earlier conversation, receptive orchard talk or actual fruit context respectively. Contextual authored response. |
+
+Remember personally heard unfinished/completed ideas, childhood games, orchard history, favorite trees, missing-object witnessed event and personal disclosure, per player. A dismissed or unfinished topic can recur. No tap rerolls, reward, quest, inherited private knowledge or demand for reassurance. Return: “Oh, hello! I've had all sorts of things happen since I last saw you.” Specific follow-up requires supported event or remembered conversation.
+
+### F. Relationships
+
+**Mrs. Birdsong:** established favorite sparring partner. “I've thought of a very good explanation.” / “For what?” / “Well, that's the bit I was getting to.” Pause. “I've forgotten now.” / “Was it something interesting?” / “Extremely.” / “Well, let me know.” Preserve the approved orchard exchange: Juniper suspects Button of apple theft, Birdsong defends his standards, Juniper mentions stolen teaspoon, Birdsong acknowledges it was a very good teaspoon. No household mystery references.
+
+**Button:** cheerful suspicion, affectionate physical comedy. Juniper looks at basket: “I'm fairly certain there was another one.” Button tilts head. Juniper sees apple in own hand. “Oh.” / “Very well. You're excused.” Button continues his own activity. Ordinary companionship too; no forced reaction, translation, gift theft or actual ingredient loss.
+
+**Mallow:** established apple supply and Mallow's shyness around Juniper's noise. Juniper loves hearing about experimental baking. “What are you making today?” / “I'm trying something a little different.” / “Oh, brilliant! What is it?” / “I'm still deciding.” / “Oh, even better!” Mallow smiles. Juniper sometimes leaves space for Mallow's explanation. Their contribution remains dependable. Reserve Mallow's interior life for their own review.
+
+**Gardener:** complementary horticultural expertise. “That's a particularly handsome arrangement of blossoms.” / “Oh, that one's always early!” / “Is it?” / “Yes! I've been keeping an eye on it for years.” / “How interesting.” Juniper appreciates being heard. Actual blossoms only.
+
+**Cartographer:** incidental shared observations and resident-led outings. “Have you ever looked at that tree from over here?” / “I don't think I have.” / “Come and see.” / “Oh, yes. Interesting.” / “Isn't it?” Preserves Cartographer's enjoyment of following someone else's choice.
+
+**Mothkeeper:** overlapping dawn/evening rhythms and shared enthusiasm for small celebrations. “Morning!” / “Eventually.” / “Had a good night?” / “Lovely day, thank you.” Preserve her dry quiet delivery.
+
+**Angler:** different pace, comfortable rest. “I've had a very busy morning.” / “Mm.” / “Thought I'd sit down for a bit.” / “Good idea.” Silence. “It is nice here, isn't it?” No private tune disclosure.
+
+**Hatchlings:** delights in actual investigation, “Oh, you've found something!” or resting, “You've got the right idea.” All four families equally welcomed; no forced reaction or chart override.
+
+**Player:** enthusiasm and dependable guidance; familiarity with ideas and knowledge develops through optional conversation. No obligation to manage or encourage them.
+
+### G. Emotional and gameplay contribution
+
+Enthusiastic participation makes the live orchard socially recognizable. Players may initially enjoy humor, discover practical intelligence and imagination, then appreciate an earlier thought being completed. No formal familiarity thresholds. Seasonal activity, independent encounters, actual wildlife, later approved bakery relationship and Bloom Day ingredient guidance deepen existing experiences. Refinement Filter: attachment through desire to be heard, gameplay through contextual orchard life, usability through reliable guidance.
+
+Look Closer examples: “The orchard! There's always something interesting going on.” / “Counting apples. Again.” / “I like making up games.” / “I've always loved eating outdoors.” / “I was pleased I managed to tell you about that.” Current activity actual; personal facts only after disclosure.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activity | Tending, harvesting scene fruit, counting, resting, walking, conversing, social encounter. Reuse CH-20 poses and shared framework; no art redesign. |
+| Eligibility | Passing occasional wave, ordinary tap, fewer personal questions while concentrating, intermittent at rest, unfinished-thought continuation only after witnessed/heard event, real seasonal conditions, Button present for social scene. |
+| Guidance | Once apple interaction exists: “You'll find apples here. Have a look at the trees or the basket.” Match actual available action and year-round ingredient provision. Fictional counting errors never change real inventory. |
+| Ownership | Preserve orchard coordinates, sign, map and walking, ingredients, discovery, gifts, hatchling autonomy, solo/shared. Decorative gestures state-neutral unless explicitly authorized. |
+| Repeats/memory | Authored variation and cooldowns; no consecutive pencil/count jokes or tap rerolls. Dismissed topics recur. Personally heard/witnessed flags only; authorized recovery and privacy. |
+| Accessibility | Readable silent dialogue, stable reduced-motion gestures; no overlapping voices, excessive unsolicited speech, forced camera or blocked paths. |
+| Dependencies | Live accepted orchard; Living World Foundation and expanded resident milestone; bakery and ingredient references only when corresponding approved content exists. No reorder. |
+
+Acceptance: observe independent activity, ordinary tap, reliable guidance without personal conversation, approved comic gesture, unfinished thought and later continuation, real competence, neighbor encounter, silent/reduced-motion and no social obligation. Does player discover something they admire beyond entertainment?
+
+**Reconciliation and provenance:** CH-20 approved specification, transfer entry, approval handoff, blueprint, orchard milestone, world source and Volume II reviewed. Sheet file reference verified, binary image not directly viewable in this review; no appearance change. Orchard's four seasonal trees, basket, bench, sign, trail and map are implemented; Juniper resident remains future scope. Original narrative; no further literary research, paid specialist, live test, code or asset changes.
+
+Sources: [CH-20 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-20--juniper), [CH-20 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-20-Juniper.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [Orchard milestone](../Orchard-Milestone.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -465,8 +620,8 @@ Lanternwood gains a recognizable, welcoming social presence during the night. Or
 | 1. The Gardener | Owner approved November 28, 2026; complete characterization, no requested refinements. CH-17 restored; additional reciprocal future-cast details remain open. |
 | 2. The Cartographer | Owner approved November 28, 2026; complete characterization, no requested refinements. CH-18 restored; exact travel patterns and additional reciprocal future-cast details remain open. |
 | 3. The Mothkeeper | Owner approved November 28, 2026; CH-19 verification requested and resolved by owner-supplied sheet and approved branch. Complete characterization reconciled. |
-| 4. Juniper | Next for owner review; consult approved CH-20 before development. |
-| 5. Bramble | Pending development |
+| 4. Juniper | Owner approved November 28, 2026; complete narrative characterization. CH-20 preserved. |
+| 5. Bramble | Next for owner review; approved CH-21 governs. |
 | 6. Clover | Pending development |
 | 7. Mallow | Pending development |
 | 8. Peregrine | Pending development |
