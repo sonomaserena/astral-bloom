@@ -1,0 +1,22 @@
+{
+  "egg": {
+    "aspect": 1.24,
+    "taper": 0.16,
+    "bands": 8,
+    "twist": 0.46,
+    "puff": 0.05,
+    "cord": {
+      "width": 0.038,
+      "height": 0.02
+    },
+    "speckle": {
+      "per_band": 14,
+      "size": 0.011
+    },
+    "hinge": 0.23,
+    "open": {
+      "angle": 72,
+      "untwist": 0.82
+    }
+  }
+}

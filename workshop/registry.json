@@ -112,7 +112,9 @@
       "history": [
         "2026-11-28 generated, remeshed and rigged by Claude Code before the workshop existed",
         "2026-11-28 live and owner accepted",
-        "2026-11-28 registered in the workshop"
+        "2026-11-28 registered in the workshop",
+        "2026-11-28 coat tint strengthened (A .7 body, B .7 frills, B .45 belly) and stage light softened; live in https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753",
+        "2026-11-28 owner accepted the strengthened coat tint on iPhone Safari"
       ]
     },
     "hatchling-fox": {
@@ -220,7 +222,9 @@
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-27 owner approved visual shape of staged fox; status remains rigged pending functional rig and spec validation.",
         "2026-11-28 validated",
-        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-fox.glb (sha256 unchanged)"
+        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-fox.glb (sha256 unchanged)",
+        "2026-11-28 live after the checked release; owner iPhone playtest pending",
+        "2026-11-28 owner accepted on iPhone Safari after the live release"
       ],
       "model": {
         "path": "prototype/world/models/hatchling-fox.glb",
@@ -232,7 +236,8 @@
         "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
       },
       "integration": {
-        "world_js": "SCULPT_FAMILY.fox"
+        "world_js": "SCULPT_FAMILY.fox",
+        "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753"
       }
     },
     "hatchling-bear": {
@@ -341,7 +346,9 @@
         "2026-11-28 local edit (bear_paws.py): added hind thigh and foot joints (hindThigh.L/R, hindFoot.L/R) and leg skin weights; mesh unchanged; new model sha256 d8904835cb6f",
         "2026-11-28 validated",
         "2026-11-27 owner approved corrected bear shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks.",
-        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bear.glb (sha256 unchanged)"
+        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bear.glb (sha256 unchanged)",
+        "2026-11-28 live after the checked release; owner iPhone playtest pending",
+        "2026-11-28 owner accepted on iPhone Safari after the live release"
       ],
       "model": {
         "path": "prototype/world/models/hatchling-bear.glb",
@@ -362,7 +369,8 @@
         "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
       },
       "integration": {
-        "world_js": "SCULPT_FAMILY.bear"
+        "world_js": "SCULPT_FAMILY.bear",
+        "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753"
       }
     },
     "hatchling-bunny": {
@@ -471,7 +479,9 @@
         "2026-11-28 validated",
         "2026-11-28 local edit (bunny_sprig.py): removed the unintended sprig on the back above the tail; rig and skin weights unchanged; new model sha256 808dada7949b",
         "2026-11-27 owner approved corrected bunny shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks.",
-        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bunny.glb (sha256 unchanged)"
+        "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bunny.glb (sha256 unchanged)",
+        "2026-11-28 live after the checked release; owner iPhone playtest pending",
+        "2026-11-28 owner accepted on iPhone Safari after the live release"
       ],
       "model": {
         "path": "prototype/world/models/hatchling-bunny.glb",
@@ -492,7 +502,83 @@
         "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
       },
       "integration": {
-        "world_js": "SCULPT_FAMILY.bunny"
+        "world_js": "SCULPT_FAMILY.bunny",
+        "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753"
+      }
+    },
+    "egg": {
+      "label": "The Egg (CH-13)",
+      "kind": "egg",
+      "stage": "Egg",
+      "status": "integrated",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-13-The-Egg.png",
+        "sha256": "2c6e6525237c521830c235f0ee7e0e736877e3d77afed3a2173385a294de6a4f"
+      },
+      "crops": {
+        "size": 768,
+        "views": [
+          "front"
+        ],
+        "boxes": {},
+        "note": "No crops: Serena chose on 2026-11-28 to build the egg in code, so it never goes to Meshy. CH-13 has no turnaround anyway (its top-row eggs are one front view in four colourways). ChatGPT writes workshop/staging/egg/spec.json instead; see the handoff doc."
+      },
+      "rig": "none",
+      "history": [
+        "2026-11-28 registered as planned; approach (code-built or Meshy front view, no rig) awaits Serena",
+        "2026-11-28 Serena approved building the egg in code (\"I approve your recommendations\"); no crops or credits. ChatGPT writes spec.json next.",
+        "2026-11-28 owner explicitly approved CH-13 procedural egg specification; ready for Claude Code implementation and subsequent visual approval. No Meshy credits authorized or spent.",
+        "2026-11-28 built in code (buildFeltEgg in prototype/world/world.js); review renders in workshop/staging/egg/renders/; awaiting ChatGPT review and Serena's visual approval. Not released.",
+        "2026-11-28 open state refined after ChatGPT's review: rounder, more upright petals in a deeper cup, softer centre light; renders 5-open updated. Closed egg and warmings unchanged.",
+        "2026-11-28 Serena approved the full visual pass (closed, three warmings, open); released through the checked flow next.",
+        "2026-11-28 released live after the checked release (run 46131925322); owner iPhone playtest next",
+        "2026-11-28 owner accepted on iPhone Safari"
+      ],
+      "source": "code",
+      "approvals": {
+        "spec": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "Approved: CH-13 egg spec.",
+          "path": "workshop/staging/egg/spec.json",
+          "values": {
+            "aspect": 1.24,
+            "taper": 0.16,
+            "bands": 8,
+            "twist": 0.46,
+            "puff": 0.05,
+            "cord": {
+              "width": 0.038,
+              "height": 0.02
+            },
+            "speckle": {
+              "per_band": 14,
+              "size": 0.011
+            },
+            "hinge": 0.23,
+            "open": {
+              "angle": 72,
+              "untwist": 0.82
+            }
+          }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I approve the refined CH-13 open-state shape. The egg visual pass is approved in full: closed, warm 1, warm 2, warm 3, and open.",
+          "renders": "workshop/staging/egg/renders/",
+          "source_commit": "594c6e6"
+        },
+        "playtest": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "device": "iPhone Safari",
+          "note": "I've done a play test and can confirm the egg scene works perfectly!"
+        }
+      },
+      "integration": {
+        "world_js": "buildFeltEgg / EGG_SPEC",
+        "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46131925322"
       }
     }
   }

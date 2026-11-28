@@ -110,6 +110,36 @@ Work on a branch named `workshop/<asset>`, for example `workshop/hatchling-fox`,
 
 A missed landmark or a bone name not in the rig fails the checks. Fix the spec and ask for `manifest` to be rerun.
 
-## Starting now
+## The egg (CH-13): a spec, not crops
 
-The registry already has `hatchling-fox`, `hatchling-bear` and `hatchling-bunny` at `planned`, with their sheets registered. Start with step 1 for all three. Credits left: 1,070. Each creature costs about 30.
+Serena chose on November 28, 2026 to build the egg in code, so it never goes to Meshy and has no crops, renders, manifest or credits. Your part is to read its proportions off [CH-13](visual-references/characters/CH-13-The-Egg.png) into `workshop/staging/egg/spec.json`, explain your readings in `workshop/staging/egg/NOTES.md`, and show Serena. She approves the spec before Claude Code builds, then approves the built egg's shape from Claude Code's pictures before it ships. Work on a branch `workshop/egg` started from `claude/egg-character-pass-step-2-nzmeql`, which has the egg's registry entry.
+
+The closed egg is a spiral of felt bands in the two star colours, alternating, with a raised cord along every seam. Each band is also one petal: at the hatch the petals fold outward from a hinge low on the egg, their twist relaxes, and the spiral unwinds into the upright lotus of the hatch moment. Lengths are fractions of the egg's width, so the numbers don't depend on the sheet's pixels.
+
+```json
+{
+  "egg": {
+    "aspect": 1.2,
+    "taper": 0.15,
+    "bands": 8,
+    "twist": 0.5,
+    "puff": 0.04,
+    "cord": {"width": 0.035, "height": 0.02},
+    "speckle": {"per_band": 14, "size": 0.012},
+    "hinge": 0.22,
+    "open": {"angle": 70, "untwist": 1.0}
+  }
+}
+```
+
+- **`aspect`**: height divided by the widest width.
+- **`taper`**: how much narrower the upper half is than the lower; 0 is a symmetric oval.
+- **`bands`**: how many bands go all the way round, an even number so the two colours alternate. It is also the petal count, so weigh the closed eggs against the petals in the hatch moment and say in the notes how you settled it.
+- **`twist`**: how many turns a band makes from base to tip, as seen in the top row.
+- **`puff`**: how far a band bulges between its seams.
+- **`cord`**: the braided cord along each seam, its width and how far it stands proud.
+- **`speckle`**: the pale seed stitches, how many on each band and how big.
+- **`hinge`**: where the petals bend, as a fraction of the egg's height from the base. Everything below stays as the cup.
+- **`open`**: how far the petals fold out, in degrees from closed, and how much of the twist relaxes as they open (1 is fully upright).
+
+Don't judge colour. The game supplies the two star colours and the felt.
