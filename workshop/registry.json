@@ -236,7 +236,7 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "validated",
+      "status": "shape-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
@@ -315,6 +315,12 @@
               250
             ]
           }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-27",
+          "note": "Owner explicitly approved corrected bear and bunny shapes following round-two review. Shape approval only; rerun manifest with updated hindFoot.L/R mapping and confirm functional leg validation before integration.",
+          "model_sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277"
         }
       },
       "history": [
@@ -329,7 +335,8 @@
         "2026-11-28 rig submitted (01a22095)",
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-28 local edit (bear_paws.py): added hind thigh and foot joints (hindThigh.L/R, hindFoot.L/R) and leg skin weights; mesh unchanged; new model sha256 d8904835cb6f",
-        "2026-11-28 validated"
+        "2026-11-28 validated",
+        "2026-11-27 owner approved corrected bear shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks."
       ],
       "model": {
         "path": "workshop/staging/hatchling-bear/model.glb",
@@ -355,7 +362,7 @@
       "kind": "hatchling",
       "family": "bunny",
       "stage": "Hatchling",
-      "status": "validated",
+      "status": "shape-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
         "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
@@ -434,6 +441,12 @@
               255
             ]
           }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-27",
+          "note": "Owner explicitly approved corrected bear and bunny shapes following round-two review. Shape approval only; rerun manifest with corrected-model specification before integration.",
+          "model_sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da"
         }
       },
       "history": [
@@ -448,7 +461,8 @@
         "2026-11-28 rig submitted (01a22096)",
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-28 validated",
-        "2026-11-28 local edit (bunny_sprig.py): removed the unintended sprig on the back above the tail; rig and skin weights unchanged; new model sha256 808dada7949b"
+        "2026-11-28 local edit (bunny_sprig.py): removed the unintended sprig on the back above the tail; rig and skin weights unchanged; new model sha256 808dada7949b",
+        "2026-11-27 owner approved corrected bunny shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks."
       ],
       "model": {
         "path": "workshop/staging/hatchling-bunny/model.glb",
