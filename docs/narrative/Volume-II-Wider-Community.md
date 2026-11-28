@@ -1,11 +1,11 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 10 of 11 residents owner-approved · November 28, 2026.**
+**Final · 11 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
-**Canon precedence and continuity correction (November 28, 2026).** The owner previously approved all eleven wider-cast designs, specifications, dispositions and relationships in the expanded brief and then all eleven sheets. Although the default branch initially exposed only CH-01–16, the complete approved CH-17–27 materials were located on `claude/laughing-einstein-dogrfb`, pinned at `12557972ac71c1b00f57259d2cf44033aa49c5d2`. Consult the [expanded Character Concept Brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md), [approved transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md) and [Resident Studio Handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md) before every remaining profile; read the individual approved specification and inspect its sheet when available. The brief's formerly proposed details are approved canon. Preserve their identities, ages, skin tones, hairstyles, clothes, silhouettes, gestures, relationships, prop boundaries, exclusions and transfer exceptions. Narrative elaborations supplement those decisions; conflicts require explicit owner review. No resident is assigned a fixed pronoun by the visual handoff; the owner refers to the Mothkeeper as she/her in narrative discussion, which may be used here without imposing a game-wide pronoun assignment. No art, model or gameplay change is authorized. All three narrative approvals are preserved. This correction was explicitly requested by the owner.
+**Canon precedence and continuity correction (November 28, 2026).** The owner previously approved all eleven wider-cast designs, specifications, dispositions and relationships in the expanded brief and then all eleven sheets. Although the default branch initially exposed only CH-01–16, the complete approved CH-17–27 materials were located on `claude/laughing-einstein-dogrfb`, pinned at `12557972ac71c1b00f57259d2cf44033aa49c5d2`. Consult the [expanded Character Concept Brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md), [approved transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md) and [Resident Studio Handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md) before subsequent resident-related narrative work; read the individual approved specification and inspect its sheet when available. The brief's formerly proposed details are approved canon. Preserve their identities, ages, skin tones, hairstyles, clothes, silhouettes, gestures, relationships, prop boundaries, exclusions and transfer exceptions. Narrative elaborations supplement those decisions; conflicts require explicit owner review. No resident is assigned a fixed pronoun by the visual handoff; the owner refers to the Mothkeeper as she/her in narrative discussion, which may be used here without imposing a game-wide pronoun assignment. No art, model or gameplay change is authorized. All eleven narrative approvals are preserved. This correction was explicitly requested by the owner.
 
 ## 1. The Gardener · The pleasure of an unexpected colour
 
@@ -1537,7 +1537,134 @@ Acceptance: independent activity; ordinary tap; request for solitude and departu
 
 Sources: [CH-26 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-26--nettle), [CH-26 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-26-Nettle.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
-## Running decision record
+## 11. Wisp · A little while together
+
+Mysterious luminous being · Far side of the globe · CH-27
+
+**Owner approved November 28, 2026.** Complete narrative characterization, including primarily nonverbal communication, intentionally undefined history, inferred emotional desire, gentle humor and incidental encounters. CH-27 remains binding; no visual or gameplay redesign.
+
+A moth settles against a tree. Wisp drifts closer. The moth moves to the other side. Wisp follows. For a little while, neither is visible from the trail. Eventually, Wisp emerges alone. They hover beside the tree, apparently considering something. The moth returns. Wisp brightens. They remain there together until the evening grows darker.
+
+### A. Character identity
+
+**Established:** A mysterious luminous being of the far side, appearing rarely at a distance in quiet places; shy, curious and soft. Brightens when something kind happens nearby, dims when approached too quickly. No established relationships or required relationship network. Preserve CH-27's drifting, whole-body tilt, brightening/dimming, partial concealment behind tree, slow bob, orientation to sound, hovering near water, lantern pauses, following moths, resting near sleeping hatchling at distance, shy wonder, startled dimming, gladness and sleepy tuft. Fixed pearl-and-amber glow, never chart-coloured. Approved design and transfer rules remain authoritative; exact rigging belongs to Asset Workshop.
+
+**Portrait:** Attentive to small kindnesses and ordinary surroundings; notices others making room for one another, reflections, moving shadows, creatures and lights. Shy, gently curious, quietly playful, occasionally receptive and comfortable independently. Behavior suggests peaceful companionship; no confirmed internal worldview. Affection expressed through staying nearby, orienting toward another being and gentle brightening.
+
+**Inferred emotional desire:** Appears to enjoy being included without becoming the centre of attention. May observe a resident and resting hatchling, drift closer, remain at comfortable distance while ordinary activity continues, and leave freely. Interpretation for narrative direction, not confirmed inner monologue.
+
+**Contradiction:** Curious about company, startled by sudden attention. May approach from behind a tree then dim and withdraw; on another occasion may remain while player continues ordinary activity. Familiarity can suggest increased ease, never taming, trust metric, obligation or correct approach challenge.
+
+**History:** Deliberately undefined, including origin, age, other beings of its kind, language understanding and relation to celestial events. Do not secretly assign answers in author-facing documentation. Complete personality through behavior, without origin story.
+
+**Independent interests:** Reflections, moth movements, lanterns, nearby kindness, familiar resting places, moving shadows and sleeping creatures. Quiet playful tendency to drift around a tree, look from different sides, disappear and reappear, sometimes repeat. Existing gestures/objects only; no new mechanic. Never player-owned, collectible, hatchling family, spiritual reward or moral evaluator.
+
+### B. Conversational identity
+
+**Owner-approved primarily nonverbal approach.** Gestures, expressions and optional neutral descriptive text through existing resident/Conversational Curiosity framework. Notices, approaches, lingers, withdraws. Button's playful mischievous chirps/gestures remain distinct. No fixed translation dictionary or confirmed language comprehension.
+
+| Circumstance | Observable response |
+| --- | --- |
+| Acknowledgment | Turns gently toward visitor. |
+| Familiar presence | Remains nearby, briefly brightens. |
+| Concentration | Tilts toward eligible object. |
+| Curiosity | Drifts a little closer. |
+| Surprise | Pauses and softly dims. |
+| Uncertainty | Tilts, waits, returns to activity. |
+| Affection | Settles at comfortable distance. |
+| Playfulness | Moves around object and looks back. |
+| Rest | Slower movement, approved sleepy tuft. |
+| Space | Drifts away or partially conceals itself. |
+
+Optional descriptions: “Wisp turns toward you.” / “A little brighter.” / “Wisp watches the water for a moment.” / “Wisp settles nearby.” / “Their attention returns to the moth.” Neutral observations, never assert thoughts or intentions. Brightness is contextual, not a universal response code.
+
+### C. Humor
+
+Gentle incongruity through serious attention to ordinary details, infrequent understated humor. Actual targets only.
+
+- Disappearing moth: follows around tree, briefly examines previous spot, then notices moth again if present.
+- Mutual examination: Button head tilt and Wisp whole-body tilt; moment of stillness, then independent activity.
+- Reflection: watches eligible water, actual ripple disturbs reflection, waits until settles.
+- Interrupted rest: turns toward genuine nearby detail, then resumes rest.
+
+No slapstick, exaggerated fear, recurring pranks or compulsory comedy.
+
+### D. Independent daily life
+
+| Context | Possible activity |
+| --- | --- |
+| Quiet woodland | Drifts near trees or observes detail. |
+| Available lantern | Pauses beside light. |
+| Moth present | Follows independent moth. |
+| Quiet water | Hovers and watches reflections. |
+| Resting hatchling | Settles at respectful distance. |
+| Quiet clearing | Drifts, rests or observes. |
+| Actual celestial event | Occasional atmospheric appearance. |
+| Ordinary conditions | May be absent. |
+
+Encounter Wisp already occupied, even when player merely passes. No player-activated-only presence. Rarity remains meaningful without narrow real-world window, required moon phase, consecutive visits, repeated checking or penalty. Full moon/meteor/other approved conditions may influence availability; ordinary quiet afternoon also eligible. No celestial causation, prediction or origin implied.
+
+### E. Conversational Curiosity
+
+Restrained, most encounters observational. Passing: actual lantern, Wisp turns, glow intensity briefly changes, returns to lantern. Tap: tilt, “Wisp watches you for a moment,” stays or resumes activity. Complete interaction without question. Zero, one, occasionally two eligible optional questions; no required interaction or score.
+
+| Question/thread | Eligibility and response |
+| --- | --- |
+| Have you always been here? | Established blueprint question, receptive encounter. Turns toward landscape, still for a moment, attention returns to player. “Wisp doesn't answer.” Later variation: looks toward sky or actual tree and returns to activity. No age, origin, immortality or creation answer. |
+| What are you looking at? | Actual observation, e.g. reflection. Tilts toward water. “Wisp is watching the reflection.” Later personally witnessed callback: “You've seen Wisp watching reflections before.” |
+| Would you like some company? | Receptive encounter and suitable space. “Wisp stays where they are.” May also drift away; both valid, no correct response or success condition. Player free to leave. |
+| What did you find? | Personally witnessed eligible exploration, e.g. moth. Later orients toward actual present target; if absent, ordinary acknowledgment. No objective. |
+| Do you like it here? | Quiet rest. Gentle brightening, settles lower. “Wisp settles a little closer to the ground.” Open to interpretation, no confirmed answer. |
+| Are you watching the water? | Actual waterside activity; neutral gesture or observation. |
+
+Remember personally witnessed water/moth/lantern activity, shared rest and selected mystery-question response per player. Record observations only; no inferred birthplace, thoughts or origin. No returning-player dialogue needed; ordinary activity sufficient. Missed topics recur without pressure, no instant reroll, attendance or wait claim.
+
+### F. Relationships
+
+No required interpersonal relationships; preserve this deliberate distinction. Incidental shared attention, not special friendship or explanatory network.
+
+**Button:** mutual curiosity; head tilt and whole-body tilt, then both continue independently. No translation, new behavior or delivery interference.
+
+**Mothkeeper:** ordinary quiet observation; “Oh. Hello there.” Continues activity. No naturalist classification, origin or history.
+
+**Fern:** same actual environmental detail; “Rather interesting, isn't it?” Both observe. Fictional biographies never establish Wisp's origin.
+
+**Peregrine:** may be present during actual eligible quiet performance, drifts nearby or leaves; Peregrine continues without drawing attention. No summoning or instrument connection.
+
+**Other residents:** optional ordinary acknowledgment; no collective investigation, capture or mystery-solving objective.
+
+**Hatchlings:** established gentle proximity to sleeping hatchling. Actual independent rest; Wisp drifts into view, pauses at respectful distance, slows and remains while hatchling continues. Both free to leave. All four families equal, no compelled sleep or response, growth influence, chart-derived trait change or chart-coloured glow. Sleeping creature in CH-27 sheet is stand-in, not design.
+
+**Player:** recognition of distant figure, characteristic interests and behaviors; optional shared quiet moments. Wisp never summoned, owned, collected or awarded by relationship completion.
+
+### G. Emotional and gameplay contribution
+
+Wonder within familiar world; gradual recognition and affection while origin and nature remain mysterious. Possible experiential familiarity, no formal stages. Far-side exploration, quiet locations, actual reflections/lanterns/wildlife, nonverbal curiosity, ambient encounters and independent hatchling proximity deepen existing gameplay. Refinement Filter: affection through observation and quietness, depth through optional rare encounters, usability through readable brief interaction.
+
+**Mystery protections:** no connection to Mrs. Birdsong's household mystery, no clues or corroboration; no explanation or implied inhabitant of tree door; no orchard music box origin; no confirmed relation to nocturnal sprites, hatchling ancestry/family, Our Song or celestial responsibility. No hidden lore unlock, discovery percentage or final explanation.
+
+Look Closer: “Sometimes seen in quiet places on the far side.” / “Watching a moth.” / “You've seen Wisp lingering beside a lantern.” / “Wisp once stayed nearby while your hatchling rested.” Actual activity and personally witnessed observations only; no age, species, origin or psychological diagnosis.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activity | Drifting, observing, resting, curious approach, withdrawal, acknowledgment, shared proximity. Reuse CH-27 and existing resident framework; rigging/rendering remains Asset Workshop. |
+| Eligibility | Passing neutral acknowledgment, ordinary tap gesture/text, actual environmental target, rare question when receptive, sudden approach dimming or withdrawal, personally witnessed callback, actual celestial variation. |
+| Approach | Dimming/withdrawal small expression, never punishment, fail state, morality judgment, stealth challenge or trust grind. Withdrawal concludes encounter. |
+| Glow | Fixed pearl-and-amber; intensity contextual, never chart colour, friendship score, morality, compatibility, growth, magic accumulation or resource. |
+| Mystery | No definitive origin, secret unlock or quest chain. Approved question recurs without answer. |
+| Memory/repeats | Player-scoped personally witnessed flags, contextual controlled variation/cooldowns, missed encounters recur, privacy and authorized recovery. No inferred conclusions, instant reroll or obligation. |
+| Accessibility | Stable recognizable poses, neutral readable descriptions, silent/reduced-motion independent; brightness alone never essential information. No attendance, alert or countdown. |
+| Dependencies | Living World Foundation, far-side mystery milestone, actual environmental objects, wildlife, hatchling activities and celestial conditions; no reorder. |
+
+Acceptance: independent activity, free passing, complete nonverbal tap, rare optional question, later familiar behavior without origin explanation, independent sleeping hatchling proximity, missed/interrupted encounter without penalty, silent/reduced-motion/solo. Can the player grow fond of Wisp while still wondering what they are?
+
+**Reconciliation:** CH-27 brief, transfer index, approval handoff, blueprint, Volume II and world source reviewed. Wisp remains future approved content. Sheet reference and specification accessible; binary not directly inspected. No appearance changes, gameplay tests, art, code or deployment changes.
+
+Sources: [CH-27 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-27--wisp), [CH-27 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-27-Wisp.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
+## Final decision record
 
 | Resident | Status |
 | --- | --- |
@@ -1551,6 +1678,56 @@ Sources: [CH-26 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 8. Peregrine | Owner approved November 28, 2026; complete narrative characterization. CH-24 preserved. |
 | 9. Fern | Owner approved November 28, 2026; complete narrative characterization. CH-25 preserved. |
 | 10. Nettle | Owner approved November 28, 2026; complete narrative characterization. CH-26 preserved. |
-| 11. Wisp | Next for owner review; approved CH-27 governs. |
+| 11. Wisp | Owner approved November 28, 2026; complete narrative characterization. CH-27 preserved. |
 
-Deferred: separate garden buildings, gardening minigames, clothing quests, new collectibles, dedicated one-off animations, playable tabletop games, guided tours, map shop and second map system. No unapproved resident content belongs in this file. Volume III follows completion of individual profiles.
+Deferred: separate garden buildings, gardening minigames, clothing quests, new collectibles, dedicated one-off animations, playable tabletop games, guided tours, map shop and second map system. No unapproved resident content belongs in this file. Volume III remains planned and may begin only on owner instruction.
+
+## Continuation guide · Volume III — A Living Community
+
+**Status: planned; not begun.** This guide transfers approved narrative foundations and defines the next assignment. It does not introduce new canon, authorize implementation or preapprove Volume III proposals.
+
+### Source hierarchy and scope
+
+Start by reading the owner-approved Volumes I and II in full, the latest refinement blueprint, North Star Charter, narrative index and current relevant implementation. Consult the expanded CH-17–27 brief, approved sheets and transfer notes at the pinned commit above; verify newer approved source revisions across branches if available. Resolve contradictions with owner review before drafting. The blueprint controls scope/build order; approved narrative and visual specifications control characterization and behavior. Visual design, art, assets, gameplay code, and branch merges are outside this assignment.
+
+### Approved ensemble baseline
+
+| Resident | Emotional centre | Conversational signature |
+| --- | --- | --- |
+| Angler | Somebody hears their homemade tune | Observes, pauses, admits |
+| Mrs. Birdsong | Enjoys being read to | Investigates, questions, qualifies |
+| Button | Shares discoveries | Examines, gestures, chirps |
+| Gardener | Freedom to be a little extravagant | Describes, evaluates, reconsiders |
+| Cartographer | Invited along without leading | Locates, relates, continues |
+| Mothkeeper | A morning of her own | Welcomes, anticipates, quietly delights |
+| Juniper | Ideas taken seriously | Discovers, exclaims, digresses, reconnects |
+| Bramble | Being fussed over occasionally | Assesses, remarks, quietly acknowledges |
+| Clover | Satisfaction of independent discovery | Questions, hypothesizes, tests, asks again |
+| Mallow | Enjoyment of surprising somebody | Considers, offers, quietly surprises |
+| Peregrine | A little tradition of their own | Listens, recalls, invites elaboration |
+| Fern | Shared fascination | Introduces, elaborates, ceremonially appreciates |
+| Nettle | Company with room for solitude | Qualifies, deflects, quietly invites |
+| Wisp | Inclusion without excessive attention (inferred) | Notices, approaches, lingers, withdraws |
+
+### Proposed work sequence for owner review
+
+1. **Continuity and relationship synthesis.** Build a source-grounded relationship register covering existing reciprocal scenes, obligations, independent interests, social contrasts and unresolved reciprocal details. Preserve established pairings; distinguish approved canon from any suggested additions. Avoid forcing every resident into every relationship; Wisp remains mostly incidental.
+2. **Community rhythms and traditions.** Consolidate approved telescope evenings, apple pastries, woodland lanterns, music during actual meteor showers and informal recurring customs. Use existing destinations and seasonal/weather conditions; no compulsory schedule or new festival scope.
+3. **Ambient encounter library.** Develop a reusable set of authored scenes across geographic, social, environmental, temporal and emergent layers. For each specify participating residents, actual prerequisites, observable activity, illustrative dialogue, optional interactions, fallback and exit. Preserve the optional Button/Bramble/Peregrine/hatchling chain without a retrieval quest.
+4. **Conversational continuity.** Map resident-specific eligibility, zero/one/occasionally two questions, personally heard/witnessed topic flags, grounded callbacks, cooldowns, recurrence and per-player privacy. Keep essential chart guidance and genuine discovery interactions reliable and separate.
+5. **Consolidated narrative handoff and acceptance.** Specify common reusable activity and encounter requirements, silent/reduced-motion alternatives, solo/shared parity, actual-state checks, missed encounter recovery, and milestone dependencies. Test plans belong to scheduled implementation; do not claim live testing.
+
+### Non-negotiable boundaries
+
+- Prioritize attachment, compelling gameplay and then art; apply the Refinement Filter and minimize new scope.
+- Residents have independent fulfilling lives; no player attendance, caregiving, emotional validation, favors, numerical friendships, grinding, generative dialogue, new journals or compulsory quests.
+- Mr. Birdsong: name appears only in the intermittent player question, without prior introduction; Mrs. Birdsong replies only when asked, using pronouns and Volume I's approved responses. No other resident confirmation, unsolicited clues, appearance, biography, solution or journal objective.
+- Protect the Angler's private tune, Nettle's voluntary musical disclosure, Wisp's undefined nature, and Our Song's chart-derived identity. Do not conflate mysteries.
+- Preserve gift ownership, Button's protected delivery duties, hatchling autonomy, all family equity, chart-derived traits, existing growth and Bloom Day rules, actual Field Journal credit, navigation and privacy/recovery.
+- Keep all essential experiences available silently, with reduced motion and in solo play. Missed optional encounters recur; no notification pressure, attendance windows or penalties.
+- Use approved reusable gestures and actual world state; no new assets or systems without explicit review.
+
+### Review and completion protocol
+
+Work through the proposed sequence in discrete owner-review sections. Ground each proposal in exact approved sources; surface conflicts and unsupported assumptions. Mark new material provisional until explicit approval. Finalize only approved material, preserving dialogue and meaningful implementation requirements; keep repo status and decision records accurate. Volume III is a separate document, not a revision of the finalized resident profiles. Begin only on the owner's instruction.
+
