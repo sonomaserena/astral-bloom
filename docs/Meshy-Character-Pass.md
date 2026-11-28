@@ -4,7 +4,7 @@
 
 ## Progress
 
-- **Step 1, first Hatchling: the axolotl (CH-07), November 28, 2026.** The owner confirmed her garden hatches an axolotl. One generation from the front, side and back crops (mesh only), one remesh to 12,471 triangles, one quadruped rig with 49 bones: 30 credits, no retries. It ships with the felt material, chart tint, chart markings and tail, code animation, the built fallback, the spotlight stage and the hatchling's Look Closer page; see the [world README](../prototype/world/README.md#sculpted-hatchlings-and-look-closer). Waiting on the owner's iPhone check, which is the go-ahead for fox, bear and bunny.
+- **Step 1, first Hatchling: the axolotl (CH-07), November 28, 2026.** The owner confirmed her garden hatches an axolotl. One generation from the front, side and back crops (mesh only), one remesh to 12,471 triangles, one quadruped rig with 49 bones: 30 credits, no retries. It ships with the felt material, chart tint, chart markings and tail, code animation, the built fallback, the spotlight stage and the hatchling's Look Closer page; see the [world README](../prototype/world/README.md#sculpted-hatchlings-and-look-closer). Live November 28, 2026 after the checked release ([run 46098299780](https://github.com/sonomaserena/astral-bloom/actions/runs/46098299780)); the deploy confirmed the live page, birthplace probe, hatchling model and health endpoint. An earlier attempt (run 46096601479) was stopped by the new test before deploying: the "Look closer" link drifted with the wandering hatchling, so it now stays where it appears. Waiting on the owner's iPhone check, which is the go-ahead for fox, bear and bunny.
 
 ## Why
 
