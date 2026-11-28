@@ -625,21 +625,41 @@
       "label": "Button (CH-03)",
       "kind": "resident",
       "resident": "button",
-      "status": "planned",
+      "status": "crops-proposed",
       "sheet": {
         "path": "docs/visual-references/characters/CH-03-Button.png",
         "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
       },
       "crops": {
         "size": 768,
-        "boxes": {},
+        "boxes": {
+          "front": [
+            34,
+            20,
+            296,
+            342
+          ],
+          "side": [
+            553,
+            20,
+            827,
+            342
+          ],
+          "back": [
+            861,
+            20,
+            1120,
+            342
+          ]
+        },
         "note": "Top row of the sheet: front, three-quarter (not sent), side, back. Never include the beret drawn on this sheet: CH-02's autumn beret is authoritative. He is small enough to perch on a hat, so he needs fewer triangles than a hatchling."
       },
       "target_triangles": 8000,
       "rig": "undecided",
       "rig_note": "Meshy's rigger takes only biped (humanoid) or quadruped (four-legged) bodies, and Button is a bird, so neither fits. Decide before production: try one of Meshy's rigs anyway, or leave him unrigged and move his head, wings and tuft in code. workshop.py refuses the rig step until this says biped or quadruped.",
       "history": [
-        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig undecided: Meshy rigs only humanoids and four-legged animals."
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig undecided: Meshy rigs only humanoids and four-legged animals.",
+        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; full tuft, wings, beak, feet and tail, no beret or neighboring figures. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval; rig undecided."
       ]
     }
   }
