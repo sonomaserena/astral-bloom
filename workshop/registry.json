@@ -605,7 +605,7 @@
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "crops-proposed",
+      "status": "crops-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
@@ -639,8 +639,41 @@
       "history": [
         "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
         "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval.",
-        "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet."
-      ]
+        "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet."
+      ],
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+          "boxes": {
+            "front": [
+              212,
+              2,
+              448,
+              314
+            ],
+            "side": [
+              786,
+              2,
+              1003,
+              314
+            ],
+            "back": [
+              1065,
+              2,
+              1306,
+              313
+            ]
+          },
+          "pixel_sha256": {
+            "front": "6c2b4057a266b1ff16b6ed48d3edd07e60962de38867162f93cf9a446247822e",
+            "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
+            "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
+          }
+        }
+      }
     },
     "resident-button": {
       "label": "Button (CH-03)",
