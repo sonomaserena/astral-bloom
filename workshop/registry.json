@@ -625,7 +625,7 @@
       "label": "Button (CH-03)",
       "kind": "resident",
       "resident": "button",
-      "status": "remeshed",
+      "status": "articulated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-03-Button.png",
         "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
@@ -674,7 +674,9 @@
         "2026-11-28 generate submitted (01a222fd)",
         "2026-11-28 generate succeeded, 20 credits",
         "2026-11-28 remesh submitted (01a222fe)",
-        "2026-11-28 remesh succeeded, 5 credits"
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 articulated locally: 10 joints, model sha256 8003a88a1cd2",
+        "2026-11-28 articulated locally: 10 joints, model sha256 8003a88a1cd2"
       ],
       "approvals": {
         "crops": {
@@ -738,9 +740,27 @@
         "note": "unrigged remeshed model from Meshy; articulate builds model.glb from it"
       },
       "model": {
-        "path": "workshop/staging/resident-button/base.glb",
-        "sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
-        "bytes": 488904
+        "path": "workshop/staging/resident-button/model.glb",
+        "sha256": "8003a88a1cd2d0d76986be71723dfea22f955100866aadc00468202b37b1f042",
+        "bytes": 764336
+      },
+      "articulation": {
+        "date": "2026-11-28",
+        "base_sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+        "spec_sha256": "f8860494fb1d2c3491d85e08fa02e1ca3d744798fe7d11cddef5d25f70d69954",
+        "model_sha256": "8003a88a1cd2d0d76986be71723dfea22f955100866aadc00468202b37b1f042",
+        "joints": [
+          "body",
+          "chest",
+          "head",
+          "tuft.1",
+          "tuft.2",
+          "wing.L",
+          "wing.R",
+          "tail",
+          "foot.L",
+          "foot.R"
+        ]
       }
     }
   }
