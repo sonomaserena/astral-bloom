@@ -120,7 +120,7 @@
       "kind": "hatchling",
       "family": "fox",
       "stage": "Hatchling",
-      "status": "crops-proposed",
+      "status": "crops-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
         "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
@@ -156,25 +156,25 @@
         "crops": {
           "by": "Serena",
           "date": "2026-11-27",
-          "note": "Approved: fox, bear, and bunny crop boxes. Original approval recorded; superseded proposal below requires fresh approval due to crop clipping.",
+          "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
           "boxes": {
             "front": [
-              40,
-              38,
-              278,
-              260
+              65,
+              5,
+              285,
+              251
             ],
             "side": [
-              535,
-              38,
+              540,
+              5,
               770,
-              260
+              250
             ],
             "back": [
-              790,
-              38,
-              1028,
-              260
+              800,
+              5,
+              990,
+              250
             ]
           }
         }
@@ -182,7 +182,8 @@
       "history": [
         "2026-11-28 planned",
         "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
-        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes."
+        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes.",
+        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded."
       ]
     },
     "hatchling-bear": {
@@ -190,7 +191,7 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "crops-proposed",
+      "status": "crops-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
@@ -226,25 +227,25 @@
         "crops": {
           "by": "Serena",
           "date": "2026-11-27",
-          "note": "Approved: fox, bear, and bunny crop boxes. Original approval recorded; superseded proposal below requires fresh approval due to crop clipping.",
+          "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
           "boxes": {
             "front": [
-              35,
-              38,
-              275,
-              260
+              45,
+              10,
+              257,
+              250
             ],
             "side": [
-              536,
-              38,
-              775,
-              260
+              505,
+              8,
+              740,
+              247
             ],
             "back": [
-              790,
-              38,
-              1010,
-              260
+              780,
+              9,
+              985,
+              250
             ]
           }
         }
@@ -252,7 +253,8 @@
       "history": [
         "2026-11-28 planned",
         "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
-        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes."
+        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes.",
+        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded."
       ]
     },
     "hatchling-bunny": {
@@ -260,7 +262,7 @@
       "kind": "hatchling",
       "family": "bunny",
       "stage": "Hatchling",
-      "status": "crops-proposed",
+      "status": "crops-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
         "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
@@ -296,25 +298,25 @@
         "crops": {
           "by": "Serena",
           "date": "2026-11-27",
-          "note": "Approved: fox, bear, and bunny crop boxes. Original approval recorded; superseded proposal below requires fresh approval due to crop clipping.",
+          "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
           "boxes": {
             "front": [
-              50,
-              38,
-              285,
+              58,
+              8,
+              258,
               260
             ],
             "side": [
-              540,
-              38,
-              780,
-              260
+              545,
+              7,
+              764,
+              255
             ],
             "back": [
-              792,
-              38,
-              1030,
-              260
+              800,
+              7,
+              990,
+              255
             ]
           }
         }
@@ -322,7 +324,8 @@
       "history": [
         "2026-11-28 planned",
         "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
-        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes."
+        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes.",
+        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded."
       ]
     }
   }
