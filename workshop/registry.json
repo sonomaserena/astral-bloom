@@ -587,19 +587,33 @@
       "resident": "angler",
       "status": "planned",
       "sheet": {
+        "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
+        "sha256": "e006754676aa121fe2fbe829326041411627c4131be36c22bb07565c087f0306",
+        "kind": "production turnaround",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "concept_sheet": {
         "path": "docs/visual-references/characters/CH-01-The-Angler.png",
-        "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075"
+        "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075",
+        "note": "CH-01 stays the canonical design reference. It is no longer cropped: its turnaround views all hold the rod."
       },
       "crops": {
         "size": 768,
         "boxes": {},
-        "note": "Top row of the sheet: front, three-quarter (not sent), side, back. He holds the reed rod with its cork float in all four views, and the rod is drawn close against his body. The character README keeps the line driven by the game's existing rod and cork animation. Before Serena approves crops, decide whether the rod may go to Meshy as part of the body or must be left out of the crops (or removed locally afterwards). Keep the hat ribbon tails only if they read at phone size."
+        "note": "Crop from CH-01-P (1448 x 1086), not CH-01. It has exactly three views in one row: front, side (facing right) and back, with no three-quarter view. Keep each box around one view with the whole hat brim and a little paper; in the side view the teal ribbon tails trail out to the left of the hat, so take them in. Leave out the caption along the bottom. Whether the ribbon tails survive at phone size is a shape-review question (the character README lets them go if they cost readability)."
       },
       "target_triangles": 12000,
       "rig": "biped",
       "history": [
-        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig)."
-      ]
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
+        "2026-11-28 sheet switched to the CH-01-P production turnaround Serena supplied (empty-handed front, side and back); CH-01 kept as concept_sheet. No crop boxes had been proposed on CH-01, so none were cleared. Still planned: ChatGPT proposes crops from CH-01-P, then Serena approves."
+      ],
+      "accessories": {
+        "rod": "The reed rod, line and cork float are separate accessories the game builds and animates in code. They are never part of the body mesh, and CH-01-P deliberately leaves them out."
+      }
     },
     "resident-birdsong": {
       "label": "Mrs. Birdsong (CH-02)",

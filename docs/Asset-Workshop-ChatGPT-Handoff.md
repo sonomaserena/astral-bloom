@@ -32,7 +32,7 @@ Work on a branch named `workshop/<asset>`, for example `workshop/hatchling-fox`,
 | `workshop/staging/<asset>/model.glb` | The rigged model, until Claude Code moves it into the game | `workshop.py` |
 | `workshop/staging/<asset>/manifest.json` | Everything measured and checked | `workshop.py` |
 | `workshop/staging/hatchling-axolotl/` | The finished axolotl: copy its `spec.json` as your template | n/a |
-| `docs/visual-references/characters/CH-*.png` | The approved sheets | Nobody; read only |
+| `docs/visual-references/characters/CH-*.png` | The approved sheets. `CH-NN` is a canonical concept sheet. `CH-NN-P` is a production turnaround made only for Meshy; when an asset has one, its registry `sheet` points there and you crop from it (see the [protocol](../workshop/PROTOCOL.md#which-sheet-an-asset-crops-from)) | Nobody; read only |
 | `docs/Meshy-Credit-Log.md` | Credits spent | `workshop.py` |
 
 ## The approval procedure
