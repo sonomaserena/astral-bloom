@@ -5,7 +5,7 @@ This directory contains owner-approved narrative design references for the Livin
 | Volume | Status | Scope |
 | --- | --- | --- |
 | [I — The Founding Residents](Volume-I-Founding-Residents.md) | Owner approved, November 28, 2026 | Community Narrative Identity, the Angler, Mrs. Birdsong, Button, fifteen-response household mystery, implementation handoffs and continuation guide. |
-| [II — The Wider Community](Volume-II-Wider-Community.md) | In development · 5 of 11 owner-approved, November 28, 2026 | Gardener, Cartographer, Mothkeeper, Juniper and Bramble approved; CH-17–21 preserved. Clover next (CH-23), then Mallow, Peregrine, Fern, Nettle and Wisp. |
+| [II — The Wider Community](Volume-II-Wider-Community.md) | In development · 6 of 11 owner-approved, November 28, 2026 | Gardener, Cartographer, Mothkeeper, Juniper, Bramble and Clover approved; CH-17–21 and CH-23 preserved. Mallow next (CH-22), then Peregrine, Fern, Nettle and Wisp. |
 | III — A Living Community | Planned | Community relationships, shared traditions, ambient encounters and consolidated implementation guidance. |
 
 Volume I is a Markdown conversion of the owner-approved DOCX, preserving the text, dialogue, tables and source references. The DOCX is the owner's reading/review edition. Do not treat unapproved drafts of later volumes as canon. No gameplay implementation, release or change to the active milestone is authorized by storing these references.
