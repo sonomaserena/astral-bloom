@@ -531,7 +531,8 @@
         "2026-11-28 built in code (buildFeltEgg in prototype/world/world.js); review renders in workshop/staging/egg/renders/; awaiting ChatGPT review and Serena's visual approval. Not released.",
         "2026-11-28 open state refined after ChatGPT's review: rounder, more upright petals in a deeper cup, softer centre light; renders 5-open updated. Closed egg and warmings unchanged.",
         "2026-11-28 Serena approved the full visual pass (closed, three warmings, open); released through the checked flow next.",
-        "2026-11-28 released live after the checked release (run 46131925322); owner iPhone playtest next"
+        "2026-11-28 released live after the checked release (run 46131925322); owner iPhone playtest next",
+        "2026-11-28 owner accepted on iPhone Safari"
       ],
       "source": "code",
       "approvals": {
@@ -567,6 +568,12 @@
           "note": "I approve the refined CH-13 open-state shape. The egg visual pass is approved in full: closed, warm 1, warm 2, warm 3, and open.",
           "renders": "workshop/staging/egg/renders/",
           "source_commit": "594c6e6"
+        },
+        "playtest": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "device": "iPhone Safari",
+          "note": "I've done a play test and can confirm the egg scene works perfectly!"
         }
       },
       "integration": {
