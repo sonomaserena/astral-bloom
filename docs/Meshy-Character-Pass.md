@@ -2,6 +2,10 @@
 
 **Owner approved, November 27, 2026.** This pass covers the hatchlings, the egg, the residents and a short list of landmarks. They get real sculpted silhouettes from Meshy and keep the game's own felt look. It covers the hatchling material pass, the CH-13 egg, the residents, the §9 growth stages, landmarks and the player character, using the approved character sheets. Claude leads. ChatGPT can take over at any point by reading this doc and the [credit log](Meshy-Credit-Log.md).
 
+## Progress
+
+- **Step 1, first Hatchling: the axolotl (CH-07), November 28, 2026.** The owner confirmed her garden hatches an axolotl. One generation from the front, side and back crops (mesh only), one remesh to 12,471 triangles, one quadruped rig with 49 bones: 30 credits, no retries. It ships with the felt material, chart tint, chart markings and tail, code animation, the built fallback, the spotlight stage and the hatchling's Look Closer page; see the [world README](../prototype/world/README.md#sculpted-hatchlings-and-look-closer). Waiting on the owner's iPhone check, which is the go-ahead for fox, bear and bunny.
+
 ## Why
 
 Every hatchling today is built in `world.js` from spheres and cones wrapped in shell fur. However the spheres are tuned, the creatures read as round. The sheets show sculpted silhouettes: a lop ear with real weight, a pear-shaped sit, cheeks that puff into the muzzle. Those come from sculpting, not from assembling parts. Meshy sculpts the shape and the game supplies everything else.

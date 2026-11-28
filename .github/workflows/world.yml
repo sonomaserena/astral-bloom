@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          for file in prototype/world/world.js prototype/world/folkcraft.js prototype/world/places.js prototype/hatch/chart.js prototype/world/test-*.cjs prototype/hatch/test-hatch.cjs; do
+          for file in prototype/world/world.js prototype/world/folkcraft.js prototype/world/places.js prototype/hatch/chart.js prototype/hatch/vendor/GLTFLoader-0.149.0.js prototype/world/test-*.cjs prototype/hatch/test-hatch.cjs; do
             node --check "$file"
           done
           node --input-type=module --check < server/worker.js
@@ -27,10 +27,13 @@ jobs:
           python3 tools/build_site.py
           python3 prototype/world/build_places.py --output dist/places-data
           mkdir -p "$RUNNER_TEMP/release-bundle"
-          cp -a dist/index.html dist/places-data "$RUNNER_TEMP/release-bundle/"
+          cp -a dist/index.html dist/places-data dist/models "$RUNNER_TEMP/release-bundle/"
+          # Every committed model must ship, byte for byte.
+          for f in prototype/world/models/*.glb; do cmp "$f" "dist/models/$(basename "$f")"; done
           cd "$RUNNER_TEMP/release-bundle"
           printf '%s\n' "$GITHUB_SHA" > source-sha
-          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          grep -E '^[0-9a-f]{64}  models/hatchling-axolotl\.glb$' SHA256SUMS
           cat source-sha
           cat places-data/manifest.json
           wc -l SHA256SUMS
@@ -71,6 +74,10 @@ jobs:
         run: |
           set -euo pipefail
           node prototype/world/test-world.cjs
+      - name: Sculpted hatchling and Look Closer (source)
+        run: |
+          set -euo pipefail
+          HATCHLING_SHOTS=/tmp/landscape-shots node prototype/world/test-hatchling.cjs
       - name: Landscape acceptance walk
         run: |
           set -euo pipefail
@@ -105,11 +112,12 @@ jobs:
           test "$(cat source-sha)" = "$GITHUB_SHA"
           grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
           grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
-          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  models/hatchling-axolotl\.glb' SHA256SUMS
+          find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
           sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
-          cp -a "$RUNNER_TEMP/release-bundle/places-data" dist/
+          cp -a "$RUNNER_TEMP/release-bundle/places-data" "$RUNNER_TEMP/release-bundle/models" dist/
       - name: Start isolated lane HTTP server
         run: |
           set -euo pipefail
@@ -122,6 +130,13 @@ jobs:
         run: |
           set -euo pipefail
           node prototype/world/test-places.cjs
+          (cd dist && sha256sum --check --strict "$RUNNER_TEMP/release-bundle/SHA256SUMS" >/dev/null)
+      - name: Bundled sculpted hatchling, verified model and Look Closer
+        env:
+          WORLD_BUNDLE_PREBUILT: '1'
+        run: |
+          set -euo pipefail
+          RELEASE_SUMS="$RUNNER_TEMP/release-bundle/SHA256SUMS" HATCHLING_SHOTS=/tmp/chart-shots node prototype/world/test-hatchling.cjs
           (cd dist && sha256sum --check --strict "$RUNNER_TEMP/release-bundle/SHA256SUMS" >/dev/null)
       - name: Bundled hill regression
         env:
@@ -186,11 +201,12 @@ jobs:
           test "$(cat source-sha)" = "$GITHUB_SHA"
           grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
           grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
-          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  models/hatchling-axolotl\.glb' SHA256SUMS
+          find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
           sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
-          cp -a "$RUNNER_TEMP/release-bundle/places-data" dist/
+          cp -a "$RUNNER_TEMP/release-bundle/places-data" "$RUNNER_TEMP/release-bundle/models" dist/
       - name: Start isolated lane HTTP server
         run: |
           set -euo pipefail

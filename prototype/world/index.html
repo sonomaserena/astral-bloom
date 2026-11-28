@@ -153,8 +153,8 @@ body.looking .giftbtn,body.entering .giftbtn,body.hatching .giftbtn{display:none
 #map-slot{display:contents}
 body.entering #hud-bottom,body.hatching #hud-bottom,body.looking #hud-bottom{display:none}
 body.entering #hud-top{display:none}
-body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([hidden]),#names:not([hidden]),#invite-sheet:not([hidden]),#gift-sheet:not([hidden]),#our-chart[open],#globe-map[open]) :is(#hud-top,#hud-bottom,#bubble,#buddy-tag){visibility:hidden;pointer-events:none}
-body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([hidden]),#names:not([hidden]),#invite-sheet:not([hidden]),#gift-sheet:not([hidden]),#our-chart[open],#globe-map[open]) :is(#hud-top,#hud-bottom) *{pointer-events:none}
+body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([hidden]),#names:not([hidden]),#invite-sheet:not([hidden]),#gift-sheet:not([hidden]),#our-chart[open],#globe-map[open],#spotlight[open]) :is(#hud-top,#hud-bottom,#bubble,#buddy-tag,#look-closer){visibility:hidden;pointer-events:none}
+body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([hidden]),#names:not([hidden]),#invite-sheet:not([hidden]),#gift-sheet:not([hidden]),#our-chart[open],#globe-map[open],#spotlight[open]) :is(#hud-top,#hud-bottom) *{pointer-events:none}
 #book{background:#f4edf9;overscroll-behavior:contain}
 .book-inner{padding-top:8px;overflow-wrap:anywhere}
 .book-head{display:flex;align-items:center;justify-content:space-between;gap:5px;position:sticky;top:0;z-index:2;background:#fffaf0;padding:5px 0;margin-bottom:6px}
@@ -166,6 +166,34 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
 @media(max-width:360px){#pocket-toolbar{gap:3px;padding:4px}#pocket-toolbar button{font-size:.7rem}.hud-top .badge b{font-size:.93rem}.hud-top .badge span{font-size:.72rem}}
 @media(orientation:landscape) and (max-height:550px){.hud-bottom .dock{max-height:24dvh}.hud-bottom{gap:3px}.hud-top{gap:3px}.hud-top .notes{width:min(100%,390px)}#pocket-toolbar button{min-height:48px;flex-direction:row;flex-wrap:wrap;gap:3px}.hud-bottom .dock.collapsed{max-height:none}}
 @media(prefers-reduced-motion:reduce){#pocket-toolbar button,.hud-top .discover{animation:none;transition:none}}
+
+/* Look Closer: the spotlight stage and its naturalist notebook page (blueprint §17) */
+.look-closer{position:fixed;z-index:5;transform:translate(-50%,0);min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #eadff7;background:#fffaf0;color:#6e528e;font:700 .86rem var(--body);box-shadow:0 6px 16px rgba(74,63,92,.18);cursor:pointer;touch-action:manipulation}
+#spotlight{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+#spotlight::backdrop{background:rgba(44,36,66,.5)}
+@media (prefers-reduced-motion:no-preference){#spotlight[open]{animation:spot-in .35s ease-out}@keyframes spot-in{from{opacity:0}to{opacity:1}}}
+.spot-inner{display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+.spot-stage{position:relative;flex:0 0 54%;min-height:260px}
+#spot-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#spot-canvas:focus-visible{box-shadow:inset 0 0 0 3px #8f6ee0}
+.spot-views{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px}
+.spot-views .chip{min-height:44px;background:rgba(255,252,245,.92)}.spot-views .chip[aria-pressed="true"]{border-color:#8f6ee0;color:#5b3f8a}
+.spot-close{position:absolute;top:10px;right:10px;min-height:44px;background:rgba(255,252,245,.92)}
+.spot-notes{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;background:#fffaf0;background-image:repeating-linear-gradient(#fffaf0 0 27px,#eee3d3 27px 28px);border-top:3px dashed #e2cfe0;padding:14px 18px 22px;line-height:1.45}
+.spot-notes .kicker{margin:0;font:700 .74rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:#a17b52}
+.spot-notes h2{font-family:var(--title);font-size:1.9rem;margin:0;line-height:1.1}
+.spot-notes .sub{margin:2px 0 10px;color:#6e5a80;font-weight:700}
+.spot-notes dl{margin:0;display:grid;grid-template-columns:1fr;gap:2px 14px}
+.spot-notes dt{font:700 .8rem var(--body);color:#a17b52;margin-top:8px}.spot-notes dd{margin:0}
+.spot-notes .link{border:0;background:none;padding:2px 0;color:#7a4fbf;font:700 .9rem var(--body);text-decoration:underline;cursor:pointer;min-height:32px}
+.spot-quirks{margin:0;padding-left:18px}.spot-quirks li{margin:2px 0}
+.swatch-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:3px;vertical-align:-2px;box-shadow:0 0 0 2px #fff,0 0 0 3px #d9c9e4}
+.spot-stages{display:flex;gap:10px;align-items:flex-end}.spot-stages figure{margin:0;text-align:center;font-size:.78rem;color:#8b7d99}
+.spot-stages svg{width:56px;height:56px;fill:#d8cde6;stroke:#d8cde6;opacity:.55}.spot-stages .now svg{fill:#c98fa6;stroke:#c98fa6;opacity:1}
+.spot-name-form{margin-top:14px;border-top:1px dashed #e2cfe0;padding-top:8px}.spot-name-form summary{font-weight:700;cursor:pointer;min-height:36px}
+.spot-name-form label{display:flex;flex-direction:column;font-weight:700;font-size:.86rem;margin:6px 0}.spot-name-form input{min-height:40px;border-radius:12px;border:2px solid #eadff7;padding:0 10px;font:600 1rem var(--body)}
+.spot-name-form .hint{font-size:.82rem;color:#6e5a80;margin:4px 0}.spot-name-form .row{display:flex;gap:8px;flex-wrap:wrap}
+@media (min-aspect-ratio:1/1){.spot-inner{flex-direction:row}.spot-stage{flex:1 1 58%;min-height:0}.spot-notes{flex:0 0 min(420px,42%);border-top:0;border-left:3px dashed #e2cfe0}}
 </style>
 </head>
 <body>
@@ -304,6 +332,7 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
   </div>
 </section>
 <div class="bubble" id="bubble" hidden></div>
+<button class="look-closer" id="look-closer" type="button" hidden>Look closer</button>
 <div class="nametag" id="buddy-tag" hidden></div>
 <div class="sheet" id="names" hidden role="dialog" aria-labelledby="names-title">
   <h3 id="names-title">Before you invite them</h3>
@@ -335,6 +364,7 @@ body:has(#book:not([hidden]),#info:not([hidden]),#look:not([hidden]),#meet:not([
 <p class="sr-only" id="live" aria-live="polite"></p>
 
 <script src="../hatch/vendor/three-0.149.0.min.js"></script>
+<script src="../hatch/vendor/GLTFLoader-0.149.0.js"></script>
 <script src="../hatch/vendor/astronomy-engine-2.1.19.min.js"></script>
 <script src="../hatch/chart.js"></script>
 <script src="places.js"></script>

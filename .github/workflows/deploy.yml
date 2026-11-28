@@ -55,11 +55,12 @@ jobs:
           test "$(cat source-sha)" = "$GITHUB_SHA"
           grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
           grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
-          find index.html places-data -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
+          grep -Ex '[0-9a-f]{64}  models/hatchling-axolotl\.glb' SHA256SUMS
+          find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
           sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
           install -D -m 0644 "$RUNNER_TEMP/release-bundle/index.html" dist/index.html
-          cp -a "$RUNNER_TEMP/release-bundle/places-data" dist/
+          cp -a "$RUNNER_TEMP/release-bundle/places-data" "$RUNNER_TEMP/release-bundle/models" dist/
       - name: Make sure the garden tables exist
         if: steps.secrets.outputs.ready == 'true'
         env:
@@ -77,6 +78,9 @@ jobs:
         run: |
           set -euo pipefail
           base='https://astral-bloom.neptune-archives.workers.dev'
+          # The page asks for the model by its hash; fetch it the same way.
+          model_v=$(sha256sum dist/models/hatchling-axolotl.glb | cut -c1-16)
+          grep -q "'models/hatchling-axolotl.glb':'$(sha256sum dist/models/hatchling-axolotl.glb | cut -c1-64)'" dist/index.html
           for i in $(seq 1 12); do
             if curl -fLsS --compressed "$base/?build=$GITHUB_SHA" -o /tmp/astral-live.html &&
                cmp -s dist/index.html /tmp/astral-live.html &&
@@ -84,11 +88,13 @@ jobs:
                cmp -s dist/places-data/manifest.json /tmp/astral-live-places.json &&
                curl -fLsS --compressed "$base/places-data/00.json?build=$GITHUB_SHA" -o /tmp/astral-live-shard.json &&
                cmp -s dist/places-data/00.json /tmp/astral-live-shard.json &&
+               curl -fLsS "$base/models/hatchling-axolotl.glb?v=$model_v" -o /tmp/astral-live-model.glb &&
+               cmp -s dist/models/hatchling-axolotl.glb /tmp/astral-live-model.glb &&
                curl -fsS "$base/api/health" | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"] is True'; then
-              sha256sum dist/index.html /tmp/astral-live.html
+              sha256sum dist/index.html /tmp/astral-live.html dist/models/hatchling-axolotl.glb /tmp/astral-live-model.glb
               exit 0
             fi
             sleep 5
           done
-          echo "::error::The live Worker did not serve the exact verified page, birthplace index probe and healthy API."
+          echo "::error::The live Worker did not serve the exact verified page, birthplace index probe, hatchling model and healthy API."
           exit 1

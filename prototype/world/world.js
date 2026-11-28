@@ -502,6 +502,130 @@ function buildCreature(fam, tintA, tintB) {
     }};
 }
 
+/* ---------- Sculpted hatchlings · Meshy shapes, dressed in the game's own felt ---------- */
+// Only the shape and its bones come from the model file. Colour, felt nap, seam stitching, the
+// face, the chart's markings and tail, and every movement are made here. If a model can't load,
+// the creature above stays on the cushion: the player never sees an empty spot.
+const MODEL_HASH = {}; // tools/build_site.py fills this with each shipped model's sha256
+const HATCHLING_MODEL = {axolotl:'models/hatchling-axolotl.glb'};
+const sculpt = {}; // family -> {state:'loading'|'ready'|'failed', url, buffer, error}
+function modelUrl(fam) { const u = HATCHLING_MODEL[fam], h = MODEL_HASH[u]; return h ? u + '?v=' + h.slice(0, 16) : u; }
+function parseSculpt(buffer) { return new Promise((ok, no) => new T.GLTFLoader().parse(buffer.slice(0), '', ok, no)); }
+function loadSculpt(fam) {
+  if (!HATCHLING_MODEL[fam]) return null;
+  if (!sculpt[fam]) {
+    const s = sculpt[fam] = {state:'loading', url:modelUrl(fam)};
+    s.promise = (async () => {
+      if (!T.GLTFLoader) throw new Error('glTF loader missing');
+      const r = await fetch(s.url, {credentials:'omit'}); if (!r.ok) throw new Error('model ' + r.status);
+      const buf = await r.arrayBuffer(), g = await parseSculpt(buf);
+      let skinned = null; g.scene.traverse(o => { if (o.isSkinnedMesh) skinned = o; });
+      if (!skinned) throw new Error('model has no rig');
+      s.buffer = buf; s.triangles = skinned.geometry.index ? skinned.geometry.index.count / 3 : skinned.geometry.attributes.position.count / 3;
+      s.bones = skinned.skeleton.bones.length; s.state = 'ready'; return true;
+    })().catch(e => { s.state = 'failed'; s.error = String(e && e.message || e); return false; });
+  }
+  return sculpt[fam];
+}
+// The CH-07 rose felt, deeper on the frills, paler on the belly; then the stronger CH-09 tint
+// from the two egg colours, so each garden's hatchling wears both stars yet stays an axolotl.
+const SCULPT_COAT = {axolotl:{base:'#e98ea6', frill:'#d65b7e', belly:'#f4bfcb', stitch:'#fff3ea', blush:'#ff6f94', freckle:'#b4486a'}};
+const FELT_NAP = FC.tex.felt();
+function feltCoat(c) {
+  const m = new T.MeshToonMaterial({color:'#ffffff', gradientMap:ramp});
+  const U = {uBase:{value:new T.Color(c.base)}, uFrill:{value:new T.Color(c.frill)}, uBelly:{value:new T.Color(c.belly)}, uStitch:{value:new T.Color(c.stitch)}, uFelt:{value:FELT_NAP}, uRim:FOLK.uRim, uRimK:FOLK.uRimK, uNight:FOLK.uNight};
+  m.userData.coat = U;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vBind; varying vec3 vBindN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position; vBindN = normal;');
+    sh.fragmentShader = 'uniform vec3 uBase, uFrill, uBelly, uStitch, uRim; uniform float uRimK, uNight; uniform sampler2D uFelt; varying vec3 vBind; varying vec3 vBindN;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  vec3 q = vBind, bn = normalize(vBindN);
+  // Frills sit outside the round of the head; the belly is the low front of the body.
+  float frill = smoothstep(1.0, 1.1, length(vec3(q.x / .54, (q.y - .17) / .46, (q.z - .36) / .62))) * smoothstep(-.3, -.18, q.y) * step(.3, abs(q.x));
+  float belly = smoothstep(.1, .3, q.z) * smoothstep(-.18, -.36, q.y) * smoothstep(.3, .14, abs(q.x));
+  vec3 coat = mix(mix(uBase, uBelly, belly * .8), uFrill, frill);
+  // Short, even nap: the felt fibre texture laid on from three sides, so no seam shows.
+  vec3 w = pow(abs(bn), vec3(4.)); w /= w.x + w.y + w.z;
+  float nap = texture2D(uFelt, q.yz * 2.4).r * w.x + texture2D(uFelt, q.xz * 2.4).r * w.y + texture2D(uFelt, q.xy * 2.4).r * w.z;
+  coat *= .8 + .24 * nap;
+  // Pale running stitch down the centre seam, kept off the face.
+  float face = step(.55, q.z) * step(-.12, q.y) * step(q.y, .42);
+  float seam = (1. - smoothstep(.007, .016, abs(q.x))) * step(.5, fract((q.y - q.z) * 16.)) * (1. - frill) * (1. - face);
+  coat = mix(coat, uStitch, seam * .7);
+  diffuseColor.rgb = coat;`)
+      .replace('#include <output_fragment>', 'outgoingLight += uRim * uRimK * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.5) * diffuseColor.rgb;\noutgoingLight += diffuseColor.rgb * uNight * .12;\n#include <output_fragment>');
+  };
+  m.customProgramCacheKey = () => 'felt-coat';
+  return m;
+}
+function skinnedOutline(src, w) { // the warm storybook outline, following the bones
+  const m = new T.MeshBasicMaterial({color:'#5b4660', side:T.BackSide});
+  m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed += normalize(normal) * ${w.toFixed(4)};`); };
+  m.customProgramCacheKey = () => 'felt-line';
+  const o = new T.SkinnedMesh(src.geometry, m); o.bind(src.skeleton, src.bindMatrix); o.userData.isOutline = true; o.frustumCulled = false; o.raycast = () => {};
+  return o;
+}
+async function buildSculptedCreature(fam, tintA, tintB, traits) {
+  const s = sculpt[fam]; if (!s || s.state !== 'ready') return null;
+  const g = await parseSculpt(s.buffer); let body = null; g.scene.traverse(o => { if (o.isSkinnedMesh) body = o; });
+  const C = Object.assign({}, SCULPT_COAT[fam]);
+  if (tintA) { C.base = new T.Color(C.base).lerp(new T.Color(tintA), .3).getStyle(); C.frill = new T.Color(C.frill).lerp(new T.Color(tintB || tintA), .3).getStyle(); C.belly = new T.Color(C.belly).lerp(new T.Color(tintA), .14).getStyle(); }
+  const root = new T.Group(), rig = new T.Group(), model = g.scene; root.add(rig);
+  const SC = 1.32 / 1.58; model.scale.setScalar(SC); model.position.y = .793 * SC; rig.add(model);
+  body.material = feltCoat(C); body.castShadow = true; body.receiveShadow = false; // no muddy self-shadow under the big head body.frustumCulled = false;
+  body.parent.add(skinnedOutline(body, .012));
+  const bone = {}; body.skeleton.bones.forEach(b => { bone[b.name] = b; b.userData.rest = b.quaternion.clone(); b.userData.restPos = b.position.clone(); });
+  // Find the surface in the bind pose, then pin face pieces and markings to the nearest bone.
+  root.updateMatrixWorld(true);
+  const probe = new T.Mesh(body.geometry), rc = new T.Raycaster(); probe.matrixWorld.copy(body.matrixWorld);
+  const surface = (x, y, z, dir) => { rc.set(new T.Vector3(x, y, z).applyMatrix4(body.matrixWorld), dir.clone().transformDirection(body.matrixWorld)); const h = rc.intersectObject(probe, false)[0]; return h ? {p:h.point, n:h.face.normal.clone().transformDirection(body.matrixWorld)} : null; };
+  const pin = (mesh, at, boneName, lift = .004) => { const b = bone[boneName] || bone.head; const p = at.p.clone().addScaledVector(at.n, lift); mesh.position.copy(b.worldToLocal(p.clone())); const look = b.worldToLocal(p.clone().add(at.n)); mesh.lookAt(look); b.add(mesh); return mesh; };
+  const fwd = new T.Vector3(0, 0, -1), dark = toon('#3b2f4a'), white = new T.MeshBasicMaterial({color:'#ffffff'});
+  const eyes = [], happy = [], blushes = [];
+  for (const sx of [-1, 1]) {
+    const at = surface(sx * .27, .2, 3, fwd); if (!at) continue;
+    const e = pin(new T.Mesh(S(.075, 16, 12), dark), at, 'head', .018); e.scale.set(1, 1.22, .45); eyes.push(e);
+    const hl = new T.Mesh(S(.024, 8, 6), white); hl.position.set(sx * -.02, .03, .06); e.add(hl);
+    const arc = pin(new T.Mesh(new T.TorusGeometry(.055, .014, 6, 14, Math.PI), dark), at, 'head', .02); arc.visible = false; happy.push(arc);
+    const ba = surface(sx * .4, .04, 3, fwd);
+    if (ba) { const b = pin(new T.Mesh(S(.085, 14, 10), toon(C.blush, {transparent:true, opacity:.72})), ba, 'head', .006); b.scale.set(1, .62, .18); blushes.push(b); }
+  }
+  for (const sx of [-1, 1]) { const at = surface(sx * .032, .1, 3, fwd); if (at) { pin(new T.Mesh(new T.TorusGeometry(.03, .009, 6, 12, Math.PI), dark), at, 'head', .008).rotateZ(Math.PI); } }
+  // Chart markings: the chart engine decides which (freckles, blush or spots); code draws them.
+  const marks = [];
+  if (traits.markings === 'freckles') for (const sx of [-1, 1]) for (const [dx, dy] of [[0, .14], [.07, .11], [-.06, .1]]) { const at = surface(sx * (.4 + dx * sx), dy, 3, fwd); if (at) marks.push(pin(new T.Mesh(S(.017, 8, 6), toon(C.freckle)), at, 'head', .006)); }
+  if (traits.markings === 'blush') blushes.forEach(b => { b.scale.multiplyScalar(1.35); b.material = toon(C.freckle, {transparent:true, opacity:.55}); });
+  if (traits.markings === 'spots') for (const [x, z, sz] of [[.12, .05, 1], [-.16, -.08, .8], [.04, -.25, .7], [-.05, .22, .9]]) { const at = surface(x, 3, z, new T.Vector3(0, -1, 0)); if (at) { const m = pin(new T.Mesh(S(.06 * sz, 12, 8), toon(C.frill)), at, 'head', .004); m.scale.z = .2; marks.push(m); } }
+  // The tail's shape comes from the chart too: a short nub, a curl, or a little stitched ridge.
+  const tailBones = ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'].map(n => bone[n]).filter(Boolean);
+  if (traits.tail === 'nub' && bone.tail2) { bone.tail2.scale.setScalar(.62); }
+  if (traits.tail === 'spiky') tailBones.slice(1, 4).forEach((b, i) => { const at = surface(0, 3, b.getWorldPosition(new T.Vector3()).applyMatrix4(new T.Matrix4().copy(body.matrixWorld).invert()).z, new T.Vector3(0, -1, 0)); if (!at) return; const c = pin(mk(new T.ConeGeometry(.07 - i * .012, .19 - i * .035, 8), C.frill, {lw:.012}), at, b.name, .02); c.rotateX(Math.PI / 2); marks.push(c); });
+  const curl = traits.tail === 'curl' ? .32 : 0;
+  root.traverse(o => { o.userData.creature = true; });
+  const legs = [['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]].map(([n, s]) => [bone[n], s]).filter(l => l[0]);
+  const frills = ['head_03', 'head_09', 'ear.L_01', 'head_06', 'head_12', 'ear.R_01'].map(n => bone[n]).filter(Boolean);
+  const turn = (b, x, y, z) => { if (!b) return; b.quaternion.copy(b.userData.rest); b.rotateX(x); b.rotateY(y); b.rotateZ(z); };
+  let blink = -1, nextBlink = 1.2, hop = 0, wiggle = 0;
+  return {root, rig, fam, sculpted:true, body, bone, eyes, marks, traits,
+    hop() { hop = 1; wiggle = 1; },
+    update(t, dt, moving) {
+      const still = reduce, br = Math.sin(t * 2.1) * (still ? .008 : .02);
+      if (hop > 0) hop = Math.max(0, hop - dt * 1.7); if (wiggle > 0) wiggle = Math.max(0, wiggle - dt * .9);
+      rig.position.y = still ? 0 : (hop > 0 ? Math.sin((1 - hop) * Math.PI) * .5 : 0) + (moving ? Math.abs(Math.sin(t * 8)) * .1 : 0);
+      if (bone.chest) bone.chest.scale.set(1 + br * .6, 1 + br, 1 + br * .6);
+      const sleep = !!this.sleep, wig = still ? 0 : wiggle;
+      turn(bone.head, sleep ? .22 : 0, still ? 0 : Math.sin(t * .7) * .06 + Math.sin(t * 14) * .14 * wig, still ? 0 : Math.sin(t * .9) * .05 + Math.sin(t * 11) * .1 * wig);
+      tailBones.slice(0, 4).forEach((b, i) => turn(b, curl * (i + 1) * .5 + (sleep ? .05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * .7) * (moving ? .22 : .12) * (1 + wig * 2), 0));
+      frills.forEach((b, i) => turn(b, 0, 0, (i < 3 ? -1 : 1) * ((sleep ? -.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * .07 + wig * .25 * Math.sin(t * 16 + i)))));
+      legs.forEach(([b, s]) => turn(b, moving && !still ? Math.sin(t * 8) * .35 * s : 0, 0, 0));
+      happy.forEach(a => { a.visible = hop > 0 && !sleep; }); eyes.forEach(e => { e.visible = !(hop > 0 && !sleep); });
+      if (sleep) { eyes.forEach(e => { e.scale.y = .14; }); return; }
+      if (t > nextBlink && blink < 0) blink = t;
+      if (blink >= 0) { const k = (t - blink) / .14; const s = k < 1 ? Math.max(.14, Math.abs(1 - 2 * k)) * 1.22 : 1.22; eyes.forEach(e => { e.scale.y = s; }); if (k >= 1) { blink = -1; nextBlink = t + 2.4 + Math.random() * 3.5; } }
+    }};
+}
+
 /* ---------- The bond (the sample pair, until the hatching flow hands over real births) ---------- */
 let NAME_A = 'You', NAME_B = 'Them', chartA = null, chartB = null, syn = [], bond = null, bondFamily = 'bear';
 let critter = null, critterFam = 'bond';
@@ -513,6 +637,18 @@ function setCreature(fam) {
   critter.root.scale.setScalar(1.15);
   if (parent) { critter.root.position.copy(pos); critter.root.quaternion.copy(q); parent.add(critter.root); } else place(critter.root, 16, 196, 180);
   pal.path = []; pal.wait = .6;
+  // The sculpted model replaces the built creature as soon as it's ready; until then, or if it
+  // never arrives, the built one stays. Position, scale, visibility and sleep carry over.
+  const s = loadSculpt(f), token = critter;
+  if (s) s.promise.then(ok => ok ? buildSculptedCreature(f, fam === 'bond' ? bond.eggColors[0] : null, fam === 'bond' ? bond.eggColors[1] : null, fam === 'bond' ? bond : {}) : null)
+    .then(sc => { if (sc && critter === token) swapCritter(sc); })
+    .catch(e => { if (sculpt[f]) { sculpt[f].state = 'failed'; sculpt[f].error = String(e && e.message || e); } });
+}
+function swapCritter(next) {
+  const old = critter, r = old.root, parent = r.parent;
+  next.root.position.copy(r.position); next.root.quaternion.copy(r.quaternion); next.root.scale.copy(r.scale); next.root.visible = r.visible; next.sleep = old.sleep;
+  if (parent) { parent.remove(r); parent.add(next.root); }
+  critter = next;
 }
 
 /* ---------- Walking on the little planet ---------- */
@@ -1535,14 +1671,15 @@ function pickTap(x, y) {
   const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...(hill.visible?[hill]:[]), ...(orchard.visible?[orchard]:[]), ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   return ray.intersectObjects(targets,true).find(h=>{const o=h.object;if(o.userData.isOutline||!o.visible)return false;if(fadedFoliage(o))return false;for(let p=o.parent;p;p=p.parent)if(!p.visible)return false;return true;});
 }
-let lastTap = 'none';
+let lastTap = 'none', lookLinkT = 0; // the link follows bubbles a tap opened, never habit bubbles
 function tapAt(x, y) {
-  if (lookOpen || fading || chartDialog.open || mapDialog.open || !$('book').hidden) return;
+  if (lookOpen || spot.open || fading || chartDialog.open || mapDialog.open || !$('book').hidden) return;
   if (active === 'hatch') { warm(); return; }
   if (active === 'entry') return;
   const hit = pickTap(x, y);
   lastTap = !hit ? 'nothing' : hit.object.userData.creature ? 'creature' : butterflies.some(b => { let o = hit.object; while (o && o !== b) o = o.parent; return !!o; }) ? 'butterfly' : trees.some(tr => { let o = hit.object; while (o && o !== tr) o = o.parent; return !!o; }) ? 'tree' : hit.object === groundMesh ? 'ground' : 'other';
   if (!hit) return;
+  if (lastTap === 'creature') queueMicrotask(() => { lookLinkT = $('bubble').hidden ? 0 : 6; });
   sfx.tap();
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); hatchlingVoice(q); discover(pages[0] && pages[0].id); return; }
@@ -1661,6 +1798,7 @@ function setBond(a, b) {
   NAME_A = a.name || 'You'; NAME_B = b.name || 'Them';
   chartA = AB.chart(toBirth(a)); chartB = AB.chart(toBirth(b));
   syn = AB.synastry(chartA, chartB); bond = AB.creature(chartA, chartB, syn); bondFamily = FAMILY_OF[bond.element];
+  bond.chartName = bond.name; if (saved && saved.critter && saved.critter.name) bond.name = saved.critter.name; // free, reversible renaming (§13)
   charts.A = chartA; charts.B = chartB; names.A = NAME_A; names.B = NAME_B;
   buildPages(); updateBookButton(); computeWeather();
 }
@@ -1776,7 +1914,7 @@ function meet() {
 $('warm').addEventListener('click', warm);
 $('meet-go').addEventListener('click', () => {
   if (!H) return;
-  $('meet').hidden = true; saved.hatched = true; save(); document.body.classList.remove('hatching');
+  $('meet').hidden = true; saved.hatched = true; { const d = new Date(); saved.hatchedOn = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } save(); document.body.classList.remove('hatching');
   for (const sh of H.shards) world.remove(sh); world.remove(H.flash); H = null;
   active = 'out'; $('where').textContent = 'Outside'; cam.tDist = fitDist(); cam.tEl = .45;
   pal.path = []; pal.wait = 1;
@@ -2360,6 +2498,147 @@ $('gift-form').addEventListener('submit', async e => {
   catch (err) { toast(err.status === 429 ? 'The garden is full of gifts. Wait until some are opened.' : 'Couldn’t leave it just now. Try again in a moment.'); }
 });
 
+/* ---------- The spotlight stage · Look Closer (blueprint §17) ---------- */
+// One small lit stage: the world dims and pauses the way the map does, and the hatchling sits on a
+// round felt rug in a warm pool of light, parchment by day and indigo at night. Drag turns it, a pinch
+// goes from full body to face, and a naturalist's notebook page sits beside it. Nothing to score.
+const spotDialog = document.createElement('dialog');
+spotDialog.id = 'spotlight'; spotDialog.setAttribute('aria-labelledby', 'spot-name');
+spotDialog.innerHTML = `<div class="spot-inner"><div class="spot-stage"><canvas id="spot-canvas" aria-label="The hatchling on the spotlight rug. Drag to turn it; pinch or use the views to come closer." role="img"></canvas>
+<div class="spot-views" role="group" aria-label="Views"><button class="chip" data-spot-view="face">Face</button><button class="chip" data-spot-view="full" aria-pressed="true">Full</button><button class="chip" data-spot-view="back">Back</button></div>
+<button class="chip spot-close" id="spot-close" aria-label="Close Look Closer">Close ✕</button></div>
+<article class="spot-notes" id="spot-notes" aria-live="polite"></article></div>`;
+document.body.appendChild(spotDialog);
+const spot = {open:false, renderer:null, scene:null, cam:null, stand:null, who:null, yaw:0, tYaw:0, zoom:0, tZoom:0, pointers:new Map(), pinch:0, token:0};
+const ELEMENT_WORD = {fire:'fiery peach', earth:'earthy sage', air:'airy butter', water:'watery lavender'};
+const FAMILY_WORD = {fox:'Fox', bear:'Bear', bunny:'Bunny', axolotl:'Axolotl'};
+const PRONOUNS = ['she/her', 'he/him', 'they/them', 'it/its', 'ze/zir', 'xe/xem'];
+function spotBackdrop() { return new T.Color('#f3e7cf').lerp(new T.Color('#2d2b55'), Math.min(1, Math.max(0, night))); }
+function spotScene() {
+  if (spot.scene) return;
+  const sc = spot.scene = new T.Scene(); spot.cam = new T.PerspectiveCamera(34, 1, .05, 60);
+  sc.add(new T.HemisphereLight('#fff6ea', '#a898cc', .5));
+  const key = new T.SpotLight('#ffe7c2', .78, 0, .62, .65); key.position.set(1.6, 6, 3.2); key.target.position.set(0, .4, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0006; sc.add(key, key.target);
+  const fill = new T.DirectionalLight('#d9ccff', .2); fill.position.set(-3, 2, -2); sc.add(fill);
+  // The round felt rug with a pale blanket stitch around its edge.
+  const rug = new T.Mesh(new T.CylinderGeometry(1.55, 1.6, .06, 56), new T.MeshToonMaterial({color:'#c98fa6', gradientMap:ramp, map:FC.tex.felt()})); rug.position.y = .03; rug.receiveShadow = true; sc.add(rug);
+  const inner = new T.Mesh(new T.CylinderGeometry(1.22, 1.22, .065, 56), new T.MeshToonMaterial({color:'#e6b9c6', gradientMap:ramp, map:FC.tex.felt()})); inner.position.y = .033; inner.receiveShadow = true; sc.add(inner);
+  const stitchMat = toon('#fff4e6');
+  for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, s = new T.Mesh(new T.BoxGeometry(.11, .012, .025), stitchMat); s.position.set(Math.cos(a) * 1.42, .066, Math.sin(a) * 1.42); s.rotation.y = -a + Math.PI / 2; sc.add(s); }
+  const pool = new T.Mesh(new T.CircleGeometry(2.6, 48), new T.MeshBasicMaterial({color:'#fff2d6', transparent:true, opacity:.18, depthWrite:false})); pool.rotation.x = -Math.PI / 2; pool.position.y = .002; sc.add(pool);
+  spot.stand = new T.Group(); sc.add(spot.stand);
+}
+function spotCharacter() { // its own copy of the hatchling, so the one in the garden stays where it is
+  const f = critterFam === 'bond' ? bondFamily : critterFam, tA = critterFam === 'bond' ? bond.eggColors[0] : null, tB = critterFam === 'bond' ? bond.eggColors[1] : null;
+  const fallback = buildCreature(f, tA, tB); spot.who = fallback; spotRelease(); spot.stand.add(fallback.root);
+  const s = loadSculpt(f), token = ++spot.token;
+  if (s) s.promise.then(ok => ok ? buildSculptedCreature(f, tA, tB, critterFam === 'bond' ? bond : {}) : null).then(sc => { if (sc && spot.open && spot.token === token) { spotRelease(); spot.stand.add(sc.root); spot.who = sc; } }).catch(() => {});
+  spot.stand.traverse(o => { if (o.isMesh) o.castShadow = true; });
+}
+function hatchDay() { const d = saved && saved.hatchedOn; if (!d) return 'Before the garden began keeping dates'; const x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'}); }
+function spotMood() {
+  if (critter && critter.sleep) return 'Sleepy, curled up for a nap';
+  if (hab && hab.zoom) return 'Full of zoomies';
+  if (active === 'out' && weatherNow() === 'rain' && bondFamily === 'axolotl') return 'Delighted by the rain';
+  if (night > .7) return 'Drowsy, but staying up with you';
+  return 'Content, keeping you company';
+}
+function aspectWords(s) { return `${lowerPoss(NAME_A)} ${s.a.charAt(0).toUpperCase() + s.a.slice(1)} ${s.type === 'conjunction' ? 'meeting' : s.type === 'opposition' ? 'facing' : s.type === 'square' ? 'squaring' : s.type === 'trine' ? 'in trine with' : 'in sextile with'} ${lowerPoss(NAME_B)} ${s.b.charAt(0).toUpperCase() + s.b.slice(1)}`; }
+function seeLink(s) { const i = syn.indexOf(s); return i < 0 ? '' : `<button class="link" data-spot-aspect="${i}">See the connection</button>`; }
+function silhouette(stage) { // faint, original outlines of what's to come: fuller frills, then wings
+  const wings = stage === 'bloom' ? '<path d="M14 30 C2 18 4 6 18 14 C20 22 18 28 14 30Z M50 30 C62 18 60 6 46 14 C44 22 46 28 50 30Z"/>' : stage === 'budling' ? '<ellipse cx="17" cy="33" rx="5" ry="3.5"/><ellipse cx="47" cy="33" rx="5" ry="3.5"/>' : '';
+  const k = stage === 'hatchling' ? 1 : stage === 'budling' ? 1.18 : 1.34;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 60) scale(${k}) translate(-32 -60)">${wings}<circle cx="32" cy="26" r="13"/><ellipse cx="32" cy="46" rx="10" ry="12"/><path d="M19 20 l-7 -4 M19 25 l-8 0 M19 30 l-7 4 M45 20 l7 -4 M45 25 l8 0 M45 30 l7 4" stroke-width="${stage === 'hatchling' ? 3 : 4}" stroke-linecap="round" fill="none"/><path d="M40 54 Q54 56 58 50" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg>`;
+}
+function renderSpotNotes(formOpen) {
+  const box = $('spot-notes'); if (!bond) { box.innerHTML = ''; return; }
+  const fam = bondFamily, A = chartA, B = chartB, eA = A.dominant, eB = B.dominant;
+  const moonA = AB.signElement(A.sign(A.lon.moon)), moonB = AB.signElement(B.sign(B.lon.moon));
+  const marsTie = syn.find(s => s.a === 'mars' || s.b === 'mars');
+  const markLine = {freckles:`Freckles, because a Moon in a water sign (${moonA === 'water' ? lowerPoss(NAME_A) : lowerPoss(NAME_B)} Moon in ${AB.SIGNS[(moonA === 'water' ? A : B).sign((moonA === 'water' ? A : B).lon.moon)]}) leaves little drops wherever it's been.`,
+    blush:`A warm blush, because a Moon in a fire sign (${moonA === 'fire' ? lowerPoss(NAME_A) : lowerPoss(NAME_B)} Moon in ${AB.SIGNS[(moonA === 'fire' ? A : B).sign((moonA === 'fire' ? A : B).lon.moon)]}) wears its feelings on its cheeks.`,
+    spots:`Soft spots, because both Moons sit in earth or air (${AB.SIGNS[A.sign(A.lon.moon)]} and ${AB.SIGNS[B.sign(B.lon.moon)]}), steady and patterned like stones in a stream.`}[bond.markings];
+  const tailLine = {spiky:`A little stitched ridge along its tail, from ${aspectWords(marsTie || {a:'mars', b:'mars', type:'square'})}: a spark that keeps things lively.`,
+    curl:`A tail that curls up at the end, from ${aspectWords(marsTie || {a:'mars', b:'mars', type:'trine'})}: energy that likes to play.`,
+    nub:'A short, sweet tail. Neither Mars touches the other chart closely, so it saves its energy for cuddles.'}[bond.tail];
+  const custom = saved && saved.critter || {};
+  const quirks = bond.quirks.map(q => `<li>${esc(q.text)} ${seeLink(q.aspect)}</li>`).join('');
+  const fav = bond.favorite ? `Indoors, under the ${THREAD[bond.favorite.type].toLowerCase().replace(/^a /, '')} between ${aspectWords(bond.favorite).replace(/ (meeting|facing|squaring|in trine with|in sextile with) /, ' and ')}, your strongest contact. ${seeLink(bond.favorite)}` : 'Wherever you are.';
+  box.innerHTML = `<p class="kicker">Field notes</p><h2 id="spot-name">${esc(bond.name)}</h2>
+<p class="sub">${FAMILY_WORD[fam]} family · Hatchling${custom.pronouns ? ' · ' + esc(custom.pronouns) : ''}</p>
+<dl>
+<dt>Hatched</dt><dd>${esc(hatchDay())}</dd>
+<dt>Coat</dt><dd><span class="swatch-dot" style="background:${bond.eggColors[0]}"></span><span class="swatch-dot" style="background:${bond.eggColors[1]}"></span> One colour from each star: ${lowerPoss(NAME_A)} ${ELEMENT_WORD[eA]} and ${lowerPoss(NAME_B)} ${ELEMENT_WORD[eB]}, felted together.</dd>
+<dt>Markings</dt><dd>${markLine}</dd>
+<dt>Tail</dt><dd>${tailLine} ${marsTie && bond.tail !== 'nub' ? seeLink(marsTie) : ''}</dd>
+<dt>Quirks</dt><dd><ul class="spot-quirks">${quirks}</ul></dd>
+<dt>Favourite spot</dt><dd>${fav}</dd>
+<dt>Right now</dt><dd>${esc(spotMood())}</dd>
+<dt>Growing up</dt><dd><div class="spot-stages"><figure class="now">${silhouette('hatchling')}<figcaption>Hatchling</figcaption></figure><figure>${silhouette('budling')}<figcaption>Budling, someday</figcaption></figure><figure>${silhouette('bloom')}<figcaption>Bloom, someday</figcaption></figure></div></dd>
+</dl>
+<details class="spot-name-form"${formOpen ? ' open' : ''}><summary>Name and pronouns</summary>
+<label>Name <input id="spot-rename" maxlength="24" autocomplete="off" value="${esc(bond.name)}"></label>
+<label>Pronouns <input id="spot-pronouns" maxlength="24" autocomplete="off" list="spot-pronoun-list" placeholder="Optional" value="${esc(custom.pronouns || '')}"></label>
+<datalist id="spot-pronoun-list">${PRONOUNS.map(p => `<option value="${p}">`).join('')}</datalist>
+<p class="hint">Both are optional and can change any time. Its chart name is ${esc(bond.chartName || bond.name)}.</p>
+<div class="row"><button class="chip" id="spot-save-name">Save</button><button class="chip" id="spot-reset-name">Use its chart name</button></div></details>`;
+  box.querySelectorAll('[data-spot-aspect]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.spotAspect; closeSpotlight(); openOurChart(); if (chartDialog.open) selectChart('aspect-' + i); }));
+  const keep = (name, pronouns) => { if (!saved) return; saved.critter = {}; if (name && name !== bond.chartName) saved.critter.name = name; if (pronouns) saved.critter.pronouns = pronouns; if (!Object.keys(saved.critter).length) delete saved.critter; save(); bond.name = (saved.critter && saved.critter.name) || bond.chartName; renderSpotNotes(true); say(`Saved. ${bond.name}${pronouns ? ', ' + pronouns : ''}.`); };
+  $('spot-save-name').addEventListener('click', () => keep($('spot-rename').value.trim().replace(/\s+/g, ' ').slice(0, 24), $('spot-pronouns').value.trim().slice(0, 24)));
+  $('spot-reset-name').addEventListener('click', () => keep('', $('spot-pronouns').value.trim().slice(0, 24)));
+}
+function spotView(v, instant) {
+  spot.tYaw = v === 'back' ? Math.PI : 0; spot.tZoom = v === 'face' ? 1 : 0;
+  if (instant || reduce) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; }
+  spotDialog.querySelectorAll('[data-spot-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.spotView === v)));
+}
+function openSpotlight() {
+  if (spot.open || !bond || !critter || active === 'hatch' || active === 'entry' || lookOpen || fading || chartDialog.open || mapDialog.open || !$('book').hidden) return false;
+  stopWalking(); voices.stop(); spotScene(); spotCharacter(); renderSpotNotes();
+  if (!spot.renderer) { spot.renderer = new T.WebGLRenderer({canvas:$('spot-canvas'), antialias:true}); spot.renderer.shadowMap.enabled = true; spot.renderer.shadowMap.type = T.PCFSoftShadowMap; spot.renderer.outputEncoding = renderer.outputEncoding; }
+  spot.scene.background = spotBackdrop(); spot.open = true; spotView('full', true);
+  spotDialog.showModal(); spotDialog.scrollTop = 0; $('spot-close').focus({preventScroll:true});
+  hatchlingVoice(bond.name); say(`Looking closer at ${bond.name}. Drag to turn ${bond.name} around.`);
+  return true;
+}
+function closeSpotlight() { if (spotDialog.open) spotDialog.close(); }
+function spotRelease() { // free the stage copy's geometry and its own felt; shared toon materials stay
+  if (!spot.stand) return;
+  spot.stand.traverse(o => { if (!o.isMesh) return; if (!o.userData.isOutline || !o.isSkinnedMesh) o.geometry.dispose(); const k = o.material.customProgramCacheKey && o.material.customProgramCacheKey(); if (k === 'felt-coat' || k === 'felt-line' || o.material.isShaderMaterial) o.material.dispose(); });
+  spot.stand.clear();
+}
+spotDialog.addEventListener('close', () => { spot.open = false; spot.token++; spot.pointers.clear(); spotRelease(); spot.who = null; voices.stop(); clock.getDelta(); });
+$('spot-close').addEventListener('click', closeSpotlight);
+spotDialog.querySelectorAll('[data-spot-view]').forEach(b => b.addEventListener('click', () => spotView(b.dataset.spotView)));
+{
+  const c = $('spot-canvas'), d2 = () => { const [a, b] = [...spot.pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  c.addEventListener('pointerdown', e => { spot.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY}); c.setPointerCapture(e.pointerId); spot.pinch = spot.pointers.size === 2 ? d2() : 0; });
+  c.addEventListener('pointermove', e => { const p = spot.pointers.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x; spot.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (spot.pointers.size === 2) { const d = d2(); if (spot.pinch) spot.tZoom = Math.min(1, Math.max(0, spot.tZoom + (d - spot.pinch) / 220)); spot.pinch = d; } else { spot.tYaw += dx * .012; } if (reduce) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; } });
+  const up = e => { spot.pointers.delete(e.pointerId); spot.pinch = 0; };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  c.addEventListener('wheel', e => { e.preventDefault(); spot.tZoom = Math.min(1, Math.max(0, spot.tZoom - Math.sign(e.deltaY) * .12)); if (reduce) spot.zoom = spot.tZoom; }, {passive:false});
+  c.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') spot.tYaw -= .3; if (e.key === 'ArrowRight') spot.tYaw += .3; });
+  c.tabIndex = 0;
+}
+function spotTick(dt) {
+  if (!spot.open || !spot.renderer) return;
+  const c = $('spot-canvas'), w = c.clientWidth | 0, h = c.clientHeight | 0; if (!w || !h) return;
+  const pr = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(w * pr) || c.height !== Math.round(h * pr)) { spot.renderer.setPixelRatio(pr); spot.renderer.setSize(w, h, false); }
+  const k = reduce ? 1 : Math.min(1, dt * 6); spot.yaw += (spot.tYaw - spot.yaw) * k; spot.zoom += (spot.tZoom - spot.zoom) * k;
+  spot.stand.rotation.y = spot.yaw;
+  const z = spot.zoom, aspect = w / h, fit = aspect < .9 ? 1 / aspect * .9 : 1;
+  spot.cam.aspect = aspect; spot.cam.position.set(0, .95 + z * .05, (4.6 - z * 2.1) * Math.max(1, fit * .85)); spot.cam.lookAt(0, .62 + z * .28, 0); spot.cam.updateProjectionMatrix();
+  if (spot.who) spot.who.update(performance.now() / 1000, reduce ? 0 : dt, false);
+  spot.renderer.render(spot.scene, spot.cam);
+}
+// Press and hold on the hatchling opens Look Closer; an ordinary tap keeps its meaning.
+const HOLD_MS = 550; let holdTimer = 0, held = false;
+canvas.addEventListener('pointerdown', e => { held = false; clearTimeout(holdTimer); if (pointers.size !== 1 || active === 'hatch' || active === 'entry') return; const x = e.clientX, y = e.clientY;
+  holdTimer = setTimeout(() => { if (!down || down.moved >= 8 || pointers.size !== 1) return; const hit = pickTap(x, y); if (hit && hit.object.userData.creature && openSpotlight()) { held = true; down = null; pointers.clear(); } }, HOLD_MS); });
+['pointerup', 'pointercancel'].forEach(ev => canvas.addEventListener(ev, () => clearTimeout(holdTimer)));
+$('look-closer').addEventListener('click', () => { openSpotlight(); });
+
 /* ---------- Loop ---------- */
 const clock = new T.Clock(); let t = 0, skyTimer = 0;
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
@@ -2369,6 +2648,8 @@ function tick() {
   // The map is a modal navigation instrument: freeze local movement, camera and
   // discovery-producing simulation while reading it. Shared server sync continues.
   if(mapDialog.open){if(performance.now()-mapLastDraw>300&&mapEntrySignature()!==mapRenderedSignature)renderGlobeMap();requestAnimationFrame(tick);return;}
+  // Look Closer pauses the world the same way; only its own small stage draws.
+  if(spot.open){spotTick(dt);requestAnimationFrame(tick);return;}
   t += reduce ? 0 : dt;
   skyTimer -= dt; if (skyTimer <= 0) { updateSky(skyDate()); skyTimer = followNow ? 5 : .1; if (followNow) $('hour').value = hourOf(new Date()); inWindows.forEach(m => m.color.copy(skyU.bottom.value).lerp(skyU.top.value, .4)); inHemi.intensity = .42 + .18 * (1 - night);
     const w = weatherNow(); if (w === 'rain' || w === 'mist') { skyU.top.value.lerp(new T.Color(night > .5 ? '#2c2a48' : '#aeb0cc'), .55); skyU.bottom.value.lerp(new T.Color(night > .5 ? '#3d3b5c' : '#d9d6e8'), .55); sunLight.intensity *= .55; hemi.intensity *= .85; }
@@ -2415,6 +2696,8 @@ function tick() {
     SUN_DIR.set(.35, 1, .45).normalize(); FUR_LIGHT.value.setRGB(.62, .52, .42); FUR_AMB.value.setRGB(.5, .44, .46);
   }
   if (bubbleT > 0) { bubbleT -= dt; const h = critter.root.localToWorld(new T.Vector3(0, 1.9, 0)).project(camera); Object.assign($('bubble').style, {left:(h.x * .5 + .5) * innerWidth + 'px', top:(-h.y * .5 + .5) * innerHeight + 'px'}); if (bubbleT <= 0) $('bubble').hidden = true; }
+  { const lc = $('look-closer'); if (lookLinkT > 0) lookLinkT -= dt; const show = lookLinkT > 0 && critterFam === 'bond' && !!bond && (active === 'out' || active === 'in') && !critter.sleep; lc.hidden = !show;
+    if (show) { let x, y; if (!$('bubble').hidden) { const r = $('bubble').getBoundingClientRect(); x = r.left + r.width / 2; y = r.top - 52; } else { const h = critter.root.localToWorld(new T.Vector3(0, 1.7, 0)).project(camera); x = (h.x * .5 + .5) * innerWidth; y = (-h.y * .5 + .5) * innerHeight - 56; } Object.assign(lc.style, {left:Math.min(innerWidth - 70, Math.max(70, x)) + 'px', top:Math.max(8, y) + 'px'}); } }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').hidden = true; }
   updateCamera(dt);
   if(active==='in')updateWalls(dt);
@@ -2915,7 +3198,11 @@ if (saved && saved.a && saved.b) {
 } else { active = 'entry'; $('entry').hidden = false; $('where').textContent = 'Welcome'; document.body.classList.add('entering'); }
 setInterval(computeWeather, 10 * 60e3);
 tick();
-window.__world = {dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value, pos:aurora.position.toArray().map(v=>+v.toFixed(1)), cam:camera.position.toArray().map(v=>+v.toFixed(1)), night, w:weatherNow(), sl:slowNow()}), preview:v => { $('preview').value = v; $('preview').dispatchEvent(new Event('change')); }, get weather() { return {real:weatherReal.day, slow:weatherReal.slow, now:weatherNow(), season:seasonNow(), journal:journal.size}; },
+window.__world = {spotlight:() => ({open:spot.open, dialog:spotDialog.open, sculpted:!!(spot.who && spot.who.sculpted), yaw:+spot.yaw.toFixed(3), zoom:+spot.zoom.toFixed(3), name:bond && bond.name, notes:$('spot-notes').innerText}), openSpotlight:() => openSpotlight(), closeSpotlight:() => closeSpotlight(), spotView:v => spotView(v),
+  hatchlingMaterials:() => { const b = critter && critter.body; if (!b) return {coat:null, textures:0}; let tex = 0; critter.root.traverse(o => { if (o.isSkinnedMesh && o.material !== b.material && !o.userData.isOutline) tex += 100; }); for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (b.material[k]) tex++; return {coat:b.material.customProgramCacheKey(), textures:tex}; },
+  hatchling:() => { const s = sculpt[critterFam === 'bond' ? bondFamily : critterFam] || null, v = critter && critter.root.getWorldPosition(new T.Vector3()).add((active === 'in' ? UP : critter.root.getWorldPosition(new T.Vector3()).normalize()).multiplyScalar(.7)).project(camera);
+  return {family:critterFam === 'bond' ? bondFamily : critterFam, sculpted:!!(critter && critter.sculpted), model:s && {state:s.state, url:s.url, triangles:s.triangles, bones:s.bones, error:s.error}, hashes:MODEL_HASH, traits:bond && {markings:bond.markings, tail:bond.tail}, marks:critter && critter.marks ? critter.marks.length : 0, position:critter && critter.root.getWorldPosition(new T.Vector3()).toArray(), local:critter && critter.root.position.toArray(), visible:!!(critter && critter.root.visible && critter.root.parent), screen:v ? [(v.x * .5 + .5) * innerWidth, (-v.y * .5 + .5) * innerHeight] : null}; },
+  dbg:() => ({vis:aurora.visible, uA:auroraMat.uniforms.uA.value, pos:aurora.position.toArray().map(v=>+v.toFixed(1)), cam:camera.position.toArray().map(v=>+v.toFixed(1)), night, w:weatherNow(), sl:slowNow()}), preview:v => { $('preview').value = v; $('preview').dispatchEvent(new Event('change')); }, get weather() { return {real:weatherReal.day, slow:weatherReal.slow, now:weatherNow(), season:seasonNow(), journal:journal.size}; },
   setHour:h => { followNow = false; scrubHour = h; skyTimer = 0; }, cam,
   focusAt:(x, y, z) => { focusOverride = x == null ? null : new T.Vector3(x, y, z); },
   openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, get voice() { return voices.snapshot(); },
