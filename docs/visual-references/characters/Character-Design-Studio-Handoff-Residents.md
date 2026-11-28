@@ -2,7 +2,9 @@
 
 **Prepared November 28, 2026.** For ChatGPT's Character Design Studio. Documentation only: no art, Meshy runs or code were produced. The full specifications are in the [Character Concept Brief](Character-Concept-Brief.md#character-specifications--ch-17-to-ch-27).
 
-## What to do
+**Status, November 28, 2026: all eleven sheets (CH-17 to CH-27) are generated and owner approved.** The Studio's part is complete. The Asset Workshop picks up next, in queue order. The notes on what to ignore per sheet are in the [index](README.md#waves-4-to-6--the-rest-of-the-cast-all-eleven-sheets-generated-and-owner-approved-november-28-2026).
+
+## What to do (as it was briefed)
 
 1. **Owner approval recorded (November 28, 2026).** The owner approved every proposed design and decision below, with no amendments or conditions. Everything labelled *Proposed* in the brief is now canon. Sheet-by-sheet visual approval still happens as each concept sheet is generated.
 2. **Generate in queue order.** P1 first (CH-17 to CH-20), then P2 (CH-21 to CH-25), then P3 (CH-26, CH-27). The [production queue](Character-Concept-Brief.md#production-queue--ch-17-to-ch-27) gives the milestone behind each.

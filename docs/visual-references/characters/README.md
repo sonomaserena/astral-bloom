@@ -1,6 +1,6 @@
 # Character concept targets · index and translation rules
 
-**Status:** all sixteen sheets (CH-01 to CH-16) generated and owner approved; CH-16 was approved November 28, 2026. These sixteen complete the first planned collection. On November 28, 2026 the [brief](Character-Concept-Brief.md) was expanded to specify the remaining cast as CH-17 to CH-27 (waves 4 to 6, below); those sheets are specified, their proposed designs owner approved, and not yet generated. These are concept targets, not gameplay.
+**Status:** all sixteen sheets (CH-01 to CH-16) generated and owner approved; CH-16 was approved November 28, 2026. These sixteen complete the first planned collection. On November 28, 2026 the [brief](Character-Concept-Brief.md) was expanded to specify the remaining cast as CH-17 to CH-27 (waves 4 to 6, below); those eleven sheets are generated and owner approved (see below). These are concept targets, not gameplay.
 
 The [Character Concept Brief](Character-Concept-Brief.md) sets the ground rules. The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full:
 
@@ -151,23 +151,23 @@ These sheets apply to every family.
 
 **Implementation:** maintain the full range of skin tones, hairstyles and presentation combinations from the brief, regardless of how the sheet distributes them. No clothing, shoe or accessory is gendered.
 
-## Waves 4 to 6 · The rest of the cast (specified and design approved, sheets not yet generated)
+## Waves 4 to 6 · The rest of the cast (all eleven sheets generated and owner approved, November 28, 2026)
 
-Full specifications, the Established/Proposed split and prompts are in the [brief](Character-Concept-Brief.md#character-specifications--ch-17-to-ch-27). The handoff for the Character Design Studio is [here](Character-Design-Studio-Handoff-Residents.md). No sheet files exist yet, so there are no transfer or ignore decisions to record. Add them here as each sheet is approved.
+Specifications, the Established/Proposed split and prompts are in the [brief](Character-Concept-Brief.md#character-specifications--ch-17-to-ch-27). The handoff is [here](Character-Design-Studio-Handoff-Residents.md). Every sheet keeps the turnaround band clean for the Asset Workshop's crops. The Meshy exception above applies unchanged: only the turnaround views of the stage being modelled go to Meshy, and the game supplies all colour and texture. Components drawn on a sheet are separate pieces.
 
-| Sheet | Character | Milestone | Priority | Status |
-| --- | --- | --- | --- | --- |
-| CH-17 | The Gardener | Moon garden (§10), after the first cast (§11) | P1 | Design approved |
-| CH-18 | The Cartographer | Illustrated map folio (§17), after the first cast (§11) | P1 | Design approved |
-| CH-19 | The Mothkeeper | Lanternwood (§11, §18) | P1 | Design approved |
-| CH-20 | Juniper | Orchard residents (§18) | P1 | Design approved |
-| CH-21 | Bramble | Bramble's Workshop (§18) | P2 | Design approved |
-| CH-22 | Mallow | Little Bakery (§18) | P2 | Design approved |
-| CH-23 | Clover | Expanded Destinations & Residents (§18) | P2 | Design approved |
-| CH-24 | Peregrine | Wandering Path and orchard music (§18) | P2 | Design approved |
-| CH-25 | Fern | Mushroom Hollow (§18) | P2 | Design approved |
-| CH-26 | Nettle | Secluded garden gate, ambient encounters (§18) | P3 | Design approved |
-| CH-27 | Wisp | Far-side mysteries, Moonmirror Clearing (§18) | P3 | Design approved |
+| Sheet (documentation only) | Milestone · priority | Transfer into the game | Ignore or defer |
+| --- | --- | --- | --- |
+| [CH-17 · The Gardener](CH-17-The-Gardener.png) | Moon garden (§10) · P1 | Knotted indigo head wrap with cream dots and silver-streaked coils; rust knit under a marigold scalloped apron with a moon-phase hem; clay trousers and sage clogs. Separate: head wrap, trowel, copper watering can, seed tray. Six poses and four expressions as animation targets. | The face reads younger than the specified fifties; carry age through the silver coils and posture. |
+| [CH-18 · The Cartographer](CH-18-The-Cartographer.png) | Illustrated map folio (§17) · P1 | Blue-black side braid with pencils; cream shirt, teal pocketed vest, indigo trousers; embroidered meridian scarf. Separate: map tube, folio, compass, pencils, scarf tails. Poses and expressions. | Nothing. |
+| [CH-19 · The Mothkeeper](CH-19-The-Mothkeeper.png) | Lanternwood (§18) · P1 | Locs with a plum ribbon and beads; wide-sleeved indigo felt coat with a moth-embroidered lining, plum knit, grey trousers. Separate: lantern and pole, notebook, ribbon and beads. The arms-raised pose as the moth-landing target. | The front view's coat is lighter grey-gold; the indigo of the other views governs. The overlapping lantern label. The lantern glow tint study: the game renders the glow. |
+| [CH-20 · Juniper](CH-20-Juniper.png) | Orchard residents (§18) · P1 | Copper curls with pencil, leaf and stem; apple-rose patched overalls over a honey-striped knit; odd sage and tan wellies. Separate: harvest basket, apple, stem, pencil. Poses and expressions. | Nothing. |
+| [CH-21 · Bramble](CH-21-Bramble.png) | Bramble's Workshop (§18) · P2 | Walnut flat cap, white hair and soft silver beard; plum-and-forest flannel, tan tool-loop apron, crossed suspenders. Separate: cap, tool roll, chisel, hammer, knife and sheath, pencil. Bright brass tools for Button's thefts. | The caption sits bottom right; the standard position is bottom centre. |
+| [CH-22 · Mallow](CH-22-Mallow.png) | Little Bakery (§18) · P2 | Honey-brown wavy bob; scalloped pink bandana cap; cream pinafore, butter-yellow knit, dusty-pink trousers. Separate: cap, mitts, pastry tray, recipe book, rolling pin. | The window vignette's frame and the bowl and table in the poses: scenery, not components. |
+| [CH-23 · Clover](CH-23-Clover.png) | Expanded Destinations & Residents (§18) · P2 | Two Afro puffs with twig and leaf; tan explorer's vest over a striped knit; corduroy shorts; apple-rose wellies. Separate: satchel, magnifier, notebook and pencil, pressed leaves, twig, leaf. | The "Gentle tendernss" label typo. The small creature held in the tenderness expression: never a collectable. |
+| [CH-24 · Peregrine](CH-24-Peregrine.png) | Wandering Path, orchard music (§18) · P2 | Dark waves greying at the temples with the bell braid; patchwork felt coat in mustard, brick, teal and plum; long cream scarf. Separate: lute, scarf tail, bell braid, paper strips and pencil. | The stone wall under the seated pose. The second expression's grey shading. The smudged "Lute" label. The coat is drawn closed and long; keep it open at the front with a split hem for the rig. |
+| [CH-25 · Fern](CH-25-Fern.png) | Mushroom Hollow (§18) · P2 | Red-brown toadstool hat with cream spots and gills; ochre scalloped poncho; moss trousers and green wellies. Separate: hat, basket, hand lens, brush. | The components row is drawn twice; use either. |
+| [CH-26 · Nettle](CH-26-Nettle.png) | Secluded garden gate (§18) · P3 | Bristly silver-brown hair; nettle-green coat with a stitched thorn hem and the secret lavender star lining; mulberry gloves; rose earmuffs. Separate: earmuffs, gate latch, teapot and cosy, gift parcel. | The grey shading on two expression panels. The coat's open collar: the spec's buttoned-to-the-chin look governs. The stone step in the tea pose. |
+| [CH-27 · Wisp](CH-27-Wisp.png) | Far-side mysteries (§18) · P3 | Floating teardrop with a curling tuft, stacked scalloped periwinkle layers, pearl face and frayed fringe; fixed amber glow, never chart-coloured. Separate: tuft, fringe, gauze layers. Dimmed, resting and brightened glow states. | The tan sleeping creature in the last pose: a stand-in for a hatchling, never a design. The glow studies: the game renders the glow. Rigging of a floating figure is an Asset Workshop decision. |
 
 Mr. Birdsong has no sheet by design (§11).
 
