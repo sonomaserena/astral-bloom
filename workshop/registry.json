@@ -638,7 +638,8 @@
       "rig": "biped",
       "history": [
         "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
-        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval."
+        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval.",
+        "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet."
       ]
     },
     "resident-button": {
