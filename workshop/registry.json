@@ -505,6 +505,28 @@
         "world_js": "SCULPT_FAMILY.bunny",
         "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753"
       }
+    },
+    "egg": {
+      "label": "The Egg (CH-13)",
+      "kind": "egg",
+      "stage": "Egg",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-13-The-Egg.png",
+        "sha256": "2c6e6525237c521830c235f0ee7e0e736877e3d77afed3a2173385a294de6a4f"
+      },
+      "crops": {
+        "size": 768,
+        "views": [
+          "front"
+        ],
+        "boxes": {},
+        "note": "No crop boxes until Serena chooses the approach. CH-13 has no turnaround: its four top-row eggs are the same front view in four colourways, so if the egg goes to Meshy it goes as one front view only (the top-left egg; never a warming, the hatch moment or a swatch). The recommended approach builds the egg in code and needs no crops; see step 3 in docs/Meshy-Character-Pass.md."
+      },
+      "rig": "none",
+      "history": [
+        "2026-11-28 registered as planned; approach (code-built or Meshy front view, no rig) awaits Serena"
+      ]
     }
   }
 }
