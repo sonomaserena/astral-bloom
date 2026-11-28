@@ -585,7 +585,7 @@
       "label": "The Angler (CH-01)",
       "kind": "resident",
       "resident": "angler",
-      "status": "generated",
+      "status": "rigged",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
         "sha256": "e006754676aa121fe2fbe829326041411627c4131be36c22bb07565c087f0306",
@@ -633,7 +633,10 @@
         "2026-11-28 Serena approved Angler crops; registered source SHA-256 and exact 768 x 768 RGB crop pixel hashes verified. Owner explicitly instructed not to initiate Meshy yet.",
         "2026-11-28 generate submitted (01a222fd)",
         "2026-11-28 generate succeeded, 20 credits",
-        "2026-11-28 remesh submitted (01a222fd)"
+        "2026-11-28 remesh submitted (01a222fd)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a222fe)",
+        "2026-11-28 rig succeeded, 5 credits"
       ],
       "accessories": {
         "rod": "The reed rod, line and cork float are separate accessories the game builds and animates in code. They are never part of the body mesh, and CH-01-P deliberately leaves them out."
@@ -680,9 +683,23 @@
         },
         "remesh": {
           "task": "01a222fd-ee7f-73a6-a2ca-3e1aa287b0b6",
-          "status": "submitted",
-          "date": "2026-11-28"
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a222fe-e182-7552-8325-4430a86df168",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
         }
+      },
+      "model": {
+        "path": "workshop/staging/resident-angler/model.glb",
+        "sha256": "98d06e85ccd523477c200a87da20d12c84f4a3238d1d8438782f374670e998d8",
+        "bytes": 1520844
       }
     },
     "resident-birdsong": {
