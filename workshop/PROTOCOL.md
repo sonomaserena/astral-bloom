@@ -29,6 +29,12 @@ One writer per area keeps branches from colliding. ChatGPT never edits `prototyp
 - The credits Meshy actually charged are written to the registry and appended to the [credit log](../docs/Meshy-Credit-Log.md) automatically.
 - Ask Serena before buying credits.
 
+## Local corrections and functional rig checks
+
+A small fault in a generated model is fixed locally before paying Meshy again. Each fix is a script in `workshop/fixes/`, applied with `python3 workshop/fixes/apply.py ASSET SCRIPT "what it does"`, which records the script and both hashes under the asset's `local_edits`. A fix changes the model's hash, so it needs a fresh shape approval.
+
+The manifest checks a rig by what the game does with it, not by counting bones. Each bone in `spec.json` `game.bones.sway` is turned 0.25 rad on Z and may move at most 30 vertices outside its own region (more means it drags the skull). The `legs` are swung ±0.35 rad on X in both walking phases and may stretch at most 25 triangle edges past twice their length (more means the skin tears). The head and chest bones must each carry part of the body. A registry `limits.bones_min` per asset guards against a rig being swapped. `fixes/skeleton_report.py` and `fixes/pose_render.py` make the skeleton and pose pictures for review.
+
 ## Rules that never bend
 
 - Only the turnaround views of the stage being modelled go to Meshy. Mesh only, no texture. Crops are cut on demand and never committed.

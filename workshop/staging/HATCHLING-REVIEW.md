@@ -1,64 +1,53 @@
-# Hatchling review bundle: fox, bear, bunny
+# Hatchling review: fox, bear, bunny (round 2, after local corrections)
 
-Produced with `workshop/workshop.py produce` on 2026-11-28. Everything here is also committed on
-`sonomaserena/astral-bloom`, branch `claude/where-stars-hatch-production-4o6hwo`, under
-`workshop/staging/<asset>/`. All coordinates are model bind pose: +Y up, face toward +Z, model about 1.9 units tall.
+All three were produced by `workshop/workshop.py produce` (30 credits each, 90 total, no retries; balance 980).
+Round 2 applied ChatGPT's recommendations locally, with no Meshy spending. Coordinates are model bind pose:
++Y up, face toward +Z, about 1.9 units tall. L is the creature's own left (+X).
 
-## Contents of each folder
+Each `staging/<asset>/` folder holds `model.glb`, `manifest.json`, `spec.json` and `NOTES.md` (ChatGPT's),
+`skeleton.json` (each joint's parent, position, weight share and dominant region), and `renders/`:
+grey views, `skeleton-*` overlays, `influence-front|side` (colour = dominant joint) and `poses.png`
+(the model actually bent by its rig).
 
-- `model.glb`: the rigged, untextured model
-- `manifest.json`: the workshop's checks, Meshy tasks, credits and approvals
-- `skeleton.json`: every joint's parent, children and bind-pose position, its share of all skin weight,
-  and the region of the mesh it dominates (`dominant_region` min, max and centroid)
-- `renders/front|side|back|top.png`: grey gridded review views
-- `renders/skeleton-*.png`: the same views with joints (jNN) and bones drawn on top
-- `renders/influence-front|side.png`: the mesh coloured by the joint with the largest skin weight
+## Functional rig checks (new, in every manifest)
 
-Joint names are Meshy's generic `joint_NN`. Anatomical labels are for the reviewer to assign.
-Notes below are a first technical reading from positions and weights, not a shape review.
+These replace the universal 20-bone minimum (see `workshop/PROTOCOL.md`). Bones are turned the way the game turns them:
 
-## hatchling-fox (CH-04)
+- **Sway bones** (ears, tips) turned 0.25 rad on Z may move at most 30 vertices outside their own region.
+  For comparison, ear roots leak heavily: fox j13 744, bunny j30 474, bear j13 607.
+- **Legs** swung ±0.35 rad on X in both walking phases may stretch at most 25 edges past twice their length.
+- **Head and chest** bones must each carry part of the body.
+- Per-asset `limits.bones_min` in the registry equals each reviewed rig's joint count, so a swapped rig fails.
 
-- Status `rigged`, shape approved by Serena (sha256 matches). Fails only "at least 20 bones" (has 15).
-  Rig kept as is pending functional validation; no re-rig.
-- `model.glb` sha256 `9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d`, 784,356 bytes, 12,521 triangles
-- Credits: 30 (generate 20, remesh 5, rig 5)
-- Skeleton reading: root j01 → hub j02; j03 below (no real influence); tail j06 → j05 → j04;
-  spine/body j09 → j08 → head j07; snout j11 → j10; ear chains j13 → j12 (+X) and j15 → j14 (−X).
-- No leg joints. The body joint j09 dominates the whole torso and all four paws (30% of weight).
-- The ear root joints j13 and j15 dominate about 38% of skin weight, including the back of the skull
-  (see `influence-side.png`). Bending an ear will drag the rear of the head.
-- Snout j10/j11 carry almost no weight; the face moves with j07.
+## hatchling-fox (CH-04): unchanged
 
-## hatchling-bear (CH-05)
+- `model.glb` sha256 `9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d` (the approved shape; approval still matches)
+- Status `validated`. Spec sway on j14/j12: 0 vertices leaked each. No legs in the spec.
+- `poses.png`: the spec's tip sway (subtle, as ChatGPT expected) against an ear-root sway that visibly pushes the skull out.
 
-- Status `rigged`. Fails only "at least 20 bones" (has 13). Same seated, legless skeleton family as the fox.
-- `model.glb` sha256 `6fb4b496c7956fdef70e21ae450de8547a3a0487417c84a1884989fd4d81022e`, 863,160 bytes, 12,534 triangles
-- Credits: 30 (generate 20, remesh 5, rig 5)
-- Skeleton reading: root j01 (dominates haunches and all paws) → hub j02 → j03 (base); tail j06 → j05 → j04
-  (clean, well spread); spine j09 → j08 (dominates most of the head and face) → j07 head top;
-  ear chains j11 → j10 (−X) and j13 → j12 (+X).
-- Ear weighting is lopsided. The −X ear chain j11/j10 carries almost nothing (14 vertices); that ear
-  moves with j07. The +X ear root j13 dominates the ear plus the back of the head.
-- No leg joints and no separate snout joint.
+## hatchling-bear (CH-05): hind legs added locally
 
-## hatchling-bunny (CH-06)
+- New `model.glb` sha256 `d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277`. Mesh unchanged; rig and weights changed.
+- Script `workshop/fixes/bear_paws.py`. Four new joints, all resting unrotated:
+  - `hindThigh.L` at (0.40, -0.56, -0.02), `hindThigh.R` at (-0.40, -0.56, -0.02), children of joint_01: the round haunches.
+  - `hindFoot.L` at (0.24, -0.80, 0.38), `hindFoot.R` at (-0.24, -0.80, 0.38), children of their thighs: the forward foot pads.
+- Measured: feet swung ±0.35 in the two walking phases stretch 8 and 7 edges and leak 5–6 vertices (clean).
+  Thighs at the full ±0.35 swing tear (292 over-stretched edges) because the foot is driven through the floor.
+  A -0.15 lift of both thighs stretches 26 edges, right at the limit: usable for a brief stretch, not for stepping.
+- **Spec suggestion for ChatGPT:** `legs: [["hindFoot.L", 1], ["hindFoot.R", -1]]` for stepping. Use the thighs only
+  for small lifts (at most about -0.15 rad, negative = forward/up) in a stretch. No game code reads thighs yet.
+- Ears: no change; the spec's empty sway (still ears) stands. The −X ear chain remains nearly unweighted.
+- Status `validated` (the current spec has no legs, so the leg check has nothing to test until the spec adds them).
+- Needs Serena's first shape approval.
 
-- Status `validated`: every workshop check passes. 30 joints.
-- `model.glb` sha256 `286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90`, 783,488 bytes, 12,496 triangles
-- Credits: 30 (generate 20, remesh 5, rig 5)
-- Skeleton reading: root j01 → hub j02; tail j06 → j05; spine j08 → chest j07 → j24 → head j23;
-  hind feet j10 → j09 (+X) and j12 → j11 (−X); front legs j17 → j16 → j15 → j14 (−X) and
-  j22 → j21 → j20 → j19 (+X) from the chest; ear chains j27 → j26 → j25 (−X) and j30 → j29 → j28 (+X);
-  j04 → j03 and the leg-tip joints j13 and j18 carry no weight.
-- This is the only one of the three with real legs and three-joint ears.
-- The +X ear root j30 also dominates a patch on the back of the head (smaller than the fox's).
-- Flag for shape review: the green sprig behind the shoulder in the side crop. Check `side.png` and
-  `skeleton-side.png` for a small raised appendage on the back above the tail; j08's dominant region
-  (centroid about y −0.36, z −0.22) sits in that area.
+## hatchling-bunny (CH-06): sprig removed locally
 
-## Totals
+- New `model.glb` sha256 `808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da`
+- Script `workshop/fixes/bunny_sprig.py`. 118 vertices of the leaf were pressed into the back and relaxed flat;
+  triangles, UVs, joints and skin weights are unchanged. The leftover folds nearby are original geometry
+  (the torso overhanging the haunch), present before the edit. Check `side.png`, `back.png` and `top.png`.
+- Every landmark ray still hits. Spec checks: middle ears j26 0 and j29 21 vertices leaked; legs stretch 2 and 6 edges
+  in the two walking phases.
+- Needs Serena's first shape approval.
 
-90 credits for the three (no retries, no failed tasks). Balance 980, reserve 100.
-The model generation step's task IDs and every charge are in `manifest.json` and `docs/Meshy-Credit-Log.md`.
 Nothing is integrated into the game.

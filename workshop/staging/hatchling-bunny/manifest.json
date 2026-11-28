@@ -165,7 +165,7 @@
       "pass": true
     },
     {
-      "check": "at least 20 bones",
+      "check": "at least 30 bones",
       "pass": true,
       "detail": 30
     },
@@ -195,6 +195,26 @@
     },
     {
       "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "swaying bones move at most 30 vertices outside their own region",
+      "pass": true,
+      "detail": {
+        "joint_26": 0,
+        "joint_29": 21
+      }
+    },
+    {
+      "check": "stepping legs stretch at most 25 edges past twice their length",
+      "pass": true,
+      "detail": {
+        "1": 2,
+        "-1": 6
+      }
+    },
+    {
+      "check": "head and chest bones each carry part of the body",
       "pass": true
     },
     {

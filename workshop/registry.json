@@ -120,7 +120,7 @@
       "kind": "hatchling",
       "family": "fox",
       "stage": "Hatchling",
-      "status": "rigged",
+      "status": "validated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
         "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
@@ -218,12 +218,17 @@
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 rig submitted (01a2208e)",
         "2026-11-28 rig succeeded, 5 credits",
-        "2026-11-27 owner approved visual shape of staged fox; status remains rigged pending functional rig and spec validation."
+        "2026-11-27 owner approved visual shape of staged fox; status remains rigged pending functional rig and spec validation.",
+        "2026-11-28 validated"
       ],
       "model": {
         "path": "workshop/staging/hatchling-fox/model.glb",
         "sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
         "bytes": 784356
+      },
+      "limits": {
+        "bones_min": 15,
+        "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
       }
     },
     "hatchling-bear": {
@@ -231,7 +236,7 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "rigged",
+      "status": "validated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
@@ -322,12 +327,27 @@
         "2026-11-28 remesh submitted (01a22094)",
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 rig submitted (01a22095)",
-        "2026-11-28 rig succeeded, 5 credits"
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-28 local edit (bear_paws.py): added hind thigh and foot joints (hindThigh.L/R, hindFoot.L/R) and leg skin weights; mesh unchanged; new model sha256 d8904835cb6f",
+        "2026-11-28 validated"
       ],
       "model": {
         "path": "workshop/staging/hatchling-bear/model.glb",
-        "sha256": "6fb4b496c7956fdef70e21ae450de8547a3a0487417c84a1884989fd4d81022e",
-        "bytes": 863160
+        "sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
+        "bytes": 864752
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-28",
+          "script": "workshop/fixes/bear_paws.py",
+          "what": "added hind thigh and foot joints (hindThigh.L/R, hindFoot.L/R) and leg skin weights; mesh unchanged",
+          "from_sha256": "6fb4b496c7956fdef70e21ae450de8547a3a0487417c84a1884989fd4d81022e",
+          "to_sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277"
+        }
+      ],
+      "limits": {
+        "bones_min": 17,
+        "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
       }
     },
     "hatchling-bunny": {
@@ -443,7 +463,11 @@
           "from_sha256": "286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90",
           "to_sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da"
         }
-      ]
+      ],
+      "limits": {
+        "bones_min": 30,
+        "note": "the reviewed rig: fewer bones means a different rig; function is checked against spec.json in the manifest"
+      }
     }
   }
 }

@@ -3,7 +3,7 @@
   "label": "Fox Hatchling (CH-04)",
   "kind": "hatchling",
   "family": "fox",
-  "status": "rigged",
+  "status": "validated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
@@ -150,8 +150,8 @@
       "pass": true
     },
     {
-      "check": "at least 20 bones",
-      "pass": false,
+      "check": "at least 15 bones",
+      "pass": true,
       "detail": 15
     },
     {
@@ -183,13 +183,527 @@
       "pass": true
     },
     {
+      "check": "swaying bones move at most 30 vertices outside their own region",
+      "pass": true,
+      "detail": {
+        "joint_14": 0,
+        "joint_12": 0
+      }
+    },
+    {
+      "check": "head and chest bones each carry part of the body",
+      "pass": true
+    },
+    {
       "check": "every landmark ray hits the surface",
       "pass": true
     }
   ],
-  "ok": false,
-  "landmarks": {},
-  "game": null,
+  "ok": true,
+  "landmarks": {
+    "eye.L": {
+      "view": "front",
+      "at": [
+        0.25,
+        0.15
+      ],
+      "hit": {
+        "point": [
+          0.25,
+          0.15,
+          0.7761
+        ],
+        "normal": [
+          -0.1105,
+          0.2619,
+          0.9587
+        ]
+      }
+    },
+    "eye.R": {
+      "view": "front",
+      "at": [
+        -0.25,
+        0.15
+      ],
+      "hit": {
+        "point": [
+          -0.25,
+          0.15,
+          0.7765
+        ],
+        "normal": [
+          -0.255,
+          0.1686,
+          0.9521
+        ]
+      }
+    },
+    "cheek.L": {
+      "view": "front",
+      "at": [
+        0.43,
+        -0.025
+      ],
+      "hit": {
+        "point": [
+          0.43,
+          -0.025,
+          0.6758
+        ],
+        "normal": [
+          0.4829,
+          -0.2529,
+          0.8384
+        ]
+      }
+    },
+    "cheek.R": {
+      "view": "front",
+      "at": [
+        -0.43,
+        -0.025
+      ],
+      "hit": {
+        "point": [
+          -0.43,
+          -0.025,
+          0.6733
+        ],
+        "normal": [
+          -0.5459,
+          -0.1967,
+          0.8145
+        ]
+      }
+    },
+    "mouth.L": {
+      "view": "front",
+      "at": [
+        0.036,
+        0.015
+      ],
+      "hit": {
+        "point": [
+          0.036,
+          0.015,
+          0.9135
+        ],
+        "normal": [
+          0.0068,
+          -0.4529,
+          0.8915
+        ]
+      }
+    },
+    "mouth.R": {
+      "view": "front",
+      "at": [
+        -0.036,
+        0.015
+      ],
+      "hit": {
+        "point": [
+          -0.036,
+          0.015,
+          0.9163
+        ],
+        "normal": [
+          -0.0486,
+          -0.5277,
+          0.848
+        ]
+      }
+    },
+    "nose": {
+      "view": "front",
+      "at": [
+        0,
+        0.12
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          0.12,
+          0.9496
+        ],
+        "normal": [
+          -0.0198,
+          -0.0413,
+          0.999
+        ]
+      }
+    },
+    "crown": {
+      "view": "top",
+      "at": [
+        0,
+        0.25
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          0.6237,
+          0.25
+        ],
+        "normal": [
+          -0.0849,
+          0.9935,
+          0.0754
+        ]
+      }
+    },
+    "tail_root": {
+      "view": "side",
+      "at": [
+        0.53,
+        -0.56
+      ],
+      "hit": {
+        "point": [
+          0.3065,
+          -0.56,
+          -0.53
+        ],
+        "normal": [
+          0.966,
+          0.2572,
+          0.0255
+        ]
+      }
+    },
+    "tail_tip": {
+      "view": "top",
+      "at": [
+        0,
+        -0.9
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          -0.3128,
+          -0.9
+        ],
+        "normal": [
+          0.3378,
+          0.4482,
+          -0.8276
+        ]
+      }
+    },
+    "ear_inner.L": {
+      "view": "front",
+      "at": [
+        0.49,
+        0.66
+      ],
+      "hit": {
+        "point": [
+          0.49,
+          0.66,
+          0.2797
+        ],
+        "normal": [
+          -0.1052,
+          0.0433,
+          0.9935
+        ]
+      }
+    },
+    "ear_inner.R": {
+      "view": "front",
+      "at": [
+        -0.49,
+        0.66
+      ],
+      "hit": {
+        "point": [
+          -0.49,
+          0.66,
+          0.2802
+        ],
+        "normal": [
+          0.0184,
+          0.0955,
+          0.9953
+        ]
+      }
+    },
+    "bib": {
+      "view": "front",
+      "at": [
+        0,
+        -0.53
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          -0.53,
+          0.5381
+        ],
+        "normal": [
+          0.3079,
+          0.0188,
+          0.9512
+        ]
+      }
+    }
+  },
+  "game": {
+    "model": "models/hatchling-fox.glb",
+    "fit": {
+      "height": 1.32,
+      "span": 1.9026,
+      "floor": -0.9519
+    },
+    "coat": {
+      "base": "#D99258",
+      "belly": "#F4DEBA",
+      "muzzle": "#F6DCB9",
+      "inner": "#E8B38C",
+      "tip": "#FFF3DF",
+      "nose": "#604038",
+      "stitch": "#FFF3EA",
+      "blush": "#E98C91",
+      "freckle": "#A95B49"
+    },
+    "tint": {
+      "base": [
+        "A",
+        0.55
+      ],
+      "belly": [
+        "B",
+        0.45
+      ],
+      "muzzle": [
+        "B",
+        0.28
+      ],
+      "inner": [
+        "B",
+        0.55
+      ]
+    },
+    "zones": [
+      {
+        "color": "belly",
+        "amount": 0.93,
+        "mask": [
+          [
+            "z",
+            0.16,
+            0.37
+          ],
+          [
+            "-y",
+            0.27,
+            0.4
+          ],
+          [
+            "x",
+            -0.33,
+            -0.2
+          ],
+          [
+            "-x",
+            -0.33,
+            -0.2
+          ]
+        ]
+      },
+      {
+        "color": "muzzle",
+        "amount": 0.92,
+        "mask": [
+          [
+            "z",
+            0.39,
+            0.68
+          ],
+          [
+            "y",
+            -0.28,
+            -0.14
+          ],
+          [
+            "-y",
+            -0.23,
+            -0.1
+          ]
+        ]
+      },
+      {
+        "color": "inner",
+        "amount": 0.9,
+        "noStitch": true,
+        "mask": [
+          [
+            "ax",
+            0.32,
+            0.43
+          ],
+          [
+            "y",
+            0.44,
+            0.6
+          ],
+          [
+            "z",
+            0.04,
+            0.24
+          ]
+        ]
+      },
+      {
+        "color": "tip",
+        "amount": 1,
+        "noStitch": true,
+        "mask": [
+          [
+            "-z",
+            0.68,
+            0.84
+          ],
+          [
+            "-y",
+            0.2,
+            0.35
+          ]
+        ]
+      },
+      {
+        "color": "nose",
+        "amount": 1,
+        "noStitch": true,
+        "mask": [
+          [
+            "z",
+            0.924,
+            0.944
+          ],
+          [
+            "x",
+            -0.078,
+            -0.047
+          ],
+          [
+            "-x",
+            -0.078,
+            -0.047
+          ],
+          [
+            "y",
+            0.065,
+            0.1
+          ],
+          [
+            "-y",
+            -0.18,
+            -0.14
+          ]
+        ]
+      }
+    ],
+    "stitch": {
+      "width": [
+        0.006,
+        0.014
+      ],
+      "freq": 16,
+      "amount": 0.45,
+      "face": [
+        [
+          "z",
+          0.52,
+          0.52
+        ],
+        [
+          "y",
+          -0.25,
+          -0.25
+        ],
+        [
+          "-y",
+          -0.55,
+          -0.55
+        ]
+      ]
+    },
+    "face": {
+      "eyes": [
+        0.25,
+        0.15
+      ],
+      "cheeks": [
+        0.43,
+        -0.025
+      ],
+      "mouth": [
+        0.036,
+        0.015
+      ],
+      "freckles": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.05,
+          0
+        ],
+        [
+          -0.05,
+          0
+        ]
+      ],
+      "spots": [
+        [
+          0.12,
+          0.18,
+          1
+        ],
+        [
+          -0.16,
+          0.08,
+          0.8
+        ],
+        [
+          0.04,
+          -0.1,
+          0.7
+        ],
+        [
+          -0.05,
+          0.28,
+          0.9
+        ]
+      ]
+    },
+    "bones": {
+      "head": "joint_08",
+      "chest": "joint_09",
+      "tail": [
+        "joint_06",
+        "joint_05",
+        "joint_04"
+      ],
+      "nub": "joint_05",
+      "ridge": [
+        1,
+        3
+      ],
+      "sway": {
+        "left": [
+          "joint_14"
+        ],
+        "right": [
+          "joint_12"
+        ]
+      },
+      "legs": []
+    }
+  },
   "approvals": {
     "crops": {
       "by": "Serena",

@@ -34,6 +34,7 @@ STAGING = os.path.join(ROOT, 'workshop', 'staging')
 CREDIT_LOG = os.path.join(ROOT, 'docs', 'Meshy-Credit-Log.md')
 API = os.environ.get('MESHY_API_BASE', 'https://api.meshy.ai/openapi/v1')
 ESTIMATE = {'generate': 20, 'remesh': 5, 'rig': 5}
+LEAK_MAX, TEAR_MAX = 30, 25  # functional rig checks; see cmd_manifest
 ENDPOINT = {'generate': 'multi-image-to-3d', 'remesh': 'remesh', 'rig': 'rigging'}
 STAGES = ['planned', 'crops-proposed', 'crops-approved', 'generated', 'remeshed', 'rigged',
           'validated', 'shape-approved', 'integrated', 'rejected']
@@ -314,6 +315,23 @@ def cmd_manifest(reg, name, args):
         gb.get('sway', {}).get('left', []) + gb.get('sway', {}).get('right', []) + [l[0] for l in gb.get('legs', [])]
     missing = sorted({n for n in named if n and n not in bones})
     info['checks'].append(geometry._check('every bone named in spec.json game.bones exists in the rig', not missing, missing or None))
+    if gb and not missing:
+        # Functional rig checks, turning bones the way the game does. Ears and tips sway on Z: count vertices
+        # outside the bone's own region that move more than 0.02 units (dragging the skull). Legs swing on X
+        # by +-0.35 in both walking phases: count triangle edges stretched past twice their length (tearing).
+        sway = gb.get('sway', {}).get('left', []) + gb.get('sway', {}).get('right', [])
+        leaks = {n: geometry.leak(path, n, 'z', 0.25) for n in sway}
+        bad = {k: v for k, v in leaks.items() if v > LEAK_MAX}
+        info['checks'].append(geometry._check(f'swaying bones move at most {LEAK_MAX} vertices outside their own region',
+                                              not bad, bad or leaks or None))
+        legs = gb.get('legs', [])
+        if legs:
+            tears = {ph: geometry.stretch(path, {n: ('x', 0.35 * s * ph) for n, s in legs}) for ph in (1, -1)}
+            info['checks'].append(geometry._check(f'stepping legs stretch at most {TEAR_MAX} edges past twice their length',
+                                                  max(tears.values()) <= TEAR_MAX, tears))
+        own = geometry.owned(path)
+        thin = {r: own.get(gb.get(r), 0) for r in ('head', 'chest') if gb.get(r) and own.get(gb.get(r), 0) < 50}
+        info['checks'].append(geometry._check('head and chest bones each carry part of the body', not thin, thin or None))
     measured = geometry.measure(path, spec.get('landmarks', {}))
     missed = sorted(k for k, v in measured.items() if not v['hit'])
     info['checks'].append(geometry._check('every landmark ray hits the surface', not missed, missed or None))

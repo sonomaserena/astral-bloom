@@ -190,6 +190,105 @@ def surface(pos, tris, origin, direction):
     return {'point': _r([origin[i] + direction[i] * d for i in range(3)]), 'normal': _r([x / ln for x in n])}
 
 
+def _axis_rot(axis, angle):
+    c, s = math.cos(angle), math.sin(angle)
+    return {'x': [[1, 0, 0, 0], [0, c, -s, 0], [0, s, c, 0], [0, 0, 0, 1]],
+            'y': [[c, 0, s, 0], [0, 1, 0, 0], [-s, 0, c, 0], [0, 0, 0, 1]],
+            'z': [[c, -s, 0, 0], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]}[axis]
+
+
+def pose(path, turns):
+    """Model-space positions after linear-blend skinning with some joints turned.
+
+    turns: {bone name: (axis 'x'|'y'|'z', radians)}, each a local rotation on top of the rest pose,
+    the way the game turns bones. Returns (rest positions, posed positions, triangles, the Glb).
+    """
+    g = Glb(path)
+    pos, tris, prim = g.mesh()
+    nodes, skin = g.json['nodes'], g.json['skins'][0]
+    joints = skin['joints']
+    parent = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
+    names = {nd.get('name'): i for i, nd in enumerate(nodes)}
+    turn = {names[n]: _axis_rot(a, r) for n, (a, r) in turns.items()}
+    posed = {}
+
+    def world(i):
+        if i not in posed:
+            m = _local(nodes[i])
+            if i in turn:
+                m = _mul(m, turn[i])
+            posed[i] = m if i not in parent else _mul(world(parent[i]), m)
+        return posed[i]
+    ibm = [[[f[c * 4 + r] for c in range(4)] for r in range(4)] for f in g.accessor(skin['inverseBindMatrices'])]
+    skinm = [_mul(world(j), ibm[k]) for k, j in enumerate(joints)]
+    J, W = g.accessor(prim['attributes']['JOINTS_0']), g.accessor(prim['attributes']['WEIGHTS_0'])
+    out = []
+    for p, js, ws in zip(pos, J, W):
+        q = [0.0, 0.0, 0.0]
+        for j, w in zip(js, ws):
+            if w:
+                t = _apply(skinm[j], p)
+                q = [q[k] + w * t[k] for k in range(3)]
+        out.append(tuple(q))
+    return pos, out, tris, g
+
+
+def leak(path, bone, axis='z', angle=0.25, threshold=0.02):
+    """Vertices outside a bone's own region that move more than threshold when only that bone turns.
+
+    A bone's own region is the vertices whose largest skin weight belongs to it or to one of its
+    descendants. Turning an ear or tip should move the ear, not the skull: a big count means the bone
+    would drag the head with it.
+    """
+    pos, moved, _, g = pose(path, {bone: (axis, angle)})
+    nodes, joints = g.json['nodes'], g.json['skins'][0]['joints']
+    b = next(i for i, nd in enumerate(nodes) if nd.get('name') == bone)
+    sub, todo = set(), [b]
+    while todo:
+        i = todo.pop()
+        sub.add(i)
+        todo += nodes[i].get('children', [])
+    own = {k for k, j in enumerate(joints) if j in sub}
+    prim = g.mesh()[2]
+    J, W = g.accessor(prim['attributes']['JOINTS_0']), g.accessor(prim['attributes']['WEIGHTS_0'])
+    count = 0
+    for p, q, js, ws in zip(pos, moved, J, W):
+        if js[max(range(4), key=lambda k: ws[k])] not in own and math.dist(p, q) > threshold:
+            count += 1
+    return count
+
+
+def stretch(path, turns, factor=2.0):
+    """Triangle edges that stretch past factor times their rest length in a pose: where the skin would tear."""
+    pos, moved, tris, _ = pose(path, turns)
+    seen, over = set(), 0
+    for t in tris:
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            if (b, a) in seen:
+                continue
+            seen.add((a, b))
+            r = math.dist(pos[a], pos[b])
+            if r > 1e-5 and math.dist(moved[a], moved[b]) > factor * r:
+                over += 1
+    return over
+
+
+def owned(path):
+    """{bone name: vertices whose largest skin weight belongs to that bone or one of its descendants}."""
+    g = Glb(path)
+    prim = g.mesh()[2]
+    nodes, joints = g.json['nodes'], g.json['skins'][0]['joints']
+    J, W = g.accessor(prim['attributes']['JOINTS_0']), g.accessor(prim['attributes']['WEIGHTS_0'])
+    direct = [0] * len(joints)
+    for js, ws in zip(J, W):
+        direct[js[max(range(4), key=lambda k: ws[k])]] += 1
+    slot = {j: k for k, j in enumerate(joints)}
+
+    def total(i):
+        return (direct[slot[i]] if i in slot else 0) + sum(total(c) for c in nodes[i].get('children', []))
+    return {nodes[j].get('name'): total(j) for j in joints}
+
+
 def measure(path, landmarks):
     """landmarks: {name: {'view': 'front'|'top'|..., 'at': [a, b], 'mirror': bool}} -> measured points."""
     pos, tris, _ = Glb(path).mesh()

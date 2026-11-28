@@ -1,6 +1,6 @@
 {
   "asset": "hatchling-bunny",
-  "model_sha256": "286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90",
+  "model_sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
   "joint_count": 30,
   "space": "model bind pose: +Y up, face toward +Z (same as manifest and renders)",
   "mesh_bounds": {
@@ -42,13 +42,13 @@
         ],
         "max": [
           0.455,
-          -0.363,
+          -0.383,
           -0.103
         ],
         "centroid": [
           0.009,
-          -0.557,
-          -0.344
+          -0.564,
+          -0.346
         ]
       }
     },
@@ -163,13 +163,13 @@
         ],
         "max": [
           0.264,
-          -0.325,
-          -0.404
+          -0.455,
+          -0.399
         ],
         "centroid": [
-          0.017,
-          -0.64,
-          -0.606
+          0.008,
+          -0.649,
+          -0.602
         ]
       }
     },
