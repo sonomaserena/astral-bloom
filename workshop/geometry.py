@@ -14,7 +14,8 @@ WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 
 class Glb:
     def __init__(self, path):
-        data = open(path, 'rb').read()
+        with open(path, 'rb') as f:
+            data = f.read()
         self.path, self.bytes, self.sha256 = path, len(data), hashlib.sha256(data).hexdigest()
         magic, version, _ = struct.unpack_from('<4sII', data, 0)
         if magic != b'glTF' or version != 2:
@@ -197,11 +198,31 @@ def _axis_rot(axis, angle):
             'z': [[c, -s, 0, 0], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]}[axis]
 
 
+def _turn_matrix(v):
+    """One bone's turn: (axis, radians) as before, or {'x': r, 'y': r, 'z': r, 's': scale}.
+
+    The dict form applies x, then y, then z (each local to the bone), then a uniform scale. The game
+    must compose a bone's turn in the same order.
+    """
+    if not isinstance(v, dict):
+        a, r = v
+        return _axis_rot(a, r)
+    m = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    for a in 'xyz':
+        if v.get(a):
+            m = _mul(m, _axis_rot(a, v[a]))
+    s = v.get('s', 1)
+    if s != 1:
+        m = _mul(m, [[s, 0, 0, 0], [0, s, 0, 0], [0, 0, s, 0], [0, 0, 0, 1]])
+    return m
+
+
 def pose(path, turns):
     """Model-space positions after linear-blend skinning with some joints turned.
 
-    turns: {bone name: (axis 'x'|'y'|'z', radians)}, each a local rotation on top of the rest pose,
-    the way the game turns bones. Returns (rest positions, posed positions, triangles, the Glb).
+    turns: {bone name: (axis 'x'|'y'|'z', radians) or {'x', 'y', 'z', 's'}}, each a local rotation (and
+    optional scale) on top of the rest pose, the way the game turns bones. Returns (rest positions,
+    posed positions, triangles, the Glb).
     """
     g = Glb(path)
     pos, tris, prim = g.mesh()
@@ -209,7 +230,7 @@ def pose(path, turns):
     joints = skin['joints']
     parent = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
     names = {nd.get('name'): i for i, nd in enumerate(nodes)}
-    turn = {names[n]: _axis_rot(a, r) for n, (a, r) in turns.items()}
+    turn = {names[n]: _turn_matrix(v) for n, v in turns.items()}
     posed = {}
 
     def world(i):
@@ -271,6 +292,62 @@ def stretch(path, turns, factor=2.0):
             if r > 1e-5 and math.dist(moved[a], moved[b]) > factor * r:
                 over += 1
     return over
+
+
+def deform(path, turns, factor=2.0, crush=0.1, leak_threshold=0.02):
+    """How a pose treats the skin, from one skinning pass.
+
+    stretched: triangle edges longer than factor x their rest length (the skin would tear).
+    crushed:   triangles whose area falls below crush x their rest area (the skin folds into itself).
+    leaked:    vertices owned by no turned bone (nor any of their descendants) that still move more than
+               leak_threshold: a small bone such as a tuft dragging the head with it.
+    """
+    pos, moved, tris, g = pose(path, turns)
+    seen, stretched = set(), 0
+    for t in tris:
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            if (b, a) in seen:
+                continue
+            seen.add((a, b))
+            r = math.dist(pos[a], pos[b])
+            if r > 1e-5 and math.dist(moved[a], moved[b]) > factor * r:
+                stretched += 1
+
+    def area(p, t):
+        a, b, c = p[t[0]], p[t[1]], p[t[2]]
+        u = [b[i] - a[i] for i in range(3)]
+        v = [c[i] - a[i] for i in range(3)]
+        return math.sqrt((u[1] * v[2] - u[2] * v[1]) ** 2 + (u[2] * v[0] - u[0] * v[2]) ** 2 + (u[0] * v[1] - u[1] * v[0]) ** 2)
+    crushed = 0
+    for t in tris:
+        r = area(pos, t)
+        if r > 1e-9 and area(moved, t) < crush * r:
+            crushed += 1
+    nodes, joints = g.json['nodes'], g.json['skins'][0]['joints']
+    names = {nd.get('name'): i for i, nd in enumerate(nodes)}
+    sub, todo = set(), [names[n] for n in turns]
+    while todo:
+        i = todo.pop()
+        sub.add(i)
+        todo += nodes[i].get('children', [])
+    own = {k for k, j in enumerate(joints) if j in sub}
+    prim = g.mesh()[2]
+    J, W = g.accessor(prim['attributes']['JOINTS_0']), g.accessor(prim['attributes']['WEIGHTS_0'])
+    leaked = sum(1 for p, q, js, ws in zip(pos, moved, J, W)
+                 if js[max(range(4), key=lambda k: ws[k])] not in own and math.dist(p, q) > leak_threshold)
+    return {'stretched': stretched, 'crushed': crushed, 'leaked': leaked, 'posed': moved}
+
+
+def dominant(path):
+    """{bone name: vertices whose largest skin weight is that bone itself} (not counting descendants)."""
+    g = Glb(path)
+    prim = g.mesh()[2]
+    nodes, joints = g.json['nodes'], g.json['skins'][0]['joints']
+    J, W = g.accessor(prim['attributes']['JOINTS_0']), g.accessor(prim['attributes']['WEIGHTS_0'])
+    out = {nodes[j].get('name'): 0 for j in joints}
+    for js, ws in zip(J, W):
+        out[nodes[joints[js[max(range(4), key=lambda k: ws[k])]]].get('name')] += 1
+    return out
 
 
 def owned(path):

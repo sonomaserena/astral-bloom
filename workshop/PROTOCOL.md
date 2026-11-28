@@ -14,8 +14,9 @@ An asset's registry `sheet` is the image its crops are cut from. Usually that's 
 | --- | --- | --- |
 | Propose crop boxes for the stage's front, side and back views | ChatGPT | `registry.json`: the asset's `crops.boxes`, status `crops-proposed` |
 | Approve the crops | Serena | ChatGPT records it in `registry.json` under `approvals.crops` |
-| Produce: generate, remesh, rig, render, check | Key holder (normally a Claude Code session) | `registry.json`, `staging/<asset>/model.glb`, `renders/`, `manifest.json`, the credit log |
-| Review the shape and write the spec | ChatGPT | `staging/<asset>/spec.json`, a short review in `staging/<asset>/NOTES.md` |
+| Produce: generate, remesh, rig, render, check | Key holder (normally a Claude Code session) | `registry.json`, `staging/<asset>/model.glb`, `renders/`, `manifest.json`, the credit log. For rig `none`: generate and remesh only, into `staging/<asset>/base.glb` |
+| Review the shape and write the spec | ChatGPT | `staging/<asset>/spec.json`, a short review in `staging/<asset>/NOTES.md`. For rig `none`, the spec also holds the skeleton, motions and sockets |
+| Articulate (rig `none` only): build the skeleton locally, draw the poses, check | Anyone; free, no Meshy key | `registry.json`, `staging/<asset>/model.glb`, `renders/poses.png`, `manifest.json` |
 | Approve the shape | Serena | ChatGPT records it under `approvals.shape`, with the model's sha256 |
 | Integrate, test, release | Claude Code | `prototype/`, the workflows, status `integrated` |
 
@@ -23,7 +24,7 @@ One writer per area keeps branches from colliding. ChatGPT never edits `prototyp
 
 ## Stages
 
-`planned` → `crops-proposed` → `crops-approved` → `generated` → `remeshed` → `rigged` → `validated` → `shape-approved` → `integrated`. An asset can also become `rejected`. `workshop.py` moves the production stages itself, and people move the rest.
+`planned` → `crops-proposed` → `crops-approved` → `generated` → `remeshed` → `rigged` → `validated` → `shape-approved` → `integrated`. An asset whose rig is `none` goes `remeshed` → `articulated` → `validated` instead. An asset can also become `rejected`. `workshop.py` moves the production stages itself, and people move the rest.
 
 ## Credits
 
@@ -35,9 +36,49 @@ One writer per area keeps branches from colliding. ChatGPT never edits `prototyp
 
 ## Local corrections and functional rig checks
 
-A small fault in a generated model is fixed locally before paying Meshy again. Each fix is a script in `workshop/fixes/`, applied with `python3 workshop/fixes/apply.py ASSET SCRIPT "what it does"`, which records the script and both hashes under the asset's `local_edits`. A fix changes the model's hash, so it needs a fresh shape approval.
+A small fault in a generated model is fixed locally before paying Meshy again. Each fix is a script in `workshop/fixes/`, applied with `python3 workshop/fixes/apply.py ASSET SCRIPT "what it does"`, which records the script and both hashes under the asset's `local_edits`. A fix changes the model's hash, so it needs a fresh shape approval. For an asset articulated locally, a fix to the sculpt itself takes `--base`: it edits the unrigged `base.glb`, so the fix survives every rebuild of the skeleton. Run `articulate` again afterwards.
 
 The manifest checks a rig by what the game does with it, not by counting bones. Each bone in `spec.json` `game.bones.sway` is turned 0.25 rad on Z and may move at most 30 vertices outside its own region (more means it drags the skull). The `legs` are swung ±0.35 rad on X in both walking phases and may stretch at most 25 triangle edges past twice their length (more means the skin tears). The head and chest bones must each carry part of the body. A registry `limits.bones_min` per asset guards against a rig being swapped. `fixes/skeleton_report.py` and `fixes/pose_render.py` make the skeleton and pose pictures for review.
+
+## Local articulation (rig `none`)
+
+Meshy's rigger takes only humanoids (`biped`) and four-legged animals (`quadruped`). Anything else, Button first, has rig `none`: Meshy generates and remeshes it, and the workshop builds its skeleton itself.
+
+1. **Produce** sends only the generate and remesh steps, about 25 credits, and never calls the rigger. It downloads the remeshed model straight away into `staging/<asset>/base.glb`, because Meshy deletes API models after three days. It draws the grey renders and stops at `remeshed`. Running it again pays for nothing. An asset whose rig is anything but `biped`, `quadruped` or `none` is refused before a single credit is spent.
+2. **ChatGPT reviews the base renders** as for any shape, then writes `spec.json` from the asset's template (Button's is [`templates/button-spec.json`](templates/button-spec.json)). It keeps every joint name, motion and angle, and replaces the pivots, regions and socket points with positions read off the renders.
+3. **Articulate** (`workshop.py articulate ASSET`, free) builds `model.glb` from the base and the spec, records both hashes under the asset's `articulation`, draws `renders/poses.png` and writes the manifest. If every check passes, the asset is `validated`. Changing the spec and running it again is the normal way to tune. Once the shape is approved it refuses to rebuild, because that would change the approved file.
+4. **Serena approves the articulated model** with `approvals.shape`, as for any asset. The hash is the articulated `model.glb`, so the approval covers the skeleton and the weights too.
+
+**How the skeleton is made.** Each joint has a pivot and, except the root, a region: an ellipsoid with a soft edge, cut by optional gates along an axis. Every vertex starts wholly on the root, and each joint takes the share of its parent's weight that its region gives the vertex, so blends follow the hierarchy. A joint with `"mirror": true` becomes `.L` (+X, the creature's own left) and `.R`. A joint with `"skin": false` owns no skin. It is an attachment point for a separately built procedural piece. Joints rest unrotated, as the game requires. [`articulation.py`](articulation.py) documents the format.
+
+**What the manifest checks.** Every articulation joint exists. Every skinned joint is the strongest influence on at least 20 vertices. Attach-only joints own none. Every motion in the spec, single or combined, is posed and may tear (stretch past twice its length) at most 25 triangle edges and crush (shrink below a tenth of its area) at most 25 triangles. A motion marked `"leak": true` (sways of small parts like the tuft) may also drag at most 30 vertices outside the bones it turns. Every transition is checked at each intermediate step, not only at its ends. Sockets must sit on a real joint, near the surface. Angles are radians, local to the joint, applied x, then y, then z, then `s` for a uniform scale. The game composes turns the same way.
+
+**Button's skeleton: ten joints.**
+
+| Joint | Parent | What it does |
+| --- | --- | --- |
+| `body` | (root) | At the hips; owns the lower body. The game moves and scales it for hops, perching, landing squash and walking. |
+| `chest` | `body` | Breast and upper body: the scolding puff (scale), leaning forward to hop. Parent of the head and wings. |
+| `head` | `chest` | Quick tilts, nods, looking about, the guilty sideways look, tucking down to sleep. Carries the beak socket. |
+| `tuft.1` | `head` | Base of the tuft: sways, bristles when he scolds, droops forward in sleep. |
+| `tuft.2` | `tuft.1` | Tip of the tuft, so it bends and flops instead of tipping over stiffly. |
+| `wing.L`, `wing.R` | `chest` | Folding, fluttering, flight, scolding flares, wrapping over the chest to sleep, clutching the pebble. |
+| `tail` | `body` | Flicks, balance on landing, lifting in flight. |
+| `foot.L`, `foot.R` | `body` | Little steps, tucking up on a hop or in flight, gripping a perch. |
+
+Two sockets hang carried objects: `beak` on the head (the sealed letter) and `clutch` on the chest (the pebble between his wings). His template tests 22 motions, 7 of them combined poses (scold, sleep, flight, carrying the letter, the guilty pebble, perching, the hop crouch), and 7 transitions between them.
+
+**Full wing articulation is a requirement.** If the fused sculpt can't fly without tearing (the synthetic test bird can't: flight tears about 65 edges while every other gesture passes), the fallback keeps the same skeleton. The sculpted wings are pressed into the body with a local fix on the base. The wing joints become `"skin": false`, and the game hangs procedural felt wings on them, the way the hatchlings' wings are built. Serena chooses the fallback from the measurements, and the bone names the game drives don't change.
+
+**A beak for later.** Button's first beak is solid: his chirps and scolding come from head movement, the puff and his voice. An opening beak can come later as an eleventh joint, `beak`, a child of `head` with a region over the beak. Opening it cleanly may also need the lower beak separated from the head on the base. Adding it changes the model's hash, so it needs a fresh shape approval. It renames nothing, so game code written for the ten joints keeps working. The name `beak` is reserved for it.
+
+**Tests.** `python3 workshop/tests/test_articulation.py` (about a minute, no network, no credits) covers it end to end:
+
+- the real bunny hatchling mesh, its Meshy rig stripped and rebuilt with a ten-joint skeleton;
+- a synthetic bird with fused wings (every gesture but flight passes, and the manifest refuses it);
+- the same bird with the procedural-wing fallback (everything passes);
+- the command line against a fake Meshy server, proving rig `none` never reaches the rigger, the biped path is unchanged, and an unsettled rig spends nothing;
+- every committed hatchling manifest recomputing identically.
 
 ## Rules that never bend
 
@@ -58,4 +99,6 @@ python3 workshop/workshop.py produce hatchling-fox         # needs MESHY_API_KEY
 python3 workshop/workshop.py render hatchling-fox
 python3 workshop/workshop.py manifest hatchling-fox
 python3 workshop/workshop.py check                         # what the release runs
+python3 workshop/workshop.py articulate resident-button    # rig "none": skeleton, poses, manifest (free)
+python3 workshop/tests/test_articulation.py                # the workshop's own tests (no network, no credits)
 ```

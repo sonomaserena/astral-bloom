@@ -143,3 +143,24 @@ The closed egg is a spiral of felt bands in the two star colours, alternating, w
 - **`open`**: how far the petals fold out, in degrees from closed, and how much of the twist relaxes as they open (1 is fully upright).
 
 Don't judge colour. The game supplies the two star colours and the felt.
+
+## Button (CH-03): a skeleton built here, not by Meshy
+
+Serena approved custom procedural animation for Button on November 28, 2026, and his registry entry has `rig: none`. Meshy's rigger only takes humanoids and four-legged animals. Production generates and remeshes him (about 25 credits) and downloads the unrigged model as `workshop/staging/resident-button/base.glb`. It never calls the rigger. The workshop then builds his skeleton locally. The full method is in the [protocol](../workshop/PROTOCOL.md#local-articulation-rig-none). Your part changes in three places:
+
+1. **Shape review of the base.** Review `renders/front|side|back|top.png` of the unrigged base the usual way: silhouette, the strong upright tuft, the plump body, the beak facing +Z, no beret, no extra pieces. Note how the wings sit against the body. If they're fused into it, say so in `NOTES.md`, because it decides whether he can fly without tearing.
+2. **The spec.** Copy [`workshop/templates/button-spec.json`](../workshop/templates/button-spec.json) to `workshop/staging/resident-button/spec.json`. Keep every joint name, the hierarchy, every motion and transition and their angles. Replace only the numbers that depend on his real shape, reading them off the render grids the same way you read landmarks:
+   - each joint's `pivot`: the hip, the base of the neck blend, the base and middle of the tuft, each shoulder, the root of the tail, each ankle;
+   - each `region`: the ellipsoid `centre` and `radii` around the part the joint moves, the `soft` edge, and the `gates` that stop it at the right place (`["y", from, to]` rises from 0 at `from` to 1 at `to`; `sx` measures outward on the joint's own side);
+   - the two `sockets`: the beak tip, where the letter is held, and the front of the chest between the wings, where the pebble sits.
+
+   Mirrored joints (`wing`, `foot`) are written once, for his left (+X), and the right side is made automatically. Add his `landmarks` and `game` block as for the hatchlings when Claude Code asks; the skeleton doesn't need them.
+3. **Reading the results.** Ask the key holder, or any Claude Code session, to run `python3 workshop/workshop.py articulate resident-button`. It costs nothing and can be rerun as often as you like. Then read:
+   - `renders/poses.png`: front and side of the model in every motion. Look for skin pulled into points, a wing dragging the body with it, a tuft that bends the skull.
+   - `manifest.json`: under `checks`, one line each for joint ownership, all motions and all transitions. Under `motions`, the torn, crushed and dragged counts for every motion and every transition step.
+
+   If a motion fails, first adjust that joint's region (a softer edge or a wider gate spreads the bend), then rerun. Keep the angles: they are what the game needs. If full flight still tears, the wings are fused too tightly to spread. Tell Serena with the numbers. The approved fallback keeps every joint name. A local fix presses the sculpted wings into the body, the wing joints become `"skin": false` (and lose their regions), and the game hangs procedural felt wings on them.
+
+When `articulate` reports all checks passing, the status is `validated`. Show Serena the base renders, `poses.png` and the manifest summary. Record her shape approval with the articulated `model.glb`'s sha256 (from the manifest's `file`), exactly as for the hatchlings.
+
+Button's beak stays solid for now: head movement, the puff and his voice carry his chirps and scolding. A separate `beak` joint is reserved for a later refinement; don't add one.
