@@ -7,7 +7,7 @@ Check this log before every paid Meshy task and add a row after it. Ask the owne
 ## Current month
 
 Billing date: credits reset on December 28, 2026 (the API reports the reset time).
-Credits left: 915 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
+Credits left: 895 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
 
 | Date | Model | Task | Credits | Left | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -24,6 +24,8 @@ Credits left: 915 (the account opened with 1,100 monthly credits, not the 1,000 
 | 2026-11-28 | Bunny Hatchling (CH-06) | Remesh | 5 | 985 | Task 01a22096. (workshop) |
 | 2026-11-28 | Bunny Hatchling (CH-06) | Rig | 5 | 980 | Task 01a22096. (workshop) |
 | 2026-11-28 | Mrs. Birdsong (CH-02) | Multi-image to 3D, mesh only | 20 | 915 | Task 01a222fd. (workshop) |
+| 2026-11-28 | Mrs. Birdsong (CH-02) | Remesh | 5 | 900 | Task 01a222fe. (workshop) |
+| 2026-11-28 | Mrs. Birdsong (CH-02) | Rig | 5 | 895 | Task 01a222ff. (workshop) |
 
 ## Estimate for the whole pass
 

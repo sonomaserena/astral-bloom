@@ -605,7 +605,7 @@
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "generated",
+      "status": "rigged",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
@@ -643,7 +643,10 @@
         "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
         "2026-11-28 generate submitted (01a222fd)",
         "2026-11-28 generate succeeded, 20 credits",
-        "2026-11-28 remesh submitted (01a222fe)"
+        "2026-11-28 remesh submitted (01a222fe)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a222ff)",
+        "2026-11-28 rig succeeded, 5 credits"
       ],
       "approvals": {
         "crops": {
@@ -687,9 +690,23 @@
         },
         "remesh": {
           "task": "01a222fe-2eba-76e5-a8a8-85f92cf6cd89",
-          "status": "submitted",
-          "date": "2026-11-28"
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a222ff-22f6-7550-9a28-542ffb8a9a5b",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
         }
+      },
+      "model": {
+        "path": "workshop/staging/resident-birdsong/model.glb",
+        "sha256": "cea3f5c8c4250cdb99f82a341e147394d7b03bc98822aeb18f3e2e4c196859e9",
+        "bytes": 1600480
       }
     },
     "resident-button": {
