@@ -585,7 +585,7 @@
       "label": "The Angler (CH-01)",
       "kind": "resident",
       "resident": "angler",
-      "status": "crops-proposed",
+      "status": "crops-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
         "sha256": "e006754676aa121fe2fbe829326041411627c4131be36c22bb07565c087f0306",
@@ -629,10 +629,43 @@
       "history": [
         "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
         "2026-11-28 sheet switched to the CH-01-P production turnaround Serena supplied (empty-handed front, side and back); CH-01 kept as concept_sheet. No crop boxes had been proposed on CH-01, so none were cleared. Still planned: ChatGPT proposes crops from CH-01-P, then Serena approves.",
-        "2026-11-28 ChatGPT proposed rod-free CH-01-P front/side/back crops from the exact registered 1448 x 1086 PNG (source SHA-256 verified); complete hat, ribbon tails, hands and shoes; caption excluded. Awaiting owner crop approval."
+        "2026-11-28 ChatGPT proposed rod-free CH-01-P front/side/back crops from the exact registered 1448 x 1086 PNG (source SHA-256 verified); complete hat, ribbon tails, hands and shoes; caption excluded. Awaiting owner crop approval.",
+        "2026-11-28 Serena approved Angler crops; registered source SHA-256 and exact 768 x 768 RGB crop pixel hashes verified. Owner explicitly instructed not to initiate Meshy yet."
       ],
       "accessories": {
         "rod": "The reed rod, line and cork float are separate accessories the game builds and animates in code. They are never part of the body mesh, and CH-01-P deliberately leaves them out."
+      },
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I approve all three crop proposals visually. Record the Angler's crop approval ... Do not initiate Meshy yet.",
+          "boxes": {
+            "front": [
+              45,
+              135,
+              505,
+              875
+            ],
+            "side": [
+              505,
+              135,
+              945,
+              875
+            ],
+            "back": [
+              950,
+              135,
+              1415,
+              875
+            ]
+          },
+          "pixel_sha256": {
+            "front": "c8d751f29dcc1257125f927a94ef661c01e88303df04bf4af0410031aac88d21",
+            "side": "1bffa60823bd662c376f247b233b25c970fd35517e21fe812690fd759801901e",
+            "back": "95c418e0c81f6962e07399095ba2c1e5806d8689e1d8713bc38b704e7e4b7344"
+          }
+        }
       }
     },
     "resident-birdsong": {
