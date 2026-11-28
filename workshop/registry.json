@@ -527,7 +527,8 @@
       "history": [
         "2026-11-28 registered as planned; approach (code-built or Meshy front view, no rig) awaits Serena",
         "2026-11-28 Serena approved building the egg in code (\"I approve your recommendations\"); no crops or credits. ChatGPT writes spec.json next.",
-        "2026-11-28 owner explicitly approved CH-13 procedural egg specification; ready for Claude Code implementation and subsequent visual approval. No Meshy credits authorized or spent."
+        "2026-11-28 owner explicitly approved CH-13 procedural egg specification; ready for Claude Code implementation and subsequent visual approval. No Meshy credits authorized or spent.",
+        "2026-11-28 built in code (buildFeltEgg in prototype/world/world.js); review renders in workshop/staging/egg/renders/; awaiting ChatGPT review and Serena's visual approval. Not released."
       ],
       "source": "code",
       "approvals": {

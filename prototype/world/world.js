@@ -1903,11 +1903,122 @@ $('sample').addEventListener('click', () => begin(SAMPLE));
 
 /* ---------- Hatching by the door, under the real sky ---------- */
 let H = null;
-function eggTexture(c1, c2) {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
-  const gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-  g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 5, 0, 7); g.fill(); }
-  return {g, tex:new T.CanvasTexture(c)};
+/* ---------- The felt egg (CH-13), built in code ----------
+   The values are workshop/staging/egg/spec.json, approved by Serena on November 28, 2026; lengths are
+   fractions of the egg's width. Eight felt bands spiral round the egg in the two star colours, a braided
+   cord along every seam and pale seed stitches on each band. Each band is also a petal: above a hinge low
+   on the egg it can fold outward and untwist, so the spiral opens into a lotus. Nothing hints at the family. */
+const EGG_SPEC = {aspect:1.24, taper:.16, bands:8, twist:.46, puff:.05, cord:{width:.038, height:.02}, speckle:{per_band:14, size:.011}, hinge:.23, open:{angle:72, untwist:.82}};
+const EGG_W = 1, EGG_LIFT = .02;
+function eggProfile(S) {
+  // An upright egg: a sine lune whose upper half narrows by the taper, scaled to the approved width and height.
+  const raw = v => { const c = -Math.cos(Math.PI * v); return [Math.sin(Math.PI * v) * (1 - S.taper * c), (1 + c) / 2]; };
+  let m = 0; for (let i = 0; i <= 400; i++) m = Math.max(m, raw(i / 400)[0]);
+  const R = EGG_W / 2, H = S.aspect * EGG_W, at = v => { const [r, y] = raw(Math.min(1, Math.max(0, v))); return [r / m * R, y * H]; };
+  const prof = v => { const [r, y] = at(v), [r0, y0] = at(v - 1e-3), [r1, y1] = at(v + 1e-3); const nr = y1 - y0, ny = r0 - r1, l = Math.hypot(nr, ny) || 1; return {r, y, nr:nr / l, ny:ny / l}; };
+  return {R, H, prof, vOf:y => Math.acos(Math.min(1, Math.max(-1, 1 - 2 * y / H))) / Math.PI};
+}
+function eggMaterial(color, U, H, side) {
+  const m = new T.MeshToonMaterial({color, gradientMap:ramp, side});
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, {uFelt:{value:FELT_NAP}, uRim:FOLK.uRim, uRimK:FOLK.uRimK, uNight:FOLK.uNight, uGlow:U.glow, uSeamGlow:U.seam, uLining:U.lining});
+    sh.vertexShader = `attribute vec3 aRest; attribute float aSeam; uniform float uSeamGlow[${U.seam.value.length}]; varying vec3 vRest; varying float vSeam;\n` + sh.vertexShader
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = aRest; vSeam = aSeam < 0. ? 0. : uSeamGlow[int(aSeam + .5)];');
+    sh.fragmentShader = 'uniform sampler2D uFelt; uniform vec3 uRim, uLining; uniform float uRimK, uNight, uGlow; varying vec3 vRest; varying float vSeam;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  // The felt nap, laid on from three sides in the closed egg's own space so it never swims as petals move.
+  vec3 bn = normalize(vRest - vec3(0., ${glf(H / 2)}, 0.)), w = pow(abs(bn), vec3(4.)); w /= w.x + w.y + w.z;
+  float nap = texture2D(uFelt, vRest.yz * 2.4).r * w.x + texture2D(uFelt, vRest.xz * 2.4).r * w.y + texture2D(uFelt, vRest.xy * 2.4).r * w.z;
+  diffuseColor.rgb *= .82 + .22 * nap;
+  // Inside, each petal is lined in a paler felt of its own star colour.
+  if (!gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, uLining * (.86 + .18 * nap), .3);`)
+      .replace('#include <output_fragment>', `outgoingLight += uRim * uRimK * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.5) * diffuseColor.rgb;
+  outgoingLight += diffuseColor.rgb * uNight * .12;
+  outgoingLight += vec3(1., .8, .5) * uGlow * (gl_FrontFacing ? .16 : .32);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .78, .36), vSeam * .55); outgoingLight = mix(outgoingLight, vec3(1.15, .86, .42), vSeam * .6);
+#include <output_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'felt-egg';
+  return m;
+}
+function buildFeltEgg(cA, cB) {
+  const S = EGG_SPEC, P = eggProfile(S), {R, H, prof} = P, nB = S.bands, D = 2 * Math.PI / nB, TW = 2 * Math.PI * S.twist;
+  // Two players of the same element share a star colour: the second band takes a paler tone of it, so the spiral still reads.
+  const A = new T.Color(cA), B = new T.Color(cB); if (A.getHex() === B.getHex()) B.lerp(new T.Color('#fff6ea'), .38);
+  const pos = [], petal = [], seam = [], idx = [], groups = [];
+  const pt = (th, v, out = 0) => { const q = prof(v), r = q.r + q.nr * out; return [r * Math.sin(th), q.y + q.ny * out, r * Math.cos(th)]; };
+  const add = (p, pe, se) => { pos.push(p[0], p[1], p[2]); petal.push(pe); seam.push(se); return pos.length / 3 - 1; };
+  const puffAt = (u, q) => S.puff * EGG_W * Math.pow(Math.sin(Math.PI * u), .7) * (q.r / R);
+  const group = (fn, mi) => { const s0 = idx.length; fn(); groups.push([s0, idx.length - s0, mi]); };
+  // Shell: one lune per band, puffed between its seams; the petals share their edges while closed.
+  const NU = 10, NV = 44, shell = p => { const b0 = pos.length / 3;
+    for (let j = 0; j <= NV; j++) { const v = j / NV, q = prof(v); for (let i = 0; i <= NU; i++) { const u = i / NU; add(pt((p + u) * D + TW * v, v, puffAt(u, q)), p, -1); } }
+    for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = b0 + j * (NU + 1) + i, b = a + NU + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); } };
+  // Cords: two thin strands along each seam, one on each petal's edge, weaving over each other like a braid.
+  const rho = S.cord.width * EGG_W / 4, NC = 150, SIDES = 6, strand = (p, e) => { const b0 = pos.length / 3, side = e ? -1 : 1, ph = e ? Math.PI : 0, C = [];
+    for (let j = 0; j <= NC; j++) { const v = .015 + .97 * j / NC, q = prof(v), k = Math.sqrt(Math.min(1, q.r / (.35 * R))), wv = 2 * Math.PI * 34 * v + ph;
+      C.push({c:pt((p + e) * D + TW * v + side * rho * k * (1 + .35 * Math.sin(wv)) / Math.max(q.r, .01), v, (S.cord.height * EGG_W - rho) * k), q, th:(p + e) * D + TW * v, r:rho * k * (1 + .22 * Math.cos(wv))}); }
+    C.forEach((s, j) => { const a = C[Math.max(0, j - 1)].c, b = C[Math.min(NC, j + 1)].c, Tn = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+      const N = new T.Vector3(Math.sin(s.th) * s.q.nr, s.q.ny, Math.cos(s.th) * s.q.nr), Bn = new T.Vector3().crossVectors(Tn, N).normalize(), N2 = new T.Vector3().crossVectors(Bn, Tn);
+      for (let i = 0; i < SIDES; i++) { const ang = i / SIDES * Math.PI * 2, cs = Math.cos(ang) * s.r, sn = Math.sin(ang) * s.r;
+        add([s.c[0] + N2.x * cs + Bn.x * sn, s.c[1] + N2.y * cs + Bn.y * sn, s.c[2] + N2.z * cs + Bn.z * sn], p, (p + e) % nB); } });
+    for (let j = 0; j < NC; j++) for (let i = 0; i < SIDES; i++) { const a = b0 + j * SIDES + i, a1 = b0 + j * SIDES + (i + 1) % SIDES; idx.push(a, a1, a + SIDES, a1, a1 + SIDES, a + SIDES); } };
+  // Seed stitches: small pale stitches lying on each band, the same on every egg.
+  let seed = 13; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const SP = S.speckle.size * EGG_W, ball = new T.SphereGeometry(1, 6, 4), bp = ball.attributes.position, bi = ball.index.array;
+  const stitches = p => { for (let k = 0; k < S.speckle.per_band; k++) {
+    let v; do v = .07 + .83 * rnd(); while (rnd() > prof(v).r / R);
+    const u = .2 + .6 * rnd(), q = prof(v), th = (p + u) * D + TW * v, c = pt(th, v, puffAt(u, q) + SP * .25);
+    const N = new T.Vector3(Math.sin(th) * q.nr, q.ny, Math.cos(th) * q.nr), t1 = new T.Vector3(Math.cos(th), 0, -Math.sin(th)), t2 = new T.Vector3().crossVectors(N, t1).normalize();
+    const ang = rnd() * Math.PI, dir = t1.multiplyScalar(Math.cos(ang)).add(t2.multiplyScalar(Math.sin(ang))), sd = new T.Vector3().crossVectors(dir, N), b0 = pos.length / 3;
+    for (let i = 0; i < bp.count; i++) { const x = bp.getX(i) * SP * 1.1, y = bp.getY(i) * SP * .35, z = bp.getZ(i) * SP * .5;
+      add([c[0] + dir.x * x + N.x * y + sd.x * z, c[1] + dir.y * x + N.y * y + sd.y * z, c[2] + dir.z * x + N.z * y + sd.z * z], p, -1); }
+    for (const i of bi) idx.push(b0 + i); } };
+  const bands = [...Array(nB).keys()];
+  group(() => bands.filter(p => p % 2 === 0).forEach(shell), 0);
+  group(() => bands.filter(p => p % 2 === 1).forEach(shell), 1);
+  group(() => bands.forEach(p => { strand(p, 0); strand(p, 1); }), 2);
+  group(() => bands.forEach(stitches), 3);
+  ball.dispose();
+  const geo = new T.BufferGeometry(), rest = new Float32Array(pos), pet = new Float32Array(petal);
+  geo.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); geo.setAttribute('aRest', new T.BufferAttribute(rest, 3)); geo.setAttribute('aSeam', new T.BufferAttribute(new Float32Array(seam), 1));
+  geo.setIndex(idx); for (const [st, n, mi] of groups) geo.addGroup(st, n, mi); geo.computeVertexNormals();
+  const U = {glow:{value:0}, seam:{value:new Array(nB).fill(0)}, lining:{value:new T.Color('#fff1dc')}};
+  const mid = A.clone().lerp(B, .5), mats = [eggMaterial(A, U, H, T.DoubleSide), eggMaterial(B, U, H, T.DoubleSide), eggMaterial(new T.Color('#fff0da').lerp(mid, .18), U, H, T.FrontSide), eggMaterial(new T.Color('#fffaf0'), U, H, T.FrontSide)];
+  const mesh = new T.Mesh(geo, mats); mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.y = EGG_LIFT;
+  // The storybook outline, pushed out along the surface so it follows the petals; only the shell carries it.
+  const line = new T.MeshBasicMaterial({color:'#5b4660', side:T.BackSide}), hide = new T.MeshBasicMaterial({visible:false});
+  line.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * .022;'); };
+  line.customProgramCacheKey = () => 'egg-line';
+  const ol = new T.Mesh(geo, [line, line, hide, hide]); ol.userData.isOutline = true; ol.raycast = () => {}; mesh.add(ol);
+  // Light inside: seen only through the seams until the petals open.
+  const core = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#ffe2a6', transparent:true, depthWrite:false, blending:T.AdditiveBlending, opacity:0}));
+  core.position.y = EGG_LIFT + H * .42; core.scale.setScalar(.8); core.raycast = () => {};
+  const pivot = new T.Group(); pivot.add(mesh, core);
+  // Fold each petal: untwist above the hinge, then tilt it outward about its own hinge line. The tilt grows along the
+  // petal, from none at the hinge to the full approved angle at the tip, so the petals flare like a lotus instead of lying flat.
+  const yh = S.hinge * H, vH = P.vOf(yh), rH = prof(vH).r, AO = S.open.angle * Math.PI / 180, bend = H - yh;
+  const axis = bands.map(p => { const th = (p + .5) * D + TW * vH; return [Math.sin(th), Math.cos(th)]; });
+  const vRest = new Float32Array(pet.length); for (let i = 0; i < pet.length; i++) vRest[i] = P.vOf(rest[3 * i + 1]) - vH;
+  const open = new Array(nB).fill(0), shown = new Array(nB).fill(-1);
+  const pose = () => {
+    if (open.every((k, i) => Math.abs(k - shown[i]) < 1e-4)) return; open.forEach((k, i) => { shown[i] = k; });
+    const a = geo.attributes.position.array;
+    for (let i = 0, o = 0; i < pet.length; i++, o += 3) {
+      const x0 = rest[o], y0 = rest[o + 1], z0 = rest[o + 2], p = pet[i], k = open[p];
+      if (y0 <= yh || k <= 0) { a[o] = x0; a[o + 1] = y0; a[o + 2] = z0; continue; }
+      const un = -TW * S.open.untwist * k * vRest[i], cu = Math.cos(un), su = Math.sin(un), x = x0 * cu + z0 * su, z = z0 * cu - x0 * su;
+      const [nx, nz] = axis[p], hx = nx * rH, hz = nz * rH, dy = y0 - yh, dr = (x - hx) * nx + (z - hz) * nz, tx = x - hx - nx * dr, tz = z - hz - nz * dr;
+      const al = AO * k * Math.min(1, dy / bend), ca = Math.cos(al), sa = Math.sin(al), dr2 = dr * ca + dy * sa;
+      a[o] = hx + nx * dr2 + tx; a[o + 1] = yh + dy * ca - dr * sa; a[o + 2] = hz + nz * dr2 + tz;
+    }
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
+  };
+  // Which seam faces a point (in the egg's own space), for the stitched crack of the second warming.
+  const seamToward = (x, z) => { const ph = Math.atan2(x, z); let best = 0, bd = 9; for (let s = 0; s < nB; s++) { const d = Math.abs(Math.atan2(Math.sin(s * D + TW * .6 - ph), Math.cos(s * D + TW * .6 - ph))); if (d < bd) { bd = d; best = s; } } return best; };
+  const fade = o => { for (const m of [...mats, line]) { m.transparent = o < 1; m.opacity = o; } core.material.opacity = Math.min(core.material.opacity, o); };
+  const dispose = () => { geo.dispose(); for (const m of [...mats, line, hide, core.material]) m.dispose(); };
+  return {pivot, mesh, core, U, open, pose, seamToward, fade, dispose, H, bands:nB, colors:[A.getHexString(), B.getHexString()]};
 }
 function startHatchScene() {
   active = 'hatch'; $('where').textContent = 'A new arrival';
@@ -1916,34 +2027,42 @@ function startHatchScene() {
   const spot = surf(19, 191), up = spot.clone().normalize();
   world.add(player.root); player.root.position.copy(pushOut(surf(17, 174))); player.root.quaternion.setFromUnitVectors(UP, player.root.position.clone().normalize());
   faceAlong(player.root, spot.clone().sub(player.root.position), player.root.position.clone().normalize(), 1);
-  const E = eggTexture(bond.eggColors[0], bond.eggColors[1]);
-  const egg = new T.Mesh(S(.5, 32, 24), new T.MeshToonMaterial({map:E.tex, gradientMap:ramp})); egg.castShadow = true; outline(egg, .03); egg.position.y = .65;
-  const eggG = new T.Group(); eggG.add(egg); place(eggG, 19, 191); eggG.scale.setScalar(.001); eggG.visible = false;
+  const E = buildFeltEgg(bond.eggColors[0], bond.eggColors[1]), egg = E.mesh;
+  const eggG = new T.Group(); eggG.add(E.pivot); place(eggG, 19, 191); eggG.scale.setScalar(.001); eggG.visible = false;
   const e1 = new T.Vector3(1, 0, 0).sub(up.clone().multiplyScalar(up.x)).normalize(), e2 = new T.Vector3().crossVectors(up, e1);
   const stars = [0, 1].map(i => { const s = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:bond.eggColors[i], transparent:true, depthWrite:false, blending:T.AdditiveBlending})); s.scale.setScalar(2.2); world.add(s); return s; });
   const flash = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:'#ffffff', transparent:true, depthWrite:false, blending:T.AdditiveBlending, opacity:0})); flash.position.copy(spot.clone().add(up.clone().multiplyScalar(.9))); world.add(flash);
-  H = {phase:reduce ? 'egg' : 'fall', t:0, taps:0, spot, up, e1, e2, egg, eggG, E, stars, flash, shards:[], trail:[]};
+  H = {phase:reduce ? 'egg' : 'fall', t:0, taps:0, spot, up, e1, e2, egg, eggG, E, stars, flash, trail:[], goal:{glow:0, open:new Array(E.bands).fill(0), seam:new Array(E.bands).fill(0)}};
   if (reduce) { eggG.visible = true; eggG.scale.setScalar(1); stars.forEach(s => { s.visible = false; }); }
   cam.tDist = cam.dist = camera.aspect < .8 ? 11 : 8.5; cam.tEl = cam.el = .78; cam.tAz = cam.az = -.1; camFrame.identity(); lastUp.set(0, 1, 0);
   $('hatch-hint').hidden = false; $('hint-text').textContent = reduce ? 'Something is inside. Warm the egg.' : 'Two birth moments, finding each other…'; $('warm').hidden = !reduce;
   say('Two stars are falling toward the garden.');
 }
+// The three warmings (CH-13): a glow and a wobble, a stitched crack of light along the seam that faces
+// you, then light through every seam. The third leads straight into the opening; there is no fourth tap.
 function warm() {
   if (!H || H.phase !== 'egg') return;
   H.taps++; H.wobble = 1; sfx.knock();
-  const g = H.E.g; g.strokeStyle = 'rgba(90,60,90,.9)'; g.lineWidth = 4; g.beginPath(); let x = 40 + Math.random() * 30, y = 120 + H.taps * 10; g.moveTo(x, y);
-  while (x < 220) { x += 14 + Math.random() * 12; g.lineTo(x, y + (Math.random() - .5) * 34); } g.stroke(); H.E.tex.needsUpdate = true;
+  const G = H.goal, E = H.E;
+  if (H.taps === 1) G.glow = .22;
+  if (H.taps === 2) {
+    const c = E.pivot.worldToLocal(camera.position.clone()), s = E.seamToward(c.x, c.z);
+    G.glow = .34; G.seam[s] = 1; G.open[s] = G.open[(s + E.bands - 1) % E.bands] = .03;
+  }
   if (H.taps < 3) { $('hint-text').textContent = ['', 'It wiggled! Keep it warm…', 'Almost… one more.'][H.taps]; say($('hint-text').textContent); return; }
   H.phase = 'burst'; H.t = 0; $('warm').hidden = true; sfx.sparkle(); $('hint-text').textContent = '';
-  H.eggG.visible = false;
-  for (let i = 0; i < 12; i++) {
-    const sh = new T.Mesh(new T.SphereGeometry(.35, 8, 6, 0, 1.2, 0, 1.2), H.egg.material); sh.position.copy(H.spot.clone().add(H.up.clone().multiplyScalar(.7))); sh.castShadow = true;
-    const a = Math.random() * Math.PI * 2; sh.userData.v = H.up.clone().multiplyScalar(3 + Math.random() * 2.5).add(H.e1.clone().multiplyScalar(Math.cos(a) * 2.2)).add(H.e2.clone().multiplyScalar(Math.sin(a) * 2.2));
-    world.add(sh); H.shards.push(sh);
-  }
+  G.glow = .7; G.seam.fill(.9); G.open.fill(.045);
   setCreature('bond'); if (critter.root.parent) critter.root.parent.remove(critter.root);
   place(critter.root, 19, 191, 10); critter.root.scale.setScalar(.001);
-  H.flash.material.opacity = 1; H.flash.scale.setScalar(.5);
+}
+// The opening, as a function of time since the third warming, so a held moment is always the same picture.
+const EGG_T = {leak:.9, open:reduce ? 2.6 : 1.7, hold:.35, fade:.7, meet:.9};
+function eggEase(h, dt) { // glow, seams and petals drift toward the warming's goal
+  const G = h.goal, E = h.E, r = Math.min(1, dt * 3);
+  E.U.glow.value += (G.glow - E.U.glow.value) * r;
+  G.seam.forEach((v, i) => { E.U.seam.value[i] += (v - E.U.seam.value[i]) * r; });
+  G.open.forEach((v, i) => { E.open[i] += (v - E.open[i]) * r; });
+  E.core.material.opacity = Math.min(1, E.U.glow.value * 1.3);
 }
 function hatchTick(dt) {
   const h = H; if (!h) return; h.t += dt;
@@ -1959,13 +2078,26 @@ function hatchTick(dt) {
     if (k >= 1) { h.phase = 'egg'; $('hint-text').textContent = 'Something is inside. Tap the egg to keep it warm.'; $('warm').hidden = false; say('The stars became an egg. Warm it three times.'); }
   } else if (h.phase === 'egg') {
     h.wobble = Math.max(0, (h.wobble || 0) - dt * 1.6);
-    h.egg.rotation.z = Math.sin(t * (2 + h.taps)) * (.04 + h.taps * .03) + Math.sin(t * 30) * h.wobble * .2;
+    h.E.pivot.rotation.z = reduce ? 0 : Math.sin(t * (2 + h.taps)) * (.04 + h.taps * .03) + Math.sin(t * 30) * h.wobble * .2;
+    eggEase(h, dt); h.E.pose();
   } else if (h.phase === 'burst') {
-    const k = Math.min(1, h.t / .6); h.flash.scale.setScalar(.5 + k * 5); h.flash.material.opacity = 1 - k;
-    for (const sh of h.shards) { sh.userData.v.addScaledVector(sh.position.clone().normalize(), -9.8 * dt); sh.position.addScaledVector(sh.userData.v, dt); if (sh.position.length() < PR + .05) { sh.position.setLength(PR + .05); sh.userData.v.multiplyScalar(0); } sh.rotation.x += dt * 5; }
-    const p = Math.min(1, h.t / .7), c = 1.7, b = 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); critter.root.scale.setScalar(Math.max(.001, b * 1.15));
+    if (h.holdAt != null) h.t = Math.min(h.t, h.holdAt);
+    const E = h.E, T0 = EGG_T.leak, T1 = T0 + EGG_T.open, T2 = T1 + EGG_T.hold, T3 = T2 + EGG_T.fade, tt = h.t;
+    if (tt < T0) { // warm 3: light through every seam, a last shiver
+      h.wobble = Math.max(0, (h.wobble || 0) - dt * 1.6); eggEase(h, dt);
+      E.pivot.rotation.z = reduce ? 0 : Math.sin(tt * 30) * h.wobble * .12;
+    } else { // the petals fold open and untwist, and the light inside swells
+      const k = Math.min(1, (tt - T0) / EGG_T.open), e = k * k * (3 - 2 * k);
+      E.pivot.rotation.z = 0; E.open.fill(.045 + .955 * e);
+      E.U.glow.value = .7 - .25 * e; E.U.seam.value.fill(.9 * (1 - e));
+      E.core.material.opacity = .9 - .35 * e; E.core.scale.setScalar(.8 + .3 * e); E.core.position.y = EGG_LIFT + E.H * (.42 + .08 * e);
+    }
+    E.pose();
+    if (tt >= T2) { const f = Math.min(1, (tt - T2) / .7); h.flash.material.opacity = .85 * (1 - f); h.flash.scale.setScalar(reduce ? 3 : 1 + f * 4); }
+    if (tt >= T2) { const f = Math.min(1, (tt - T2) / EGG_T.fade); E.fade(1 - f); if (!reduce) E.pivot.scale.setScalar(1 - .2 * f); if (f >= 1) h.eggG.visible = false; }
+    if (tt >= T2) { const p = Math.min(1, (tt - T2) / .7), c = 1.7, b = 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); critter.root.scale.setScalar(Math.max(.001, b * 1.15)); }
     critter.update(t, dt, false);
-    if (h.t > .8 && !h.met) { h.met = true; critter.hop(); meet(); }
+    if (tt > T2 + EGG_T.meet && !h.met) { h.met = true; critter.hop(); meet(); }
   }
   for (let i = h.trail.length - 1; i >= 0; i--) { const tr = h.trail[i]; tr.userData.life -= dt * 1.5; tr.material.opacity = Math.max(0, tr.userData.life) * .6; if (tr.userData.life <= 0) { world.remove(tr); h.trail.splice(i, 1); } }
 }
@@ -1981,7 +2113,7 @@ $('warm').addEventListener('click', warm);
 $('meet-go').addEventListener('click', () => {
   if (!H) return;
   $('meet').hidden = true; saved.hatched = true; { const d = new Date(); saved.hatchedOn = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } save(); document.body.classList.remove('hatching');
-  for (const sh of H.shards) world.remove(sh); world.remove(H.flash); H = null;
+  world.remove(H.flash); world.remove(H.eggG); H.E.dispose(); H = null;
   active = 'out'; $('where').textContent = 'Outside'; cam.tDist = fitDist(); cam.tEl = .45;
   pal.path = []; pal.wait = 1;
   toast(`Your bond book is waiting. Explore to find its ${pages.length} pages.`);
@@ -3276,7 +3408,9 @@ window.__world = {petStill:(sec = 3) => { pal.path = []; pal.chasing = false; pa
   focusAt:(x, y, z) => { focusOverride = x == null ? null : new T.Vector3(x, y, z); },
   openLook:() => openLook(), closeLook:() => closeLook(), setLook:l => { look = Object.assign({}, DEFAULT_LOOK, l); player.setLook(look); }, get look() { return Object.assign({}, look); }, get sound() { return Object.assign({ctx:AC ? AC.state : 'none'}, snd); }, get voice() { return voices.snapshot(); },
   creatureVoiceTargets:()=>{const targets=[];critter.root.traverse(o=>{if(!o.isMesh||!o.visible||!o.userData.creature)return;const v=o.getWorldPosition(new T.Vector3()).project(camera);const x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;if(v.z>=-1&&v.z<=1&&document.elementFromPoint(x,y)===canvas&&pickTap(x,y)?.object.userData.creature)targets.push([x,y]);});return targets;}, toggleDock:() => $('dock-toggle').click(),
-  begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(), meetGo:() => $('meet-go').click(), get pal() { return pal; },
+  begin:(sample = true) => begin(sample ? SAMPLE : readForm()), warm:() => warm(),
+  egg:() => H && {phase:H.phase, t:+H.t.toFixed(3), taps:H.taps, bands:H.E.bands, colors:H.E.colors, spec:EGG_SPEC, open:H.E.open.map(k => +k.toFixed(3)), glow:+H.E.U.glow.value.toFixed(3), seams:H.E.U.seam.value.map(k => +k.toFixed(3)), visible:H.eggG.visible, tilt:+H.E.pivot.rotation.z.toFixed(4), height:H.E.H, timing:EGG_T, at:H.E.pivot.localToWorld(new T.Vector3(0, H.E.H * .5, 0)).toArray()},
+  eggHold:t => { if (H) H.holdAt = t; }, meetGo:() => $('meet-go').click(), get pal() { return pal; },
   sync:() => shareSync(true).then(() => 'ok', e => String(e)),
   get lastTap() { return lastTap; },
   get share() { return {busy:share.busy, available:share.available, on:share.on, me:share.me, id:share.id, invite:saved && saved.share && saved.share.invite, buddy:buddy.root.visible, gifts:giftObjs.length}; },
