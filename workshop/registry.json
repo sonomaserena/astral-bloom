@@ -427,13 +427,23 @@
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 rig submitted (01a22096)",
         "2026-11-28 rig succeeded, 5 credits",
-        "2026-11-28 validated"
+        "2026-11-28 validated",
+        "2026-11-28 local edit (bunny_sprig.py): removed the unintended sprig on the back above the tail; rig and skin weights unchanged; new model sha256 808dada7949b"
       ],
       "model": {
         "path": "workshop/staging/hatchling-bunny/model.glb",
-        "sha256": "286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90",
+        "sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
         "bytes": 783488
-      }
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-28",
+          "script": "workshop/fixes/bunny_sprig.py",
+          "what": "removed the unintended sprig on the back above the tail; rig and skin weights unchanged",
+          "from_sha256": "286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90",
+          "to_sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da"
+        }
+      ]
     }
   }
 }
