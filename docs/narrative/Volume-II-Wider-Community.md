@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 8 of 11 residents owner-approved · November 28, 2026.**
+**In development · 9 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -1238,6 +1238,149 @@ Acceptance: independent travel/rest/performance, free passing, ordinary response
 
 Sources: [CH-24 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-24--peregrine), [CH-24 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-24-Peregrine.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
+## 9. Fern · The overlooked things
+
+Peculiar mushroom enthusiast · Mushroom Hollow · CH-25
+
+**Owner approved November 28, 2026.** Complete narrative characterization, no requested refinements. Preserve all approved CH-25 identity, behavior, design, components and exclusions. Narrative development only.
+
+Fern kneels beside an old stump. “Good afternoon.” Nobody else is nearby. “I see you've brought company.” Fern examines the smaller mushroom beside the first, leans closer and sniffs. Their expression changes. “Oh.” They sit back. “Well. Everybody has their shortcomings.” Clover arrives: “What are you doing?” / “Making an acquaintance.” Clover crouches beside them. Fern looks delighted.
+
+### A. Character identity
+
+**Established:** Late thirties; peculiar mushroom enthusiast of Mushroom Hollow; earnest, theatrical, a poet of decay. Treats every toadstool as somebody with a past; apologizes three times before an eligible scene sample. Happily independent. Preserve CH-25's hushed forward posture, kneeling/fanning a mushroom, dramatic sniff and recoil, basket hug, whispered remarks, hat adjustment, stump examination, sketching, shushing and arranging scene mushrooms; hushed rapture, theatrical disgust, solemn apology and mischievous delight. No real edible/poisonous guidance, eating wild fungi, mushroom-creature redesign or spore effects. No previously established interpersonal relationships beyond general community; additions below owner approved.
+
+**Portrait:** Extraordinary appreciation for overlooked things, finds fascination in ordinary details, irregularities and unfashionable objects. Aware that eccentricity surprises others, sometimes exaggerates theatrics for amusement; sincere and content alone, selectively sociable, enthusiastic with receptive company. Strength is finding interest in unnoticed details; weakness assuming others share intensity. Affection through unusual observations and remembering overlooked interests.
+
+**Emotional desire:** Wants somebody to share a fascination they cannot quite explain. Comfortable alone; particularly delighted when another person independently notices the interesting detail: “Yes! That's exactly the bit.” No validation duty or dependency on player.
+
+**Contradiction:** Wants others to appreciate things but can overwhelm their observation by elaborating before they look. Learns to leave room: early “Now, the particularly interesting thing about this—”; later “Have a look first. I'm interested in what you'll notice.” No typed response or mandatory participation.
+
+**History:** As a child looked underneath fallen leaves and beside logs, enjoyed finding previously overlooked details; invented introductions and biographies for stones, leaves and twigs. Fungi interest grew naturally. Anthropomorphism is imagination and affection, not proof of consciousness or magical lore. No named relatives or new locations.
+
+**Independent interests:** Miniature fictional biographies of ordinary objects, unusual and unpleasant-sounding words, old peculiar illustrations, riddles with unexpected answers, dramatic readings, cloudy afternoons, unfashionable objects. Dramatic reading of domestic sentences: “And then, after considerable deliberation, they put the kettle on.” Pause. “A very satisfying conclusion.” Shared recreational interest with Cartographer's amateur dramatics. Likes precise descriptions, new questions, new interests and overlooked objects; dislikes hasty judgments, sometimes apologizes to objects accidentally knocked over. No theater, performance system, vocabulary or specimen collection. Maintain adult competence and ordinary relationships.
+
+### B. Conversational identity
+
+Theatrical earnestness, hushed introductions, precise/elaborate descriptions and disproportionate seriousness. Introduces, elaborates, ceremonially appreciates. “An interesting little individual. Somewhat irregular around the edges.” / “Quite a distinguished appearance, actually.” Actual visible characteristics govern. Ordinary register too: “I had a very pleasant walk yesterday. Went a little farther than I intended.” / “I've been quite enjoying the weather lately.” Distinct from Gardener botanical showmanship and Birdsong investigation; no constant performance.
+
+| Circumstance | Illustrative dialogue |
+| --- | --- |
+| Greeting | “Oh, hello. Lovely afternoon for looking at things.” |
+| Familiar | “Ah. You've arrived at a particularly interesting moment.” |
+| Concentrating | “A little closer. There we are.” |
+| Excitement | “Oh, that's extraordinary!” |
+| Uncertainty | “I'm still developing an opinion about this one.” |
+| Affection | “I always enjoy having another pair of eyes.” |
+| Frustration | “You've presented me with a rather difficult situation.” |
+| Embarrassment | “I may have become slightly carried away.” |
+| Pride | “I'm particularly pleased with that observation.” |
+| Disgust | “Good heavens. That's quite a smell.” |
+| Disclosure | “I've always liked things that take a little getting used to.” |
+| Rest | “I'm giving the afternoon my undivided attention.” |
+| Return | “Hello again. I've found several interesting things.” |
+
+### C. Humor
+
+Disproportionate ceremony; dignity and theatrical language for small circumstances, sincere fascination and deliberate amusement. Situations: formal introduction of eligible mushroom then revision; dramatic sniff/recoil and recovery; three solemn apologies for authorized sample gesture; dramatic reading of ordinary passage. No constant performance.
+
+- “A rather complicated appearance. I admire the confidence.”
+- “Oh. That's considerably more personality than I was expecting.”
+- “Terribly sorry. Very sorry indeed. Dreadfully sorry.” Pause. “There. I think we've covered everything.”
+- “I've been examining this for quite some time. It's made absolutely no effort to explain itself.”
+- “I read the instructions aloud yesterday. Quite moving, when delivered properly.”
+- “Somebody described it as hideous. Naturally, I became interested.”
+- “I've developed quite an elaborate history for that one. Entirely unreliable.”
+- “Nothing particularly remarkable happened. I found several things remarkable, nevertheless.”
+
+### D. Independent daily life
+
+| Context | Activity |
+| --- | --- |
+| Morning | Observe woodland scenery and changes. |
+| Late morning | Sketch or inspect eligible mushroom. |
+| Afternoon | Continue observation, rest or visit neighbor. |
+| Quiet afternoon | Miniature fictional story or dramatic reading. |
+| Dusk | Actual changing light and woodland details. |
+| Rain | Appreciate damp woodland or shelter. |
+| Wind | Actual leaves and exposed details. |
+| Spring | Returning growth. |
+| Summer | Shaded woodland. |
+| Autumn | Changing woodland textures. |
+| Winter | Bare branches, stumps, ordinary scenery. |
+
+Current decorative mushrooms are hidden in winter; never reference nonexistent targets. “Rather quiet around here at the moment. I've been looking at the trees.” / “I've developed an unexpected interest in this old stump.” Occasional visits to orchard, hill, workshop, pond or other available destinations. At pond: “I've been watching the water.” / “It's doing remarkably little. Very pleasant.” Actual faint nighttime mushroom glow: “Oh, look at that. Quite splendid.” No new magic, lore, schedule requirement or year-round mushroom spawning.
+
+### E. Conversational Curiosity
+
+Passing: actual eligible mushroom, “Well, you're looking particularly interesting today.” Ordinary tap: “Hello. I've been enjoying a rather interesting afternoon.” Actual environmental details only. Zero/one/occasionally two optional questions; reliable help independent.
+
+| Question/thread | Eligibility and response |
+| --- | --- |
+| What did you notice earlier? | Personally witnessed investigation. Initially: “There's something particularly interesting about this one.” / “I'm trying to decide how best to describe it.” Later accurate observation: “It's the little irregularities I particularly like.” / “Makes it worth having another look.” Later eligible: “Have a look first. I'm interested in what you'll notice.” No response interface. |
+| Why do you talk to mushrooms? | Witnessed anthropomorphic behavior. “Oh, I've always talked to things.” / “Find it quite pleasant.” / “The conversations are wonderfully uncomplicated.” Later: “I've had a remarkably agreeable afternoon. Very little disagreement from anybody.” No confirmation fungi communicate. |
+| Have you always liked peculiar things? | Quiet personal encounter. “Very much.” / “When I was little, I liked looking underneath things. There was usually something interesting nobody had mentioned.” / “Still quite fond of doing that.” Later: “I saw something yesterday that I'd apparently walked past dozens of times.” |
+| What do you like doing besides this? | Receptive leisure. “I enjoy reading things aloud.” / “Particularly things that weren't intended to be read dramatically.” / “Makes the shopping list considerably more interesting.” Later: “I've discovered that almost any sentence benefits from a well-placed pause.” Pause. “Almost.” |
+| What's your favourite word? | Relevant conversation. “At the moment? Glutinous.” / “Wonderful sound. Slightly unpleasant.” Later: “I've been rather enjoying the word 'lopsided.'” |
+| Do you really give things names? | Heard fictional characterization. “Sometimes. I occasionally invent a little history for them, too.” / “Nothing terribly reliable. I generally make it up as I go along.” Later actual object or fictional anecdote: “I've decided this one has had a particularly eventful afternoon.” No new canonical events. |
+| What are you looking at? / What's so interesting about that one? | Actual observation and eligible object; truthful contextual answers. |
+
+Remember personally heard/witnessed overlooked detail, anthropomorphism, childhood recollection, readings, favorite words and fictional biographies per player. No inherited private knowledge. Missed topics recur, no reroll or attendance. Return: “Hello again. I've been occupied with all sorts of interesting little things.”
+
+### F. Relationships
+
+**Clover:** shared curiosity and different attention. “An extraordinary little individual.” / “What kind is it?” / “I'm particularly interested in its shape.” / “Oh! It's got a bit missing.” / “Yes!” / “Why?” / “An excellent question.” Leaves room for Clover's independent conclusion. Age-appropriate; no mushroom-foraging instruction or catching.
+
+**Mothkeeper:** small nocturnal details and quiet company. “It's quite extraordinary.” / “Lovely little thing.” / “I've been looking at it for nearly an hour.” / “Comfortable?” / “Actually, yes.” Preserve her dry unhurried manner.
+
+**Gardener:** aesthetic differences. “It's a rather awkward shape.” / “Isn't it wonderful?” / “I suppose it is rather interesting.” Both competent; shared appreciation.
+
+**Bramble:** material histories and irregularities, also enjoys poems. “Awkward bit of wood, this.” / “Oh, splendid.” / “Didn't say it was no good.” / “Of course not. Look at this bit.” No material processing/repair system.
+
+**Cartographer:** amateur dramatics, enjoyable outside occupations. Fern: “And then, at considerable personal inconvenience, they went back for their hat.” / “Did they find it?” / “Eventually.” / “Excellent.”
+
+**Mallow:** unconventional tastes, fictional stories and words. “I've been reading something rather peculiar.” / “Oh, how lovely.” / “I thought you might like it.” No mushroom cooking or bakery supply.
+
+**Mrs. Birdsong:** elaborate explanations. “I think it's a particularly distinguished shape.” / “What makes a shape distinguished?” / “That's an excellent question.” Household mystery absolute.
+
+**Juniper:** reciprocal enthusiasm for unconventional ideas; supports being heard without perpetual audience role.
+
+**Peregrine:** miniature stories and listening; “And what happened after that?” Invented anecdote never establishes lore.
+
+**Angler:** quiet pond observation; private tune protected.
+
+**Button:** shared interest in overlooked eligible objects; independent nonverbal bird, no handling or interference with deliveries.
+
+**Nettle/Wisp:** potential shared appreciation; reciprocal development reserved. No disclosure of private interests or explanation of Wisp.
+
+**Hatchlings:** actual behavior, “Oh, you've found an interesting little corner.” No specimen, capture, compulsory examination or trait override; equal affection all families.
+
+**Player:** ordinary observation and later familiarity with theatrical humor, fictional biographies, favorite words and independent interests; never required to adopt them.
+
+### G. Emotional and gameplay contribution
+
+Quieter places become interesting through Fern's sincere attention. Familiarity reveals care beneath theatrics and pleasure in shared fascination; no formal stages. Mushroom Hollow, environmental details, seasonal changes, genuine Field Journal discoveries, ambient social encounters and authored callbacks gain narrative significance. Refinement Filter: attachment through personal fascinations; gameplay through contextual inspection; usability through concise truthful optional observations.
+
+Look Closer: “Mushroom Hollow. There's a great deal to look at.” / “Considering a particularly interesting detail.” / “I enjoy reading ordinary things rather dramatically.” / “I've always liked peculiar things.” / “I do enjoy finding somebody who notices the same little things.” Actual activity/personally disclosed facts only.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activity | Examining, recording, walking, resting, conversing, social encounters and approved theatrical reactions; reuse CH-25 gestures, no new assets. |
+| Eligibility | Occasional passing observation, ordinary tap, fewer questions when concentrating, intermittent at rest, actual object present, witnessed continuation, clearly fictional biography. |
+| Mushroom protections | Eligible authored scene sample only, state-neutral. No edible/poisonous guidance, wild consumption, specimen collection, depletion, player plant interference or fake journal credit. |
+| Seasonal | Check actual availability; winter decorative fungi hidden, alternate scenery and conversation. No spawn expansion. |
+| Memory/repeats | Authored variation, cooldowns and personally heard/witnessed player-scoped flags, no repeat-tap reroll; dismissed topics recur; privacy/recovery. No score, journal or attendance. |
+| Accessibility | Readable theatrical dialogue and stable reduced-motion gestures; no tiny movement or sound-dependent clue, free passing/dismissal. |
+| Dependencies | Living World Foundation, Expanded Destinations & Residents, Mushroom Hollow, actual inspectable fungi and ambient encounters; no reorder. |
+
+Acceptance: independent actual observation, pass freely, ordinary tap, nonoccupational interest, approved theatrical gesture, grounded callback, winter alternative, silent/reduced-motion and no collection. Can Fern make the player appreciate something ordinarily overlooked?
+
+**Reconciliation:** CH-25 brief, transfer instructions, approval handoff, blueprint, Volume II and world source reviewed. Existing decorative woodland mushroom clusters glow faintly at night and are hidden in winter; Fern and Mushroom Hollow remain future approved content. Sheet reference/spec accessible, binary not directly inspected. No visual decisions, gameplay tests, art, code or deployment changes.
+
+Sources: [CH-25 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-25--fern), [CH-25 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-25-Fern.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -1250,8 +1393,8 @@ Sources: [CH-24 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 6. Clover | Owner approved November 28, 2026; complete narrative characterization. CH-23 preserved. |
 | 7. Mallow | Owner approved November 28, 2026; complete narrative characterization. CH-22 preserved. |
 | 8. Peregrine | Owner approved November 28, 2026; complete narrative characterization. CH-24 preserved. |
-| 9. Fern | Next for owner review; approved CH-25 governs. |
-| 10. Nettle | Pending development |
+| 9. Fern | Owner approved November 28, 2026; complete narrative characterization. CH-25 preserved. |
+| 10. Nettle | Next for owner review; approved CH-26 governs. |
 | 11. Wisp | Pending development |
 
 Deferred: separate garden buildings, gardening minigames, clothing quests, new collectibles, dedicated one-off animations, playable tabletop games, guided tours, map shop and second map system. No unapproved resident content belongs in this file. Volume III follows completion of individual profiles.
