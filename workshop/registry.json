@@ -605,20 +605,40 @@
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "planned",
+      "status": "crops-proposed",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
       },
       "crops": {
         "size": 768,
-        "boxes": {},
+        "boxes": {
+          "front": [
+            212,
+            2,
+            448,
+            314
+          ],
+          "side": [
+            786,
+            2,
+            1003,
+            314
+          ],
+          "back": [
+            1065,
+            2,
+            1306,
+            313
+          ]
+        },
         "note": "Top row of the sheet: front, three-quarter (not sent), side, back. She is bareheaded in all four views, so the four seasonal hats stay separate pieces, not part of the body mesh. The thin brass glasses may sculpt poorly at this size; watch them in the shape review. Leave out the hat row, the gesture row, the teacup, the yarn and needles, and the handheld telescope. Mr. Birdsong is never shown."
       },
       "target_triangles": 12000,
       "rig": "biped",
       "history": [
-        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig)."
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
+        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval."
       ]
     },
     "resident-button": {
