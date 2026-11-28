@@ -22,6 +22,18 @@ Every connection creates a different little universe. Where Stars Hatch is a coz
 
 Personalization has two complementary layers. **Celestial identity** is the stable chart-derived foundation: creature traits, furnishings, aspect-linked encounters, motifs and music. **Lived identity** accumulates through freely chosen activities, clothing, favorite discoveries, displayed keepsakes, photographs, dedications, garden plantings and memories. Preserve chart rules, deterministic regeneration and existing trait assignments; player choices enrich the universe without rewriting its natal data. Two identical starting charts should be able to develop visibly different histories, while different chart pairs should produce observable differences in play. Use existing objects, books and progression systems first; no new currency, collection journal, compulsory tasks or fully bespoke map is required. The later scrapbook and deeper decoration retain their approved scope and timing.
 
+### Refinement filter · Deepening the existing game
+
+**Owner approved November 28, 2026.** The approved core blueprint is sufficiently broad. Discover refinement opportunities organically through development and playtesting, rather than actively seeking more features to add. Favor meaningful depth within existing mechanics, characters, places and interfaces. Evaluate each proposed refinement against three criteria:
+
+1. **Emotional depth:** Does it strengthen attachment to the hatchling, residents or world?
+2. **Gameplay depth:** Does it make an existing interaction more rewarding, interesting or meaningful?
+3. **Usability:** Does it remove unnecessary friction or confusion for players?
+
+A refinement is worth considering when it demonstrably satisfies at least one criterion without substantially increasing development scope. Identify the existing mechanic or experience being improved, the observed or reasonably anticipated player benefit, and the smallest coherent change. Consider implementation, art, testing and maintenance costs. Reuse established systems wherever practical. For example, Conversational Curiosity (§18) deepens existing resident interactions, and progressive onboarding (§7) makes already-approved gameplay approachable.
+
+This filter complements the [North Star Charter](North-Star-Charter.md), including its priority hierarchy and quality safeguards. It does not supersede existing approved features, necessary defect fixes, accessibility, privacy, stability or release requirements. It is a decision aid, not automatic approval to implement or expand scope. Record worthwhile discoveries at the relevant milestone; defer substantial new systems or expansions for explicit owner review. Do not interrupt or reorder the active milestone merely because a refinement is identified.
+
 ## Whole-planet landscape requirement
 
 The cottage garden is one neighborhood on a walkable globe. Ground cover, trees, and other landscape features should extend through both hemispheres, including the far side and the stretches between destinations. Vary their density. A quiet clearing can have low grass underfoot and trees at its edges. A player who wanders off the path should still feel that someone designed the ground ahead.
