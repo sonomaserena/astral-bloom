@@ -640,7 +640,8 @@
         "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
         "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval.",
         "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
-        "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet."
+        "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 generate submitted (01a222fd)"
       ],
       "approvals": {
         "crops": {
@@ -672,6 +673,13 @@
             "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
             "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
           }
+        }
+      },
+      "meshy": {
+        "generate": {
+          "task": "01a222fd-a98d-734c-bf4c-3c22fdeda157",
+          "status": "submitted",
+          "date": "2026-11-28"
         }
       }
     },
