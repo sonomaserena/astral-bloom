@@ -510,7 +510,7 @@
       "label": "The Egg (CH-13)",
       "kind": "egg",
       "stage": "Egg",
-      "status": "shape-approved",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-13-The-Egg.png",
         "sha256": "2c6e6525237c521830c235f0ee7e0e736877e3d77afed3a2173385a294de6a4f"
@@ -530,7 +530,8 @@
         "2026-11-28 owner explicitly approved CH-13 procedural egg specification; ready for Claude Code implementation and subsequent visual approval. No Meshy credits authorized or spent.",
         "2026-11-28 built in code (buildFeltEgg in prototype/world/world.js); review renders in workshop/staging/egg/renders/; awaiting ChatGPT review and Serena's visual approval. Not released.",
         "2026-11-28 open state refined after ChatGPT's review: rounder, more upright petals in a deeper cup, softer centre light; renders 5-open updated. Closed egg and warmings unchanged.",
-        "2026-11-28 Serena approved the full visual pass (closed, three warmings, open); released through the checked flow next."
+        "2026-11-28 Serena approved the full visual pass (closed, three warmings, open); released through the checked flow next.",
+        "2026-11-28 released live after the checked release (run 46131925322); owner iPhone playtest next"
       ],
       "source": "code",
       "approvals": {
@@ -567,6 +568,10 @@
           "renders": "workshop/staging/egg/renders/",
           "source_commit": "594c6e6"
         }
+      },
+      "integration": {
+        "world_js": "buildFeltEgg / EGG_SPEC",
+        "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46131925322"
       }
     }
   }
