@@ -605,7 +605,7 @@
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "crops-approved",
+      "status": "generated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
@@ -641,7 +641,9 @@
         "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval.",
         "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
         "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
-        "2026-11-28 generate submitted (01a222fd)"
+        "2026-11-28 generate submitted (01a222fd)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a222fe)"
       ],
       "approvals": {
         "crops": {
@@ -678,6 +680,13 @@
       "meshy": {
         "generate": {
           "task": "01a222fd-a98d-734c-bf4c-3c22fdeda157",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a222fe-2eba-76e5-a8a8-85f92cf6cd89",
           "status": "submitted",
           "date": "2026-11-28"
         }
