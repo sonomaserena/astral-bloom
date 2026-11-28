@@ -3,7 +3,7 @@
   "label": "The Angler (CH-01)",
   "kind": "resident",
   "family": null,
-  "status": "rigged",
+  "status": "validated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
@@ -92,23 +92,23 @@
   "credits_spent": 30,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-angler/model.glb",
-    "sha256": "98d06e85ccd523477c200a87da20d12c84f4a3238d1d8438782f374670e998d8",
-    "bytes": 1520844
+    "sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7",
+    "bytes": 1445224
   },
   "geometry": {
     "triangles": 12457,
     "vertices": 20078,
     "bounds_min": [
-      -0.0054,
+      -0.5376,
       0.0,
-      -0.0049
+      -0.4856
     ],
     "bounds_max": [
-      0.0054,
-      0.017,
-      0.0049
+      0.5376,
+      1.7,
+      0.4856
     ],
-    "height": 0.017,
+    "height": 1.7,
     "floor_y": 0.0,
     "facing": "probably +Z"
   },
@@ -141,28 +141,7 @@
       "RightToeBase"
     ],
     "bone_count": 24,
-    "rotated_rest_bones": [
-      "Hips",
-      "Spine",
-      "Head",
-      "headfront",
-      "LeftShoulder",
-      "LeftArm",
-      "LeftForeArm",
-      "LeftHand",
-      "RightShoulder",
-      "RightArm",
-      "RightForeArm",
-      "RightHand",
-      "LeftUpLeg",
-      "LeftLeg",
-      "LeftFoot",
-      "LeftToeBase",
-      "RightUpLeg",
-      "RightLeg",
-      "RightFoot",
-      "RightToeBase"
-    ],
+    "rotated_rest_bones": [],
     "weights": true
   },
   "clean": {
@@ -170,7 +149,7 @@
     "textures": 0,
     "images": 0,
     "vertex_colours": false,
-    "animations": 1,
+    "animations": 0,
     "attributes": [
       "JOINTS_0",
       "NORMAL",
@@ -197,15 +176,8 @@
     },
     {
       "check": "bones rest unrotated (the game animates from identity)",
-      "pass": false,
-      "detail": [
-        "Hips",
-        "Spine",
-        "Head",
-        "headfront",
-        "LeftShoulder",
-        "LeftArm"
-      ]
+      "pass": true,
+      "detail": []
     },
     {
       "check": "no textures or images (the game supplies all colour)",
@@ -218,7 +190,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 1520844
+      "detail": 1445224
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -235,7 +207,7 @@
       "pass": true
     }
   ],
-  "ok": false,
+  "ok": true,
   "landmarks": {},
   "articulation": null,
   "motions": null,

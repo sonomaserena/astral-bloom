@@ -585,7 +585,7 @@
       "label": "The Angler (CH-01)",
       "kind": "resident",
       "resident": "angler",
-      "status": "rigged",
+      "status": "validated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
         "sha256": "e006754676aa121fe2fbe829326041411627c4131be36c22bb07565c087f0306",
@@ -636,7 +636,9 @@
         "2026-11-28 remesh submitted (01a222fd)",
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 rig submitted (01a222fe)",
-        "2026-11-28 rig succeeded, 5 credits"
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-28 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 3c49a8932005",
+        "2026-11-28 validated"
       ],
       "accessories": {
         "rod": "The reed rod, line and cork float are separate accessories the game builds and animates in code. They are never part of the body mesh, and CH-01-P deliberately leaves them out."
@@ -698,9 +700,19 @@
       },
       "model": {
         "path": "workshop/staging/resident-angler/model.glb",
-        "sha256": "98d06e85ccd523477c200a87da20d12c84f4a3238d1d8438782f374670e998d8",
-        "bytes": 1520844
-      }
+        "sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7",
+        "bytes": 1445224
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-28",
+          "script": "workshop/fixes/humanoid_rest.py",
+          "what": "normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged",
+          "target": "model",
+          "from_sha256": "98d06e85ccd523477c200a87da20d12c84f4a3238d1d8438782f374670e998d8",
+          "to_sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7"
+        }
+      ]
     },
     "resident-birdsong": {
       "label": "Mrs. Birdsong (CH-02)",
