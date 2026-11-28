@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 4 of 11 residents owner-approved · November 28, 2026.**
+**In development · 5 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -613,6 +613,167 @@ Acceptance: observe independent activity, ordinary tap, reliable guidance withou
 
 Sources: [CH-20 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-20--juniper), [CH-20 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-20-Juniper.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [Orchard milestone](../Orchard-Milestone.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
+## 5. Bramble · Something worth keeping
+
+Woodland woodworker · Bramble's Workshop · CH-21
+
+**Owner approved November 28, 2026.** Complete narrative characterization approved without refinements. CH-21's established design, behavior, components, exclusions and relationships remain binding; no new visual decision or gameplay scope.
+
+Bramble runs a thumb along the edge of a piece of wood.
+
+“Awkward old thing.”
+
+They turn it over, examine the grain and settle it across their knees.
+
+“We'll find something for you.”
+
+Button lands nearby.
+
+Bramble continues working. After a moment, they reach for a chisel that is no longer where they left it.
+
+They look at Button. Button looks at Bramble.
+
+“Business as usual, then.”
+
+Bramble takes another tool and resumes humming.
+
+### A. Character identity
+
+**Established:** Elderly woodland woodworker in their seventies, gruff on the surface, tender underneath, dry sense of humor, talks about wood as though it were people. Quietly enjoys Button's shiny-tool mischief despite apparent indignation. Bramble's Workshop, established missing coat button and orchard music encounter. Preserve CH-21's deliberate posture, thumb along grain, tapping wood/listening, pocket-patting and glare toward bird, humming/whittling, blowing off sawdust, back rubbing, sanding/carving/measuring/carrying a log/resting with tea/admiring or hanging birdhouse. Gruff concentration, dry amusement, wounded dignity, softened expression at appreciation. No redesign or new asset requirement.
+
+**Portrait:** Attentive to ordinary things, values familiarity, continued use and accumulated character. Strong opinions about premature replacement. Tender toward objects, animals and people; expressing tenderness directly can be uncomfortable. Gruffness is habit and private amusement, but they can genuinely be stubborn and dislike others making decisions for them. Grounded, deliberate, reserved but welcoming, especially during shared activities. Recognizes enduring value; reluctant to express needs. Affection through practical gestures, remembered preferences and making room.
+
+**Emotional desire:** Wants to be fussed over occasionally, though they would object to the expression. Has spent years doing things for others and enjoys practical consideration. A remembered tea preference, pleasant food or comfortable seat gives deep pleasure. “Didn't need to go to all that trouble.” Later: “Very good, though.” They appreciate being thought of beforehand; independent relationships supply this without player caregiving.
+
+**Contradiction:** Appreciates consideration while habitually discouraging it. Can insist they're comfortable while adjusting a seat, decline tea and feel disappointed when the offer is taken literally. A small development: considers usual refusal, accepts “A little, perhaps,” settles comfortably. No celebration or transformation needed.
+
+**History:** Grew up among people who made ordinary things last. Favorite childhood chair was repeatedly repaired, one leg different from the others. Fascinated by construction and objects' histories; proud that an early creation was used for years. Woodworking and practical affection grew from that satisfaction. No invented bereavement, estrangement, named relatives or trauma. Age carries seasons, friendships, interests and changes of mind.
+
+**Independent interests:** Birdwatching and individual bird habits; short humorous poems and writing little verses; old-fashioned mysteries and guessing culprit early; warm puddings with generous custard; hanging clean washing outdoors; quiet observation; remembering terrible jokes. Likes a comfortable chair, substantial tea, companions who can remain quiet, familiar possessions and remembering good meals. Dislikes premature replacement. Values objects for trivial associated incidents; strong custard opinions. No new collectible, laundry, food, writing or repair system. Maintain independence, dignity, competence; ordinary tiredness is contextual, not their entire identity. Player owes no care.
+
+### B. Conversational identity
+
+Economical short, occasionally abrupt remarks; practical observation before emotional elaboration. Longer stories trust the listener to understand why details matter. “There we are,” “That'll do,” “Good enough,” “Mind you,” “Suppose so,” “Very nice, that” occasionally, never quotas. Dry humor delivered seriously. Assess, remark, quietly acknowledge. Preserve gruff tenderness and measured pace.
+
+| Circumstance | Illustrative line |
+| --- | --- |
+| Greeting | “Morning. Having a wander?” |
+| Familiar | “There you are. Pull up a bit of ground.” |
+| Concentrating | “Nearly got this.” |
+| Frustration | “Stubborn little thing.” |
+| Affection | “Good to see you about.” |
+| Delight | “Oh. That's lovely.” |
+| Embarrassment | “Didn't expect you to remember that.” |
+| Pride | “Came out rather well, I think.” |
+| Uncertainty | “Could do with another look at it.” |
+| Gratitude | “Very kind of you.” |
+| Rest | “I've earned five minutes.” |
+| Disclosure | “I've always liked a good little poem.” |
+| Return | “Hello, stranger. Come and have a sit.” (Sparing, never guilt.) |
+
+Occupational personification: “This one's very particular about which way it'll bend.” / “Good bit of wood, this. Had a difficult beginning.” Actual material supports the observation; no sentient timber or magic established. Admiration: “Glad it suits you,” softened expression; occasionally “I rather hoped you'd like it.” Leave room for ordinary non-work conversation.
+
+### C. Humor
+
+Ceremonial indignation: small affronts to dignity, apparent disapproval with private amusement. Anticipated eligible tool theft, stubborn plank, initially refused pudding accepted (“Well. Since you've brought it”), deliberately terrible joke. Genuine tenderness and ordinary scenes between jokes; never hostile or belittling.
+
+- “This one's got opinions. None of them particularly useful.”
+- “He's very punctual. Usually arrives just as I've put something down.”
+- “I used to get up from here quite quickly. Didn't appreciate it at the time.”
+- “Suppose I'd better have another bit. Be a shame to form an opinion too early.”
+- “Wrote a poem yesterday. Got the rhymes in the right places. Forgot to make it interesting.”
+- “Had that cup for years. Handle's never been quite right. Know exactly how to hold it now.”
+- “Everybody's being very considerate today. Makes a person suspicious.”
+- “I'm having a sit down. Very demanding business, if done properly.”
+
+Original verse, ordinary rather than mystical:
+
+> The kettle's boiled, / The tea's gone cold, / I've put my glasses down somewhere. / I'm getting old.
+
+“Last bit needs work.” Poetry is an independent interest, not a new object or system.
+
+### D. Independent daily life
+
+| Context | Independent activity |
+| --- | --- |
+| Early morning | Examine materials and prepare work. |
+| Morning | Sand, measure or carve approved scene object. |
+| Late morning | Examine grain and consider use. |
+| Afternoon | Work, rest or visit neighbor. |
+| Quiet afternoon | Tea, poem or birdwatching. |
+| Dusk | Finish activity and settle. |
+| Rain | Appropriate shelter or listen to rain. |
+| Wind | Observe branches and woodland movement. |
+| Spring | Notice actual returning wildlife and growth. |
+| Summer | Work outdoors where appropriate. |
+| Autumn | Appreciate woodland and seasonal food. |
+| Winter | Quieter work and comfortable rest. |
+
+Occasional days away from workshop: dock, Mrs. Birdsong, bakery once available, watching Button without theft. “He's got a very particular way of landing on that branch.” Work and rest retain deliberate pace; not every scene involves fatigue. Actual clear evening: “Good light tonight. Can see everything nicely.” Actual meteor: “Saw one go over just now.” / “Might stay a bit longer.” No new prediction or schedule gate; actual world state governs.
+
+### E. Conversational Curiosity
+
+Passing: examines grain, nods, “Lovely piece, that.” Ordinary tap: “Hello. Nearly finished with this.” At rest: “Come and have a sit, if you've a mind to.” Reliable guidance separate; intermittent zero/one/occasionally two personal questions.
+
+| Question or thread | Eligibility and response |
+| --- | --- |
+| Have you always liked making things? | Receptive work conversation. “More or less. Made something when I was young that somebody kept using for years.” / “Rather liked that.” |
+| What's the oldest thing you own? | Quiet domestic talk. “Couldn't tell you exactly. I've got things older than I remember buying.” / “Still doing their jobs.” Later: “Always pleased when something gets a bit more life out of it.” |
+| Do you like poetry? | Heard relevant interest/verse. Quiet original verse: “Rain on the window, / Tea in the cup, / Nothing worth doing / Requires getting up.” Later answer: “Some of it. Particularly the little ones.” / “Quite fond of a good rhyme.” Callback: “Thought of another one yesterday. Wrote it down before I forgot the good bit.” |
+| Does Button bother you? | Witnessed eligible mischief. “Terrible nuisance.” Looks toward bird if present. “Miss him when he doesn't come by.” Later if context supports it: “Haven't seen that little rascal yet today.” No compulsory bird appearance. |
+| A little consideration | Independent encounter, e.g. Birdsong remembers tea preference: “Oh. You remembered.” Enjoys tea. Later receptive: “Very considerate, that.” Another independent offer: “Yes, please. That'd be lovely.” No player action necessary. |
+| What's your favourite pudding? | Relevant food conversation. “Something warm, generally.” / “Good bit of custard.” Later: “Had a very nice pudding the other day. Been thinking about it since.” Actual authored bakery occasion only when available. |
+| What are you making? | Approved blueprint question; actual object/activity. Birdhouse: “Little place for a bird.” / “Hope somebody likes it.” Generic fallback: “Just seeing what I can do with this bit.” |
+| What do you do when you're resting? / Did you enjoy your afternoon? | Actual rest or witnessed outing; appropriate authored answer. |
+
+Remember personally heard childhood/early work, keeping familiar things, poetry, Button disclosure or witnessed scene, consideration, pudding, woodworking. No inherited private knowledge or conversation awarded just for being offered. Long absence: “Good to see you about.” Missed topics recur. No responsibility or numerical relationship score.
+
+### F. Relationships
+
+**Button:** established long-suffering victim who quietly enjoys the bird. Independent quiet scene: Button settles nearby. “Nothing shiny about today.” Head tilt. “Just here for the company, then.” Both continue. Mischief and real companionship. Preserve optional blueprint sequence: Button with explicitly eligible loose shiny object, Bramble's missing coat button, Bramble mentions music near orchard when actual event available, Peregrine performing and eligible hatchling listening. No retrieval task, reward, compulsory sequence, gift theft or speech translation.
+
+**Mrs. Birdsong:** shared mystery stories, short remarks meet investigative curiosity. “Read a very good mystery the other day.” / “Did you guess who did it?” / “Yes.” / “When?” / “Page twelve.” / “Oh, that rather spoils it.” / “Still enjoyed the rest.” May remember tea preference. Absolute household mystery restrictions.
+
+**Angler:** comfortable silence, different personal attention. “Very comfortable here.” / “Mm.” / “Might come again tomorrow.” Angler makes room. No private tune disclosure. Bramble notices familiarity and continued enjoyment.
+
+**Juniper:** contrasting energy, practical respect. “I've thought of another way of doing something!” / “Have you?” Juniper loses thread; Bramble waits, listens, “That might work.” Juniper delights. Support approved desire to have ideas taken seriously; no lecture. Juniper may remember an ordinary preference.
+
+**Gardener:** material appreciation. “I rather like the unevenness along this edge.” / “Good.” / “Was it deliberate?” / “Very nearly.” Shared discussion of grain, colour, finishes; no furniture system.
+
+**Cartographer:** detail, familiar places, recreational company. “Fancy another game sometime?” / “Thought you'd had enough last time.” / “That was a particularly unfortunate afternoon.” / “Good one for me.” Dominoes conversational only.
+
+**Mothkeeper:** craftsmanship, quiet rest, differing rhythms. “Lovely evening.” / “Nearly finished mine.” / “I've only just started.” / “Make a good job of it.” Lantern discussion creates no repair mechanic.
+
+**Mallow:** proposed on Bramble's side, reciprocal development reserved. Enjoys experimental baking: “Very good, that.” / “Wouldn't mind another.” No purchases or new food system.
+
+**Hatchlings:** welcome quiet presence or actual investigation. “Made yourself comfortable, have you?” No forced proximity, handling tools, movement, chart overrides or family ranking.
+
+**Player:** reserved practical warmth, dry humor, later personal interests and independent relationships; ordinary proximity sufficient. Bramble enjoys life without player.
+
+### G. Emotional and gameplay contribution
+
+Continuity through familiar objects, habits, recurring wildlife and neighbors; receiving ordinary consideration as distinct emotional identity. Early comfort with steady presence, later discovery of poetry and interests, eventually recognition of tenderness in small gratitude. No formal progression stages. Existing workshop, scene objects, Button mischief, Conversational Curiosity and optional orchard music sequence gain narrative significance. Refinement Filter: attachment through tenderness and individual tastes; gameplay depth through contextual scenes; usability through reliable practical guidance.
+
+Look Closer: “Workshop, generally. Plenty to keep me occupied.” / “Giving this bit another look.” (actual state) / “Quite fond of a good little poem.” / “Good helping of custard.” / “Miss him when he doesn't come by.” Only personally disclosed details.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activity | Working, examining, resting, walking, conversing, social encounters, eligible mischief response; use CH-21 gestures and shared system, no new art or animation inventory. |
+| Eligibility | Occasional passing observation, ordinary tap, fewer personal questions when concentrating, intermittent at rest, actual object/witnessed mischief/poetry or social context. |
+| Mischief | Only explicitly authored loose scene props. No player gifts, letters, property or required gameplay items. Delivery precedence. Interrupted/reloaded scenes cause no loss, replacement or retrieval requirement. |
+| Guidance | Actual work: “Just smoothing this edge down.” / “Giving it a little more shape.” No implied crafting service, paid items, upgrades or repair obligation. Help independent of dry jokes. |
+| Repeats/memory | Controlled authored variation; suppress immediate repeated poems/jokes, dismissed topics recur, no tap rerolls, personally heard/witnessed flags only, player-scoped authorized recovery. |
+| Accessibility | Readable silent dry dialogue, reduced-motion poses/descriptions, no forced camera, walking or conversation, complete solo. |
+| Dependencies | Living World Foundation, expanded destinations/residents; Button mischief and Peregrine music only when corresponding approved content exists. No reorder. |
+
+Acceptance: independent work/rest, ordinary tap and free departure, eligible mischief with property safe, personal poetry/interest and later grounded callback, independent consideration, optional missing-button sequence, silent/reduced-motion and solo. Does tenderness become recognizable before they explain their feelings?
+
+**Reconciliation:** CH-21 brief and transfer entry, blueprint, Volumes I–II and world source reviewed. No Bramble/workshop identified in current implementation; future approved content. Sheet reference located but binary not directly inspected; no physical design proposals. Original narrative, no live gameplay tests, code, art or deployment changes.
+
+Sources: [CH-21 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-21--bramble), [CH-21 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-21-Bramble.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -621,8 +782,8 @@ Sources: [CH-20 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 2. The Cartographer | Owner approved November 28, 2026; complete characterization, no requested refinements. CH-18 restored; exact travel patterns and additional reciprocal future-cast details remain open. |
 | 3. The Mothkeeper | Owner approved November 28, 2026; CH-19 verification requested and resolved by owner-supplied sheet and approved branch. Complete characterization reconciled. |
 | 4. Juniper | Owner approved November 28, 2026; complete narrative characterization. CH-20 preserved. |
-| 5. Bramble | Next for owner review; approved CH-21 governs. |
-| 6. Clover | Pending development |
+| 5. Bramble | Owner approved November 28, 2026; complete narrative characterization. CH-21 preserved. |
+| 6. Clover | Next for owner review; approved CH-23 governs. |
 | 7. Mallow | Pending development |
 | 8. Peregrine | Pending development |
 | 9. Fern | Pending development |
