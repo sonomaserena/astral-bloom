@@ -113,7 +113,8 @@
         "2026-11-28 generated, remeshed and rigged by Claude Code before the workshop existed",
         "2026-11-28 live and owner accepted",
         "2026-11-28 registered in the workshop",
-        "2026-11-28 coat tint strengthened (A .7 body, B .7 frills, B .45 belly) and stage light softened; live in https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753"
+        "2026-11-28 coat tint strengthened (A .7 body, B .7 frills, B .45 belly) and stage light softened; live in https://github.com/sonomaserena/astral-bloom/actions/runs/46117823753",
+        "2026-11-28 owner accepted the strengthened coat tint on iPhone Safari"
       ]
     },
     "hatchling-fox": {
@@ -222,7 +223,8 @@
         "2026-11-27 owner approved visual shape of staged fox; status remains rigged pending functional rig and spec validation.",
         "2026-11-28 validated",
         "2026-11-28 integrated: model moved to prototype/world/models/hatchling-fox.glb (sha256 unchanged)",
-        "2026-11-28 live after the checked release; owner iPhone playtest pending"
+        "2026-11-28 live after the checked release; owner iPhone playtest pending",
+        "2026-11-28 owner accepted on iPhone Safari after the live release"
       ],
       "model": {
         "path": "prototype/world/models/hatchling-fox.glb",
@@ -345,7 +347,8 @@
         "2026-11-28 validated",
         "2026-11-27 owner approved corrected bear shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks.",
         "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bear.glb (sha256 unchanged)",
-        "2026-11-28 live after the checked release; owner iPhone playtest pending"
+        "2026-11-28 live after the checked release; owner iPhone playtest pending",
+        "2026-11-28 owner accepted on iPhone Safari after the live release"
       ],
       "model": {
         "path": "prototype/world/models/hatchling-bear.glb",
@@ -477,7 +480,8 @@
         "2026-11-28 local edit (bunny_sprig.py): removed the unintended sprig on the back above the tail; rig and skin weights unchanged; new model sha256 808dada7949b",
         "2026-11-27 owner approved corrected bunny shape after round-two review; approval pinned to model SHA-256. Integration remains subject to manifest and release checks.",
         "2026-11-28 integrated: model moved to prototype/world/models/hatchling-bunny.glb (sha256 unchanged)",
-        "2026-11-28 live after the checked release; owner iPhone playtest pending"
+        "2026-11-28 live after the checked release; owner iPhone playtest pending",
+        "2026-11-28 owner accepted on iPhone Safari after the live release"
       ],
       "model": {
         "path": "prototype/world/models/hatchling-bunny.glb",
