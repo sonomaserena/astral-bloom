@@ -1,6 +1,6 @@
 # Where Stars Hatch · Landmark and architecture concept brief
 
-**Prepared November 28, 2026. Status: proposed, awaiting owner review.** This brief covers concept targets for the approved destinations, structures and environmental features that don't yet have a visual reference. No sheet has been generated. The roster, the shared-versus-dedicated split and every *Proposed* detail below need the owner's approval before image generation starts. The [index](README.md) tracks status.
+**Prepared November 28, 2026. Status: owner approved November 28, 2026, with six refinements incorporated** (listed under [owner approval](#owner-approval-and-refinements)). This brief covers concept targets for the approved destinations, structures and environmental features that don't yet have a visual reference. The owner approved the ten-sheet roster, the shared-versus-dedicated split, the production priorities and all ten decisions, so every detail marked *Proposed* below is now approved direction. No sheet has been generated yet. The owner produces them separately, one at a time, beginning with LM-01. The [index](README.md) tracks status.
 
 > Every connection creates a different little universe.
 
@@ -25,7 +25,7 @@ The [Character Concept Brief](../characters/Character-Concept-Brief.md) and its 
 **Established and Proposed.** Each sheet separates two kinds of detail:
 
 - **Established** facts come from the blueprint, the Visual Production Specification, the Bible or approved sheets, with the source noted.
-- **Proposed** details are creative judgment made for this brief and are not canon until approved.
+- **Proposed** details were creative judgment made for this brief. The owner approved them on November 28, 2026, together with the refinements below.
 
 **What this brief does not do:**
 
@@ -152,6 +152,8 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 
 **Kit sheets (LM-03, LM-04, LM-08)** show components on a tidy grid. Each part is drawn alone from two angles at a consistent scale beside the scale strip, labelled below. A small assembled example shows how parts combine.
 
+**Clarity first, and supplementary detail plates.** A sheet exists to be a usable reference for 3D production, so clarity beats completeness. If a dense sheet can't show a required detail accurately, the owner may approve a supplementary detail plate for that detail after reviewing the sheet, rather than regenerating the whole sheet. Name it after its parent sheet, for example `LM-08A`. It follows the same standards and caption form, and it covers only the details the main sheet couldn't carry.
+
 **No text in the world.** Signs, labels on buildings and painted boards carry pictograms or are blank. The game adds any wording in its own type, readable and localisable.
 
 ## Sheet specifications
@@ -176,6 +178,7 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 - A small flat stepping stone sits at the centre for the tending position.
 - A low painted-wood seat or upturned bucket stands on the cottage side, for the Gardener's tea and the observing position.
 - One short path connects it to the existing cottage path. Open ground surrounds the ring so the player can walk all the way round.
+- **The twelve plots are visual arrangement only.** They don't introduce a planting capacity limit, a one-plot-per-sign rule, a fixed planting position or any other change to the established §10 planting mechanics. However the game seats each planting, the ring is how it looks.
 
 **Materials and palette:** moss stone, honey-painted wood, felt leaves and felt flowers. The bed's own palette is quiet sage, soil brown and cream, so player blooms carry all the strong colour. Accents are the Gardener's indigo and marigold in small touches, such as a watering can resting on the rim.
 
@@ -206,7 +209,7 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 **3D translation:**
 
 - Procedural geometry and existing materials first: a ring of reused moss stones, a lathe-built rim, twelve plot meshes and the existing felt flower vocabulary.
-- Bloom colour is set by the game from the day's Moon sign, never from the sheet.
+- Bloom colour is set by the game from the day's Moon sign, never from the sheet. The twelve-plot ring sets no planting capacity or rule; the existing mechanics decide where and how many plantings appear.
 - Each plot keeps its own hit target, with walkable gaps. Low emissive only at night.
 - No Meshy model is expected.
 
@@ -397,7 +400,7 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
   - a short stack of planks;
   - a stump with a chopping block.
 - A tool board inside the doorway holds bright brass tools at bird height, Button's temptation.
-- Beside the door, Bramble's coat hangs on a hook, one button missing (the ED-01 hook).
+- Beside the door, Bramble's coat hangs on a hook. By default every button is there. The missing button is a state the game sets only when the authored ED-01 encounter is active, and the coat returns to whole afterwards, so it never becomes a permanent architectural detail.
 - Two or three of Bramble's birdhouses hang under the eaves, linking to the approved "occupied birdhouses" inspectables.
 - A bench by the door holds a teapot, for visits.
 
@@ -409,7 +412,7 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 
 1. The workbench (Bramble working; inspection).
 2. The tool board (Button's thefts).
-3. The coat on its hook (ED-01).
+3. The coat on its hook (shows the missing button only during ED-01).
 4. The birdhouses (inspection).
 5. The bench (visits, the "little room beside somebody" custom).
 
@@ -421,19 +424,19 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 - **Seasons:** spring moss, summer with work spread on the porch, autumn leaves on the roof, winter snow on the ridge and a warm window.
 - **Rain:** Bramble under the porch roof.
 
-**Required details:** the missing coat button must read; the brass tools glint; the porch covers the bench, giving rain shelter.
+**Required details:** a small callout shows the coat in both states, whole and with one button missing, labelled *"ED-01 state only"*, and the missing button must read in that callout. The brass tools glint, and the porch covers the bench, giving rain shelter.
 
 **Exclude:** an enterable interior, saws or axes large enough to menace, sawdust clouds, a lumberyard, machinery, signs with text, and a second storey.
 
 **Prompt:**
-> Original building concept sheet for a cozy handcrafted storybook game set on a tiny round planet: "Bramble's Workshop", a small, sturdy, well-loved one-storey woodworker's workshop built of walnut and moss-green painted planks on a rounded fieldstone base, with a mossy wooden-shingle roof with a rolled edge and a crooked tin stovepipe. Wide folding doors stand open onto a small covered porch, revealing a workbench just inside the opening (a shallow alcove, not a room) and a tool board of small bright brass tools. On the porch: a sawhorse, a short stack of planks and a stump. Beside the door, a felt coat hangs on a hook with one button clearly missing. Two or three small wooden birdhouses hang under the eaves, and a bench by the door holds a teapot. Small plum and forest-green fabric accents. Layout on a plain warm parchment background (#FFF3DF): a clean top row of four views of the building alone (front, three-quarter, side, rear) at one scale on one ground line with wide empty gutters and nothing crossing between them; a small roof plan; a labelled details row (folding doors, tool board, coat on hook, stovepipe, birdhouse, bench with teapot); a daytime view in a woodland clearing from a slightly elevated third-person game camera with small rounded doll-like figures for scale; a thumbnail strip of morning, dusk with a warm window and smoke, night with doors closed and one lantern, rain, spring, summer, autumn and winter with snow on the ridge; a scale strip of simple silhouettes; material swatches of painted plank, fieldstone, moss shingle, brass and iron. Matte painted-wood and felt textures, soft warm outlines, gentle even studio lighting, serif labels. No text, machinery or second storey. Original design, not based on any existing game or franchise. Caption: "LM-05 · Bramble's Workshop — concept target, not gameplay".
+> Original building concept sheet for a cozy handcrafted storybook game set on a tiny round planet: "Bramble's Workshop", a small, sturdy, well-loved one-storey woodworker's workshop built of walnut and moss-green painted planks on a rounded fieldstone base, with a mossy wooden-shingle roof with a rolled edge and a crooked tin stovepipe. Wide folding doors stand open onto a small covered porch, revealing a workbench just inside the opening (a shallow alcove, not a room) and a tool board of small bright brass tools. On the porch: a sawhorse, a short stack of planks and a stump. Beside the door, a felt coat with all its buttons hangs on a hook. Two or three small wooden birdhouses hang under the eaves, and a bench by the door holds a teapot. Small plum and forest-green fabric accents. Layout on a plain warm parchment background (#FFF3DF): a clean top row of four views of the building alone (front, three-quarter, side, rear) at one scale on one ground line with wide empty gutters and nothing crossing between them; a small roof plan; a labelled details row (folding doors, tool board, the coat on its hook shown twice, once whole and once with one button clearly missing labelled "ED-01 state only", stovepipe, birdhouse, bench with teapot); a daytime view in a woodland clearing from a slightly elevated third-person game camera with small rounded doll-like figures for scale; a thumbnail strip of morning, dusk with a warm window and smoke, night with doors closed and one lantern, rain, spring, summer, autumn and winter with snow on the ridge; a scale strip of simple silhouettes; material swatches of painted plank, fieldstone, moss shingle, brass and iron. Matte painted-wood and felt textures, soft warm outlines, gentle even studio lighting, serif labels. No text, machinery or second storey. Original design, not based on any existing game or franchise. Caption: "LM-05 · Bramble's Workshop — concept target, not gameplay".
 
 **3D translation:**
 
 - Assembled from LM-04 parts, plus bespoke tool-board, coat and birdhouse props.
-- Whether the building shell is procedural or a Meshy prop is an owner decision (see [decisions](#decisions-for-the-owner)).
+- Model procedurally first from LM-04 parts. Meshy is optional and needs separate owner approval, requested only if it offers a meaningful artistic or technical advantage (see [decisions](#decisions-for-the-owner)).
 - The alcove is a shallow open-fronted box, and the camera never enters.
-- Tool props need individual nodes, so a stolen tool can disappear and return. The coat button is a separate node.
+- Tool props need individual nodes, so a stolen tool can disappear and return. The coat button is a separate node, shown by default and hidden only while the authored ED-01 missing-button state is active.
 - Collision keeps the porch walkable.
 
 ### LM-06 · Little Bakery
@@ -488,7 +491,7 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 - The counter alcove is a shallow open-fronted box behind the half-door.
 - Cooling trays and pastries are state-neutral scene props (Vol. II §7). They are never picked up unless an approved system says so.
 - Window and chimney glow are local emissives.
-- Whether the shell is procedural or a Meshy prop is the same owner decision as LM-05.
+- Model procedurally first, as with LM-05. Meshy is optional and needs separate owner approval, requested only for a meaningful artistic or technical advantage.
 
 ### LM-07 · Grove and Hollow
 
@@ -581,7 +584,7 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
   - a small wooden post mailbox with a folded note;
   - a set of family-specific footprint decals in soft ground and snow, for fox, bear, bunny and axolotl hatchling families (§17).
 - **Mysteries:**
-  - a tiny round door at the base of a tree, painted, with a brass knob and doorstep;
+  - a tiny round door at the base of a tree, painted, with a brass knob and doorstep. It stays an unexplained curiosity: no light, smoke, window, path wear, sound or anything else implying someone lives behind it, no magic and no hint of a future reveal;
   - a flat moss stone with a small carved constellation (abstract stars and lines, no real constellation);
   - an enormous rounded footprint pressed in the ground, kind rather than frightening;
   - a small round table set for one absent guest (two cups, one untouched slice of cake, a folded napkin).
@@ -597,18 +600,18 @@ All sheets use a warm parchment ground (#FFF3DF), soft even studio light with a 
 
 **Viewing angles:** a grid, each object from two angles; three small in-situ vignettes at the Wander camera (the tree door at a tree's foot; the absent guest's table in a clearing; the music box under an orchard tree).
 
-**Seasons and lighting:** footprints shown in soft ground and in snow; the chime in still air and breeze; the tree door with a warm glow in its keyhole at night (Proposed, subtle).
+**Seasons and lighting:** footprints shown in soft ground and in snow; the chime in still air and breeze; the tree door by day and by night, unlit in both.
 
-**Exclude:** coins, gems, sparkles, exclamation marks or quest markers; anything that implies a reward; real constellations or zodiac signs; frightening footprints with claws; and readable text on the note or mailbox.
+**Exclude:** any glow, light, smoke, sound or other sign of habitation or magic at the tree door; coins, gems, sparkles, exclamation marks or quest markers; anything that implies a reward; real constellations or zodiac signs; frightening footprints with claws; and readable text on the note or mailbox.
 
 **A note on the table for an absent guest.** The household mystery around Mr. Birdsong is protected (Vol. I). This table is drawn as a neutral woodland curiosity, never at the hill and never with Birdsong-specific objects such as the crossword or slippers.
 
 **Prompt:**
-> Original prop sheet for a cozy handcrafted storybook game set on a tiny round planet: "Wayside Objects and Small Mysteries", a tidy grid of small handmade objects to discover, each drawn alone from two angles at one consistent scale beside a small rounded doll-like figure and a round plush creature, labelled below: a painted wooden birdhouse with a tiny felt bird peeking out; a wind chime of painted wood and brass tubes, still and swaying; a fallen feather; a flat stone shown lifted with a small beetle beneath and in place; a small wooden post mailbox with a folded note; four sets of small soft footprints in soft ground and in snow; a tiny round painted door with a brass knob at the base of a tree trunk, glowing faintly through the keyhole at night; a flat mossy stone with a small abstract carved constellation of stars and lines; one enormous rounded friendly footprint pressed into the ground; a small round table set for one absent guest with two cups, an untouched slice of cake and a folded napkin; a small painted-wood music box with a brass crank, lid open and closed; a rounded glass bottle with a rolled note and cork, floating and beached. Below, three small vignettes from a slightly elevated third-person game camera: the tiny door at a tree's foot, the table in a woodland clearing, the music box under an apple tree. Plain warm parchment background (#FFF3DF), matte painted wood, felt, ceramic and glass, soft warm outlines, gentle even studio lighting, serif labels. No text on notes, no coins, gems, sparkles or quest markers, no real constellations or zodiac signs, no claws. Original design, not based on any existing game or franchise. Caption: "LM-08 · Wayside Objects and Small Mysteries — concept target, not gameplay".
+> Original prop sheet for a cozy handcrafted storybook game set on a tiny round planet: "Wayside Objects and Small Mysteries", a tidy grid of small handmade objects to discover, each drawn alone from two angles at one consistent scale beside a small rounded doll-like figure and a round plush creature, labelled below: a painted wooden birdhouse with a tiny felt bird peeking out; a wind chime of painted wood and brass tubes, still and swaying; a fallen feather; a flat stone shown lifted with a small beetle beneath and in place; a small wooden post mailbox with a folded note; four sets of small soft footprints in soft ground and in snow; a tiny round painted door with a brass knob at the base of a tree trunk, shown by day and by night, unlit and with no light, smoke or sign of anyone inside; a flat mossy stone with a small abstract carved constellation of stars and lines; one enormous rounded friendly footprint pressed into the ground; a small round table set for one absent guest with two cups, an untouched slice of cake and a folded napkin; a small painted-wood music box with a brass crank, lid open and closed; a rounded glass bottle with a rolled note and cork, floating and beached. Below, three small vignettes from a slightly elevated third-person game camera: the tiny door at a tree's foot, the table in a woodland clearing, the music box under an apple tree. Plain warm parchment background (#FFF3DF), matte painted wood, felt, ceramic and glass, soft warm outlines, gentle even studio lighting, serif labels. No text on notes, no coins, gems, sparkles or quest markers, no real constellations or zodiac signs, no claws. Original design, not based on any existing game or franchise. Caption: "LM-08 · Wayside Objects and Small Mysteries — concept target, not gameplay".
 
 **3D translation:**
 
-- Small low-poly props, procedural where simple. Meshy is optional for the music box, birdhouse and table if owner-approved; props don't need rigs.
+- Small low-poly props, modelled procedurally first. Meshy is optional for any of them, such as the music box, birdhouse or table, and needs separate owner approval, requested only for a meaningful artistic or technical advantage. Props don't need rigs.
 - Footprints are decals.
 - Each object carries one hit target and a stable deterministic placement.
 - Objects are placed in the destinations by their own milestones. This sheet doesn't decide placement.
@@ -735,7 +738,7 @@ These are approved for later or held, so they get no sheet now:
 
 ## Decisions for the owner
 
-Approve the roster and brief as a whole, or amend any item. Image generation waits for this approval.
+**All ten approved by the owner, November 28, 2026.** Items 2, 8 and the workshop details carry the refinements recorded below.
 
 1. **The roster.** Ten sheets, with dedicated sheets only for the Moon Garden, Lanternwood, the workshop and the bakery. Three shared sheets cover the six other places, and two kits plus one landmark sheet supply reusable parts.
 2. **Moon Garden as a round, twelve-plot bed** that echoes the radial cottage, with no zodiac glyphs.
@@ -744,9 +747,22 @@ Approve the roster and brief as a whole, or amend any item. Image generation wai
 5. **Moonmirror Clearing without new water.** Its "mirror" is a ring of pale moon-catching stones. A small still pool would add new water geometry, which the CF plates have so far excluded. Say if you want it instead.
 6. **The whispering tree** has no face and leans sideways toward the light, echoing its own approved line.
 7. **Rain shelter** comes from tree canopies and the two porches, with no new shelter structure.
-8. **Meshy for new buildings and props.** The approved Meshy pass covers only the five existing landmarks (LM-09). Building shells (LM-05, LM-06) and props (LM-08) default to procedural or simple modelling unless you extend the Meshy approval.
+8. **Meshy for new buildings and props.** The approved Meshy pass covers only the five existing landmarks (LM-09). New architecture and props (LM-03 to LM-08 and LM-10) are modelled procedurally first. Meshy stays optional: approval is requested piece by piece, only where it offers a meaningful artistic or technical advantage.
 9. **LM-09 needs fresh captures** of the live telescope, dock, bench, lantern and willow before generation, so the turnaround matches the game.
 10. **Placement stays open.** No sheet fixes where a destination sits on the globe; the Expanded Destinations milestone decides that after evaluating the globe's size and route spacing (§18).
+
+## Owner approval and refinements
+
+**Approved November 28, 2026.** The owner approved the ten-sheet brief, the shared-versus-dedicated structure, the production priorities and all ten decisions, with six refinements, all now incorporated above:
+
+1. **Moon Garden plots are visual only.** The circular twelve-section design stays, but it adds no planting capacity limit and changes no established planting mechanic (LM-01).
+2. **Bramble's missing button is a state, not architecture.** The coat is whole by default. The missing button shows only while the authored ED-01 encounter is active (LM-05).
+3. **The tiny tree door doesn't glow.** No keyhole light or any other sign of habitation, magic or a future reveal. It stays ambiguous (LM-08).
+4. **Clarity first.** A dense sheet that can't show a required detail may get a supplementary detail plate after owner review, rather than a full regeneration ([sheet standards](#sheet-standards)).
+5. **Meshy stays optional for new architecture and props.** Procedural modelling is evaluated first. Additional Meshy production is requested only when it offers a meaningful artistic or technical advantage (decision 8).
+6. **The index records the approval and these refinements.** The development order, Reference Usage Protocol and canon boundaries are unchanged.
+
+**Production.** The owner generates the sheets separately through ChatGPT and Canva, one at a time, beginning with LM-01. No image generation is authorized from this repository.
 
 ## After generating
 
