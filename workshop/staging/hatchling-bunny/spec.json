@@ -1,5 +1,5 @@
 {
-  "about": "PROVISIONAL visual/rig specification for bunny; source GLB SHA-256 286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90. Not release authorization. Revalidate after any model edit.",
+  "about": "Round 2 workshop specification for bunny; source GLB SHA-256 808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da. Shape recommended for owner approval, not release authorization. Re-run manifest and functional validation with this spec before integration.",
   "landmarks": {
     "eye": {
       "view": "front",

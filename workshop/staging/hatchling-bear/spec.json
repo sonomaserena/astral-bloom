@@ -1,5 +1,5 @@
 {
-  "about": "PROVISIONAL visual/rig specification for bear; source GLB SHA-256 6fb4b496c7956fdef70e21ae450de8547a3a0487417c84a1884989fd4d81022e. Not release authorization. Revalidate after any model edit.",
+  "about": "Round 2 workshop specification for bear; source GLB SHA-256 d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277. Shape recommended for owner approval, not release authorization. Re-run manifest and functional validation with this spec before integration.",
   "landmarks": {
     "eye": {
       "view": "front",
@@ -340,7 +340,16 @@
         "left": [],
         "right": []
       },
-      "legs": []
+      "legs": [
+        [
+          "hindFoot.L",
+          1
+        ],
+        [
+          "hindFoot.R",
+          -1
+        ]
+      ]
     }
   }
 }
