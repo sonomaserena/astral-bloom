@@ -1,0 +1,236 @@
+{
+  "asset": "hatchling-bunny",
+  "label": "Bunny Hatchling (CH-06)",
+  "kind": "hatchling",
+  "family": "bunny",
+  "status": "validated",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
+      "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
+    },
+    "crop_boxes": {
+      "front": [
+        58,
+        8,
+        258,
+        260
+      ],
+      "side": [
+        545,
+        7,
+        764,
+        255
+      ],
+      "back": [
+        800,
+        7,
+        990,
+        255
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
+      "boxes": {
+        "front": [
+          58,
+          8,
+          258,
+          260
+        ],
+        "side": [
+          545,
+          7,
+          764,
+          255
+        ],
+        "back": [
+          800,
+          7,
+          990,
+          255
+        ]
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a22095-88bb-756c-b06a-842b51ca28c1",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 20,
+      "error": null
+    },
+    "remesh": {
+      "task": "01a22096-0ae4-74c2-b203-7bcb991e97e3",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    },
+    "rig": {
+      "task": "01a22096-8602-735c-b07a-4c05ae487655",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    }
+  },
+  "credits_spent": 30,
+  "file": {
+    "path": "/home/user/astral-bloom/workshop/staging/hatchling-bunny/model.glb",
+    "sha256": "286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90",
+    "bytes": 783488
+  },
+  "geometry": {
+    "triangles": 12496,
+    "vertices": 12529,
+    "bounds_min": [
+      -0.6889,
+      -0.952,
+      -0.8232
+    ],
+    "bounds_max": [
+      0.6881,
+      0.9509,
+      0.8174
+    ],
+    "height": 1.9029,
+    "floor_y": -0.952,
+    "facing": "probably +Z"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "joint_01",
+      "joint_02",
+      "joint_03",
+      "joint_04",
+      "joint_05",
+      "joint_06",
+      "joint_07",
+      "joint_08",
+      "joint_09",
+      "joint_10",
+      "joint_11",
+      "joint_12",
+      "joint_13",
+      "joint_14",
+      "joint_15",
+      "joint_16",
+      "joint_17",
+      "joint_18",
+      "joint_19",
+      "joint_20",
+      "joint_21",
+      "joint_22",
+      "joint_23",
+      "joint_24",
+      "joint_25",
+      "joint_26",
+      "joint_27",
+      "joint_28",
+      "joint_29",
+      "joint_30"
+    ],
+    "bone_count": 30,
+    "rotated_rest_bones": [],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 0,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 8000-15000",
+      "pass": true,
+      "detail": 12496
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 20 bones",
+      "pass": true,
+      "detail": 30
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 783488
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": true,
+      "detail": "probably +Z",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "landmarks": {},
+  "game": null,
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
+      "boxes": {
+        "front": [
+          58,
+          8,
+          258,
+          260
+        ],
+        "side": [
+          545,
+          7,
+          764,
+          255
+        ],
+        "back": [
+          800,
+          7,
+          990,
+          255
+        ]
+      }
+    }
+  },
+  "generated": "2026-11-28"
+}

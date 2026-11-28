@@ -231,7 +231,7 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "generated",
+      "status": "rigged",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
@@ -272,8 +272,17 @@
         },
         "remesh": {
           "task": "01a22094-8ab7-709a-a54d-1503532739a4",
-          "status": "submitted",
-          "date": "2026-11-28"
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a22095-0686-7765-9950-7e4917f5b86c",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
         }
       },
       "approvals": {
@@ -310,15 +319,23 @@
         "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded.",
         "2026-11-28 generate submitted (01a22093)",
         "2026-11-28 generate succeeded, 20 credits",
-        "2026-11-28 remesh submitted (01a22094)"
-      ]
+        "2026-11-28 remesh submitted (01a22094)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a22095)",
+        "2026-11-28 rig succeeded, 5 credits"
+      ],
+      "model": {
+        "path": "workshop/staging/hatchling-bear/model.glb",
+        "sha256": "6fb4b496c7956fdef70e21ae450de8547a3a0487417c84a1884989fd4d81022e",
+        "bytes": 863160
+      }
     },
     "hatchling-bunny": {
       "label": "Bunny Hatchling (CH-06)",
       "kind": "hatchling",
       "family": "bunny",
       "stage": "Hatchling",
-      "status": "crops-approved",
+      "status": "validated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
         "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
@@ -349,7 +366,29 @@
       },
       "target_triangles": 12000,
       "rig": "quadruped",
-      "meshy": {},
+      "meshy": {
+        "generate": {
+          "task": "01a22095-88bb-756c-b06a-842b51ca28c1",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a22096-0ae4-74c2-b203-7bcb991e97e3",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a22096-8602-735c-b07a-4c05ae487655",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        }
+      },
       "approvals": {
         "crops": {
           "by": "Serena",
@@ -381,8 +420,20 @@
         "2026-11-28 planned",
         "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
         "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes.",
-        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded."
-      ]
+        "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded.",
+        "2026-11-28 generate submitted (01a22095)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a22096)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a22096)",
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-28 validated"
+      ],
+      "model": {
+        "path": "workshop/staging/hatchling-bunny/model.glb",
+        "sha256": "286e884f73192f5ab4332dd01cd5ae37b48f94eb77347c9dd18f465f208abd90",
+        "bytes": 783488
+      }
     }
   }
 }

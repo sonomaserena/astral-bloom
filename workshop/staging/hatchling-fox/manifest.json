@@ -215,6 +215,12 @@
           250
         ]
       }
+    },
+    "shape": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner approved the fox visual shape after ChatGPT's four-view review. Rig acceptance remains conditional on functional deformation and completed spec validation; no integration authorized yet.",
+      "model_sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d"
     }
   },
   "generated": "2026-11-28"

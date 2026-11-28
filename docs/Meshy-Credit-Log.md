@@ -7,7 +7,7 @@ Check this log before every paid Meshy task and add a row after it. Ask the owne
 ## Current month
 
 Billing date: credits reset on December 28, 2026 (the API reports the reset time).
-Credits left: 1,020 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
+Credits left: 980 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
 
 | Date | Model | Task | Credits | Left | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,11 @@ Credits left: 1,020 (the account opened with 1,100 monthly credits, not the 1,00
 | 2026-11-28 | Fox Hatchling (CH-04) | Remesh | 5 | 1,045 | Task 01a2208e. (workshop) |
 | 2026-11-28 | Fox Hatchling (CH-04) | Rig | 5 | 1,040 | Task 01a2208e. (workshop) |
 | 2026-11-28 | Bear Hatchling (CH-05) | Multi-image to 3D, mesh only | 20 | 1,020 | Task 01a22093. (workshop) |
+| 2026-11-28 | Bear Hatchling (CH-05) | Remesh | 5 | 1,015 | Task 01a22094. (workshop) |
+| 2026-11-28 | Bear Hatchling (CH-05) | Rig | 5 | 1,010 | Task 01a22095. (workshop) |
+| 2026-11-28 | Bunny Hatchling (CH-06) | Multi-image to 3D, mesh only | 20 | 990 | Task 01a22095. (workshop) |
+| 2026-11-28 | Bunny Hatchling (CH-06) | Remesh | 5 | 985 | Task 01a22096. (workshop) |
+| 2026-11-28 | Bunny Hatchling (CH-06) | Rig | 5 | 980 | Task 01a22096. (workshop) |
 
 ## Estimate for the whole pass
 
