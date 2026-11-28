@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 5 of 11 residents owner-approved · November 28, 2026.**
+**In development · 6 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -774,6 +774,162 @@ Acceptance: independent work/rest, ordinary tap and free departure, eligible mis
 
 Sources: [CH-21 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-21--bramble), [CH-21 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-21-Bramble.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
+## 6. Clover · Let me work it out
+
+Adventurous young naturalist · CH-23
+
+**Owner approved November 28, 2026.** Complete narrative characterization approved without refinements. CH-23 remains binding; no visual or gameplay redesign.
+
+Clover crouches beside a tree stump, drawing and counting rings, crossing something out and starting again. The Cartographer approaches.
+
+“What have you found?”
+
+“Wait! Don't tell me anything.”
+
+The Cartographer stops. Clover counts again, following the rings with a finger.
+
+“Actually, can I ask you something?”
+
+“Certainly.”
+
+“Have you got a lot of time?”
+
+The Cartographer sits down. “Quite a bit.”
+
+“Good.” Clover turns to a fresh page.
+
+### A. Character identity
+
+**Established:** Around ten, youngest resident; adventurous, fearless, impatient, kind to small creatures; narrates findings at full volume, treats globe as a field journal, asks the Cartographer many questions. Preserve CH-23's springy posture, crouch, triumphant eligible find, skid to a stop, whole-body lean toward question recipient, toe bounce, notebook, sniffing leaf, magnifier, sketching, stump and footprint observation targets. Wide wonder, proud triumph, fierce concentration, gentle tenderness. No catching, trapping, collectible animals or sentimentalized child pose.
+
+**Portrait:** Takes the world extraordinarily seriously; anything might be worth examining, ordinary walk becomes expedition. Outgoing, straightforward, imaginative, uninhibited curiosity, eager for answers and quick to form conclusions on scant evidence. Can remain remarkably still around a resting creature, accommodating its comfort. Affection through shared observations, drawings and invitations. Energy in concentrated bursts with real stillness.
+
+**Emotional desire:** Wants the satisfaction of figuring something out independently. Loves asking questions and receiving answers, yet can be disappointed when an adult supplies an answer before they can reach it: “Oh. I was nearly going to think of that.” Values room to reach conclusions. Already a valued community member, no need to prove maturity or earn respect.
+
+**Contradiction:** Wants independent answers and can hardly resist asking another question. Learns the pleasure of lingering with curiosity: “Hang on. I think I might know.” Correct conclusions and further inquiry both satisfying. No progression score or requirement.
+
+**Personal history:** First notebook crammed flower, beetle, rock and unidentified drawings onto one page; learned to leave space to return and add observations. Proud of that development. Keeps earliest pictures and laughs at their frog drawings. Childhood ongoing; no newly named parents, guardians, household or childhood location. Independent interests: comic strips, riddles, word games, invented words and puns, adventure stories, sound effects, cloud shapes, drawing surprised expressions, crunchy food. Recurring fictional beetle detective investigates wrong things with great confidence, e.g. missing biscuit underneath him. Comics conversational only; no new notebook, collectible or drawing system. Likes first spotting something, interesting answers, finishing drawings, boot noises, riddles with satisfying answers, drawing from memory then checking; dislikes spoiled endings. May invent names before learning real ones. No risk, supervisory obligation, parental relationship or dependence on player.
+
+### B. Conversational identity
+
+Immediate concrete observations and consecutive questions on one subject, sometimes a second before the first answer; confident use of recently learned words. “Look!”, “What if...?”, “How come?”, “Wait, I know!”, “Can I see?”, “I've got a theory,” “Don't tell me yet” as natural variation. Juniper digresses between topics; Clover pursues a chain of questions. Quieter tender register near resting wildlife: “Look how little it is.” / “I think it's having a rest.” Excitement without visually overwhelming typography.
+
+| Circumstance | Illustrative dialogue |
+| --- | --- |
+| Greeting | “Hello! What have you been doing?” |
+| Familiar | “Oh, good! I've got something to show you.” |
+| Excitement | “IT MOVED!” (sparingly) |
+| Concentrating | “Wait. I'm counting.” |
+| Uncertainty | “I thought it was something else. Can I look again?” |
+| Affection | “I like looking at things with you.” |
+| Frustration | “I was nearly going to work that out!” |
+| Embarrassment | “I drew it upside down.” |
+| Pride | “I worked that out myself!” |
+| Curiosity | “But how does it know which way to go?” |
+| Quiet observation | “It's got really little feet.” |
+| Rest | “My legs are tired. The rest of me isn't.” |
+| Return | “Hello! Have you seen anything interesting?” |
+
+Voice differentiation: questions, hypothesizes, tests, asks again. Age-appropriate, never baby talk or adult omniscience.
+
+### C. Humor
+
+Premature scientific certainty; announces elaborate conclusions on little evidence, revises cheerfully when contradictory detail appears. Genuine jokes and self-amusement, no adult humiliation or ridicule of childhood curiosity.
+
+- “I've narrowed it down to something with feathers.”
+- “I've got a theory. I've also got a problem with the theory.”
+- “That's what I thought it was before I looked at it properly.”
+- “I've learned a very good word. I'm still finding things to use it on.”
+- “It moved halfway through. Now it's got two heads.”
+- “I wrote down something important yesterday. I've put three exclamation marks beside it, so it must have been.”
+- “I've only got one more question. It's got four parts.”
+- “I'm going on an expedition. I'll probably be back for lunch.”
+
+Situational comedy: eligible footprint theory revised after observation; drawing becomes impossible as creature moves; Cartographer finishes lengthy explanation, Clover starts away, returns with another question. Keep intelligence, tenderness and ordinary moments visible.
+
+### D. Independent daily life
+
+| Context | Activity |
+| --- | --- |
+| Morning | Sets out along available trail with something in mind. |
+| Late morning | Examines genuine plants, objects or wildlife. |
+| Afternoon | Sketches, asks resident questions, recreational activity. |
+| Quiet afternoon | Comics or rest after exploring. |
+| Dusk | Finishes observation or watches changing light. |
+| Rain | Suitable wet-weather discovery or shelter. |
+| Wind | Actual leaves/moving environmental details. |
+| Spring | Blossoms and returning wildlife. |
+| Summer | Butterflies and available creatures. |
+| Autumn | Fallen leaves and changing colours. |
+| Winter | Visible footprints and familiar objects in changed conditions. |
+
+Sustained concentration: “Hello. I've nearly got it,” returning to notebook. A day without player: stump observation, asks Cartographer, returns to overlooked detail, draws comic, joins Button's observation, rests. No dedicated building. Actual meteor: “There! That one went really far!” / “Do you think there'll be another?” Moon, reflections, shadows and sky remain observational; no new predictions, astrology guidance or time gates.
+
+### E. Conversational Curiosity
+
+Passing: crouches beside actual inspectable object, “Oh! There's another bit underneath,” only when supported. Ordinary tap: “Hello! Have you found anything interesting today?” Genuine discovery acknowledgment if appropriate; otherwise ordinary conversation. Zero, one, occasionally two optional questions; no following requirement.
+
+| Question / thread | Eligibility and response |
+| --- | --- |
+| What have you found? | Actual supported observation; truthful contextual answer. |
+| Did you work it out? | Personally heard/witnessed investigation, e.g. stump rings. Initial: “I've got an idea about these.” / “I'm going to think about it a bit more.” Later: “Some of it!” Accurate authored observation about tree growth; “I asked the Cartographer about the rest.” / “I'm going to draw it properly now.” Later suitable observation: “Wait. I think I can work this one out.” |
+| What are you drawing? | Notebook activity. “A detective.” / “He's a beetle. He's supposed to be looking for a biscuit.” / “He's sitting on it.” Later: “I've made another story about the detective. He's found the biscuit this time.” / “He's forgotten what he was looking for, though.” Fictional beetle, no new resident or collectible. |
+| Why do you ask so many questions? | Receptive talk. “Because when somebody tells me something, I usually think of another thing.” / “And sometimes I think of it before they've finished.” Later: “I've thought of a question for the Cartographer. I wrote it down so I wouldn't forget the beginning.” |
+| What are you waiting for? | Actual resting wildlife. Quietly: “I want to see what it does next.” / “It's taking its time.” Later actual observation: “I've got quite good at waiting for these.” No forced creature action. |
+| Early drawings | Quiet drawing: “I've still got my first drawings.” / “I used to draw frogs with really long legs. They looked like they were standing on chairs.” Later question: “Do you like looking at your old pictures?” / “Yes! Sometimes I've forgotten how I thought something looked.” / “Then I find out again.” |
+| Unexplained object | Genuine approved environmental mystery only, e.g. tree door: “I wonder if whoever uses it has really little furniture.” / “They'd need very small spoons.” Speculation, no confirmation or new lore. |
+| What's your favourite thing you've discovered? / Do you ever make things up? / Where are you going? | Quiet personal talk, prior comic topic or actual walking/preparing respectively; contextual answer. |
+
+Remember personally heard/witnessed investigations, completed explanations, comics, question preference, patient observation, early drawings. Field Journal follows existing ownership. No private memory transfer, instant rerolls, required attendance or guilt. Missed topics recur. Long absence: “Hello! I've been looking at all sorts of things.” Appropriate callback or ordinary greeting.
+
+### F. Relationships
+
+**Cartographer:** established frequent questions, answered patiently, with dignity and generally at length. “If I keep going straight, will I come back here?” / “Eventually.” / “How long would it take?” / “Would it be quicker if I went the other way?” Explanation; “What about sideways?” Sometimes Clover chooses an investigation: “Come with me! I know where we're going.” Cartographer enjoys following, preserving both desires.
+
+**Mrs. Birdsong:** mutual investigation. “Do you think fish can see stars?” / “I have been wondering about that.” / “Would they look upside down?” / “Now that's an interesting question.” No household mystery references.
+
+**Button:** shared curiosity. He tilts head toward eligible loose pebble; Clover crouches: “Have you found something?” He turns pebble if supported; “Oh! It's shiny underneath.” Clover can lower excitement and settle. Bird independent, nonverbal, no catching, forced handling, gift interference or collecting creatures.
+
+**Juniper:** shared invented games. “I've thought of a game!” / “What's it called?” / “I haven't got that far.” / “Can I name it?” / “Excellent idea!” Enjoys taking Juniper's ideas seriously, without emotional caregiving. No new minigame.
+
+**Bramble:** observes work, guesses before asking. “What's that going to be?” / “Haven't decided yet.” / “Can I guess?” / “Suppose so.” / “A bird?” / “Could be.” Also enjoys terrible poems/jokes. No tool handling or apprenticeship.
+
+**Gardener:** delights in long botanical names. “Or just the purple one.” / “No, say the long one again.” Gardener obliges. “I've got the beginning!” Preserve botanical showmanship.
+
+**Mothkeeper:** patience with wildlife. “What's it doing?” / “Resting, I think.” / “When will it move?” / “When it's finished resting.” / quietly “I'll wait.” No narrow nighttime attendance, preserve her dry pace.
+
+**Angler:** water observation. “What are you looking at?” / “That little ripple.” / “There'll be another one.” Both wait. Private tune protected.
+
+**Future:** Fern, Peregrine and Mallow have potential shared interests; reciprocal development in their own profiles, preserve existing canon.
+
+**Hatchlings:** delights in actual investigation, chart-linked habits and rest; family-appropriate “It's got such little paws” where applicable. No capture, carrying, collecting, control, forced proximity or trait override. All families equally welcomed.
+
+**Player:** ordinary age-appropriate community friendship, drawings/questions/theories and small accomplishments, no duty to supervise, teach or look after Clover.
+
+### G. Emotional and gameplay contribution
+
+Fresh attention to already familiar surroundings; independent confidence and tenderness through childhood observation. Familiarity shifts from curiosity to discovering comics and theories to appreciating independent conclusions and patient wildlife observation. No formal stages. Existing environmental interactions, Field Journal, wildlife, mysteries, ambient social scenes and exploration gain narrative depth. Refinement Filter: individual desire/creative interests strengthen attachment; contextual observations deepen exploration; truthful optional clues improve usability.
+
+Look Closer: “Anywhere there's something interesting!” / “Trying to work something out.” / “I've been drawing a beetle detective.” / “Don't tell me the ending yet!” / “I worked some of it out myself.” Actual activity and personally heard details only.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activities | Exploring, examining, recording, observing wildlife, resting, conversing, social encounters; approved CH-23 gestures. Triumph pose uses eligible loose natural object only; never collectible creature. |
+| Eligibility | Passing acknowledgment, ordinary tap, actual object/creature, fewer questions concentrating, personal topics at rest, witnessed investigation for continuation, mystery speculation only. |
+| Journal and guidance | Actual discovery required; “Have a look at this bit!” when supported, otherwise “I'm just having a look around.” No fake credit, inaccessible destination spoilers, growth reveal, separate checklist, forced following. Accurate explanations; theories distinguishable from instructions. |
+| Protection | No catching, predation, death, unsafe survival loop or required rescue. No forced hatchling reaction, supervision or player property interference. |
+| Memory/repeats | Controlled authored variation, context flags, no repeated distinctive joke/tap reroll, missed topics recur, per-player personally heard/witnessed memory, privacy and authorized recovery. No score, generative dialogue or additional journal. |
+| Accessibility | Short readable lines, stable gestures, silent/reduced-motion alternatives. No overlapping speech, forced camera, compulsory following or sound/rapid-motion-only clues. |
+| Dependencies | Living World Foundation, Expanded Destinations & Residents, actual environmental and wildlife interactions; no milestone reorder. |
+
+Acceptance: independent exploration/sketching, pass freely, ordinary response, genuine discovery without false journal credit, investigation and grounded continuation, comic interest, considerate wildlife or resident scene, silent and reduced motion without supervision. Does encountering Clover make the familiar world interesting to look at again?
+
+**Reconciliation:** CH-23 brief, transfer notes, approval handoff, charter, blueprint, Volumes I–II and world implementation reviewed. Existing Field Journal, map and environmental interactions support future resident scope. Binary sheet not directly viewed; reference and transfer text accessible. No appearance changes, additional literary research, gameplay tests, code or deployment changes.
+
+Sources: [CH-23 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-23--clover), [CH-23 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-23-Clover.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [North Star Charter](../North-Star-Charter.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -783,8 +939,8 @@ Sources: [CH-21 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 3. The Mothkeeper | Owner approved November 28, 2026; CH-19 verification requested and resolved by owner-supplied sheet and approved branch. Complete characterization reconciled. |
 | 4. Juniper | Owner approved November 28, 2026; complete narrative characterization. CH-20 preserved. |
 | 5. Bramble | Owner approved November 28, 2026; complete narrative characterization. CH-21 preserved. |
-| 6. Clover | Next for owner review; approved CH-23 governs. |
-| 7. Mallow | Pending development |
+| 6. Clover | Owner approved November 28, 2026; complete narrative characterization. CH-23 preserved. |
+| 7. Mallow | Next for owner review; approved CH-22 governs. |
 | 8. Peregrine | Pending development |
 | 9. Fern | Pending development |
 | 10. Nettle | Pending development |
