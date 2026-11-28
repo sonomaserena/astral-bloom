@@ -22,6 +22,7 @@
   - **The Angler's rod.** He holds it in all four views, close to his body. The game animates the line from its own rod, so decide whether the rod goes to Meshy with the body or is left out of the crops.
   - **Button's rig.** Meshy rigs only `biped` (humanoid) and `quadruped` bodies, and Button is a bird. Either try one of them, or leave him unrigged and move his head, wings and tuft in code. `workshop.py` now refuses to rig any asset whose `rig` isn't one of the two.
   - The Angler and Mrs. Birdsong are set to `biped`, about 12,000 triangles each. Button is set to about 8,000.
+  - **Button's pathway, built November 28, 2026.** Serena approved procedural animation for Button instead of Meshy's rigger, and his entry now has rig `none`. The workshop generates and remeshes him only (about 25 credits, not yet authorized) and builds a ten-joint skeleton locally: body, chest, head, a two-joint tuft, both wings, the tail and both feet, plus sockets at the beak and chest for the letter and the pebble. The manifest bends it through 22 motions and 7 transitions before Serena sees it. Full wing articulation is required, with procedural felt wings on the same joints as the fallback if the fused sculpt can't fly cleanly. See [local articulation](../workshop/PROTOCOL.md#local-articulation-rig-none) and the [handoff](Asset-Workshop-ChatGPT-Handoff.md#button-ch-03-a-skeleton-built-here-not-by-meshy).
 
 ## Why
 
