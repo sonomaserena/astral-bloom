@@ -1,7 +1,7 @@
 # Where Stars Hatch
 ## Resident Character Bible · Volume II — The Wider Community
 
-**In development · 7 of 11 residents owner-approved · November 28, 2026.**
+**In development · 8 of 11 residents owner-approved · November 28, 2026.**
 
 The [refinement blueprint](../Astral-Bloom-Refinement-Blueprint.md) governs gameplay scope and build order. [Volume I](Volume-I-Founding-Residents.md) governs established resident characterization and community writing standards. [North Star Charter](../North-Star-Charter.md) governs priorities. Dialogue and scenes are illustrative authored material, not authorization to implement or commission assets.
 
@@ -1084,6 +1084,160 @@ Acceptance: independent activity, ordinary tap and free departure, personal conv
 
 Sources: [CH-22 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-22--mallow), [CH-22 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-22-Mallow.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §§9,18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
 
+## 8. Peregrine · Somewhere to come back to
+
+Traveling musician · Wandering Path and orchard · CH-24
+
+**Owner approved November 28, 2026.** Complete narrative characterization, no requested refinements. CH-24 identity, behavior, design, instrument, established relationships and transfer instructions remain binding. Narrative development only.
+
+Peregrine sits beside the trail, halfway through a tune. They stop. A bird calls nearby. Peregrine listens, hums a short phrase and writes something on a strip of paper. Bramble approaches.
+
+“Finished your tune?”
+
+“Nearly.”
+
+“Same one as yesterday?”
+
+“Some of it.”
+
+Bramble settles nearby. Peregrine begins playing again. Neither seems particularly concerned about whether the tune ever gets finished.
+
+### A. Character identity
+
+**Established:** Traveling musician in their forties, collects melodies, easygoing, curious and good listener. Stops mid-sentence to catch birdsong and write it down. Performs at new places, Wandering Path and orchard. Nettle privately enjoys music from a distance and pretends otherwise. Preserve the original round-bodied lute, humming then listening, thigh rhythm, writing on paper strip, tuning, swaying, watching birds, playing with eyes closed, resting and walking. Absorbed expression, delight at new sound, tenderness at quiet audience, wry amusement when out of tune. No redesign.
+
+**Portrait:** Interested in how people experience ordinary life, enjoys stories and seemingly insignificant details, allows others time to finish. Attentive to environmental sounds and quietly sentimental, companionable and comfortable alone. Strength is listening and remembering; occasionally distracted by another interesting experience. Affection through remembered stories, shared company and returning to familiar people. Relaxed, receptive, sudden concentration.
+
+**Emotional desire:** Wants a little tradition of their own. Loves wandering, spontaneous destinations and discoveries; touched by other residents' familiar customs. Enjoys recurring tea, familiar resting places or a terrible joke with Bramble whenever paths cross. “Ah. We're doing this again.” / “Good.” Comfort of recurrence within a fulfilling mobile life. No permanent home, schedule or player responsibility.
+
+**Contradiction:** Wants familiar customs and becomes absorbed in incidental discoveries, sometimes spending afternoon elsewhere than intended. Favorite traditions may emerge accidentally. Shared rests with Bramble become exchanges of bad jokes: “I've saved a particularly bad one for you.” No calendar, appointment or participation requirement.
+
+**History:** Learned tunes by listening to different people's slightly different versions, extra phrases or invented gaps. Childhood acquaintance told same dreadful joke at shared meals; came to anticipate it and recalls occasions more clearly than joke. Affection for both variation and familiarity. No named relatives, external settlements or new history.
+
+**Independent interests:** Paper folding, wordplay/terrible jokes, savory substantial soups, childhood recollections, reading aloud, small everyday puzzles, remembering dreams. Paper folding: “I was making a bird.” / “It's become a rather handsome mountain.” Conversational only; no new asset, collection or mechanic. Likes leisurely meals, unnecessary story details, comfortable silence, unexpected laughter and familiar jokes. Dislikes interruptions when someone else is telling a good story. Sometimes forgets what they intended to write while remembering something; asks “And what happened after that?” even after apparent ending. Independent friendships support recurring customs; player owes no attendance.
+
+### B. Conversational identity
+
+Relaxed, receptive rhythm; pauses to consider, asks for elaboration and appreciates ordinary details. Listens, recalls, invites elaboration. Sound interruption is brief and acknowledged: “I was walking past the orchard yesterday, and—” / “Oh, that's interesting.” Listens; “Sorry. The orchard.” Actual sound source required; silent alternative. Never ignores significant disclosure. Storytelling: “I stopped somewhere for lunch once and spent most of the afternoon trying to remember a particularly good joke. Remembered it eventually. Forgotten where I was going by then.” Conversational, not poetic monologues. Voice synthesis technical.
+
+| Circumstance | Illustrative dialogue |
+| --- | --- |
+| Greeting | “Hello there. Having a good wander?” |
+| Familiar | “Ah, lovely. What have you been up to?” |
+| Concentrating | “Hang on. Nearly remembered it.” |
+| Excited | “Oh! Listen to that.” |
+| Uncertain | “There was another little bit to it.” |
+| Affection | “I always enjoy hearing your stories.” |
+| Frustration | “It's gone completely out of my head.” |
+| Embarrassment | “Sorry. Got distracted for a moment.” |
+| Pride | “I'm rather fond of that little tune.” |
+| Gratitude | “Lovely having you here.” |
+| Rest | “Think I'll stay a while.” |
+| Disclosure | “I've always liked doing familiar things again.” |
+| Return | “Good to see you. What have you discovered lately?” |
+
+### C. Humor
+
+Interesting detours: incidental sound, story or observation absorbs them and proves worthwhile. Unlike Juniper's rapidly shifting subjects, Peregrine can sustain attention to one incidental discovery.
+
+- “I wrote something particularly interesting yesterday. Unfortunately, I've put the paper somewhere particularly interesting.”
+- “He sang it beautifully the first time. Didn't seem terribly interested in doing it again.”
+- “I thought I'd found a very interesting bird. It was a squeaky branch.”
+- “I've finished the beginning. I'm quite happy with the ending. There's a considerable distance between them.”
+- “I've made something with four corners. That wasn't quite what I was aiming for.”
+- “I know how this one ends. That's the bit I'm looking forward to.”
+- “Had a wonderful dream about a conversation. Can't remember what either of us said.”
+- “Oh, go on. What happened to the chair?”
+
+Situational beats: real birdcall then bird quiet, Peregrine waits and resumes own tune; brief interruption of own response then returns; anticipates Bramble's familiar joke; familiar opening phrase followed by reconsidered continuation. Preserve good listening and ordinary conversations.
+
+### D. Independent daily life
+
+| Context | Activity |
+| --- | --- |
+| Morning | Walk available trail or consider familiar route. |
+| Late morning | Listen to wildlife, record musical ideas. |
+| Afternoon | Play, compose or visit neighbor. |
+| Quiet afternoon | Rest, recall story or recreational interest. |
+| Dusk | Perform at eligible rest location. |
+| Rain | Listen to rain or shelter. |
+| Wind | Observe actual branches/environment. |
+| Spring | Returning birds and changed surroundings. |
+| Summer | Leisurely walks and outdoor breaks. |
+| Autumn | Orchard and seasonal gatherings. |
+| Winter | Quiet observation and familiar company. |
+
+Days without music: dock, Birdsong story, soup discussion, ordinary rest. “I've been having a rather pleasant afternoon. Haven't done much at all.” Occasionally returns to recognizable locations without fixed route or home. Actual meteor event supports approved music tradition or quiet sky-watching: “Lovely evening for sitting out here.” No effect on celestial events, chart interpretation or attendance. Actual state governs.
+
+### E. Conversational Curiosity
+
+Passing: eligible authored phrase, pause and look toward genuine environmental sound, “There's a lovely sound over there.” Ordinary tap: “Hello there. I've just been trying out a little tune,” when supported; rest: “Come and have a sit, if you like.” No performance or typed response required. Zero/one/occasionally two optional questions.
+
+| Topic / question | Eligibility and response |
+| --- | --- |
+| Do you remember that joke? | Personally heard Bramble's familiar joke. “Oh, yes. I've heard it several times.” / “Rather look forward to it now.” Later independent scene: “I've brought one for you this time.” Bramble: “Oh, dear.” No attendance required. |
+| Where do your tunes come from? | Relevant activity. “All sorts of things. Sometimes I'll hear a little bit of something and remember it later.” / “By the time I've played it a few times, it's usually become something else.” Later actual phrase: “I've been thinking about that little phrase again.” No melody inventory. |
+| What's your favourite place to visit? | Receptive travel/rest talk. “Oh, it changes.” / “Although I've noticed there are places I keep coming back to.” Later actual visit: “I was pleased to find myself here again.” |
+| What do you do besides playing music? | Quiet recreational talk. “I quite like folding paper.” / “I'm very good at beginning a bird.” / “Finishing one takes a bit more concentration.” Later: “I made a rather good one yesterday. Unfortunately, I can't remember which way I folded the middle.” |
+| Do you ever get tired of traveling? | Relevant personal conversation. “Sometimes I get tired of walking.” / “Then I find somewhere pleasant to sit.” / “I do like coming back to places.” |
+| What makes a good afternoon? | Receptive rest. “A little company. Somewhere comfortable.” / “A very good soup wouldn't go amiss.” Later suitable rest: “I've been having an excellent afternoon.” |
+| What were you listening to? / Do you ever finish your tunes? | Witnessed supported listening / previous composition conversation; accurate contextual answer. |
+
+Remember personally heard jokes, music inspiration, familiar places, paper folding, travel disclosure, witnessed/discussed shared customs per player. Missed topics recur. Return: “Hello again. Lovely to see you about.” No guilt, instant reroll or daily reset. No music journal, conversation log or score.
+
+### F. Relationships
+
+**Nettle:** established hidden listener, music enjoyed at distance and pretends otherwise. Peregrine plays at eligible spot; Nettle remains some distance away; tune finishes, another begins, neither approaches. Complete encounter. Nettle's later acknowledgment belongs to their profile. No public exposure, direction toward secluded listening spot or gossip. Respect distance.
+
+**Bramble:** shared terrible jokes and ordinary recurring custom. “Heard a good joke?” / “Oh, yes.” / “Better than the last one?” / “I shouldn't think so.” Bramble settles. Preserve separate blueprint Button/missing coat button/Bramble mentions actual music near orchard/Peregrine performs/eligible hatchling listening, entirely optional, no retrieval or reward.
+
+**Cartographer:** different reasons for wandering. “Where were you headed?” / “Can't quite remember.” / “Enjoying yourself?” / “Very much.” / “Mind if I come?” / “Please do.” Cartographer enjoys accompanying without leading.
+
+**Mothkeeper:** music and informal dancing, preserving her quiet dry manner. “I think I know a dance that goes with this.” / “Oh, lovely.” / “Possibly two dances.” Peregrine smiles. Approved reusable gesture if available; dialogue sufficient; no minigame or compulsory performance.
+
+**Angler:** quiet company and listening at pond. “Lovely sound, that.” / “Water?” / “Mm.” Both sit. Angler's homemade tune remains private; no independent overhearing, reproduction, recording, identification or disclosure.
+
+**Juniper:** patient listening to unfinished ideas. “I've thought of a wonderful story!” / “Go on.” Juniper digresses, returns. “What happened after that?” Juniper continues. Supports established desire to be taken seriously without emotional obligation.
+
+**Mrs. Birdsong:** enjoys reading aloud; she enjoys being read to and interrupts. Fictional passage, “Hang on. Why did they go back?” / “We might find out in a moment.” / “Oh. Do continue.” No new reading interface or household mystery references.
+
+**Mallow:** unexpected melodies and adventurous tastes. “I'm not quite sure about that ending.” / “Oh, I liked it.” / “Did you?” / “Especially the strange bit.” Peregrine smiles.
+
+**Clover:** imaginary comic sound effects. “That's the noise the detective makes when he's thinking.” / “Does he?” Clover demonstrates. “Very thoughtful sound.” Age-appropriate community friendship; no music education or sound library expansion.
+
+**Gardener:** companionable listening while considering actual flowers, ordinary preferences and unexpected observations. No demand for audience attention.
+
+**Button:** actual chirps or independent activity, optional listening. Never require bird to sing, repeat or stay; no interference with gifts/delivery.
+
+**Hatchlings:** approved orchard music encounter with independently settled hatchling: “You've found yourself a comfortable spot.” Real behavior only, no compelled listening, new trait or chart override; equal affection all families.
+
+**Player:** familiar approachable presence across globe, interests, jokes, rests and customs. Company worthwhile without music, no obligations.
+
+### G. Emotional and gameplay contribution
+
+Continuity through changing locations and recurring encounters; discovery, ordinary company, recognition of informal customs, no formal relationship stages. Wandering Path, orchard performances, ambient life, actual meteor tradition, missing-button chain and conversational recollections deepen existing experiences. Refinement Filter: attachment through independent friendships and familiarity, gameplay through mobile encounters, usability through optional silent-accessible performances.
+
+Musical boundaries: **Our Song** is chart-derived personalized identity; **Angler's homemade tune** is protected personal disclosure; **Peregrine's music** is ordinary authored resident performance. Never replace, modify or claim Our Song; never expose Angler tune or explain unknown orchard music box origin without authorization.
+
+Look Closer: “Somewhere along the trails, usually.” / “Trying to remember a little phrase.” / “I'm quite fond of folding paper.” / “I do enjoy a good soup.” / “I've always liked doing familiar things again.” Actual activity and personally disclosed facts only.
+
+### H. Narrative implementation handoff
+
+| Surface | Guidance |
+| --- | --- |
+| Activities | Traveling, playing, composing, listening, resting, conversing, social encounters; CH-24 approved gestures and shared system. No instrument redesign, new animation inventory or composition interface. |
+| Eligibility | Occasional passing observation, ordinary tap, no competing speech during performance, real sound source, intermittent at rest, heard joke/actual recurring encounter for callback; suppress private Nettle reveal. |
+| Musical boundaries | Preserve existing music controls, voices, environment audio and Our Song. No sound-only clue, melody collection, performance rating, rhythm game, payment/tip or compulsory audience. Angler and Nettle privacy protected. |
+| Memory/repeats | Authored variation, topic IDs/cooldowns; recurring customs without immediate replay, missed performances/topics recur, per-player personally heard/witnessed flags and authorized recovery. No attendance or guilt. |
+| Accessibility | Recognizable with sound disabled via approved playing pose, concise readable context and ordinary conversation; reduced-motion stable pose. No sound-dependent discovery or progression. |
+| Dependencies | Living World Foundation, Expanded Destinations & Residents and actual ambient music encounters, Wandering Path, orchard, Nettle and seasonal/celestial traditions as available. No reorder. |
+
+Acceptance: independent travel/rest/performance, free passing, ordinary response, nonmusical interest, recurring custom and grounded callback, optional orchard chain, protected Our Song/Angler/Nettle, silent/reduced-motion and complete solo. Would player still enjoy meeting Peregrine without music?
+
+**Reconciliation:** CH-24 brief, transfer instructions, approval handoff, Nettle specification, current blueprint, Volume II and relevant world source reviewed. Current music synthesis exists; Peregrine remains approved future content. Sheet reference/specification accessible, binary image not directly inspected. No appearance decisions, live gameplay tests, art, code or deployment changes.
+
+Sources: [CH-24 brief](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Concept-Brief.md#ch-24--peregrine), [CH-24 sheet](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/CH-24-Peregrine.png), [transfer index](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/README.md), [approval handoff](https://github.com/sonomaserena/astral-bloom/blob/12557972ac71c1b00f57259d2cf44033aa49c5d2/docs/visual-references/characters/Character-Design-Studio-Handoff-Residents.md), [Blueprint §18](../Astral-Bloom-Refinement-Blueprint.md), [world](../../prototype/world/world.js), Volume I and preceding entries.
+
 ## Running decision record
 
 | Resident | Status |
@@ -1095,8 +1249,8 @@ Sources: [CH-22 brief](https://github.com/sonomaserena/astral-bloom/blob/1255797
 | 5. Bramble | Owner approved November 28, 2026; complete narrative characterization. CH-21 preserved. |
 | 6. Clover | Owner approved November 28, 2026; complete narrative characterization. CH-23 preserved. |
 | 7. Mallow | Owner approved November 28, 2026; complete narrative characterization. CH-22 preserved. |
-| 8. Peregrine | Next for owner review; approved CH-24 governs. |
-| 9. Fern | Pending development |
+| 8. Peregrine | Owner approved November 28, 2026; complete narrative characterization. CH-24 preserved. |
+| 9. Fern | Next for owner review; approved CH-25 governs. |
 | 10. Nettle | Pending development |
 | 11. Wisp | Pending development |
 
