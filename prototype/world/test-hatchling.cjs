@@ -65,7 +65,7 @@ const OTHER={a:{name:'A',date:'1994-04-21',time:'08:15',city:0},b:{name:'B',date
   await w.p.waitForSelector('#look-closer:not([hidden])',{timeout:15000});
   await shot(w.p,'bubble-link');
   // The link stays a few seconds after the bubble, then quietly goes.
-  const lb=await w.p.locator('#look-closer').boundingBox();assert(lb,'Look closer link');await w.p.touchscreen.tap(lb.x+lb.width/2,lb.y+lb.height/2);
+  await w.p.locator('#look-closer').tap();
   await w.p.waitForFunction(()=>__world.spotlight().open&&__world.spotlight().sculpted,null,{timeout:30000});
   let s=await w.s();
   assert(s.dialog,'stage is a modal dialog');assert(s.notes.includes(s.name)&&/Axolotl family/.test(s.notes)&&/Hatchling/.test(s.notes),'notebook names it');

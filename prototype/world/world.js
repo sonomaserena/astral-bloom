@@ -1671,7 +1671,7 @@ function pickTap(x, y) {
   const targets = active === 'out' ? [...giftObjs.filter(o => o.parent === world), critter.root, ...ladybugs, ...(frog.visible ? [frog] : []), dock, ...(hill.visible?[hill]:[]), ...(orchard.visible?[orchard]:[]), ...snails, ...fireflies.filter(f => f.visible), ...trees.filter(o=>o.visible), ...butterflies, cottage, groundMesh] : [...giftObjs.filter(o => o.parent === inside && o.visible), critter.root, furnish, room];
   return ray.intersectObjects(targets,true).find(h=>{const o=h.object;if(o.userData.isOutline||!o.visible)return false;if(fadedFoliage(o))return false;for(let p=o.parent;p;p=p.parent)if(!p.visible)return false;return true;});
 }
-let lastTap = 'none', lookLinkT = 0; // the link follows bubbles a tap opened, never habit bubbles
+let lastTap = 'none', lookLinkT = 0, lookLinkPlaced = false; // the link follows bubbles a tap opened, never habit bubbles
 function tapAt(x, y) {
   if (lookOpen || spot.open || fading || chartDialog.open || mapDialog.open || !$('book').hidden) return;
   if (active === 'hatch') { warm(); return; }
@@ -1679,7 +1679,7 @@ function tapAt(x, y) {
   const hit = pickTap(x, y);
   lastTap = !hit ? 'nothing' : hit.object.userData.creature ? 'creature' : butterflies.some(b => { let o = hit.object; while (o && o !== b) o = o.parent; return !!o; }) ? 'butterfly' : trees.some(tr => { let o = hit.object; while (o && o !== tr) o = o.parent; return !!o; }) ? 'tree' : hit.object === groundMesh ? 'ground' : 'other';
   if (!hit) return;
-  if (lastTap === 'creature') queueMicrotask(() => { lookLinkT = $('bubble').hidden ? 0 : 6; });
+  if (lastTap === 'creature') queueMicrotask(() => { lookLinkT = $('bubble').hidden ? 0 : 6; lookLinkPlaced = false; });
   sfx.tap();
   let o = hit.object; const ud = o.userData;
   if (ud.creature && active === 'in' && pal.atFav && critterFam === 'bond') { critter.hop(); const q = 'This is my favorite spot. Can you feel it?'; $('bubble').textContent = q; $('bubble').hidden = false; bubbleT = 3.4; say(q); hatchlingVoice(q); discover(pages[0] && pages[0].id); return; }
@@ -2697,7 +2697,8 @@ function tick() {
   }
   if (bubbleT > 0) { bubbleT -= dt; const h = critter.root.localToWorld(new T.Vector3(0, 1.9, 0)).project(camera); Object.assign($('bubble').style, {left:(h.x * .5 + .5) * innerWidth + 'px', top:(-h.y * .5 + .5) * innerHeight + 'px'}); if (bubbleT <= 0) $('bubble').hidden = true; }
   { const lc = $('look-closer'); if (lookLinkT > 0) lookLinkT -= dt; const show = lookLinkT > 0 && critterFam === 'bond' && !!bond && (active === 'out' || active === 'in') && !critter.sleep; lc.hidden = !show;
-    if (show) { let x, y; if (!$('bubble').hidden) { const r = $('bubble').getBoundingClientRect(); x = r.left + r.width / 2; y = r.top - 52; } else { const h = critter.root.localToWorld(new T.Vector3(0, 1.7, 0)).project(camera); x = (h.x * .5 + .5) * innerWidth; y = (-h.y * .5 + .5) * innerHeight - 56; } Object.assign(lc.style, {left:Math.min(innerWidth - 70, Math.max(70, x)) + 'px', top:Math.max(8, y) + 'px'}); } }
+    // It settles where it first appears, so it doesn't drift away from a thumb as the hatchling wanders.
+    if (show && !lookLinkPlaced) { lookLinkPlaced = true; let x, y; if (!$('bubble').hidden) { const r = $('bubble').getBoundingClientRect(); x = r.left + r.width / 2; y = r.top - 52; } else { const h = critter.root.localToWorld(new T.Vector3(0, 1.7, 0)).project(camera); x = (h.x * .5 + .5) * innerWidth; y = (-h.y * .5 + .5) * innerHeight - 56; } Object.assign(lc.style, {left:Math.min(innerWidth - 70, Math.max(70, x)) + 'px', top:Math.max(8, y) + 'px'}); } }
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').hidden = true; }
   updateCamera(dt);
   if(active==='in')updateWalls(dt);
