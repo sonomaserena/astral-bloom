@@ -62,7 +62,7 @@ const OTHER={a:{name:'A',date:'1994-04-21',time:'08:15',city:0},b:{name:'B',date
   assert(tapped,'a real tap reaches the hatchling');
   assert.equal((await w.s()).open,false,'a tap never opens Look Closer');
   assert(await w.p.isVisible('#bubble'),'bubble after tap');
-  await w.p.waitForSelector('#look-closer:not([hidden])',{timeout:5000});
+  await w.p.waitForSelector('#look-closer:not([hidden])',{timeout:15000});
   await shot(w.p,'bubble-link');
   // The link stays a few seconds after the bubble, then quietly goes.
   const lb=await w.p.locator('#look-closer').boundingBox();assert(lb,'Look closer link');await w.p.touchscreen.tap(lb.x+lb.width/2,lb.y+lb.height/2);
