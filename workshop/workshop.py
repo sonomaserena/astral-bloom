@@ -202,6 +202,8 @@ def run_step(reg, name, step, args):
             return finish_step(reg, name, step, prev['task'], args)
         print(f'{step} already done for {name} (task {prev["task"][:8]}). Use --retry "reason" to pay for it again.')
         return True
+    if step == 'rig' and a.get('rig', 'quadruped') not in ('biped', 'quadruped'):
+        sys.exit(f'{name} has rig "{a.get("rig")}". Meshy rigs only biped or quadruped bodies; settle the rig first. Nothing was sent.')
     need = {'generate': None, 'remesh': 'generate', 'rig': 'remesh'}[step]
     if need and (m.get(need, {}).get('status') != 'SUCCEEDED'):
         sys.exit(f'{step} needs a successful {need} first.')

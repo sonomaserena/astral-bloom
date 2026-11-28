@@ -580,6 +580,67 @@
         "world_js": "buildFeltEgg / EGG_SPEC",
         "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46131925322"
       }
+    },
+    "resident-angler": {
+      "label": "The Angler (CH-01)",
+      "kind": "resident",
+      "resident": "angler",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-01-The-Angler.png",
+        "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": {},
+        "note": "Top row of the sheet: front, three-quarter (not sent), side, back. He holds the reed rod with its cork float in all four views, and the rod is drawn close against his body. The character README keeps the line driven by the game's existing rod and cork animation. Before Serena approves crops, decide whether the rod may go to Meshy as part of the body or must be left out of the crops (or removed locally afterwards). Keep the hat ribbon tails only if they read at phone size."
+      },
+      "target_triangles": 12000,
+      "rig": "biped",
+      "history": [
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig)."
+      ]
+    },
+    "resident-birdsong": {
+      "label": "Mrs. Birdsong (CH-02)",
+      "kind": "resident",
+      "resident": "birdsong",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+        "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": {},
+        "note": "Top row of the sheet: front, three-quarter (not sent), side, back. She is bareheaded in all four views, so the four seasonal hats stay separate pieces, not part of the body mesh. The thin brass glasses may sculpt poorly at this size; watch them in the shape review. Leave out the hat row, the gesture row, the teacup, the yarn and needles, and the handheld telescope. Mr. Birdsong is never shown."
+      },
+      "target_triangles": 12000,
+      "rig": "biped",
+      "history": [
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig)."
+      ]
+    },
+    "resident-button": {
+      "label": "Button (CH-03)",
+      "kind": "resident",
+      "resident": "button",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-03-Button.png",
+        "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": {},
+        "note": "Top row of the sheet: front, three-quarter (not sent), side, back. Never include the beret drawn on this sheet: CH-02's autumn beret is authoritative. He is small enough to perch on a hat, so he needs fewer triangles than a hatchling."
+      },
+      "target_triangles": 8000,
+      "rig": "undecided",
+      "rig_note": "Meshy's rigger takes only biped (humanoid) or quadruped (four-legged) bodies, and Button is a bird, so neither fits. Decide before production: try one of Meshy's rigs anyway, or leave him unrigged and move his head, wings and tuft in code. workshop.py refuses the rig step until this says biped or quadruped.",
+      "history": [
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig undecided: Meshy rigs only humanoids and four-legged animals."
+      ]
     }
   }
 }
