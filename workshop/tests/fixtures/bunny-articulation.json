@@ -1,0 +1,306 @@
+{
+  "about": "Test spec: a fresh ten-joint skeleton for the Bunny Hatchling's real Meshy mesh (prototype/world/models/hatchling-bunny.glb with its Meshy rig stripped). It proves workshop articulation on genuine Meshy geometry: UV seams, uneven triangles, real proportions. Not used by the game. As on the shipped hatchlings, ears sway from their tip joints (leak-checked); the root turns only for a deliberate flop, checked for tearing.",
+  "articulation": {
+    "joints": [
+      {
+        "name": "body",
+        "pivot": [
+          0,
+          -0.7,
+          -0.2
+        ]
+      },
+      {
+        "name": "chest",
+        "parent": "body",
+        "pivot": [
+          0,
+          -0.5,
+          0
+        ],
+        "region": {
+          "centre": [
+            0,
+            0.2,
+            0
+          ],
+          "radii": [
+            1.4,
+            1.4,
+            1.4
+          ],
+          "soft": 0.3,
+          "gates": [
+            [
+              "y",
+              -0.62,
+              -0.42
+            ]
+          ]
+        }
+      },
+      {
+        "name": "head",
+        "parent": "chest",
+        "pivot": [
+          0,
+          -0.35,
+          0.05
+        ],
+        "region": {
+          "centre": [
+            0,
+            0.3,
+            0
+          ],
+          "radii": [
+            1.3,
+            1.1,
+            1.3
+          ],
+          "soft": 0.3,
+          "gates": [
+            [
+              "y",
+              -0.45,
+              -0.22
+            ]
+          ]
+        }
+      },
+      {
+        "name": "ear",
+        "mirror": true,
+        "parent": "head",
+        "pivot": [
+          0.24,
+          0.42,
+          -0.08
+        ],
+        "region": {
+          "centre": [
+            0.45,
+            0.72,
+            -0.1
+          ],
+          "radii": [
+            0.32,
+            0.42,
+            0.32
+          ],
+          "soft": 0.5,
+          "gates": [
+            [
+              "y",
+              0.38,
+              0.54
+            ],
+            [
+              "sx",
+              0.1,
+              0.2
+            ]
+          ]
+        }
+      },
+      {
+        "name": "eartip",
+        "mirror": true,
+        "parent": "ear",
+        "pivot": [
+          0.4,
+          0.66,
+          -0.1
+        ],
+        "region": {
+          "centre": [
+            0.48,
+            0.86,
+            -0.1
+          ],
+          "radii": [
+            0.28,
+            0.3,
+            0.3
+          ],
+          "soft": 0.5,
+          "gates": [
+            [
+              "y",
+              0.6,
+              0.72
+            ]
+          ]
+        }
+      },
+      {
+        "name": "tail",
+        "parent": "body",
+        "pivot": [
+          0,
+          -0.66,
+          -0.5
+        ],
+        "region": {
+          "centre": [
+            0,
+            -0.72,
+            -0.7
+          ],
+          "radii": [
+            0.24,
+            0.24,
+            0.26
+          ],
+          "soft": 0.7,
+          "gates": [
+            [
+              "-z",
+              0.42,
+              0.66
+            ]
+          ]
+        }
+      },
+      {
+        "name": "foot",
+        "mirror": true,
+        "parent": "body",
+        "pivot": [
+          0.3,
+          -0.82,
+          0.26
+        ],
+        "region": {
+          "centre": [
+            0.3,
+            -0.9,
+            0.46
+          ],
+          "radii": [
+            0.18,
+            0.14,
+            0.2
+          ],
+          "soft": 0.5,
+          "gates": [
+            [
+              "z",
+              0.26,
+              0.4
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "motions": [
+    {
+      "name": "head tilt",
+      "pose": {
+        "head": {
+          "z": 0.3
+        }
+      }
+    },
+    {
+      "name": "head nod",
+      "pose": {
+        "head": {
+          "x": 0.25
+        }
+      }
+    },
+    {
+      "name": "head turn",
+      "pose": {
+        "head": {
+          "y": 0.45
+        }
+      }
+    },
+    {
+      "name": "ear sway",
+      "pose": {
+        "eartip.L": {
+          "z": 0.25
+        },
+        "eartip.R": {
+          "z": -0.25
+        }
+      },
+      "leak": true
+    },
+    {
+      "name": "ear flop",
+      "pose": {
+        "ear.L": {
+          "x": -0.4
+        }
+      }
+    },
+    {
+      "name": "tail flick",
+      "pose": {
+        "tail": {
+          "x": 0.3
+        }
+      }
+    },
+    {
+      "name": "foot step",
+      "pose": {
+        "foot.L": {
+          "x": 0.3
+        },
+        "foot.R": {
+          "x": -0.3
+        }
+      }
+    },
+    {
+      "name": "listen",
+      "pose": {
+        "head": {
+          "z": 0.2
+        },
+        "eartip.L": {
+          "z": 0.2
+        },
+        "ear.R": {
+          "x": -0.3
+        }
+      }
+    },
+    {
+      "name": "sleepy stretch",
+      "pose": {
+        "head": {
+          "x": -0.2
+        },
+        "chest": {
+          "x": -0.1,
+          "s": 1.04
+        },
+        "foot.L": {
+          "x": 0.25
+        },
+        "foot.R": {
+          "x": 0.25
+        }
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "rest",
+      "to": "listen",
+      "steps": 3
+    },
+    {
+      "from": "head tilt",
+      "to": "sleepy stretch",
+      "steps": 4
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "about": "Template for resident-button's spec.json: the ten-joint skeleton, Button's motions, combined poses, transitions and carrying sockets. Copy it to workshop/staging/resident-button/spec.json once the unrigged base exists, keep every joint name, motion name and angle, and replace the pivots, regions and socket points with positions measured on the real model's renders. The numbers here fit the synthetic test bird (workshop/tests/birds.py). Angles are radians, local to each joint, applied x then y then z, then s (uniform scale). +X is Button's own left; the beak faces +Z.",
+  "articulation": {
+    "orient_y": 0,
+    "joints": [
+      {"name": "body", "pivot": [0, -0.45, 0],
+       "purpose": "Root, at the hips. Owns the lower body. The game moves and scales this whole joint for hops, perching, landing squash and walking."},
+      {"name": "chest", "parent": "body", "pivot": [0, -0.15, 0],
+       "purpose": "Breast and upper body. The scolding puff (scale), leaning forward to hop, and the parent of head and wings.",
+       "region": {"centre": [0, 0.35, 0], "radii": [1.3, 1.3, 1.3], "soft": 0.3, "gates": [["y", -0.4, -0.05]]}},
+      {"name": "head", "parent": "chest", "pivot": [0, 0.25, 0.05],
+       "purpose": "Quick tilts, nods, looking about, the guilty sideways look and tucking down to sleep. Carries the beak socket.",
+       "region": {"centre": [0, 0.65, 0], "radii": [1.1, 0.8, 1.1], "soft": 0.3, "gates": [["y", 0.0, 0.6]]}},
+      {"name": "tuft.1", "parent": "head", "pivot": [0, 0.8, -0.08],
+       "purpose": "Base of the tuft: sways, bristles when he scolds, droops forward in sleep.",
+       "region": {"centre": [0, 1.0, -0.1], "radii": [0.2, 0.32, 0.2], "soft": 0.3, "gates": [["y", 0.76, 0.84]]}},
+      {"name": "tuft.2", "parent": "tuft.1", "pivot": [0, 1.0, -0.1],
+       "purpose": "Tip of the tuft, so it bends and flops instead of tipping over stiffly.",
+       "region": {"centre": [0, 1.12, -0.11], "radii": [0.16, 0.22, 0.16], "soft": 0.3, "gates": [["y", 0.97, 1.03]]}},
+      {"name": "wing", "mirror": true, "parent": "chest", "pivot": [0.62, 0.05, 0],
+       "purpose": "One per side. Folding, fluttering, flight, scolding flares, wrapping over the chest to sleep and clutching the pebble. If the fused sculpt can't take these motions, set \"skin\": false, drop the region and hang a procedural wing on this joint instead.",
+       "region": {"centre": [0.74, -0.1, 0], "radii": [0.45, 0.55, 0.6], "soft": 0.7, "gates": [["sx", 0.3, 0.7]]}},
+      {"name": "tail", "parent": "body", "pivot": [0, -0.42, -0.5],
+       "purpose": "Tail flicks, balance on landing, lifting in flight.",
+       "region": {"centre": [0, -0.62, -0.86], "radii": [0.32, 0.32, 0.38], "soft": 0.35, "gates": [["-z", 0.5, 0.64]]}},
+      {"name": "foot", "mirror": true, "parent": "body", "pivot": [0.22, -0.68, 0.2],
+       "purpose": "One per side. Little steps, tucking up on a hop or in flight, gripping a perch.",
+       "region": {"centre": [0.27, -0.9, 0.3], "radii": [0.26, 0.24, 0.28], "soft": 0.4, "gates": [["-y", 0.58, 0.68]]}}
+    ]
+  },
+  "sockets": {
+    "beak": {"joint": "head", "at": [0, 0.24, 0.82], "purpose": "Where a sealed letter is held."},
+    "clutch": {"joint": "chest", "at": [0, -0.15, 0.7], "purpose": "Where the pebble sits, held between the wings."}
+  },
+  "motions": [
+    {"name": "head tilt left", "pose": {"head": {"z": 0.35}}},
+    {"name": "head tilt right", "pose": {"head": {"z": -0.35}}},
+    {"name": "head nod down", "pose": {"head": {"x": 0.3}}},
+    {"name": "head look up", "pose": {"head": {"x": -0.25}}},
+    {"name": "head turn", "pose": {"head": {"y": 0.6}}},
+    {"name": "tuft sway", "pose": {"tuft.1": {"z": 0.3}, "tuft.2": {"z": 0.3}}, "leak": true},
+    {"name": "tuft droop", "pose": {"tuft.1": {"x": 0.5}, "tuft.2": {"x": 0.6}}, "leak": true},
+    {"name": "puff", "pose": {"chest": {"s": 1.12}}},
+    {"name": "wing flutter", "pose": {"wing.L": {"z": 0.5}, "wing.R": {"z": -0.5}}},
+    {"name": "wing spread (flight)", "pose": {"wing.L": {"z": 1.3}, "wing.R": {"z": -1.3}}},
+    {"name": "wing wrap (sleep)", "pose": {"wing.L": {"y": -0.6}, "wing.R": {"y": 0.6}}},
+    {"name": "wing clutch", "pose": {"wing.L": {"y": -0.5, "z": -0.1}, "wing.R": {"y": 0.5, "z": 0.1}}},
+    {"name": "tail flick", "pose": {"tail": {"x": 0.4}}},
+    {"name": "foot step", "pose": {"foot.L": {"x": 0.35}, "foot.R": {"x": -0.35}}},
+    {"name": "foot tuck", "pose": {"foot.L": {"x": -0.5}, "foot.R": {"x": -0.5}}},
+    {"name": "scold", "pose": {"chest": {"s": 1.1}, "head": {"x": -0.2}, "tuft.1": {"z": 0.2}, "wing.L": {"z": 0.4}, "wing.R": {"z": -0.4}}},
+    {"name": "sleep", "pose": {"head": {"x": 0.35}, "tuft.1": {"x": 0.5}, "tuft.2": {"x": 0.6}, "wing.L": {"y": -0.6}, "wing.R": {"y": 0.6}, "foot.L": {"x": -0.3}, "foot.R": {"x": -0.3}}},
+    {"name": "flight", "pose": {"wing.L": {"z": 1.3}, "wing.R": {"z": -1.3}, "foot.L": {"x": -0.5}, "foot.R": {"x": -0.5}, "tail": {"x": 0.25}, "head": {"x": -0.15}}},
+    {"name": "carry letter", "pose": {"head": {"x": -0.1}, "wing.L": {"z": 0.15}, "wing.R": {"z": -0.15}}},
+    {"name": "guilty pebble", "pose": {"wing.L": {"y": -0.5, "z": -0.1}, "wing.R": {"y": 0.5, "z": 0.1}, "head": {"y": 0.3, "z": 0.15}}},
+    {"name": "perch grip", "pose": {"foot.L": {"x": 0.3}, "foot.R": {"x": 0.3}, "tail": {"x": 0.2}}},
+    {"name": "hop crouch", "pose": {"chest": {"x": 0.15}, "foot.L": {"x": 0.3}, "foot.R": {"x": 0.3}, "tail": {"x": 0.3}}}
+  ],
+  "transitions": [
+    {"from": "rest", "to": "sleep", "steps": 4},
+    {"from": "rest", "to": "flight", "steps": 4},
+    {"from": "wing flutter", "to": "flight", "steps": 3},
+    {"from": "rest", "to": "guilty pebble", "steps": 3},
+    {"from": "scold", "to": "rest", "steps": 3},
+    {"from": "perch grip", "to": "flight", "steps": 4},
+    {"from": "hop crouch", "to": "carry letter", "steps": 3}
+  ]
+}

@@ -11,7 +11,8 @@ WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 
 class Edit:
     def __init__(self, path):
-        data = open(path, 'rb').read()
+        with open(path, 'rb') as f:
+            data = f.read()
         n = struct.unpack_from('<I', data, 12)[0]
         self.json = json.loads(data[20:20 + n])
         bl = struct.unpack_from('<I', data, 20 + n)[0]
