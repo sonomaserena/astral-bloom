@@ -1,0 +1,261 @@
+{
+  "about": "Inputs for the axolotl Hatchling's manifest. ChatGPT writes this file for each new asset; workshop.py measures it. 'landmarks' are rays read off the gridded renders ('at' is [right, up] on that view's grid; 'mirror' adds the other side). 'game' is the proposed SCULPT_FAMILY entry for prototype/world/world.js; fit.span and fit.floor are filled in from the model.",
+  "landmarks": {
+    "eye": {
+      "view": "front",
+      "at": [
+        0.27,
+        0.2
+      ],
+      "mirror": true
+    },
+    "cheek": {
+      "view": "front",
+      "at": [
+        0.4,
+        0.04
+      ],
+      "mirror": true
+    },
+    "mouth": {
+      "view": "front",
+      "at": [
+        0.032,
+        0.1
+      ],
+      "mirror": true
+    },
+    "nose": {
+      "view": "front",
+      "at": [
+        0,
+        0.18
+      ]
+    },
+    "crown": {
+      "view": "top",
+      "at": [
+        0,
+        0.3
+      ]
+    },
+    "tail_root": {
+      "view": "top",
+      "at": [
+        0,
+        -0.35
+      ]
+    },
+    "tail_tip": {
+      "view": "top",
+      "at": [
+        0,
+        -0.85
+      ]
+    }
+  },
+  "game": {
+    "model": "models/hatchling-axolotl.glb",
+    "fit": {
+      "height": 1.32
+    },
+    "coat": {
+      "base": "#e98ea6",
+      "frill": "#d65b7e",
+      "belly": "#f4bfcb",
+      "stitch": "#fff3ea",
+      "blush": "#ff6f94",
+      "freckle": "#b4486a"
+    },
+    "tint": {
+      "base": [
+        "A",
+        0.3
+      ],
+      "frill": [
+        "B",
+        0.3
+      ],
+      "belly": [
+        "A",
+        0.14
+      ]
+    },
+    "zones": [
+      {
+        "color": "belly",
+        "amount": 0.8,
+        "mask": [
+          [
+            "z",
+            0.1,
+            0.3
+          ],
+          [
+            "y",
+            -0.18,
+            -0.36
+          ],
+          [
+            "ax",
+            0.3,
+            0.14
+          ]
+        ]
+      },
+      {
+        "color": "frill",
+        "amount": 1,
+        "noStitch": true,
+        "mask": [
+          [
+            "ell",
+            1.0,
+            1.1,
+            [
+              0,
+              0.17,
+              0.36
+            ],
+            [
+              0.54,
+              0.46,
+              0.62
+            ]
+          ],
+          [
+            "y",
+            -0.3,
+            -0.18
+          ],
+          [
+            "ax",
+            0.3,
+            0.3
+          ]
+        ]
+      }
+    ],
+    "stitch": {
+      "width": [
+        0.007,
+        0.016
+      ],
+      "freq": 16,
+      "amount": 0.7,
+      "face": [
+        [
+          "z",
+          0.55,
+          0.55
+        ],
+        [
+          "y",
+          -0.12,
+          -0.12
+        ],
+        [
+          "-y",
+          -0.42,
+          -0.42
+        ]
+      ]
+    },
+    "face": {
+      "eyes": [
+        0.27,
+        0.2
+      ],
+      "cheeks": [
+        0.4,
+        0.04
+      ],
+      "mouth": [
+        0.032,
+        0.1
+      ],
+      "freckles": [
+        [
+          0,
+          0.14
+        ],
+        [
+          0.07,
+          0.11
+        ],
+        [
+          -0.06,
+          0.1
+        ]
+      ],
+      "spots": [
+        [
+          0.12,
+          0.05,
+          1
+        ],
+        [
+          -0.16,
+          -0.08,
+          0.8
+        ],
+        [
+          0.04,
+          -0.25,
+          0.7
+        ],
+        [
+          -0.05,
+          0.22,
+          0.9
+        ]
+      ]
+    },
+    "bones": {
+      "head": "head",
+      "chest": "chest",
+      "tail": [
+        "tail1",
+        "tail2",
+        "tail3",
+        "tail4",
+        "tail_05"
+      ],
+      "nub": "tail2",
+      "ridge": [
+        1,
+        4
+      ],
+      "sway": {
+        "left": [
+          "head_03",
+          "head_09",
+          "ear.L_01"
+        ],
+        "right": [
+          "head_06",
+          "head_12",
+          "ear.R_01"
+        ]
+      },
+      "legs": [
+        [
+          "frontUpr.L",
+          1
+        ],
+        [
+          "frontUpr.R",
+          -1
+        ],
+        [
+          "rearLwr.L",
+          -1
+        ],
+        [
+          "rearLwr.R",
+          1
+        ]
+      ]
+    }
+  }
+}

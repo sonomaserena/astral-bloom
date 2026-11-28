@@ -507,7 +507,34 @@ function buildCreature(fam, tintA, tintB) {
 // face, the chart's markings and tail, and every movement are made here. If a model can't load,
 // the creature above stays on the cushion: the player never sees an empty spot.
 const MODEL_HASH = {}; // tools/build_site.py fills this with each shipped model's sha256
-const HATCHLING_MODEL = {axolotl:'models/hatchling-axolotl.glb'};
+// One entry per sculpted family. Everything the game needs to dress a Meshy shape lives here, in
+// the model's own bind-pose units, so a new family is mostly numbers: the Asset Workshop's
+// manifest (workshop/staging/<asset>/manifest.json) proposes this block and Claude Code copies it in.
+//  fit      the model's height and floor in model units, and the height it stands in the garden
+//  coat     felt colours; tint says which egg colour (A or B) pulls each one and by how much
+//  zones    colour regions, applied in order: coat = mix(coat, colour, mask * amount). A mask is a
+//           product of factors [axis, e0, e1] (smoothstep, or step when e0 == e1; axis x, y, z, ax
+//           for |x|, or -y and similar) or ['ell', e0, e1, centre, radii] (distance in an ellipsoid)
+//  stitch   the pale running stitch down the centre seam, kept off the face and off noStitch zones
+//  face     front-ray x, y for the eyes, cheeks and mouth; freckles and spots for chart markings
+//  bones    the rig's names for head, chest, tail, ears or frills and legs
+const SCULPT_FAMILY = {
+  axolotl:{
+    model:'models/hatchling-axolotl.glb',
+    fit:{height:1.32, span:1.58, floor:-.793},
+    // The CH-07 rose felt, deeper on the frills, paler on the belly; then the CH-09 tint from both egg colours.
+    coat:{base:'#e98ea6', frill:'#d65b7e', belly:'#f4bfcb', stitch:'#fff3ea', blush:'#ff6f94', freckle:'#b4486a'},
+    tint:{base:['A', .3], frill:['B', .3], belly:['A', .14]},
+    zones:[
+      {color:'belly', amount:.8, mask:[['z', .1, .3], ['y', -.18, -.36], ['ax', .3, .14]]},
+      {color:'frill', amount:1, noStitch:true, mask:[['ell', 1.0, 1.1, [0, .17, .36], [.54, .46, .62]], ['y', -.3, -.18], ['ax', .3, .3]]}],
+    stitch:{width:[.007, .016], freq:16, amount:.7, face:[['z', .55, .55], ['y', -.12, -.12], ['-y', -.42, -.42]]},
+    face:{eyes:[.27, .2], cheeks:[.4, .04], mouth:[.032, .1], freckles:[[0, .14], [.07, .11], [-.06, .1]], spots:[[.12, .05, 1], [-.16, -.08, .8], [.04, -.25, .7], [-.05, .22, .9]]},
+    bones:{head:'head', chest:'chest', tail:['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'], nub:'tail2', ridge:[1, 4],
+      sway:{left:['head_03', 'head_09', 'ear.L_01'], right:['head_06', 'head_12', 'ear.R_01']},
+      legs:[['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]]}}
+};
+const HATCHLING_MODEL = Object.fromEntries(Object.entries(SCULPT_FAMILY).map(([f, c]) => [f, c.model]));
 const sculpt = {}; // family -> {state:'loading'|'ready'|'failed', url, buffer, error}
 function modelUrl(fam) { const u = HATCHLING_MODEL[fam], h = MODEL_HASH[u]; return h ? u + '?v=' + h.slice(0, 16) : u; }
 function parseSculpt(buffer) { return new Promise((ok, no) => new T.GLTFLoader().parse(buffer.slice(0), '', ok, no)); }
@@ -527,36 +554,44 @@ function loadSculpt(fam) {
   }
   return sculpt[fam];
 }
-// The CH-07 rose felt, deeper on the frills, paler on the belly; then the stronger CH-09 tint
-// from the two egg colours, so each garden's hatchling wears both stars yet stays an axolotl.
-const SCULPT_COAT = {axolotl:{base:'#e98ea6', frill:'#d65b7e', belly:'#f4bfcb', stitch:'#fff3ea', blush:'#ff6f94', freckle:'#b4486a'}};
 const FELT_NAP = FC.tex.felt();
-function feltCoat(c) {
-  const m = new T.MeshToonMaterial({color:'#ffffff', gradientMap:ramp});
-  const U = {uBase:{value:new T.Color(c.base)}, uFrill:{value:new T.Color(c.frill)}, uBelly:{value:new T.Color(c.belly)}, uStitch:{value:new T.Color(c.stitch)}, uFelt:{value:FELT_NAP}, uRim:FOLK.uRim, uRimK:FOLK.uRimK, uNight:FOLK.uNight};
+const glf = n => { const t = String(+n); return /[.e]/.test(t) ? t : t + '.'; }; // a GLSL float literal
+function glslMask(factors) { // the zone and face masks above, written out as shader expressions
+  return factors.map(f => {
+    if (f[0] === 'ell') { const [, e0, e1, c, r] = f; return `smoothstep(${glf(e0)}, ${glf(e1)}, length(vec3((q.x - ${glf(c[0])}) / ${glf(r[0])}, (q.y - ${glf(c[1])}) / ${glf(r[1])}, (q.z - ${glf(c[2])}) / ${glf(r[2])})))`; }
+    const [axis, e0, e1] = f, v = axis === 'ax' ? 'abs(q.x)' : axis[0] === '-' ? `-q.${axis[1]}` : `q.${axis}`;
+    return e0 === e1 ? `step(${glf(e0)}, ${v})` : `smoothstep(${glf(e0)}, ${glf(e1)}, ${v})`;
+  }).join(' * ') || '1.';
+}
+function feltCoat(fam, c) {
+  const F = SCULPT_FAMILY[fam], m = new T.MeshToonMaterial({color:'#ffffff', gradientMap:ramp});
+  const colors = [...new Set(['base', 'stitch', ...F.zones.map(z => z.color)])];
+  const U = {uFelt:{value:FELT_NAP}, uRim:FOLK.uRim, uRimK:FOLK.uRimK, uNight:FOLK.uNight};
+  for (const k of colors) U['uC_' + k] = {value:new T.Color(c[k])};
+  const zones = F.zones.map((z, i) => `  float z${i} = ${glslMask(z.mask)};\n  coat = mix(coat, uC_${z.color}, z${i} * ${glf(z.amount)});`).join('\n');
+  const keep = F.zones.map((z, i) => z.noStitch ? ` * (1. - z${i})` : '').join('');
+  const st = F.stitch;
   m.userData.coat = U;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vBind; varying vec3 vBindN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position; vBindN = normal;');
-    sh.fragmentShader = 'uniform vec3 uBase, uFrill, uBelly, uStitch, uRim; uniform float uRimK, uNight; uniform sampler2D uFelt; varying vec3 vBind; varying vec3 vBindN;\n' + sh.fragmentShader
+    sh.fragmentShader = `uniform vec3 ${colors.map(k => 'uC_' + k).join(', ')}, uRim; uniform float uRimK, uNight; uniform sampler2D uFelt; varying vec3 vBind; varying vec3 vBindN;\n` + sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
   vec3 q = vBind, bn = normalize(vBindN);
-  // Frills sit outside the round of the head; the belly is the low front of the body.
-  float frill = smoothstep(1.0, 1.1, length(vec3(q.x / .54, (q.y - .17) / .46, (q.z - .36) / .62))) * smoothstep(-.3, -.18, q.y) * step(.3, abs(q.x));
-  float belly = smoothstep(.1, .3, q.z) * smoothstep(-.18, -.36, q.y) * smoothstep(.3, .14, abs(q.x));
-  vec3 coat = mix(mix(uBase, uBelly, belly * .8), uFrill, frill);
+  vec3 coat = uC_base;
+${zones}
   // Short, even nap: the felt fibre texture laid on from three sides, so no seam shows.
   vec3 w = pow(abs(bn), vec3(4.)); w /= w.x + w.y + w.z;
   float nap = texture2D(uFelt, q.yz * 2.4).r * w.x + texture2D(uFelt, q.xz * 2.4).r * w.y + texture2D(uFelt, q.xy * 2.4).r * w.z;
   coat *= .8 + .24 * nap;
   // Pale running stitch down the centre seam, kept off the face.
-  float face = step(.55, q.z) * step(-.12, q.y) * step(q.y, .42);
-  float seam = (1. - smoothstep(.007, .016, abs(q.x))) * step(.5, fract((q.y - q.z) * 16.)) * (1. - frill) * (1. - face);
-  coat = mix(coat, uStitch, seam * .7);
+  float face = ${glslMask(st.face)};
+  float seam = (1. - smoothstep(${glf(st.width[0])}, ${glf(st.width[1])}, abs(q.x))) * step(.5, fract((q.y - q.z) * ${glf(st.freq)}))${keep} * (1. - face);
+  coat = mix(coat, uC_stitch, seam * ${glf(st.amount)});
   diffuseColor.rgb = coat;`)
       .replace('#include <output_fragment>', 'outgoingLight += uRim * uRimK * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.5) * diffuseColor.rgb;\noutgoingLight += diffuseColor.rgb * uNight * .12;\n#include <output_fragment>');
   };
-  m.customProgramCacheKey = () => 'felt-coat';
+  m.customProgramCacheKey = () => 'felt-coat-' + fam;
   return m;
 }
 function skinnedOutline(src, w) { // the warm storybook outline, following the bones
@@ -567,44 +602,45 @@ function skinnedOutline(src, w) { // the warm storybook outline, following the b
   return o;
 }
 async function buildSculptedCreature(fam, tintA, tintB, traits) {
-  const s = sculpt[fam]; if (!s || s.state !== 'ready') return null;
+  const s = sculpt[fam], F = SCULPT_FAMILY[fam]; if (!s || s.state !== 'ready' || !F) return null;
   const g = await parseSculpt(s.buffer); let body = null; g.scene.traverse(o => { if (o.isSkinnedMesh) body = o; });
-  const C = Object.assign({}, SCULPT_COAT[fam]);
-  if (tintA) { C.base = new T.Color(C.base).lerp(new T.Color(tintA), .3).getStyle(); C.frill = new T.Color(C.frill).lerp(new T.Color(tintB || tintA), .3).getStyle(); C.belly = new T.Color(C.belly).lerp(new T.Color(tintA), .14).getStyle(); }
+  const C = Object.assign({}, F.coat);
+  if (tintA) for (const [k, [which, amt]] of Object.entries(F.tint)) C[k] = new T.Color(C[k]).lerp(new T.Color(which === 'B' ? tintB || tintA : tintA), amt).getStyle();
   const root = new T.Group(), rig = new T.Group(), model = g.scene; root.add(rig);
-  const SC = 1.32 / 1.58; model.scale.setScalar(SC); model.position.y = .793 * SC; rig.add(model);
-  body.material = feltCoat(C); body.castShadow = true; body.receiveShadow = false; // no muddy self-shadow under the big head body.frustumCulled = false;
+  const SC = F.fit.height / F.fit.span; model.scale.setScalar(SC); model.position.y = -F.fit.floor * SC; rig.add(model);
+  body.material = feltCoat(fam, C); body.castShadow = true; body.receiveShadow = false; body.frustumCulled = false; // no muddy self-shadow under the big head
   body.parent.add(skinnedOutline(body, .012));
   const bone = {}; body.skeleton.bones.forEach(b => { bone[b.name] = b; b.userData.rest = b.quaternion.clone(); b.userData.restPos = b.position.clone(); });
+  const B = F.bones, headName = B.head;
   // Find the surface in the bind pose, then pin face pieces and markings to the nearest bone.
   root.updateMatrixWorld(true);
   const probe = new T.Mesh(body.geometry), rc = new T.Raycaster(); probe.matrixWorld.copy(body.matrixWorld);
   const surface = (x, y, z, dir) => { rc.set(new T.Vector3(x, y, z).applyMatrix4(body.matrixWorld), dir.clone().transformDirection(body.matrixWorld)); const h = rc.intersectObject(probe, false)[0]; return h ? {p:h.point, n:h.face.normal.clone().transformDirection(body.matrixWorld)} : null; };
-  const pin = (mesh, at, boneName, lift = .004) => { const b = bone[boneName] || bone.head; const p = at.p.clone().addScaledVector(at.n, lift); mesh.position.copy(b.worldToLocal(p.clone())); const look = b.worldToLocal(p.clone().add(at.n)); mesh.lookAt(look); b.add(mesh); return mesh; };
-  const fwd = new T.Vector3(0, 0, -1), dark = toon('#3b2f4a'), white = new T.MeshBasicMaterial({color:'#ffffff'});
+  const pin = (mesh, at, boneName, lift = .004) => { const b = bone[boneName] || bone[headName]; const p = at.p.clone().addScaledVector(at.n, lift); mesh.position.copy(b.worldToLocal(p.clone())); const look = b.worldToLocal(p.clone().add(at.n)); mesh.lookAt(look); b.add(mesh); return mesh; };
+  const fwd = new T.Vector3(0, 0, -1), down = new T.Vector3(0, -1, 0), dark = toon('#3b2f4a'), white = new T.MeshBasicMaterial({color:'#ffffff'}), Fc = F.face;
   const eyes = [], happy = [], blushes = [];
   for (const sx of [-1, 1]) {
-    const at = surface(sx * .27, .2, 3, fwd); if (!at) continue;
-    const e = pin(new T.Mesh(S(.075, 16, 12), dark), at, 'head', .018); e.scale.set(1, 1.22, .45); eyes.push(e);
+    const at = surface(sx * Fc.eyes[0], Fc.eyes[1], 3, fwd); if (!at) continue;
+    const e = pin(new T.Mesh(S(.075, 16, 12), dark), at, headName, .018); e.scale.set(1, 1.22, .45); eyes.push(e);
     const hl = new T.Mesh(S(.024, 8, 6), white); hl.position.set(sx * -.02, .03, .06); e.add(hl);
-    const arc = pin(new T.Mesh(new T.TorusGeometry(.055, .014, 6, 14, Math.PI), dark), at, 'head', .02); arc.visible = false; happy.push(arc);
-    const ba = surface(sx * .4, .04, 3, fwd);
-    if (ba) { const b = pin(new T.Mesh(S(.085, 14, 10), toon(C.blush, {transparent:true, opacity:.72})), ba, 'head', .006); b.scale.set(1, .62, .18); blushes.push(b); }
+    const arc = pin(new T.Mesh(new T.TorusGeometry(.055, .014, 6, 14, Math.PI), dark), at, headName, .02); arc.visible = false; happy.push(arc);
+    const ba = surface(sx * Fc.cheeks[0], Fc.cheeks[1], 3, fwd);
+    if (ba) { const b = pin(new T.Mesh(S(.085, 14, 10), toon(C.blush, {transparent:true, opacity:.72})), ba, headName, .006); b.scale.set(1, .62, .18); blushes.push(b); }
   }
-  for (const sx of [-1, 1]) { const at = surface(sx * .032, .1, 3, fwd); if (at) { pin(new T.Mesh(new T.TorusGeometry(.03, .009, 6, 12, Math.PI), dark), at, 'head', .008).rotateZ(Math.PI); } }
+  for (const sx of [-1, 1]) { const at = surface(sx * Fc.mouth[0], Fc.mouth[1], 3, fwd); if (at) { pin(new T.Mesh(new T.TorusGeometry(.03, .009, 6, 12, Math.PI), dark), at, headName, .008).rotateZ(Math.PI); } }
   // Chart markings: the chart engine decides which (freckles, blush or spots); code draws them.
   const marks = [];
-  if (traits.markings === 'freckles') for (const sx of [-1, 1]) for (const [dx, dy] of [[0, .14], [.07, .11], [-.06, .1]]) { const at = surface(sx * (.4 + dx * sx), dy, 3, fwd); if (at) marks.push(pin(new T.Mesh(S(.017, 8, 6), toon(C.freckle)), at, 'head', .006)); }
+  if (traits.markings === 'freckles') for (const sx of [-1, 1]) for (const [dx, y] of Fc.freckles) { const at = surface(sx * Fc.cheeks[0] + dx, y, 3, fwd); if (at) marks.push(pin(new T.Mesh(S(.017, 8, 6), toon(C.freckle)), at, headName, .006)); }
   if (traits.markings === 'blush') blushes.forEach(b => { b.scale.multiplyScalar(1.35); b.material = toon(C.freckle, {transparent:true, opacity:.55}); });
-  if (traits.markings === 'spots') for (const [x, z, sz] of [[.12, .05, 1], [-.16, -.08, .8], [.04, -.25, .7], [-.05, .22, .9]]) { const at = surface(x, 3, z, new T.Vector3(0, -1, 0)); if (at) { const m = pin(new T.Mesh(S(.06 * sz, 12, 8), toon(C.frill)), at, 'head', .004); m.scale.z = .2; marks.push(m); } }
+  if (traits.markings === 'spots') for (const [x, z, sz] of Fc.spots) { const at = surface(x, 3, z, down); if (at) { const m = pin(new T.Mesh(S(.06 * sz, 12, 8), toon(C.frill || C.base)), at, headName, .004); m.scale.z = .2; marks.push(m); } }
   // The tail's shape comes from the chart too: a short nub, a curl, or a little stitched ridge.
-  const tailBones = ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'].map(n => bone[n]).filter(Boolean);
-  if (traits.tail === 'nub' && bone.tail2) { bone.tail2.scale.setScalar(.62); }
-  if (traits.tail === 'spiky') tailBones.slice(1, 4).forEach((b, i) => { const at = surface(0, 3, b.getWorldPosition(new T.Vector3()).applyMatrix4(new T.Matrix4().copy(body.matrixWorld).invert()).z, new T.Vector3(0, -1, 0)); if (!at) return; const c = pin(mk(new T.ConeGeometry(.07 - i * .012, .19 - i * .035, 8), C.frill, {lw:.012}), at, b.name, .02); c.rotateX(Math.PI / 2); marks.push(c); });
+  const tailBones = B.tail.map(n => bone[n]).filter(Boolean);
+  if (traits.tail === 'nub' && bone[B.nub]) { bone[B.nub].scale.setScalar(.62); }
+  if (traits.tail === 'spiky') tailBones.slice(B.ridge[0], B.ridge[1]).forEach((b, i) => { const at = surface(0, 3, b.getWorldPosition(new T.Vector3()).applyMatrix4(new T.Matrix4().copy(body.matrixWorld).invert()).z, down); if (!at) return; const c = pin(mk(new T.ConeGeometry(.07 - i * .012, .19 - i * .035, 8), C.frill || C.base, {lw:.012}), at, b.name, .02); c.rotateX(Math.PI / 2); marks.push(c); });
   const curl = traits.tail === 'curl' ? .32 : 0;
   root.traverse(o => { o.userData.creature = true; });
-  const legs = [['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]].map(([n, s]) => [bone[n], s]).filter(l => l[0]);
-  const frills = ['head_03', 'head_09', 'ear.L_01', 'head_06', 'head_12', 'ear.R_01'].map(n => bone[n]).filter(Boolean);
+  const legs = B.legs.map(([n, s]) => [bone[n], s]).filter(l => l[0]);
+  const sway = [...B.sway.left.map(n => [bone[n], -1]), ...B.sway.right.map(n => [bone[n], 1])].filter(f => f[0]);
   const turn = (b, x, y, z) => { if (!b) return; b.quaternion.copy(b.userData.rest); b.rotateX(x); b.rotateY(y); b.rotateZ(z); };
   let blink = -1, nextBlink = 1.2, hop = 0, wiggle = 0;
   return {root, rig, fam, sculpted:true, body, bone, eyes, marks, traits,
@@ -613,11 +649,11 @@ async function buildSculptedCreature(fam, tintA, tintB, traits) {
       const still = reduce, br = Math.sin(t * 2.1) * (still ? .008 : .02);
       if (hop > 0) hop = Math.max(0, hop - dt * 1.7); if (wiggle > 0) wiggle = Math.max(0, wiggle - dt * .9);
       rig.position.y = still ? 0 : (hop > 0 ? Math.sin((1 - hop) * Math.PI) * .5 : 0) + (moving ? Math.abs(Math.sin(t * 8)) * .1 : 0);
-      if (bone.chest) bone.chest.scale.set(1 + br * .6, 1 + br, 1 + br * .6);
+      if (bone[B.chest]) bone[B.chest].scale.set(1 + br * .6, 1 + br, 1 + br * .6);
       const sleep = !!this.sleep, wig = still ? 0 : wiggle;
-      turn(bone.head, sleep ? .22 : 0, still ? 0 : Math.sin(t * .7) * .06 + Math.sin(t * 14) * .14 * wig, still ? 0 : Math.sin(t * .9) * .05 + Math.sin(t * 11) * .1 * wig);
+      turn(bone[headName], sleep ? .22 : 0, still ? 0 : Math.sin(t * .7) * .06 + Math.sin(t * 14) * .14 * wig, still ? 0 : Math.sin(t * .9) * .05 + Math.sin(t * 11) * .1 * wig);
       tailBones.slice(0, 4).forEach((b, i) => turn(b, curl * (i + 1) * .5 + (sleep ? .05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * .7) * (moving ? .22 : .12) * (1 + wig * 2), 0));
-      frills.forEach((b, i) => turn(b, 0, 0, (i < 3 ? -1 : 1) * ((sleep ? -.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * .07 + wig * .25 * Math.sin(t * 16 + i)))));
+      sway.forEach(([b, side], i) => turn(b, 0, 0, side * ((sleep ? -.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * .07 + wig * .25 * Math.sin(t * 16 + i)))));
       legs.forEach(([b, s]) => turn(b, moving && !still ? Math.sin(t * 8) * .35 * s : 0, 0, 0));
       happy.forEach(a => { a.visible = hop > 0 && !sleep; }); eyes.forEach(e => { e.visible = !(hop > 0 && !sleep); });
       if (sleep) { eyes.forEach(e => { e.scale.y = .14; }); return; }
@@ -2604,7 +2640,7 @@ function openSpotlight() {
 function closeSpotlight() { if (spotDialog.open) spotDialog.close(); }
 function spotRelease() { // free the stage copy's geometry and its own felt; shared toon materials stay
   if (!spot.stand) return;
-  spot.stand.traverse(o => { if (!o.isMesh) return; if (!o.userData.isOutline || !o.isSkinnedMesh) o.geometry.dispose(); const k = o.material.customProgramCacheKey && o.material.customProgramCacheKey(); if (k === 'felt-coat' || k === 'felt-line' || o.material.isShaderMaterial) o.material.dispose(); });
+  spot.stand.traverse(o => { if (!o.isMesh) return; if (!o.userData.isOutline || !o.isSkinnedMesh) o.geometry.dispose(); const k = o.material.customProgramCacheKey && o.material.customProgramCacheKey(); if ((k && k.startsWith('felt-coat')) || k === 'felt-line' || o.material.isShaderMaterial) o.material.dispose(); });
   spot.stand.clear();
 }
 spotDialog.addEventListener('close', () => { spot.open = false; spot.token++; spot.pointers.clear(); spotRelease(); spot.who = null; voices.stop(); clock.getDelta(); });

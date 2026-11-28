@@ -1,0 +1,188 @@
+{
+  "about": "Where Stars Hatch Asset Workshop registry. One entry per Meshy asset. Edit by hand only the fields the protocol (workshop/PROTOCOL.md) gives to you; workshop.py writes the rest.",
+  "version": 1,
+  "budget": {
+    "reserve_credits": 100,
+    "note": "Paid steps refuse to run if they would leave fewer credits than this. Ask Serena before buying credits."
+  },
+  "assets": {
+    "hatchling-axolotl": {
+      "label": "Axolotl Hatchling (CH-07)",
+      "kind": "hatchling",
+      "family": "axolotl",
+      "stage": "Hatchling",
+      "status": "integrated",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-07-Axolotl-Family.png",
+        "sha256": "6a591540d216c019f410f73bac31cb72a812b73df0a140d9c183648101d31dbd"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": {
+          "front": [
+            30,
+            40,
+            270,
+            255
+          ],
+          "side": [
+            530,
+            40,
+            775,
+            255
+          ],
+          "back": [
+            790,
+            40,
+            1030,
+            255
+          ]
+        },
+        "note": "Top row of the sheet: front, three-quarter (not sent), side, back."
+      },
+      "target_triangles": 12000,
+      "rig": "quadruped",
+      "meshy": {
+        "generate": {
+          "task": "01a21f96-9d92-77b5-9a79-1ef36230ae8a",
+          "status": "SUCCEEDED",
+          "credits": 20,
+          "date": "2026-11-28"
+        },
+        "remesh": {
+          "task": "01a21f97-82ca-7389-b556-20a6fb73930d",
+          "status": "SUCCEEDED",
+          "credits": 5,
+          "date": "2026-11-28"
+        },
+        "rig": {
+          "task": "01a21f98-518e-7750-bbec-841d4b974962",
+          "status": "SUCCEEDED",
+          "credits": 5,
+          "date": "2026-11-28"
+        }
+      },
+      "model": {
+        "path": "prototype/world/models/hatchling-axolotl.glb",
+        "sha256": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662",
+        "bytes": 907536
+      },
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "Confirmed the axolotl and the crops before generation (backfilled when the workshop was set up).",
+          "pixel_sha256": {
+            "front": "5659b81e674c0479b099279eae00adba67e0d590af0cd976df874829db969960",
+            "side": "4afc88e289a583442ae9ec9588e6bd78f13d6fe3607b6e12866a3a4a60bed8d9",
+            "back": "9977395f1596ba6b0f5c86bac49d94d872a326c36ee2b14ca6590f75d146f558"
+          },
+          "boxes": {
+            "front": [
+              30,
+              40,
+              270,
+              255
+            ],
+            "side": [
+              530,
+              40,
+              775,
+              255
+            ],
+            "back": [
+              790,
+              40,
+              1030,
+              255
+            ]
+          }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "Accepted on iPhone Safari after release run 46098299780.",
+          "model_sha256": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662"
+        }
+      },
+      "integration": {
+        "world_js": "SCULPT_FAMILY.axolotl",
+        "release": "https://github.com/sonomaserena/astral-bloom/actions/runs/46098299780"
+      },
+      "history": [
+        "2026-11-28 generated, remeshed and rigged by Claude Code before the workshop existed",
+        "2026-11-28 live and owner accepted",
+        "2026-11-28 registered in the workshop"
+      ]
+    },
+    "hatchling-fox": {
+      "label": "Fox Hatchling (CH-04)",
+      "kind": "hatchling",
+      "family": "fox",
+      "stage": "Hatchling",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
+        "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": null,
+        "note": "ChatGPT proposes boxes for the Hatchling's front, side and back views only."
+      },
+      "target_triangles": 12000,
+      "rig": "quadruped",
+      "meshy": {},
+      "approvals": {},
+      "history": [
+        "2026-11-28 planned"
+      ]
+    },
+    "hatchling-bear": {
+      "label": "Bear Hatchling (CH-05)",
+      "kind": "hatchling",
+      "family": "bear",
+      "stage": "Hatchling",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
+        "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": null,
+        "note": "ChatGPT proposes boxes for the Hatchling's front, side and back views only."
+      },
+      "target_triangles": 12000,
+      "rig": "quadruped",
+      "meshy": {},
+      "approvals": {},
+      "history": [
+        "2026-11-28 planned"
+      ]
+    },
+    "hatchling-bunny": {
+      "label": "Bunny Hatchling (CH-06)",
+      "kind": "hatchling",
+      "family": "bunny",
+      "stage": "Hatchling",
+      "status": "planned",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
+        "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": null,
+        "note": "ChatGPT proposes boxes for the Hatchling's front, side and back views only."
+      },
+      "target_triangles": 12000,
+      "rig": "quadruped",
+      "meshy": {},
+      "approvals": {},
+      "history": [
+        "2026-11-28 planned"
+      ]
+    }
+  }
+}

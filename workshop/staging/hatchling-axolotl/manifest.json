@@ -1,0 +1,664 @@
+{
+  "asset": "hatchling-axolotl",
+  "label": "Axolotl Hatchling (CH-07)",
+  "kind": "hatchling",
+  "family": "axolotl",
+  "status": "integrated",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-07-Axolotl-Family.png",
+      "sha256": "6a591540d216c019f410f73bac31cb72a812b73df0a140d9c183648101d31dbd"
+    },
+    "crop_boxes": {
+      "front": [
+        30,
+        40,
+        270,
+        255
+      ],
+      "side": [
+        530,
+        40,
+        775,
+        255
+      ],
+      "back": [
+        790,
+        40,
+        1030,
+        255
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "Confirmed the axolotl and the crops before generation (backfilled when the workshop was set up).",
+      "pixel_sha256": {
+        "front": "5659b81e674c0479b099279eae00adba67e0d590af0cd976df874829db969960",
+        "side": "4afc88e289a583442ae9ec9588e6bd78f13d6fe3607b6e12866a3a4a60bed8d9",
+        "back": "9977395f1596ba6b0f5c86bac49d94d872a326c36ee2b14ca6590f75d146f558"
+      },
+      "boxes": {
+        "front": [
+          30,
+          40,
+          270,
+          255
+        ],
+        "side": [
+          530,
+          40,
+          775,
+          255
+        ],
+        "back": [
+          790,
+          40,
+          1030,
+          255
+        ]
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a21f96-9d92-77b5-9a79-1ef36230ae8a",
+      "status": "SUCCEEDED",
+      "credits": 20,
+      "date": "2026-11-28"
+    },
+    "remesh": {
+      "task": "01a21f97-82ca-7389-b556-20a6fb73930d",
+      "status": "SUCCEEDED",
+      "credits": 5,
+      "date": "2026-11-28"
+    },
+    "rig": {
+      "task": "01a21f98-518e-7750-bbec-841d4b974962",
+      "status": "SUCCEEDED",
+      "credits": 5,
+      "date": "2026-11-28"
+    }
+  },
+  "credits_spent": 30,
+  "file": {
+    "path": "/home/user/astral-bloom/prototype/world/models/hatchling-axolotl.glb",
+    "sha256": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662",
+    "bytes": 907536
+  },
+  "geometry": {
+    "triangles": 12471,
+    "vertices": 14684,
+    "bounds_min": [
+      -0.8564,
+      -0.7926,
+      -0.9516
+    ],
+    "bounds_max": [
+      0.8544,
+      0.79,
+      0.95
+    ],
+    "height": 1.5826,
+    "floor_y": -0.7926,
+    "facing": "probably +Z"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "root",
+      "hips",
+      "chest",
+      "spine2",
+      "rearToe.R",
+      "rearLeg.R_04",
+      "rearLeg.R_03",
+      "rearHorselink.R",
+      "rearLwr.R",
+      "rearToe.L",
+      "rearLeg.L_04",
+      "rearLeg.L_03",
+      "rearHorselink.L",
+      "rearLwr.L",
+      "tail_05",
+      "tail4",
+      "tail3",
+      "tail2",
+      "tail1",
+      "frontToe.R",
+      "frontFoot.R",
+      "frontHorselink.R",
+      "frontLwr.R",
+      "frontUpr.R",
+      "clavicle.R",
+      "frontToe.L",
+      "frontFoot.L",
+      "frontHorselink.L",
+      "frontLwr.L",
+      "frontUpr.L",
+      "clavicle.L",
+      "head",
+      "neck1",
+      "head_01",
+      "head_02",
+      "head_03",
+      "head_04",
+      "head_05",
+      "head_06",
+      "ear.L",
+      "ear.L_01",
+      "ear.R",
+      "ear.R_01",
+      "head_07",
+      "head_08",
+      "head_09",
+      "head_10",
+      "head_11",
+      "head_12"
+    ],
+    "bone_count": 49,
+    "rotated_rest_bones": [],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 0,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 8000-15000",
+      "pass": true,
+      "detail": 12471
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 20 bones",
+      "pass": true,
+      "detail": 49
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 907536
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": true,
+      "detail": "probably +Z",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "landmarks": {
+    "eye.L": {
+      "view": "front",
+      "at": [
+        0.27,
+        0.2
+      ],
+      "hit": {
+        "point": [
+          0.27,
+          0.2,
+          0.8395
+        ],
+        "normal": [
+          0.3138,
+          0.1137,
+          0.9427
+        ]
+      }
+    },
+    "eye.R": {
+      "view": "front",
+      "at": [
+        -0.27,
+        0.2
+      ],
+      "hit": {
+        "point": [
+          -0.27,
+          0.2,
+          0.8415
+        ],
+        "normal": [
+          -0.3431,
+          0.1252,
+          0.9309
+        ]
+      }
+    },
+    "cheek.L": {
+      "view": "front",
+      "at": [
+        0.4,
+        0.04
+      ],
+      "hit": {
+        "point": [
+          0.4,
+          0.04,
+          0.7583
+        ],
+        "normal": [
+          0.7003,
+          -0.1566,
+          0.6965
+        ]
+      }
+    },
+    "cheek.R": {
+      "view": "front",
+      "at": [
+        -0.4,
+        0.04
+      ],
+      "hit": {
+        "point": [
+          -0.4,
+          0.04,
+          0.7578
+        ],
+        "normal": [
+          -0.6735,
+          0.0098,
+          0.7391
+        ]
+      }
+    },
+    "mouth.L": {
+      "view": "front",
+      "at": [
+        0.032,
+        0.1
+      ],
+      "hit": {
+        "point": [
+          0.032,
+          0.1,
+          0.9298
+        ],
+        "normal": [
+          0.1378,
+          -0.0532,
+          0.989
+        ]
+      }
+    },
+    "mouth.R": {
+      "view": "front",
+      "at": [
+        -0.032,
+        0.1
+      ],
+      "hit": {
+        "point": [
+          -0.032,
+          0.1,
+          0.9295
+        ],
+        "normal": [
+          -0.1368,
+          -0.0943,
+          0.9861
+        ]
+      }
+    },
+    "nose": {
+      "view": "front",
+      "at": [
+        0,
+        0.18
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          0.18,
+          0.9491
+        ],
+        "normal": [
+          0.0889,
+          0.1889,
+          0.978
+        ]
+      }
+    },
+    "crown": {
+      "view": "top",
+      "at": [
+        0,
+        0.3
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          0.6591,
+          0.3
+        ],
+        "normal": [
+          -0.1239,
+          0.982,
+          0.1423
+        ]
+      }
+    },
+    "tail_root": {
+      "view": "top",
+      "at": [
+        0,
+        -0.35
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          -0.4293,
+          -0.35
+        ],
+        "normal": [
+          -0.0466,
+          0.9579,
+          0.2833
+        ]
+      }
+    },
+    "tail_tip": {
+      "view": "top",
+      "at": [
+        0,
+        -0.85
+      ],
+      "hit": {
+        "point": [
+          0.0,
+          -0.5687,
+          -0.85
+        ],
+        "normal": [
+          0.132,
+          0.8818,
+          -0.4527
+        ]
+      }
+    }
+  },
+  "game": {
+    "model": "models/hatchling-axolotl.glb",
+    "fit": {
+      "height": 1.32,
+      "span": 1.5826,
+      "floor": -0.7926
+    },
+    "coat": {
+      "base": "#e98ea6",
+      "frill": "#d65b7e",
+      "belly": "#f4bfcb",
+      "stitch": "#fff3ea",
+      "blush": "#ff6f94",
+      "freckle": "#b4486a"
+    },
+    "tint": {
+      "base": [
+        "A",
+        0.3
+      ],
+      "frill": [
+        "B",
+        0.3
+      ],
+      "belly": [
+        "A",
+        0.14
+      ]
+    },
+    "zones": [
+      {
+        "color": "belly",
+        "amount": 0.8,
+        "mask": [
+          [
+            "z",
+            0.1,
+            0.3
+          ],
+          [
+            "y",
+            -0.18,
+            -0.36
+          ],
+          [
+            "ax",
+            0.3,
+            0.14
+          ]
+        ]
+      },
+      {
+        "color": "frill",
+        "amount": 1,
+        "noStitch": true,
+        "mask": [
+          [
+            "ell",
+            1.0,
+            1.1,
+            [
+              0,
+              0.17,
+              0.36
+            ],
+            [
+              0.54,
+              0.46,
+              0.62
+            ]
+          ],
+          [
+            "y",
+            -0.3,
+            -0.18
+          ],
+          [
+            "ax",
+            0.3,
+            0.3
+          ]
+        ]
+      }
+    ],
+    "stitch": {
+      "width": [
+        0.007,
+        0.016
+      ],
+      "freq": 16,
+      "amount": 0.7,
+      "face": [
+        [
+          "z",
+          0.55,
+          0.55
+        ],
+        [
+          "y",
+          -0.12,
+          -0.12
+        ],
+        [
+          "-y",
+          -0.42,
+          -0.42
+        ]
+      ]
+    },
+    "face": {
+      "eyes": [
+        0.27,
+        0.2
+      ],
+      "cheeks": [
+        0.4,
+        0.04
+      ],
+      "mouth": [
+        0.032,
+        0.1
+      ],
+      "freckles": [
+        [
+          0,
+          0.14
+        ],
+        [
+          0.07,
+          0.11
+        ],
+        [
+          -0.06,
+          0.1
+        ]
+      ],
+      "spots": [
+        [
+          0.12,
+          0.05,
+          1
+        ],
+        [
+          -0.16,
+          -0.08,
+          0.8
+        ],
+        [
+          0.04,
+          -0.25,
+          0.7
+        ],
+        [
+          -0.05,
+          0.22,
+          0.9
+        ]
+      ]
+    },
+    "bones": {
+      "head": "head",
+      "chest": "chest",
+      "tail": [
+        "tail1",
+        "tail2",
+        "tail3",
+        "tail4",
+        "tail_05"
+      ],
+      "nub": "tail2",
+      "ridge": [
+        1,
+        4
+      ],
+      "sway": {
+        "left": [
+          "head_03",
+          "head_09",
+          "ear.L_01"
+        ],
+        "right": [
+          "head_06",
+          "head_12",
+          "ear.R_01"
+        ]
+      },
+      "legs": [
+        [
+          "frontUpr.L",
+          1
+        ],
+        [
+          "frontUpr.R",
+          -1
+        ],
+        [
+          "rearLwr.L",
+          -1
+        ],
+        [
+          "rearLwr.R",
+          1
+        ]
+      ]
+    }
+  },
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "Confirmed the axolotl and the crops before generation (backfilled when the workshop was set up).",
+      "pixel_sha256": {
+        "front": "5659b81e674c0479b099279eae00adba67e0d590af0cd976df874829db969960",
+        "side": "4afc88e289a583442ae9ec9588e6bd78f13d6fe3607b6e12866a3a4a60bed8d9",
+        "back": "9977395f1596ba6b0f5c86bac49d94d872a326c36ee2b14ca6590f75d146f558"
+      },
+      "boxes": {
+        "front": [
+          30,
+          40,
+          270,
+          255
+        ],
+        "side": [
+          530,
+          40,
+          775,
+          255
+        ],
+        "back": [
+          790,
+          40,
+          1030,
+          255
+        ]
+      }
+    },
+    "shape": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "Accepted on iPhone Safari after release run 46098299780.",
+      "model_sha256": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662"
+    }
+  },
+  "generated": "2026-11-28"
+}

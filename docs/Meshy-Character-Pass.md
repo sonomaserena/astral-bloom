@@ -31,6 +31,8 @@ These stay in code and are out of scope: grass, flowers, ground cover, the woodl
 
 ## How each model is made
 
+Since November 28, 2026 every step below runs through the [Asset Workshop](../workshop/PROTOCOL.md), which enforces it: approved crops only, no double payment, automatic credit logging and checks.
+
 1. Send only the front, side and back views of the stage being modelled to Meshy's multi-image to 3D, with **mesh only and no texture**. Never send a whole sheet.
 2. Remesh to a light model that runs on an iPhone. Aim for roughly 8,000 to 15,000 triangles for a hatchling and less for small props. Profile on real hardware before raising that.
 3. Rig creatures and residents with Meshy. Props don't need rigs.

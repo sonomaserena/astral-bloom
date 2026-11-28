@@ -1,0 +1,260 @@
+"""Read, check, measure and picture a rigged .glb without a browser or GPU.
+
+Standard library only, except render(), which needs Pillow. That keeps every check runnable in
+Claude Code, in ChatGPT's Python sandbox and in GitHub Actions alike.
+
+All coordinates are the model's bind pose ("model space"), the same space the game's
+SCULPT_FAMILY table in prototype/world/world.js uses: +Y up, the face looking toward +Z.
+"""
+import hashlib, json, math, struct
+
+COMPONENT = {5120: 'b', 5121: 'B', 5122: 'h', 5123: 'H', 5125: 'I', 5126: 'f'}
+WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+
+
+class Glb:
+    def __init__(self, path):
+        data = open(path, 'rb').read()
+        self.path, self.bytes, self.sha256 = path, len(data), hashlib.sha256(data).hexdigest()
+        magic, version, _ = struct.unpack_from('<4sII', data, 0)
+        if magic != b'glTF' or version != 2:
+            raise ValueError('not a glTF 2.0 binary')
+        n = struct.unpack_from('<I', data, 12)[0]
+        self.json = json.loads(data[20:20 + n])
+        self.bin = data[20 + n + 8:] if len(data) > 20 + n else b''
+
+    def accessor(self, i):
+        a = self.json['accessors'][i]
+        v = self.json['bufferViews'][a['bufferView']]
+        fmt, width = COMPONENT[a['componentType']], WIDTH[a['type']]
+        size = struct.calcsize('<' + fmt) * width
+        stride = v.get('byteStride') or size
+        base = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return [struct.unpack_from('<' + fmt * width, self.bin, base + k * stride) for k in range(a['count'])]
+
+    def node_matrices(self):
+        """World matrix of every node, as row-major 4x4 lists."""
+        nodes, parent = self.json.get('nodes', []), {}
+        for i, nd in enumerate(nodes):
+            for c in nd.get('children', []):
+                parent[c] = i
+        local = [_local(nd) for nd in nodes]
+        out = {}
+
+        def world(i):
+            if i not in out:
+                out[i] = local[i] if i not in parent else _mul(world(parent[i]), local[i])
+            return out[i]
+        for i in range(len(nodes)):
+            world(i)
+        return out
+
+    def mesh(self):
+        """Model-space positions and triangle indices of the first mesh."""
+        nodes = self.json.get('nodes', [])
+        ni = next(i for i, nd in enumerate(nodes) if 'mesh' in nd)
+        mat = self.node_matrices()[ni]
+        prim = self.json['meshes'][nodes[ni]['mesh']]['primitives'][0]
+        pos = [_apply(mat, p) for p in self.accessor(prim['attributes']['POSITION'])]
+        idx = [k[0] for k in self.accessor(prim['indices'])] if 'indices' in prim else list(range(len(pos)))
+        tris = [tuple(idx[k:k + 3]) for k in range(0, len(idx) - 2, 3)]
+        return pos, tris, prim
+
+
+def _local(nd):
+    if 'matrix' in nd:
+        m = nd['matrix']
+        return [[m[c * 4 + r] for c in range(4)] for r in range(4)]
+    tx, ty, tz = nd.get('translation', (0, 0, 0))
+    x, y, z, w = nd.get('rotation', (0, 0, 0, 1))
+    sx, sy, sz = nd.get('scale', (1, 1, 1))
+    r = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+         [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+    s = (sx, sy, sz)
+    return [[r[i][0] * s[0], r[i][1] * s[1], r[i][2] * s[2], (tx, ty, tz)[i]] for i in range(3)] + [[0, 0, 0, 1]]
+
+
+def _mul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def _apply(m, p):
+    return tuple(m[i][0] * p[0] + m[i][1] * p[1] + m[i][2] * p[2] + m[i][3] for i in range(3))
+
+
+def inspect(path, limits=None):
+    """Everything the game and the approval steps need to know about a model, plus pass/fail checks."""
+    limits = dict({'tri_min': 8000, 'tri_max': 15000, 'bones_min': 20, 'bytes_max': 2_500_000}, **(limits or {}))
+    g = Glb(path)
+    pos, tris, prim = g.mesh()
+    lo = [min(p[k] for p in pos) for k in range(3)]
+    hi = [max(p[k] for p in pos) for k in range(3)]
+    nodes = g.json.get('nodes', [])
+    skins = g.json.get('skins', [])
+    bones = [nodes[j].get('name', f'#{j}') for j in skins[0]['joints']] if skins else []
+    rotated = [nodes[j].get('name') for j in (skins[0]['joints'] if skins else [])
+               if any(abs(a - b) > 1e-6 for a, b in zip(nodes[j].get('rotation', (0, 0, 0, 1)), (0, 0, 0, 1)))]
+    attrs = sorted(prim['attributes'])
+    # Facing: the far +Z end of a sitting creature is its face, which sits higher than a tail tip.
+    zs = sorted(pos, key=lambda p: p[2])
+    front, back = zs[-40:], zs[:40]
+    face_hint = 'probably +Z' if sum(p[1] for p in front) / 40 > sum(p[1] for p in back) / 40 else 'check: the +Z end sits lower than the -Z end'
+    j = g.json
+    info = {
+        'file': {'path': path, 'sha256': g.sha256, 'bytes': g.bytes},
+        'geometry': {'triangles': len(tris), 'vertices': len(pos), 'bounds_min': _r(lo), 'bounds_max': _r(hi),
+                     'height': round(hi[1] - lo[1], 4), 'floor_y': round(lo[1], 4), 'facing': face_hint},
+        'rig': {'skinned': bool(skins), 'bones': bones, 'bone_count': len(bones), 'rotated_rest_bones': rotated,
+                'weights': 'JOINTS_0' in attrs and 'WEIGHTS_0' in attrs},
+        'clean': {'materials': len(j.get('materials', [])), 'textures': len(j.get('textures', [])),
+                  'images': len(j.get('images', [])), 'vertex_colours': 'COLOR_0' in attrs,
+                  'animations': len(j.get('animations', [])), 'attributes': attrs},
+    }
+    c = info['geometry'], info['rig'], info['clean']
+    info['checks'] = [
+        _check('triangles within %d-%d' % (limits['tri_min'], limits['tri_max']), limits['tri_min'] <= c[0]['triangles'] <= limits['tri_max'], c[0]['triangles']),
+        _check('rigged with skin weights', c[1]['skinned'] and c[1]['weights']),
+        _check('at least %d bones' % limits['bones_min'], c[1]['bone_count'] >= limits['bones_min'], c[1]['bone_count']),
+        _check('bones rest unrotated (the game animates from identity)', not c[1]['rotated_rest_bones'], c[1]['rotated_rest_bones'][:6]),
+        _check('no textures or images (the game supplies all colour)', c[2]['textures'] == 0 and c[2]['images'] == 0),
+        _check('no vertex colours', not c[2]['vertex_colours']),
+        _check('file under %d bytes' % limits['bytes_max'], g.bytes <= limits['bytes_max'], g.bytes),
+        _check('face appears to point +Z (confirm on the renders)', face_hint.startswith('probably'), face_hint, warn=True),
+    ]
+    info['ok'] = all(k['pass'] or k.get('warn') for k in info['checks'])
+    return info
+
+
+def _check(name, ok, detail=None, warn=False):
+    out = {'check': name, 'pass': bool(ok)}
+    if detail is not None:
+        out['detail'] = detail
+    if warn:
+        out['warn'] = True
+    return out
+
+
+def _r(v):
+    return [round(x, 4) for x in v]
+
+
+VIEWS = {  # ray direction into the model, and which model axes map to (right, up) on screen
+    'front': ((0, 0, -1), (0, 1), (1, 1)),   # from +Z: right = +X, up = +Y
+    'back': ((0, 0, 1), (0, 1), (-1, 1)),    # from -Z: right = -X
+    'side': ((-1, 0, 0), (2, 1), (-1, 1)),   # from +X: right = -Z
+    'top': ((0, -1, 0), (0, 2), (1, 1)),     # from +Y: right = +X, up = +Z (the face is at the top)
+}
+
+
+def ray_point(view, a, b):
+    """The model-space ray start for screen coordinates (a, b) of a view, from 10 units out."""
+    d, (ia, ib), (sa, sb) = VIEWS[view]
+    o = [0.0, 0.0, 0.0]
+    o[ia], o[ib] = a * sa, b * sb
+    k = [i for i in range(3) if d[i]][0]
+    o[k] = -10.0 * d[k]
+    return o, d
+
+
+def surface(pos, tris, origin, direction):
+    """Nearest hit of a ray on the mesh: point and face normal (Möller–Trumbore), or None."""
+    best = None
+    ox, oy, oz = origin
+    dx, dy, dz = direction
+    for t in tris:
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = pos[t[0]], pos[t[1]], pos[t[2]]
+        e1x, e1y, e1z = bx - ax, by - ay, bz - az
+        e2x, e2y, e2z = cx - ax, cy - ay, cz - az
+        px, py, pz = dy * e2z - dz * e2y, dz * e2x - dx * e2z, dx * e2y - dy * e2x
+        det = e1x * px + e1y * py + e1z * pz
+        if abs(det) < 1e-12:
+            continue
+        inv = 1 / det
+        sx, sy, sz = ox - ax, oy - ay, oz - az
+        u = (sx * px + sy * py + sz * pz) * inv
+        if u < 0 or u > 1:
+            continue
+        qx, qy, qz = sy * e1z - sz * e1y, sz * e1x - sx * e1z, sx * e1y - sy * e1x
+        v = (dx * qx + dy * qy + dz * qz) * inv
+        if v < 0 or u + v > 1:
+            continue
+        d = (e2x * qx + e2y * qy + e2z * qz) * inv
+        if d > 1e-6 and (best is None or d < best[0]):
+            n = (e1y * e2z - e1z * e2y, e1z * e2x - e1x * e2z, e1x * e2y - e1y * e2x)
+            best = (d, n)
+    if not best:
+        return None
+    d, n = best
+    ln = math.sqrt(sum(x * x for x in n)) or 1
+    return {'point': _r([origin[i] + direction[i] * d for i in range(3)]), 'normal': _r([x / ln for x in n])}
+
+
+def measure(path, landmarks):
+    """landmarks: {name: {'view': 'front'|'top'|..., 'at': [a, b], 'mirror': bool}} -> measured points."""
+    pos, tris, _ = Glb(path).mesh()
+    out = {}
+    for name, spec in landmarks.items():
+        a, b = spec['at']
+        sides = [('', a)] if not spec.get('mirror') else [('.L', a), ('.R', -a)]
+        for suffix, x in sides:
+            o, d = ray_point(spec['view'], x, b)
+            hit = surface(pos, tris, o, d)
+            out[name + suffix] = {'view': spec['view'], 'at': [x, b], 'hit': hit}
+    return out
+
+
+def render(path, out_png, view='front', size=640, title=None, marks=None):
+    """A grey, gridded orthographic picture for shape review. Grid every 0.1 model units."""
+    from PIL import Image, ImageDraw
+    pos, tris, _ = Glb(path).mesh()
+    d, (ia, ib), (sa, sb) = VIEWS[view]
+    k = [i for i in range(3) if d[i]][0]
+    span = max(max(abs(p[ia]) for p in pos), max(abs(p[ib]) for p in pos)) * 1.12
+    sc, ss = size / (2 * span), 2
+    S = size * ss
+    to = lambda p: ((p[ia] * sa * sc + size / 2) * ss, (size / 2 - p[ib] * sb * sc) * ss)
+    lx, ly, lz = -d[0] * 0.75 + 0.3, -d[1] * 0.75 + 0.55, -d[2] * 0.75  # a headlight from the viewer, a little above and right
+    ln0 = math.sqrt(lx * lx + ly * ly + lz * lz)
+    light = (lx / ln0, ly / ln0, lz / ln0)
+    faces = []
+    for t in tris:
+        a, b, c = pos[t[0]], pos[t[1]], pos[t[2]]
+        n = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]),
+             (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]),
+             (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])]
+        ln = math.sqrt(sum(x * x for x in n)) or 1
+        n = [x / ln for x in n]
+        if n[k] * -d[k] < 0:  # facing away from the viewer
+            continue
+        depth = -d[k] * (a[k] + b[k] + c[k])
+        shade = 0.45 + 0.55 * max(0.0, sum(n[i] * light[i] for i in range(3)))
+        faces.append((depth, [to(a), to(b), to(c)], int(70 + 150 * shade)))
+    img = Image.new('RGB', (S, S), (236, 230, 220))
+    dr = ImageDraw.Draw(img)
+    step = 0.1
+    g = -math.floor(span / step) * step
+    while g <= span + 1e-9:
+        x = (g * sc + size / 2) * ss
+        y = (size / 2 - g * sc) * ss
+        col = (205, 120, 120) if abs(g) < 1e-9 else (214, 206, 196)
+        dr.line([(x, 0), (x, S)], fill=col, width=1 if abs(g) > 1e-9 else 2)
+        dr.line([(0, y), (S, y)], fill=col, width=1 if abs(g) > 1e-9 else 2)
+        g += step
+    for _, poly, v in sorted(faces, key=lambda f: f[0]):
+        dr.polygon(poly, fill=(v, v, v - 6))
+    for m in marks or []:
+        x, y = (m[0] * sc + size / 2) * ss, (size / 2 - m[1] * sc) * ss
+        dr.ellipse([x - 8, y - 8, x + 8, y + 8], outline=(200, 40, 90), width=4)
+    img = img.resize((size, size), Image.LANCZOS)
+    dr = ImageDraw.Draw(img)
+    axes = {'front': 'right = +X, up = +Y', 'back': 'right = -X, up = +Y', 'side': 'right = -Z, up = +Y', 'top': 'right = +X, up = +Z'}[view]
+    g = -math.floor(span / 0.2) * 0.2
+    while g <= span + 1e-9:
+        x, y = g * sc + size / 2, size / 2 - g * sc
+        dr.text((x + 2, size - 14), f'{g:+.1f}', fill=(120, 100, 90))
+        dr.text((2, y + 1), f'{g:+.1f}', fill=(120, 100, 90))
+        g += 0.2
+    dr.text((8, 6), f"{title or ''} {view} ({axes}; grid 0.1 model units)".strip(), fill=(70, 50, 60))
+    img.quantize(96).save(out_png, optimize=True)  # small enough to commit
+    return out_png

@@ -22,7 +22,7 @@ Follow normal development, full verification and deployment. The owner's latest 
 
 ## Meshy Character Pass
 
-Claude leads this pass. ChatGPT can pick it up whenever Claude's usage runs out, and either assistant follows the same doc. Read the [Meshy Character Pass](docs/Meshy-Character-Pass.md), the [credit log](docs/Meshy-Credit-Log.md) and the exception in the [character README](docs/visual-references/characters/README.md) before generating anything. The owner approved Meshy Pro, the Meshy MCP connection and the model pipeline that pass describes. Check the credit log before every generation and update it after. Stop and ask before buying extra credits. The Meshy API key lives only in the `MESHY_API_KEY` environment variable and never goes into the repo, logs, tests or the Foundry.
+Claude leads this pass. ChatGPT can pick it up whenever Claude's usage runs out, and either assistant follows the same doc. Read the [Meshy Character Pass](docs/Meshy-Character-Pass.md), the [credit log](docs/Meshy-Credit-Log.md) and the exception in the [character README](docs/visual-references/characters/README.md) before generating anything. The owner approved Meshy Pro, the Meshy MCP connection and the model pipeline that pass describes. Check the credit log before every generation and update it after. Stop and ask before buying extra credits. The Meshy API key lives only in the `MESHY_API_KEY` environment variable and never goes into the repo, logs, tests or the Foundry. Meshy assets go through the [Asset Workshop](workshop/PROTOCOL.md): ChatGPT prepares and reviews ([handoff](docs/Asset-Workshop-ChatGPT-Handoff.md)), the key holder runs `workshop/workshop.py produce`, and Claude Code integrates from the manifest.
 
 ## Celestial Folkcraft visual development
 

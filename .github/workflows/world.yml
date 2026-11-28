@@ -20,7 +20,9 @@ jobs:
             node --check "$file"
           done
           node --input-type=module --check < server/worker.js
-          python3 -m py_compile tools/build_site.py prototype/world/build_places.py
+          python3 -m py_compile tools/build_site.py prototype/world/build_places.py workshop/workshop.py workshop/geometry.py
+          # Every shipped model is in the Asset Workshop registry, unchanged since approval, and passes its checks.
+          python3 workshop/workshop.py check
       - name: Build the site once and record candidate provenance
         run: |
           set -euo pipefail
@@ -33,7 +35,7 @@ jobs:
           cd "$RUNNER_TEMP/release-bundle"
           printf '%s\n' "$GITHUB_SHA" > source-sha
           find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          grep -E '^[0-9a-f]{64}  models/hatchling-axolotl\.glb$' SHA256SUMS
+          for f in models/*.glb; do grep -Eq "^[0-9a-f]{64}  $f\$" SHA256SUMS; done
           cat source-sha
           cat places-data/manifest.json
           wc -l SHA256SUMS
@@ -112,7 +114,7 @@ jobs:
           test "$(cat source-sha)" = "$GITHUB_SHA"
           grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
           grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
-          grep -Ex '[0-9a-f]{64}  models/hatchling-axolotl\.glb' SHA256SUMS
+          for f in models/*.glb; do grep -Eq "^[0-9a-f]{64}  $f\$" SHA256SUMS; done
           find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
           sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"
@@ -201,7 +203,7 @@ jobs:
           test "$(cat source-sha)" = "$GITHUB_SHA"
           grep -Ex '[0-9a-f]{64}  index\.html' SHA256SUMS
           grep -Ex '[0-9a-f]{64}  places-data/manifest\.json' SHA256SUMS
-          grep -Ex '[0-9a-f]{64}  models/hatchling-axolotl\.glb' SHA256SUMS
+          for f in models/*.glb; do grep -Eq "^[0-9a-f]{64}  $f\$" SHA256SUMS; done
           find index.html places-data models -type f -print0 | sort -z | xargs -0 sha256sum | cmp - SHA256SUMS
           sha256sum --check --strict SHA256SUMS >/dev/null
           cd "$GITHUB_WORKSPACE"

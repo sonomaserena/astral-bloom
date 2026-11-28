@@ -2,3 +2,5 @@ dist/
 .wrangler/
 node_modules/
 __pycache__/
+# Asset Workshop: crops are cut from the concept sheets on demand and never committed.
+workshop/staging/*/crops/

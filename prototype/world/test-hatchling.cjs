@@ -51,7 +51,7 @@ const OTHER={a:{name:'A',date:'1994-04-21',time:'08:15',city:0},b:{name:'B',date
   assert(h.model.triangles>=8000&&h.model.triangles<=15000,'light model for iPhone: '+h.model.triangles);assert(h.model.bones>=20,'rigged');
   assert.deepEqual(h.traits,{markings:'freckles',tail:'spiky'},'chart engine still assigns markings and tail');assert(h.marks>=6,'chart markings drawn in code');
   const felt=await w.p.evaluate(()=>__world.hatchlingMaterials());
-  assert(felt.coat==='felt-coat'&&felt.textures===0,'felt material, no model textures: '+JSON.stringify(felt));
+  assert(String(felt.coat).startsWith('felt-coat')&&felt.textures===0,'felt material, no model textures: '+JSON.stringify(felt));
   assert(w.models.length>=1&&w.models.every(m=>m.status===200&&m.hash===sha(source)),'served model matches the committed file: '+JSON.stringify(w.models));
   if(BUNDLED){assert.equal(h.hashes[MODEL],sha(source));assert(w.models.every(m=>m.url.includes('?v='+sha(source).slice(0,16))),'hashed model URL');}
   await shot(w.p,'garden');
