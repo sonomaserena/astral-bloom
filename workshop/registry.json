@@ -120,22 +120,69 @@
       "kind": "hatchling",
       "family": "fox",
       "stage": "Hatchling",
-      "status": "planned",
+      "status": "crops-proposed",
       "sheet": {
         "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
         "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
       },
       "crops": {
         "size": 768,
-        "boxes": null,
-        "note": "ChatGPT proposes boxes for the Hatchling's front, side and back views only."
+        "boxes": {
+          "front": [
+            65,
+            5,
+            285,
+            251
+          ],
+          "side": [
+            540,
+            5,
+            770,
+            250
+          ],
+          "back": [
+            800,
+            5,
+            990,
+            250
+          ]
+        },
+        "note": "Revised crop proposal from owner-uploaded 1536 × 1024 JPEG sheet: restore complete ears and tails, exclude neighboring art. Verify matching coordinates on registered PNG before production."
       },
       "target_triangles": 12000,
       "rig": "quadruped",
       "meshy": {},
-      "approvals": {},
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-27",
+          "note": "Approved: fox, bear, and bunny crop boxes. Original approval recorded; superseded proposal below requires fresh approval due to crop clipping.",
+          "boxes": {
+            "front": [
+              40,
+              38,
+              278,
+              260
+            ],
+            "side": [
+              535,
+              38,
+              770,
+              260
+            ],
+            "back": [
+              790,
+              38,
+              1028,
+              260
+            ]
+          }
+        }
+      },
       "history": [
-        "2026-11-28 planned"
+        "2026-11-28 planned",
+        "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
+        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes."
       ]
     },
     "hatchling-bear": {
@@ -143,22 +190,69 @@
       "kind": "hatchling",
       "family": "bear",
       "stage": "Hatchling",
-      "status": "planned",
+      "status": "crops-proposed",
       "sheet": {
         "path": "docs/visual-references/characters/CH-05-Bear-Family.png",
         "sha256": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53"
       },
       "crops": {
         "size": 768,
-        "boxes": null,
-        "note": "ChatGPT proposes boxes for the Hatchling's front, side and back views only."
+        "boxes": {
+          "front": [
+            45,
+            10,
+            257,
+            250
+          ],
+          "side": [
+            505,
+            8,
+            740,
+            247
+          ],
+          "back": [
+            780,
+            9,
+            985,
+            250
+          ]
+        },
+        "note": "Revised crop proposal from owner-uploaded 1536 × 1024 JPEG sheet: restore complete ears and tails, exclude neighboring art. Verify matching coordinates on registered PNG before production."
       },
       "target_triangles": 12000,
       "rig": "quadruped",
       "meshy": {},
-      "approvals": {},
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-27",
+          "note": "Approved: fox, bear, and bunny crop boxes. Original approval recorded; superseded proposal below requires fresh approval due to crop clipping.",
+          "boxes": {
+            "front": [
+              35,
+              38,
+              275,
+              260
+            ],
+            "side": [
+              536,
+              38,
+              775,
+              260
+            ],
+            "back": [
+              790,
+              38,
+              1010,
+              260
+            ]
+          }
+        }
+      },
       "history": [
-        "2026-11-28 planned"
+        "2026-11-28 planned",
+        "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
+        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes."
       ]
     },
     "hatchling-bunny": {
@@ -166,22 +260,69 @@
       "kind": "hatchling",
       "family": "bunny",
       "stage": "Hatchling",
-      "status": "planned",
+      "status": "crops-proposed",
       "sheet": {
         "path": "docs/visual-references/characters/CH-06-Bunny-Family.png",
         "sha256": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d"
       },
       "crops": {
         "size": 768,
-        "boxes": null,
-        "note": "ChatGPT proposes boxes for the Hatchling's front, side and back views only."
+        "boxes": {
+          "front": [
+            58,
+            8,
+            258,
+            260
+          ],
+          "side": [
+            545,
+            7,
+            764,
+            255
+          ],
+          "back": [
+            800,
+            7,
+            990,
+            255
+          ]
+        },
+        "note": "Revised crop proposal from owner-uploaded 1536 × 1024 JPEG sheet: restore complete ears and tails, exclude neighboring art. Verify matching coordinates on registered PNG before production. Side reference has a small green protrusion behind the shoulder in the approved sheet; inspect shape output for unwanted appendage."
       },
       "target_triangles": 12000,
       "rig": "quadruped",
       "meshy": {},
-      "approvals": {},
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-27",
+          "note": "Approved: fox, bear, and bunny crop boxes. Original approval recorded; superseded proposal below requires fresh approval due to crop clipping.",
+          "boxes": {
+            "front": [
+              50,
+              38,
+              285,
+              260
+            ],
+            "side": [
+              540,
+              38,
+              780,
+              260
+            ],
+            "back": [
+              792,
+              38,
+              1030,
+              260
+            ]
+          }
+        }
+      },
       "history": [
-        "2026-11-28 planned"
+        "2026-11-28 planned",
+        "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
+        "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes."
       ]
     }
   }
