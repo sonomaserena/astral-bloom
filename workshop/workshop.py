@@ -9,6 +9,9 @@ Run from the repository root:  python3 workshop/workshop.py <command> [asset] [o
                              record an owner approval (or edit approvals in the registry by hand;
                              a crop approval must repeat the exact boxes it approves)
   produce ASSET              generate -> remesh -> rig, resuming where it left off   [needs MESHY_API_KEY]
+                             (rig "none": generate -> remesh only, then download the unrigged base model)
+  articulate ASSET           rig "none" only: build the skeleton and skin weights locally from spec.json,
+                             then render, draw the test poses and write the manifest (free, no Meshy)
   generate|remesh|rig ASSET  one Meshy step                                          [needs MESHY_API_KEY]
      --retry "reason"        deliberately repeat a step that already has a task (costs credits again)
      --dry-run               show what would be sent and the budget check, spend nothing
@@ -28,16 +31,34 @@ import argparse, base64, datetime, hashlib, io, json, os, re, sys, time, urllib.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geometry  # noqa: E402
+import articulation  # noqa: E402
 
-REGISTRY = os.path.join(ROOT, 'workshop', 'registry.json')
-STAGING = os.path.join(ROOT, 'workshop', 'staging')
-CREDIT_LOG = os.path.join(ROOT, 'docs', 'Meshy-Credit-Log.md')
+# The WORKSHOP_* overrides exist for the automated tests, which run against a scratch registry, staging
+# folder and credit log. Real work never sets them.
+REGISTRY = os.environ.get('WORKSHOP_REGISTRY') or os.path.join(ROOT, 'workshop', 'registry.json')
+STAGING = os.environ.get('WORKSHOP_STAGING') or os.path.join(ROOT, 'workshop', 'staging')
+CREDIT_LOG = os.environ.get('WORKSHOP_CREDIT_LOG') or os.path.join(ROOT, 'docs', 'Meshy-Credit-Log.md')
 API = os.environ.get('MESHY_API_BASE', 'https://api.meshy.ai/openapi/v1')
 ESTIMATE = {'generate': 20, 'remesh': 5, 'rig': 5}
 LEAK_MAX, TEAR_MAX = 30, 25  # functional rig checks; see cmd_manifest
 ENDPOINT = {'generate': 'multi-image-to-3d', 'remesh': 'remesh', 'rig': 'rigging'}
-STAGES = ['planned', 'crops-proposed', 'crops-approved', 'generated', 'remeshed', 'rigged',
+STAGES = ['planned', 'crops-proposed', 'crops-approved', 'generated', 'remeshed', 'rigged', 'articulated',
           'validated', 'shape-approved', 'integrated', 'rejected']
+MESHY_RIGS = ('biped', 'quadruped')  # what Meshy's rigger accepts; "none" means the workshop articulates locally
+
+
+def rig_of(a):
+    return a.get('rig', 'quadruped')
+
+
+def steps_for(a):
+    """The paid Meshy steps this asset takes, or exit before anything is sent if its rig isn't settled."""
+    r = rig_of(a)
+    if r in MESHY_RIGS:
+        return ('generate', 'remesh', 'rig')
+    if r == 'none':
+        return ('generate', 'remesh')
+    sys.exit(f'This asset has rig "{r}". Settle it as biped, quadruped or none (local articulation) first. Nothing was sent.')
 
 
 def today():
@@ -131,7 +152,7 @@ def cmd_approve(reg, name, args):
         if not m or not os.path.exists(os.path.join(ROOT, m)):
             sys.exit('No model to approve yet.')
         rec['model_sha256'] = sha_file(os.path.join(ROOT, m))
-        if a['status'] in ('rigged', 'validated'):
+        if a['status'] in ('rigged', 'articulated', 'validated'):
             a['status'] = 'shape-approved'
     a.setdefault('approvals', {})[args.what] = rec
     note(a, f'{args.what} approved by {args.by}')
@@ -202,8 +223,9 @@ def run_step(reg, name, step, args):
             return finish_step(reg, name, step, prev['task'], args)
         print(f'{step} already done for {name} (task {prev["task"][:8]}). Use --retry "reason" to pay for it again.')
         return True
-    if step == 'rig' and a.get('rig', 'quadruped') not in ('biped', 'quadruped'):
-        sys.exit(f'{name} has rig "{a.get("rig")}". Meshy rigs only biped or quadruped bodies; settle the rig first. Nothing was sent.')
+    if step not in steps_for(a):
+        sys.exit(f'{name} has rig "{rig_of(a)}", so it is never sent to Meshy\'s rigger; its skeleton is built with '
+                 f'`workshop.py articulate {name}`. Nothing was sent.')
     need = {'generate': None, 'remesh': 'generate', 'rig': 'remesh'}[step]
     if need and (m.get(need, {}).get('status') != 'SUCCEEDED'):
         sys.exit(f'{step} needs a successful {need} first.')
@@ -252,6 +274,18 @@ def finish_step(reg, name, step, task, args):
             with urllib.request.urlopen(url, timeout=120) as r:
                 open(out, 'wb').write(r.read())
             a['model'] = {'path': rel(out), 'sha256': sha_file(out), 'bytes': os.path.getsize(out)}
+        if step == 'remesh' and rig_of(a) == 'none':
+            # No Meshy rig follows, so keep the remeshed model now: Meshy deletes API models after three days.
+            url = (t.get('model_urls') or t.get('result', {}).get('model_urls') or {}).get('glb')
+            if not url:
+                sys.exit('The remesh succeeded but returned no GLB URL. Run `workshop.py remesh ' + name + '` again to resume; nothing is paid twice.')
+            out = os.path.join(STAGING, name, 'base.glb')
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with urllib.request.urlopen(url, timeout=120) as r:
+                open(out, 'wb').write(r.read())
+            rec_file = {'path': rel(out), 'sha256': sha_file(out), 'bytes': os.path.getsize(out)}
+            a['base'] = dict(rec_file, note='unrigged remeshed model from Meshy; articulate builds model.glb from it')
+            a['model'] = dict(rec_file)
         a['status'] = {'generate': 'generated', 'remesh': 'remeshed', 'rig': 'rigged'}[step]
     note(a, f'{step} {t["status"].lower()}, {rec["credits"]} credits')
     save(reg)
@@ -264,11 +298,55 @@ def finish_step(reg, name, step, task, args):
 
 
 def cmd_produce(reg, name, args):
-    for step in ('generate', 'remesh', 'rig'):
+    steps = steps_for(asset(reg, name))  # refuses an unsettled rig before anything is paid
+    if steps == ('generate', 'remesh') and asset(reg, name).get('status') == 'remeshed' and asset(reg, name).get('base'):
+        print(f'{name} is already generated and remeshed; nothing to pay for. Next: `workshop.py articulate {name}`.')
+        return
+    for step in steps:
         if run_step(load(), name, step, args) is False:
             return
         args.retry = None
     cmd_render(load(), name, args)
+    if 'rig' in steps:
+        cmd_manifest(load(), name, args)
+    else:
+        print(f'Unrigged base model ready in staging/{name}/base.glb. Next: ChatGPT reviews the renders and writes the '
+              f'articulation, motions and sockets in staging/{name}/spec.json; then run `workshop.py articulate {name}`.')
+
+
+def cmd_articulate(reg, name, args):
+    """Build model.glb from the unrigged base and spec.json, then render, draw poses and write the manifest."""
+    a = asset(reg, name)
+    if rig_of(a) != 'none':
+        sys.exit(f'{name} has rig "{rig_of(a)}"; articulate is only for assets whose rig is "none".')
+    if a['status'] in ('shape-approved', 'integrated'):
+        sys.exit(f'{name} is {a["status"]}; rebuilding would change the approved model. Ask Serena first.')
+    base = a.get('base')
+    if not base:
+        sys.exit(f'{name} has no unrigged base model yet (produce stops after remesh and downloads it).')
+    bpath = os.path.join(ROOT, base['path'])
+    if sha_file(bpath) != base['sha256']:
+        sys.exit('The base model differs from the registered one; refusing to articulate it.')
+    spec = read_spec(name)
+    if not spec.get('articulation'):
+        sys.exit(f'staging/{name}/spec.json has no "articulation" block yet.')
+    out = os.path.join(STAGING, name, 'model.glb')
+    info = articulation.build(bpath, spec, out)
+    h = sha_file(out)
+    a['model'] = {'path': rel(out), 'sha256': h, 'bytes': os.path.getsize(out)}
+    a['articulation'] = {'date': today(), 'base_sha256': base['sha256'], 'spec_sha256': articulation.spec_hash(spec),
+                         'model_sha256': h, 'joints': info['joints']}
+    if a['status'] in ('remeshed', 'articulated', 'validated'):
+        a['status'] = 'articulated'
+    note(a, f'articulated locally: {len(info["joints"])} joints, model sha256 {h[:12]}')
+    save(reg)
+    print(f'{name}: {len(info["joints"])} joints ({", ".join(info["joints"])}), model sha256 {h[:12]}')
+    cmd_render(load(), name, args)
+    try:
+        articulation.render_poses(out, spec, os.path.join(STAGING, name, 'renders', 'poses.png'))
+        print(f'Test poses drawn in staging/{name}/renders/poses.png.')
+    except ImportError:
+        print('Pillow is missing, so the pose sheet was not drawn.')
     cmd_manifest(load(), name, args)
 
 
@@ -334,13 +412,17 @@ def cmd_manifest(reg, name, args):
         own = geometry.owned(path)
         thin = {r: own.get(gb.get(r), 0) for r in ('head', 'chest') if gb.get(r) and own.get(gb.get(r), 0) < 50}
         info['checks'].append(geometry._check('head and chest bones each carry part of the body', not thin, thin or None))
+    motion_detail = None
+    if spec.get('articulation') or spec.get('motions'):
+        motion_checks, motion_detail = articulation.validate(path, spec)
+        info['checks'] += motion_checks
     measured = geometry.measure(path, spec.get('landmarks', {}))
     missed = sorted(k for k, v in measured.items() if not v['hit'])
     info['checks'].append(geometry._check('every landmark ray hits the surface', not missed, missed or None))
     if a.get('approvals', {}).get('shape') and a['approvals']['shape'].get('model_sha256') != info['file']['sha256']:
         info['checks'].append(geometry._check('model is the one whose shape was approved', False))
     info['ok'] = all(k['pass'] or k.get('warn') for k in info['checks'])
-    if info['ok'] and a['status'] == 'rigged':
+    if info['ok'] and a['status'] in ('rigged', 'articulated'):
         a['status'] = 'validated'
         note(a, 'validated')
         save(reg)
@@ -354,6 +436,9 @@ def cmd_manifest(reg, name, args):
         'file': info['file'], 'geometry': info['geometry'], 'rig': info['rig'], 'clean': info['clean'],
         'checks': info['checks'], 'ok': info['ok'],
         'landmarks': measured,
+        'articulation': a.get('articulation'),
+        'motions': motion_detail,
+        'sockets': spec.get('sockets'),
         'game': dict(game, fit=dict(game.get('fit', {}), span=info['geometry']['height'], floor=info['geometry']['floor_y'])) if game else None,
         'approvals': a.get('approvals', {}),
         'generated': today(),
@@ -402,7 +487,7 @@ def cmd_status(reg, name, args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=['status', 'crop', 'approve', 'produce', 'generate', 'remesh', 'rig', 'inspect', 'render', 'manifest', 'check'])
+    p.add_argument('command', choices=['status', 'crop', 'approve', 'produce', 'generate', 'remesh', 'rig', 'articulate', 'inspect', 'render', 'manifest', 'check'])
     p.add_argument('asset', nargs='?')
     p.add_argument('what', nargs='?', choices=['crops', 'shape'])
     p.add_argument('--by')
@@ -419,7 +504,7 @@ def main():
             cmd_render(load(), args.asset, args)
             cmd_manifest(load(), args.asset, args)
         return
-    {'status': cmd_status, 'crop': cmd_crop, 'approve': cmd_approve, 'produce': cmd_produce, 'inspect': cmd_inspect,
+    {'status': cmd_status, 'crop': cmd_crop, 'approve': cmd_approve, 'produce': cmd_produce, 'articulate': cmd_articulate, 'inspect': cmd_inspect,
      'render': cmd_render, 'manifest': cmd_manifest, 'check': cmd_check}[args.command](reg, args.asset, args)
 
 
