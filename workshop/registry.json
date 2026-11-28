@@ -659,7 +659,8 @@
       "rig_note": "Meshy's rigger takes only biped (humanoid) or quadruped (four-legged) bodies, and Button is a bird, so neither fits. Decide before production: try one of Meshy's rigs anyway, or leave him unrigged and move his head, wings and tuft in code. workshop.py refuses the rig step until this says biped or quadruped.",
       "history": [
         "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig undecided: Meshy rigs only humanoids and four-legged animals.",
-        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; full tuft, wings, beak, feet and tail, no beret or neighboring figures. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval; rig undecided."
+        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; full tuft, wings, beak, feet and tail, no beret or neighboring figures. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval; rig undecided.",
+        "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet."
       ]
     }
   }
