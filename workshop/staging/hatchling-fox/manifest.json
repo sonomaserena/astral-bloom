@@ -1,0 +1,221 @@
+{
+  "asset": "hatchling-fox",
+  "label": "Fox Hatchling (CH-04)",
+  "kind": "hatchling",
+  "family": "fox",
+  "status": "rigged",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
+      "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
+    },
+    "crop_boxes": {
+      "front": [
+        65,
+        5,
+        285,
+        251
+      ],
+      "side": [
+        540,
+        5,
+        770,
+        250
+      ],
+      "back": [
+        800,
+        5,
+        990,
+        250
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
+      "boxes": {
+        "front": [
+          65,
+          5,
+          285,
+          251
+        ],
+        "side": [
+          540,
+          5,
+          770,
+          250
+        ],
+        "back": [
+          800,
+          5,
+          990,
+          250
+        ]
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a2208d-d3ec-7768-bb24-fbcb82467de1",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 20,
+      "error": null
+    },
+    "remesh": {
+      "task": "01a2208e-5849-71b8-9709-fca897801c71",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    },
+    "rig": {
+      "task": "01a2208e-fcd7-72a4-8d77-0312257e67b1",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    }
+  },
+  "credits_spent": 30,
+  "file": {
+    "path": "/home/user/astral-bloom/workshop/staging/hatchling-fox/model.glb",
+    "sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
+    "bytes": 784356
+  },
+  "geometry": {
+    "triangles": 12521,
+    "vertices": 12590,
+    "bounds_min": [
+      -0.7258,
+      -0.9519,
+      -0.9433
+    ],
+    "bounds_max": [
+      0.7295,
+      0.9507,
+      0.9503
+    ],
+    "height": 1.9026,
+    "floor_y": -0.9519,
+    "facing": "probably +Z"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "joint_01",
+      "joint_02",
+      "joint_03",
+      "joint_04",
+      "joint_05",
+      "joint_06",
+      "joint_07",
+      "joint_08",
+      "joint_09",
+      "joint_10",
+      "joint_11",
+      "joint_12",
+      "joint_13",
+      "joint_14",
+      "joint_15"
+    ],
+    "bone_count": 15,
+    "rotated_rest_bones": [],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 0,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 8000-15000",
+      "pass": true,
+      "detail": 12521
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 20 bones",
+      "pass": false,
+      "detail": 15
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 784356
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": true,
+      "detail": "probably +Z",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": false,
+  "landmarks": {},
+  "game": null,
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-27",
+      "note": "Owner approved corrected crop preview: “I approve”. Verify crops against registered original PNG before paid production.",
+      "boxes": {
+        "front": [
+          65,
+          5,
+          285,
+          251
+        ],
+        "side": [
+          540,
+          5,
+          770,
+          250
+        ],
+        "back": [
+          800,
+          5,
+          990,
+          250
+        ]
+      }
+    }
+  },
+  "generated": "2026-11-28"
+}

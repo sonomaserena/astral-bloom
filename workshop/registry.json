@@ -120,7 +120,7 @@
       "kind": "hatchling",
       "family": "fox",
       "stage": "Hatchling",
-      "status": "crops-approved",
+      "status": "rigged",
       "sheet": {
         "path": "docs/visual-references/characters/CH-04-Fox-Family.png",
         "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
@@ -154,8 +154,24 @@
       "meshy": {
         "generate": {
           "task": "01a2208d-d3ec-7768-bb24-fbcb82467de1",
-          "status": "submitted",
-          "date": "2026-11-28"
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a2208e-5849-71b8-9709-fca897801c71",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a2208e-fcd7-72a4-8d77-0312257e67b1",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
         }
       },
       "approvals": {
@@ -190,8 +206,18 @@
         "2026-11-27 owner approved original proposed crop boxes; exact approval retained.",
         "2026-11-27 QA found clipping in original boxes; revised boxes proposed, production blocked pending explicit approval of revised boxes.",
         "2026-11-27 owner approved corrected crop preview; exact revised boxes recorded.",
-        "2026-11-28 generate submitted (01a2208d)"
-      ]
+        "2026-11-28 generate submitted (01a2208d)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a2208e)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a2208e)",
+        "2026-11-28 rig succeeded, 5 credits"
+      ],
+      "model": {
+        "path": "workshop/staging/hatchling-fox/model.glb",
+        "sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
+        "bytes": 784356
+      }
     },
     "hatchling-bear": {
       "label": "Bear Hatchling (CH-05)",

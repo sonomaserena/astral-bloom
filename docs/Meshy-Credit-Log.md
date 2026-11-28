@@ -7,13 +7,16 @@ Check this log before every paid Meshy task and add a row after it. Ask the owne
 ## Current month
 
 Billing date: credits reset on December 28, 2026 (the API reports the reset time).
-Credits left: 1,070 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
+Credits left: 1,040 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
 
 | Date | Model | Task | Credits | Left | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-28 | Axolotl Hatchling (CH-07) | Multi-image to 3D, mesh only, front/side/back crops, Meshy 7.1 | 20 | 1,080 | Task 01a21f96. First try; no retry needed. |
 | 2026-11-28 | Axolotl Hatchling (CH-07) | Remesh to 12,000 triangles | 5 | 1,075 | Task 01a21f97. Result 12,471 triangles. |
 | 2026-11-28 | Axolotl Hatchling (CH-07) | Rig, quadruped | 5 | 1,070 | Task 01a21f98. 49 bones, no materials. Shipped as `prototype/world/models/hatchling-axolotl.glb`. |
+| 2026-11-28 | Fox Hatchling (CH-04) | Multi-image to 3D, mesh only | 20 | 1,050 | Task 01a2208d. (workshop) |
+| 2026-11-28 | Fox Hatchling (CH-04) | Remesh | 5 | 1,045 | Task 01a2208e. (workshop) |
+| 2026-11-28 | Fox Hatchling (CH-04) | Rig | 5 | 1,040 | Task 01a2208e. (workshop) |
 
 ## Estimate for the whole pass
 
