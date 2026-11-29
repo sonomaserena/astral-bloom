@@ -36,6 +36,25 @@ A small fault in a generated model is fixed locally before paying Meshy again. E
 
 **Meshy humanoid (biped) rigs** arrive the way Blender exports them: bones under an `Armature` node scaled 0.01, every bone resting with a rotation, and a baked animation clip. `fixes/humanoid_rest.py` normalises that, through `apply.py` like any fix. It folds the scale into the bone positions, rests every bone unrotated at its exact position, rebuilds the inverse bind matrices to match and removes the clip. Every vertex, normal, UV, index, weight and bone name is unchanged, and the bind pose doesn't move. `fixes/humanoid_check.py MODEL [POSES.png]` then bends the head, shoulders, elbows, hips and knees, singly and in walking, waving, rod-lifting and sitting poses, against the same tearing limits as the motion checks.
 
+**Freeing a humanoid's arms** (`fixes/humanoid_free_hands.py`, through `apply.py`). Meshy fuses arms that hang close to the body into the garment, so arm movements tear the felt however the weights are set. The fix:
+
+- Cut the skin the arm shares with the garment below armpit height. The arm is told apart by its nearest bone, within the sleeve radius measured from the model itself.
+- Close each opening with separate arm and body caps, so no web of skin rebuilds between them.
+- Let the freed arm follow only the arm bones.
+- Ease the forearm and hand out by up to 0.015, so the cut faces don't meet at rest.
+
+Bone names, the skeleton and the inverse bind matrices are unchanged. Keep the normalised model as `model-normalised.glb` first.
+
+**Seated corrective shapes** (`fixes/humanoid_seat_correctives.py`, through `apply.py`). A garment that covers the thighs has to fold at a seat, and skinning can't fold felt. The fix stores corrective shapes as sparse glTF morph targets, which apply in rest space before skinning. For each stage of a movement, the model is posed, the torn and crushed felt relaxes back toward its natural edge lengths while everything else holds still, and the difference is stored. Three sets of four stages:
+
+- `seat`: both hips and knees bending into the full seat, weighted by the smaller of the two hips' flexion.
+- `strideL`: one hip bending forward alone, weighted by how far it is bent beyond the other.
+- `strideR`: the same for the other hip.
+
+A hip's flexion is its x turn divided by −1.35, clamped to 0..1. A set's weight blends its neighbouring pair of stages, as the wing wrap does. The rules live in the mesh's extras under `correctives`. `geometry.pose` applies them automatically, so every check, pose sheet and transition sees what the game will.
+
+At integration, the game must compute the same weights each frame from the two `UpLeg` turns and set the morph weights before skinning. Offsets under 0.5 mm aren't stored, which keeps the files inside the size limit.
+
 The manifest checks a rig by what the game does with it, not by counting bones. Each bone in `spec.json` `game.bones.sway` is turned 0.25 rad on Z and may move at most 30 vertices outside its own region (more means it drags the skull). The `legs` are swung ±0.35 rad on X in both walking phases and may stretch at most 25 triangle edges past twice their length (more means the skin tears). The head and chest bones must each carry part of the body. A registry `limits.bones_min` per asset guards against a rig being swapped. `fixes/skeleton_report.py` and `fixes/pose_render.py` make the skeleton and pose pictures for review.
 
 ## Local articulation (rig `none`)

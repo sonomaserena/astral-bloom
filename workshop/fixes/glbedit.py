@@ -56,6 +56,26 @@ class Edit:
                                        'count': len(rows), 'type': typ})
         return len(self.json['accessors']) - 1
 
+    def append_sparse_accessor(self, rows, ctype, typ):
+        """A sparse accessor storing only the non-zero rows (morph targets that move a small part of a mesh)."""
+        w = WIDTH[typ]
+        nz = [k for k, r in enumerate(rows) if any(abs(x) > 1e-9 for x in r)] or [0]
+        views = []
+        for data in (struct.pack('<%dI' % len(nz), *nz), struct.pack('<%d%s' % (len(nz) * w, FMT[ctype]), *[x for k in nz for x in rows[k]])):
+            while len(self.bin) % 4:
+                self.bin.append(0)
+            self.json['bufferViews'].append({'buffer': 0, 'byteOffset': len(self.bin), 'byteLength': len(data)})
+            self.bin += data
+            views.append(len(self.json['bufferViews']) - 1)
+        acc = {'componentType': ctype, 'count': len(rows), 'type': typ,
+               'sparse': {'count': len(nz), 'indices': {'bufferView': views[0], 'componentType': 5125},
+                          'values': {'bufferView': views[1]}}}
+        if typ == 'VEC3':
+            acc['min'] = [min(min(r[i] for r in rows), 0.0) for i in range(3)]
+            acc['max'] = [max(max(r[i] for r in rows), 0.0) for i in range(3)]
+        self.json['accessors'].append(acc)
+        return len(self.json['accessors']) - 1
+
     def save(self, path):
         while len(self.bin) % 4:
             self.bin.append(0)
