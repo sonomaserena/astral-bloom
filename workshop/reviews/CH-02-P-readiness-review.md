@@ -36,3 +36,24 @@ Review: Claude, November 29, 2026. Formal PRARP review of the body-only base. Ac
 Ideally, also drop the floor shadow and keep the profile's bun placement consistent with the front view. Keep the side view unless the redraw changes it.
 
 Then add the revised plate to the repository with a verified hash, register it as an isolated candidate next to the live `resident-birdsong`, and send it for owner approval of the exact reference, plan and crops. The integrated model, its approvals and the legacy pins are untouched.
+
+## Revision 2 — November 29, 2026
+
+Candidate: 3072 × 1536 RGB PNG, 5,075,864 bytes, SHA-256 `5724a6b53a07de0aa8a4037c3d54ef1c4c667d86974362e2a1752cae1f3ae18a`. Not yet in the repository. Same measurement method as above.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| common.parts_not_fused | Pass | The sleeves now stand fully clear of the torso in the front and back views. Background shows under each arm from armpit to cuff. |
+| humanoid.a_pose | **Fail (overcorrected)** | The hands (about y 520–620) now sit above the shoulder seam (about y 620–680): roughly 105–120° from vertical, past a T-pose, against a 35–45° target. Measured shoulder to hand, the arms also read shorter than in revision 1, which points to foreshortening toward the camera. |
+| common.views_crop_ready | **Fail (views disagree)** | In profile, the near arm is bent at the elbow, with the hand raised and held about 150 px in front of the chest, separated from it by background. The front and back show straight arms out to the sides. These are two different poses, a forward reach and a lateral raise. Meshy would receive conflicting depth. |
+| humanoid.legs_separated | Pass | Unchanged: continuous gap from crotch to boots. |
+| Floor shadow | Improved | The shadow no longer merges the soles in the front view. |
+| Profile bun placement | Unchanged | Still a minor note, not a blocker. |
+
+All other checks stand as in the original review.
+
+**Decision: not ready; second targeted revision.**
+
+- **Front and back:** lower the arms to about 40° from vertical, straight out to the sides with no forward reach, and keep the clear gap now achieved under each sleeve.
+- **Side:** show the same pose. In profile, an A-pose arm hangs down the side of the body with the hand at roughly hip level. The side view from the first candidate already did this and can be reused.
+- **Unchanged:** face, hair, sweater volume and legs.
