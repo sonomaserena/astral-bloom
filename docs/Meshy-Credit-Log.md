@@ -7,7 +7,7 @@ Check this log before every paid Meshy task and add a row after it. Ask the owne
 ## Current month
 
 Billing date: credits reset on December 28, 2026 (the API reports the reset time).
-Credits left: 855 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
+Credits left: 835 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
 
 | Date | Model | Task | Credits | Left (reported) | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -25,6 +25,10 @@ Credits left: 855 (the account opened with 1,100 monthly credits, not the 1,000 
 | 2026-11-28 | Bunny Hatchling (CH-06) | Rig | 5 | 980 | Task 01a22096. (workshop) |
 | 2026-11-29 | Angler replacement candidate (CH-01-P2) | Multi-image to 3D, mesh only | 20 | 875 | Task 01a226f2. (workshop) |
 | 2026-11-29 | Mrs. Birdsong replacement candidate (CH-02-P) | Multi-image to 3D, mesh only | 20 | 855 | Task 01a226f2. (workshop) |
+| 2026-11-29 | Angler replacement candidate (CH-01-P2) | Remesh | 5 | 850 | Task 01a226fa. (workshop) |
+| 2026-11-29 | Mrs. Birdsong replacement candidate (CH-02-P) | Remesh | 5 | 845 | Task 01a226fb. (workshop) |
+| 2026-11-29 | Angler replacement candidate (CH-01-P2) | Rig | 5 | 840 | Task 01a226fc. (workshop) |
+| 2026-11-29 | Mrs. Birdsong replacement candidate (CH-02-P) | Rig | 5 | 835 | Task 01a226fd. (workshop) |
 
 | 2026-11-28 | The Angler (CH-01) | Multi-image to 3D, mesh only | 20 | 920 | Task 01a222fd. (workshop) |
 | 2026-11-28 | The Angler (CH-01) | Remesh | 5 | 905 | Task 01a222fd. (workshop) |

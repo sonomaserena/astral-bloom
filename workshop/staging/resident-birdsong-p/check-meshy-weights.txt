@@ -1,0 +1,35 @@
+motion                      torn crushed
+head turn                      7       0  ok
+head nod                       0       0  ok
+head tilt                      0       0  ok
+sideways glance                2       0  ok
+arm raise (shoulder)         129       0  FAIL
+arm forward (shoulder)        21       0  ok
+arm to body (shoulder)         0       0  ok
+elbow bend                     6       0  ok
+hip forward                   77       0  FAIL
+hip back                       5       3  ok
+hip out                        0       0  ok
+knee bend                      0       0  ok
+walk step                     20       0  ok
+wave                         220       0  FAIL
+lift rod (both hands)        196       0  FAIL
+sit on bench                1126      29  FAIL
+seated, hands on knees      1357      28  FAIL
+knitting                     158       0  FAIL
+raising a teacup             111       0  FAIL
+peering through the telescope   173       0  FAIL
+storytelling, finger raised   116       0  FAIL
+laughing, hands to chest     160       0  FAIL
+looking over her glasses     134       1  FAIL
+sitting at her chair        1126      29  FAIL
+rest -> walk step                  0/0 | 0/0 | 20/0
+rest -> wave                       7/0 | 104/0! | 220/0!
+rest -> sit on bench               53/0! | 390/7! | 730/11! | 1126/29!
+sit on bench -> seated, hands on knees 1148/30! | 1242/31! | 1357/28!
+rest -> knitting                   0/0 | 37/0! | 158/0!
+rest -> raising a teacup           0/0 | 47/0! | 111/0!
+rest -> sitting at her chair       53/0! | 390/7! | 730/11! | 1126/29!
+ok   every bone a motion turns exists in the model
+FAIL all 24 motions keep the skin whole
+FAIL all 7 transitions stay whole at every step

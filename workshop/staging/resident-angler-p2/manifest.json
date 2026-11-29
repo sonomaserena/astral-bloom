@@ -1,0 +1,280 @@
+{
+  "asset": "resident-angler-p2",
+  "label": "Angler replacement candidate (CH-01-P2)",
+  "kind": "resident-candidate",
+  "family": null,
+  "status": "rigged",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
+      "sha256": "a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c",
+      "kind": "production turnaround",
+      "pixels": [
+        3258,
+        1448
+      ]
+    },
+    "crop_boxes": {
+      "front": [
+        0,
+        0,
+        1086,
+        1448
+      ],
+      "side": [
+        1086,
+        0,
+        2172,
+        1448
+      ],
+      "back": [
+        2172,
+        0,
+        3258,
+        1448
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-29",
+      "note": "I approve the CH-01-P2 sheet, its production plan and the three crop boxes",
+      "pixel_sha256": {
+        "front": "11d065d823fb1e98034318fe163ff461ef5a209d6f9a923b74f07032a41ac2fd",
+        "side": "e94bd0dff39116cecc0c5e781d97149d93c6d3c9a52a7a4ac673b77ee159bb26",
+        "back": "83166e19a45e85f66d67a4e421b1a263cf740f1d0c511f1a22a17e4535080e5b"
+      },
+      "boxes": {
+        "front": [
+          0,
+          0,
+          1086,
+          1448
+        ],
+        "side": [
+          1086,
+          0,
+          2172,
+          1448
+        ],
+        "back": [
+          2172,
+          0,
+          3258,
+          1448
+        ]
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a226f2-3dcf-7205-b863-81107c593319",
+      "status": "SUCCEEDED",
+      "date": "2026-11-29",
+      "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
+      "credits": 20,
+      "error": null
+    },
+    "remesh": {
+      "task": "01a226fa-bd10-7277-8085-30da0ac2868c",
+      "status": "SUCCEEDED",
+      "date": "2026-11-29",
+      "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
+      "credits": 5,
+      "error": null
+    },
+    "rig": {
+      "task": "01a226fc-ceb2-702a-930f-2c6d895f8543",
+      "status": "SUCCEEDED",
+      "date": "2026-11-29",
+      "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
+      "credits": 5,
+      "error": null
+    }
+  },
+  "credits_spent": 30,
+  "file": {
+    "path": "/home/user/astral-bloom/workshop/staging/resident-angler-p2/model.glb",
+    "sha256": "5eb38ef92318a4a6ca00d163f1c63f48fae4e2fd6ad9c15a3118e19b439ccd98",
+    "bytes": 1345652
+  },
+  "geometry": {
+    "triangles": 12477,
+    "vertices": 17518,
+    "bounds_min": [
+      -0.0056,
+      0.0,
+      -0.0034
+    ],
+    "bounds_max": [
+      0.0056,
+      0.017,
+      0.0034
+    ],
+    "height": 0.017,
+    "floor_y": 0.0,
+    "facing": "check: the +Z end sits lower than the -Z end"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "Hips",
+      "Spine02",
+      "Spine01",
+      "Spine",
+      "neck",
+      "Head",
+      "head_end",
+      "headfront",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "bone_count": 24,
+    "rotated_rest_bones": [
+      "Hips",
+      "Head",
+      "headfront",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 1,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 8000-15000",
+      "pass": true,
+      "detail": 12477
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 20 bones",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": false,
+      "detail": [
+        "Hips",
+        "Head",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm"
+      ]
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 1345652
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": false,
+      "detail": "check: the +Z end sits lower than the -Z end",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": false,
+  "landmarks": {},
+  "articulation": null,
+  "procedural": null,
+  "motions": null,
+  "sockets": null,
+  "game": null,
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-29",
+      "note": "I approve the CH-01-P2 sheet, its production plan and the three crop boxes",
+      "pixel_sha256": {
+        "front": "11d065d823fb1e98034318fe163ff461ef5a209d6f9a923b74f07032a41ac2fd",
+        "side": "e94bd0dff39116cecc0c5e781d97149d93c6d3c9a52a7a4ac673b77ee159bb26",
+        "back": "83166e19a45e85f66d67a4e421b1a263cf740f1d0c511f1a22a17e4535080e5b"
+      },
+      "boxes": {
+        "front": [
+          0,
+          0,
+          1086,
+          1448
+        ],
+        "side": [
+          1086,
+          0,
+          2172,
+          1448
+        ],
+        "back": [
+          2172,
+          0,
+          3258,
+          1448
+        ]
+      }
+    }
+  },
+  "generated": "2026-11-29"
+}

@@ -1,0 +1,282 @@
+{
+  "asset": "resident-birdsong-p",
+  "label": "Mrs. Birdsong replacement candidate (CH-02-P)",
+  "kind": "resident-candidate",
+  "family": null,
+  "status": "rigged",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
+      "sha256": "cc7cc5c947894b4679bcb9bd5c1e225ca0e340f64cf06120c241d837c096a638",
+      "kind": "production turnaround",
+      "pixels": [
+        3072,
+        1536
+      ],
+      "bytes": 3943120
+    },
+    "crop_boxes": {
+      "front": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "side": [
+        1024,
+        0,
+        2048,
+        1536
+      ],
+      "back": [
+        2048,
+        0,
+        3072,
+        1536
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-29",
+      "note": "I approve of the CH-02-P sheet, its production plan and the three crop boxes.",
+      "pixel_sha256": {
+        "front": "4fc16d0563dad77f7a5cba51de7c380ca78ed9ebc3006083c1e3f5a56f8b0c28",
+        "side": "4c571430cd36622f1202bc8c1eda8bd6ec6af0a7b8fd5c16bf861d3b29b86fd5",
+        "back": "af403fb934b1a9dc5aa79e2f81571f5ea853caf9de20682a3a179c6e904bcf7b"
+      },
+      "boxes": {
+        "front": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "side": [
+          1024,
+          0,
+          2048,
+          1536
+        ],
+        "back": [
+          2048,
+          0,
+          3072,
+          1536
+        ]
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a226f2-c209-7121-9ec9-ada63b8ec87e",
+      "status": "SUCCEEDED",
+      "date": "2026-11-29",
+      "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
+      "credits": 20,
+      "error": null
+    },
+    "remesh": {
+      "task": "01a226fb-61e7-772f-9b26-1a587aa3b49b",
+      "status": "SUCCEEDED",
+      "date": "2026-11-29",
+      "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
+      "credits": 5,
+      "error": null
+    },
+    "rig": {
+      "task": "01a226fd-0ba0-7710-b396-30aaf99244f5",
+      "status": "SUCCEEDED",
+      "date": "2026-11-29",
+      "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
+      "credits": 5,
+      "error": null
+    }
+  },
+  "credits_spent": 30,
+  "file": {
+    "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong-p/model.glb",
+    "sha256": "ab316770f9b344a988d85b30900ba1d855e19ee9b092a9386996828145e08035",
+    "bytes": 1793880
+  },
+  "geometry": {
+    "triangles": 12156,
+    "vertices": 24112,
+    "bounds_min": [
+      -0.0064,
+      0.0,
+      -0.0033
+    ],
+    "bounds_max": [
+      0.0064,
+      0.017,
+      0.0033
+    ],
+    "height": 0.017,
+    "floor_y": 0.0,
+    "facing": "check: the +Z end sits lower than the -Z end"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "Hips",
+      "Spine02",
+      "Spine01",
+      "Spine",
+      "neck",
+      "Head",
+      "head_end",
+      "headfront",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "bone_count": 24,
+    "rotated_rest_bones": [
+      "Hips",
+      "Spine",
+      "Head",
+      "headfront",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 1,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 8000-15000",
+      "pass": true,
+      "detail": 12156
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 20 bones",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": false,
+      "detail": [
+        "Hips",
+        "Spine",
+        "Head",
+        "headfront",
+        "LeftShoulder",
+        "LeftArm"
+      ]
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 1793880
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": false,
+      "detail": "check: the +Z end sits lower than the -Z end",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": false,
+  "landmarks": {},
+  "articulation": null,
+  "procedural": null,
+  "motions": null,
+  "sockets": null,
+  "game": null,
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-29",
+      "note": "I approve of the CH-02-P sheet, its production plan and the three crop boxes.",
+      "pixel_sha256": {
+        "front": "4fc16d0563dad77f7a5cba51de7c380ca78ed9ebc3006083c1e3f5a56f8b0c28",
+        "side": "4c571430cd36622f1202bc8c1eda8bd6ec6af0a7b8fd5c16bf861d3b29b86fd5",
+        "back": "af403fb934b1a9dc5aa79e2f81571f5ea853caf9de20682a3a179c6e904bcf7b"
+      },
+      "boxes": {
+        "front": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "side": [
+          1024,
+          0,
+          2048,
+          1536
+        ],
+        "back": [
+          2048,
+          0,
+          3072,
+          1536
+        ]
+      }
+    }
+  },
+  "generated": "2026-11-29"
+}

@@ -831,7 +831,7 @@
       "label": "Angler replacement candidate (CH-01-P2)",
       "kind": "resident-candidate",
       "resident": "angler",
-      "status": "generated",
+      "status": "rigged",
       "replaces": "resident-angler",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
@@ -882,7 +882,12 @@
         "2026-11-29 production reference and plan approved by Serena",
         "2026-11-29 crops approved by Serena",
         "2026-11-29 generate submitted (01a226f2)",
-        "2026-11-29 generate succeeded, 20 credits"
+        "2026-11-29 generate succeeded, 20 credits",
+        "2026-11-29 remesh submitted (01a226fa)",
+        "2026-11-29 remesh succeeded, 5 credits",
+        "2026-11-29 rig submitted (01a226fc)",
+        "2026-11-29 rig succeeded, 5 credits",
+        "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 2cc14604050d"
       ],
       "accessory_references": {
         "CH-01-A1": {
@@ -1097,6 +1102,22 @@
           "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
           "credits": 20,
           "error": null
+        },
+        "remesh": {
+          "task": "01a226fa-bd10-7277-8085-30da0ac2868c",
+          "status": "SUCCEEDED",
+          "date": "2026-11-29",
+          "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a226fc-ceb2-702a-930f-2c6d895f8543",
+          "status": "SUCCEEDED",
+          "date": "2026-11-29",
+          "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
+          "credits": 5,
+          "error": null
         }
       },
       "generated": {
@@ -1107,10 +1128,27 @@
         "note": "Meshy multi-image-to-3d output, mesh only, before remesh; downloaded promptly because Meshy deletes API models after three days."
       },
       "model": {
-        "path": "workshop/staging/resident-angler-p2/generated.glb",
-        "sha256": "f3cf17d5d208a22bc959c8092ebc1afb6a9d9cf717cdef5e008aab0a47c288af",
-        "bytes": 23802756
-      }
+        "path": "workshop/staging/resident-angler-p2/model.glb",
+        "sha256": "2cc14604050d91ac21cef75fa47cdada65c8a014b16eae8874ea96e400aa9921",
+        "bytes": 1271252
+      },
+      "remeshed": {
+        "path": "workshop/staging/resident-angler-p2/remeshed.glb",
+        "sha256": "58fc15e36eb75cbbbeb291d96dc86f091b743e1d0e72526cf200f2a7f0192db4",
+        "bytes": 627852,
+        "task": "01a226fa-bd10-7277-8085-30da0ac2868c",
+        "note": "Meshy remesh output before rigging, kept for inspection and recovery."
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_rest.py",
+          "what": "normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged",
+          "target": "model",
+          "from_sha256": "5eb38ef92318a4a6ca00d163f1c63f48fae4e2fd6ad9c15a3118e19b439ccd98",
+          "to_sha256": "2cc14604050d91ac21cef75fa47cdada65c8a014b16eae8874ea96e400aa9921"
+        }
+      ]
     },
     "resident-birdsong": {
       "label": "Mrs. Birdsong (CH-02)",
@@ -1268,7 +1306,7 @@
       "label": "Mrs. Birdsong replacement candidate (CH-02-P)",
       "kind": "resident-candidate",
       "resident": "birdsong",
-      "status": "generated",
+      "status": "rigged",
       "replaces": "resident-birdsong",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
@@ -1320,7 +1358,12 @@
         "2026-11-29 production reference and plan approved by Serena",
         "2026-11-29 crops approved by Serena",
         "2026-11-29 generate submitted (01a226f2)",
-        "2026-11-29 generate succeeded, 20 credits"
+        "2026-11-29 generate succeeded, 20 credits",
+        "2026-11-29 remesh submitted (01a226fb)",
+        "2026-11-29 remesh succeeded, 5 credits",
+        "2026-11-29 rig submitted (01a226fd)",
+        "2026-11-29 rig succeeded, 5 credits",
+        "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 a287fd07e877"
       ],
       "accessory_references": {
         "CH-02-A1": {
@@ -1544,6 +1587,22 @@
           "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
           "credits": 20,
           "error": null
+        },
+        "remesh": {
+          "task": "01a226fb-61e7-772f-9b26-1a587aa3b49b",
+          "status": "SUCCEEDED",
+          "date": "2026-11-29",
+          "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a226fd-0ba0-7710-b396-30aaf99244f5",
+          "status": "SUCCEEDED",
+          "date": "2026-11-29",
+          "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
+          "credits": 5,
+          "error": null
         }
       },
       "generated": {
@@ -1554,10 +1613,27 @@
         "note": "Meshy multi-image-to-3d output, mesh only, before remesh; downloaded promptly because Meshy deletes API models after three days."
       },
       "model": {
-        "path": "workshop/staging/resident-birdsong-p/generated.glb",
-        "sha256": "86abdcd6394a8d1165cc2b1ec1bd72b4b2b31bd5d87226ea5050e677467fd0e2",
-        "bytes": 65484140
-      }
+        "path": "workshop/staging/resident-birdsong-p/model.glb",
+        "sha256": "a287fd07e877ead35d6df9f988b21f2e72a7e198577e81f4a63c6f7501c5290c",
+        "bytes": 1717740
+      },
+      "remeshed": {
+        "path": "workshop/staging/resident-birdsong-p/remeshed.glb",
+        "sha256": "ee52c2a4df1d3c4ff2ae32423645a19e1a8b2e370514c761f626150de270053a",
+        "bytes": 836164,
+        "task": "01a226fb-61e7-772f-9b26-1a587aa3b49b",
+        "note": "Meshy remesh output before rigging, kept for inspection and recovery."
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_rest.py",
+          "what": "normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged",
+          "target": "model",
+          "from_sha256": "ab316770f9b344a988d85b30900ba1d855e19ee9b092a9386996828145e08035",
+          "to_sha256": "a287fd07e877ead35d6df9f988b21f2e72a7e198577e81f4a63c6f7501c5290c"
+        }
+      ]
     },
     "resident-button": {
       "label": "Button (CH-03)",
