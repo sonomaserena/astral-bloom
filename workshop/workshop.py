@@ -26,12 +26,13 @@ owner-approved crops, refuse to repeat a step that already has a task unless --r
 a credit reserve, record every task in the registry the moment Meshy accepts it, and append the
 actual credits Meshy charged to docs/Meshy-Credit-Log.md.
 """
-import argparse, base64, datetime, hashlib, io, json, os, re, sys, time, urllib.request, urllib.error
+import argparse, base64, datetime, hashlib, io, json, math, os, re, sys, time, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geometry  # noqa: E402
 import articulation  # noqa: E402
+import procedural_wings  # noqa: E402
 
 # The WORKSHOP_* overrides exist for the automated tests, which run against a scratch registry, staging
 # folder and credit log. Real work never sets them.
@@ -332,6 +333,16 @@ def cmd_articulate(reg, name, args):
         sys.exit(f'staging/{name}/spec.json has no "articulation" block yet.')
     out = os.path.join(STAGING, name, 'model.glb')
     info = articulation.build(bpath, spec, out)
+    if spec.get('procedural_wings'):
+        wpath = os.path.join(STAGING, name, 'wings.glb')
+        winfo = procedural_wings.build(bpath, spec['procedural_wings'], wpath)
+        a['procedural'] = {'wings': {'path': rel(wpath), 'sha256': sha_file(wpath), 'bytes': os.path.getsize(wpath),
+                                     'generator': 'workshop/procedural_wings.py', 'built_from_base': base['sha256'],
+                                     'params_sha256': articulation.spec_hash(spec['procedural_wings']),
+                                     'parts': winfo['parts'], 'roots': winfo['roots']}}
+        pivots = {j['name']: j['pivot'] for j in articulation.expand_joints(spec['articulation'])}
+        off = {n: round(math.dist(r, pivots.get(n, r)), 4) for n, r in winfo['roots'].items()}
+        print(f'procedural wings built: {winfo["parts"]}; root to joint pivot: {off}')
     h = sha_file(out)
     a['model'] = {'path': rel(out), 'sha256': h, 'bytes': os.path.getsize(out)}
     a['articulation'] = {'date': today(), 'base_sha256': base['sha256'], 'spec_sha256': articulation.spec_hash(spec),
@@ -343,7 +354,8 @@ def cmd_articulate(reg, name, args):
     print(f'{name}: {len(info["joints"])} joints ({", ".join(info["joints"])}), model sha256 {h[:12]}')
     cmd_render(load(), name, args)
     try:
-        articulation.render_poses(out, spec, os.path.join(STAGING, name, 'renders', 'poses.png'))
+        articulation.render_poses(out, spec, os.path.join(STAGING, name, 'renders', 'poses.png'),
+                                  attach_dir=os.path.join(STAGING, name))
         print(f'Test poses drawn in staging/{name}/renders/poses.png.')
     except ImportError:
         print('Pillow is missing, so the pose sheet was not drawn.')
@@ -414,7 +426,7 @@ def cmd_manifest(reg, name, args):
         info['checks'].append(geometry._check('head and chest bones each carry part of the body', not thin, thin or None))
     motion_detail = None
     if spec.get('articulation') or spec.get('motions'):
-        motion_checks, motion_detail = articulation.validate(path, spec)
+        motion_checks, motion_detail = articulation.validate(path, spec, os.path.join(STAGING, name))
         info['checks'] += motion_checks
     measured = geometry.measure(path, spec.get('landmarks', {}))
     missed = sorted(k for k, v in measured.items() if not v['hit'])
@@ -437,6 +449,7 @@ def cmd_manifest(reg, name, args):
         'checks': info['checks'], 'ok': info['ok'],
         'landmarks': measured,
         'articulation': a.get('articulation'),
+        'procedural': a.get('procedural'),
         'motions': motion_detail,
         'sockets': spec.get('sockets'),
         'game': dict(game, fit=dict(game.get('fit', {}), span=info['geometry']['height'], floor=info['geometry']['floor_y'])) if game else None,
