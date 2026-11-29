@@ -757,6 +757,67 @@
         "sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7",
         "bytes": 1445224,
         "note": "The normalised Meshy model before the hand-freeing correction, kept for recovery."
+      },
+      "candidate_reference": {
+        "id": "CH-01-P2",
+        "state": "assembled-pending-upload-and-readiness-review",
+        "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
+        "sha256": "a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c",
+        "pixels": [
+          3258,
+          1448
+        ],
+        "bytes": 4845801,
+        "crops": {
+          "size": 768,
+          "boxes": {
+            "front": [
+              0,
+              0,
+              1086,
+              1448
+            ],
+            "side": [
+              1086,
+              0,
+              2172,
+              1448
+            ],
+            "back": [
+              2172,
+              0,
+              3258,
+              1448
+            ]
+          }
+        },
+        "source_views": [
+          {
+            "view": "front",
+            "pixels": [
+              1086,
+              1448
+            ],
+            "sha256": "0a9cd64d0c79ff9fb4fb3716f6969ed3a155ab2ab7ab768fb354f6fd54353373"
+          },
+          {
+            "view": "side",
+            "pixels": [
+              1086,
+              1448
+            ],
+            "sha256": "349c28221bf28ccbc29f52cb177a26ae9dc3deaf4fbf2b7f07b777781687d5e5"
+          },
+          {
+            "view": "back",
+            "pixels": [
+              1086,
+              1448
+            ],
+            "sha256": "e8bb84c5cb7e7a3f9f1a22608277fe8d24e931d766459fc100a0d06b8a2e71c0"
+          }
+        ],
+        "note": "Candidate metadata only. Image assembled losslessly from owner-supplied views; binary upload still pending. Do not set sheet, crops, production_readiness, or production approval until the image is present and reviewed under PRARP. Preserve integrated model, existing approvals and legacy release pin. No production authorized."
       }
     },
     "resident-birdsong": {
