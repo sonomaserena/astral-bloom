@@ -880,7 +880,8 @@
       "history": [
         "2026-11-29 isolated candidate registered from verified CH-01-P2 upload; the integrated resident-angler, its approvals and the legacy release pin are unchanged. Nothing generated.",
         "2026-11-29 production reference and plan approved by Serena",
-        "2026-11-29 crops approved by Serena"
+        "2026-11-29 crops approved by Serena",
+        "2026-11-29 generate submitted (01a226f2)"
       ],
       "accessory_references": {
         "CH-01-A1": {
@@ -1085,6 +1086,14 @@
               1448
             ]
           }
+        }
+      },
+      "meshy": {
+        "generate": {
+          "task": "01a226f2-3dcf-7205-b863-81107c593319",
+          "status": "submitted",
+          "date": "2026-11-29",
+          "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f"
         }
       }
     },
