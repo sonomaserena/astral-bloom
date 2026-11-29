@@ -115,6 +115,17 @@ No runtime file references the reference folder, a concept filename, or any imag
   - Distance-based leaf thinning for the whole-globe view.
   - Seasonal wildflower species.
 
+
+### Deferred material-fidelity refinement — November 29, 2026
+
+**Owner feedback:** the current felt system does not look recognizably like felt during actual gameplay. Preserve this as an open visual-quality issue; investigate after the current CharacterForge master-body feasibility milestone, at the next suitable art refinement checkpoint. This note does not reopen the accepted world release, reorder gameplay milestones, or authorize implementation, spending, or deployment.
+
+**Proposed approach:** evaluate a reusable Celestial Folkcraft material library (working name: Material Workshop) in the existing game renderer before creating a separate system or repository. Prioritize needle-felted wool, knitted fabric and yarn hair on residents and hatchlings; later consider embroidery, plush, painted wood and leather. The desired result is readable soft fibers, restrained irregular color and surface variation, recognizable knit stitches and yarn direction, and soft lighting at normal phone gameplay distance, with additional close-up detail. Avoid smooth plastic-like surfaces and excessive geometry or shader noise.
+
+- First audit the actual resident/hatchling shaders, material inputs, lighting and adaptive resolution; the cause of the owner's observation has not been established. Retain the existing felt shader as a baseline.
+- Compare bounded original procedural shading and commercially cleared texture-map experiments. CharacterForge's [asset library](https://github.com/sonomaserena/character-forge/tree/main/library/assets) includes pinned CC0 Poly Haven knitted fleece and wool bouclé maps; check UV/tangent support and mobile costs before using them. Do not use concept pixels as runtime textures.
+- Capture matched before/after gameplay at ordinary phone zoom and close-up in day/night, including moving characters. Check material stability through animation, color/palette identity, readability, frame time, draw calls, memory and thermal/resolution behavior on mobile. Require owner visual review and the existing checked release process. Choose the smallest effective improvement consistent with the North Star Charter.
+
 ## Owner playtest follow-ups (November 27)
 
 From Serena's iPhone screenshots:
