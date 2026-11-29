@@ -40,7 +40,7 @@ const GARDEN={fox:[pair('1985-02-11','03:00'),'freckles'],bear:[pair('1985-01-11
   await c.addInitScript(d=>{if(!localStorage.getItem('astralbloom.world.v1'))localStorage.setItem('astralbloom.world.v1',JSON.stringify(d));localStorage.setItem('astralbloom.sound.v1',JSON.stringify({music:false,sfx:false,voices:false}));},data);
   if(opts.block)await c.route('**/*.glb*',r=>r.abort('failed'));
   const p=await c.newPage(),errors=[],models=[];p.on('pageerror',e=>errors.push(e.message));
-  p.on('response',async r=>{if(/\.glb(\?|$)/.test(r.url())){try{models.push({url:r.url(),status:r.status(),hash:sha(await r.body())});}catch(e){models.push({url:r.url(),error:String(e)});}}});
+  p.on('response',async r=>{if(/\/hatchling-[^/]+\.glb(\?|$)/.test(r.url())){try{models.push({url:r.url(),status:r.status(),hash:sha(await r.body())});}catch(e){models.push({url:r.url(),error:String(e)});}}});
   await p.goto(URL,{waitUntil:'commit',timeout:120000});
   await p.waitForFunction(()=>window.__world&&__world.state.active==='out',null,{timeout:180000,polling:250});
   await p.evaluate(()=>{__world.setHour(13);__world.preview('clear');});

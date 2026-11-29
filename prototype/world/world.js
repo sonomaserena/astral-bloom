@@ -808,7 +808,213 @@ function makePlayer(look) {
       head.rotation.z = moving ? Math.sin(phase * .5) * .05 : Math.sin(t * .9) * .04;
     }};
 }
-// A regular garden doll, seated with a reed rod and a cork on the water.
+
+/* ---------- Founding residents: approved Workshop sculpts ---------- */
+// Keep the existing scene roots, interaction flags, and activity logic. Only their visible rigs change.
+// A failed network load leaves the existing procedural resident usable; checked releases require all loads.
+const residentModels = {};
+const residentMotion = {"head tilt left":{"head":{"z":0.35}},"head tilt right":{"head":{"z":-0.35}},"head nod down":{"head":{"x":0.3}},"head look up":{"head":{"x":-0.25}},"head turn":{"head":{"y":0.6}},"tuft sway":{"tuft.1":{"z":0.3},"tuft.2":{"z":0.3}},"tuft droop":{"tuft.1":{"x":0.5},"tuft.2":{"x":0.6}},"puff":{"chest":{"s":1.12}},"wing flutter":{"wing.L":{"z":0.5},"wing.R":{"z":-0.5}},"wing spread (flight)":{"wing.L":{"z":1.3},"wing.R":{"z":-1.3}},"wing wrap (sleep)":{"wing.L":{"wrap":0.85},"wing.R":{"wrap":0.85}},"wing clutch":{"wing.L":{"wrap":1},"wing.R":{"wrap":1}},"tail flick":{"tail":{"x":0.4}},"foot step":{"foot.L":{"x":0.35},"foot.R":{"x":-0.35}},"foot tuck":{"foot.L":{"x":-0.5},"foot.R":{"x":-0.5}},"scold":{"chest":{"s":1.1},"head":{"x":-0.2},"tuft.1":{"z":0.2},"wing.L":{"z":0.4},"wing.R":{"z":-0.4}},"sleep":{"head":{"x":0.35},"tuft.1":{"x":0.5},"tuft.2":{"x":0.6},"foot.L":{"x":-0.3},"foot.R":{"x":-0.3},"wing.L":{"wrap":0.85},"wing.R":{"wrap":0.85}},"flight":{"wing.L":{"z":1.3},"wing.R":{"z":-1.3},"foot.L":{"x":-0.5},"foot.R":{"x":-0.5},"tail":{"x":0.25},"head":{"x":-0.15}},"carry letter":{"head":{"x":-0.1},"wing.L":{"z":0.15},"wing.R":{"z":-0.15}},"guilty pebble":{"head":{"y":0.3,"z":0.15},"wing.L":{"wrap":1},"wing.R":{"wrap":1}},"perch grip":{"foot.L":{"x":0.3},"foot.R":{"x":0.3},"tail":{"x":0.2}},"hop crouch":{"chest":{"x":0.15},"foot.L":{"x":0.3},"foot.R":{"x":0.3},"tail":{"x":0.3}}};
+const residentWingRoots = {"wing.L":[0.58239,-0.12589,0.37911],"wing.R":[-0.58258,-0.12583,0.3792]};
+const residentNames = ['angler','birdsong','button'];
+residentNames.forEach(n => residentModels[n] = {state:'loading'});
+const clamp01 = n => Math.max(0,Math.min(1,n));
+const residentURL = n => { const p='models/resident-'+n+'.glb'; return MODEL_HASH[p] ? p+'?v='+MODEL_HASH[p].slice(0,16) : p; };
+async function residentGLTF(n) {
+  const response=await fetch(residentURL(n),{credentials:'omit'});
+  if(!response.ok)throw Error(n+' model HTTP '+response.status);
+  return parseSculpt(await response.arrayBuffer());
+}
+function originalNodeName(o) {return o.userData.name || o.name;}
+function residentTint(geo,kind) {
+  const P=geo.attributes.position, col=new Float32Array(P.count*3);
+  const palette={
+    angler:{skin:'#935c3c',hair:'#805033',hat:'#e5c997',band:'#4b837b',coat:'#75866a',knit:'#a9b99a',pants:'#8e6b53',boot:'#c69a58'},
+    birdsong:{skin:'#e9bf9d',hair:'#cbb99e',silver:'#e5dfd2',knit:'#ac87b9',rib:'#c9aed4',pants:'#829577',boot:'#9b785b',brass:'#b28a55'},
+    button:{russet:'#b66f4b',cream:'#f5ddad',beak:'#d49a43',feet:'#ce9346'},
+    wing:{russet:'#b57655',lavender:'#b99ac8',stitch:'#ead5df'}
+  }[kind];
+  const C=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,new T.Color(v)]));
+  for(let i=0;i<P.count;i++){
+    const x=P.getX(i),y=P.getY(i),z=P.getZ(i),ax=Math.abs(x);
+    let k, mixed=null;
+    if(kind==='angler'){
+      if(y<.12)k='boot';else if(y<.43)k='pants';
+      else if(y<1.015){
+        k=(y<.60&&ax>.355)?'skin':(ax<.105&&z>.10&&y>.52)?'knit':'coat';
+      }else{
+        const hatY=y-(1.31+.44*z);
+        const ribbon=z<-.31&&ax<.14&&y<1.36&&y>.90;
+        if(ribbon)k='band';
+        else if(hatY>-.015 || y>1.50&&z<.20)k=(hatY>.035&&hatY<.12&&Math.hypot(x,z*.85)<.36)?'band':'hat';
+        else k=(z>.13&&ax<.28&&y<1.45&&y>1.025)?'skin':'hair';
+      }
+    }else if(kind==='birdsong'){
+      if(y<.17)k='boot';else if(y<.45)k='pants';
+      else if(y<1.04){
+        k=(y<.59&&ax>.35)?'skin':(y<.53||y>.91||(ax>.37&&y<.63))?'rib':'knit';
+      }else{
+        const face=z>.15&&ax<.30&&y<1.51-.36*ax&&y>1.03;
+        const rr=Math.hypot(ax-.155,y-1.265);
+        k=face?(z>.31&&Math.abs(rr-.086)<.012?'brass':'skin'):'hair';
+        if(k==='hair')mixed=C.hair.clone().lerp(C.silver,clamp01((y-1.08)*1.25+.18*Math.cos(x*18+z*8)));
+      }
+    }else if(kind==='button'){
+      if(y<-.835)k='feet';
+      else if(z>.70&&ax<.10&&y>-.04&&y<.18)k='beak';
+      else k=(z>.19&&ax<.49&&((x/.49)**2+((y+.17)/.74)**2<1.05))?'cream':'russet';
+    }else{
+      // The workshop's procedural wing ordering is outer rings, shared rim, then inner rings.
+      // Colour its sewn edge in the authored lavender; the morph targets share this same topology.
+      const ring=i>=1&&i<=720?Math.ceil(i/72):i>=722?Math.ceil((i-721)/72):0;
+      const m=i>=722?(i-722)%72:(i-1)%72;
+      k=ring>=10?'lavender':ring===9&&(m%6<3)?'stitch':ring===9?'lavender':'russet';
+    }
+    (mixed||C[k]).toArray(col,i*3);
+  }
+  geo.setAttribute('color',new T.BufferAttribute(col,3));
+}
+function residentFelt(kind) {
+  // The same neutral procedural nap and warm rim as the hatchlings. Bind coordinates
+  // keep the material attached to the cloth throughout skinning and morphing.
+  const mat=new T.MeshToonMaterial({color:'#ffffff',gradientMap:ramp,vertexColors:true});
+  mat.onBeforeCompile=sh=>{
+    Object.assign(sh.uniforms,{uResidentNap:{value:FELT_NAP},uRim:FOLK.uRim,uRimK:FOLK.uRimK,uNight:FOLK.uNight});
+    sh.vertexShader='varying vec3 vResidentP; varying vec3 vResidentN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvResidentP=position; vResidentN=normal;');
+    sh.fragmentShader='uniform sampler2D uResidentNap; uniform vec3 uRim; uniform float uRimK,uNight; varying vec3 vResidentP; varying vec3 vResidentN;\n'+sh.fragmentShader
+      .replace('#include <color_fragment>','#include <color_fragment>\nvec3 rw=pow(abs(normalize(vResidentN)),vec3(4.)); rw/=max(.001,rw.x+rw.y+rw.z); float nap=texture2D(uResidentNap,vResidentP.yz*2.4).r*rw.x+texture2D(uResidentNap,vResidentP.xz*2.4).r*rw.y+texture2D(uResidentNap,vResidentP.xy*2.4).r*rw.z; diffuseColor.rgb*=.82+.22*nap;')
+      .replace('#include <output_fragment>','outgoingLight+=uRim*uRimK*pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.5)*diffuseColor.rgb; outgoingLight+=diffuseColor.rgb*uNight*.12;\n#include <output_fragment>');
+  };
+  mat.customProgramCacheKey=()=> 'resident-felt-v1';
+  return mat;
+}
+function morphStage(mesh,prefix,count,value) {
+  const dict=mesh.morphTargetDictionary||{}, w=mesh.morphTargetInfluences;
+  if(!w)throw Error('missing morph targets '+prefix);
+  for(let i=1;i<=count;i++){const j=dict[prefix+'_'+i];if(j===undefined)throw Error('missing '+prefix+'_'+i);w[j]=0;}
+  const s=clamp01(value)*count,lo=Math.floor(s),f=s-lo;
+  if(lo>0)w[dict[prefix+'_'+lo]]=1-f;
+  if(lo<count)w[dict[prefix+'_'+(lo+1)]]=f;
+}
+function humanCorrectives(r) {
+  const l=clamp01(r.bones.LeftUpLeg.rotation.x/-1.35), rr=clamp01(r.bones.RightUpLeg.rotation.x/-1.35), seat=Math.min(l,rr);
+  morphStage(r.body,'seat',4,seat);morphStage(r.body,'strideL',4,l-seat);morphStage(r.body,'strideR',4,rr-seat);
+}
+function setResidentPose(r,pose) {
+  for(const b of Object.values(r.bones)){b.quaternion.identity();b.scale.setScalar(1);}
+  for(const [name,v] of Object.entries(pose)){
+    const b=r.bones[name];if(!b)throw Error('missing resident joint '+name);
+    for(const [axis,vec] of [['x',new T.Vector3(1,0,0)],['y',new T.Vector3(0,1,0)],['z',new T.Vector3(0,0,1)]])
+      if(v[axis])b.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(vec,v[axis]));
+    if(v.s!==undefined)b.scale.setScalar(v.s);
+  }
+  if(r.kind==='button')for(const n of ['wing.L','wing.R'])morphStage(r.parts[n],'wrap',6,pose[n]?.wrap||0);
+  else humanCorrectives(r);
+}
+function addResidentFace(r) {
+  const {body,model,bones,kind}=r,head=bones[kind==='button'?'head':'Head'];
+  model.updateMatrixWorld(true);
+  const probe=new T.Mesh(body.geometry,new T.MeshBasicMaterial({side:T.DoubleSide}));probe.matrixWorld.copy(body.matrixWorld);
+  const ray=new T.Raycaster(),dark=toon('#382d34'),white=new T.MeshBasicMaterial({color:'#ffffff'});
+  const surface=(x,y)=>{ray.set(new T.Vector3(x,y,3).applyMatrix4(body.matrixWorld),new T.Vector3(0,0,-1).transformDirection(body.matrixWorld));return ray.intersectObject(probe,false)[0]?.point;};
+  const place=(m,x,y,lift)=>{const p=surface(x,y);if(!p)return null;p.z+=lift;m.position.copy(head.worldToLocal(p));head.add(m);return m;};
+  const bird=kind==='button', eyeY=bird?.12:1.265, eyeX=bird?.20:.145, size=bird?.052:.035;
+  for(const sign of [-1,1]){
+    const e=place(new T.Mesh(S(size,16,12),dark),sign*eyeX,eyeY,bird?.014:.008);
+    if(e){e.scale.set(1,1.28,.48);const hl=new T.Mesh(S(size*.28,8,6),white);hl.position.set(-size*.22,size*.34,size*.39);e.add(hl);}
+    const b=place(new T.Mesh(S(bird?.055:.052,12,8),toon(kind==='angler'?'#d3817f':'#e9a1a0')),sign*(bird?.32:.235),bird?-.035:1.15,.005);
+    if(b)b.scale.set(1,.55,.23);
+  }
+  if(!bird){
+    const m=place(new T.Mesh(new T.TorusGeometry(.032,.008,6,16,Math.PI),toon('#78504a')),0,1.125,.009);
+    if(m)m.rotation.z=Math.PI;
+  }
+  probe.material.dispose();
+}
+async function makeResident(kind) {
+  const gltf=await residentGLTF(kind), model=gltf.scene;
+  let body=null;model.traverse(o=>{if(o.isSkinnedMesh)body=o;});if(!body)throw Error(kind+' has no skinned mesh');
+  const bones=Object.fromEntries(body.skeleton.bones.map(b=>[originalNodeName(b),b]));
+  const r={kind,model,body,bones,parts:{}};
+  residentTint(body.geometry,kind);body.material=residentFelt(kind);body.castShadow=true;body.receiveShadow=false;body.frustumCulled=false;
+  const edge=skinnedOutline(body,.007);if(body.morphTargetInfluences){edge.morphTargetInfluences=body.morphTargetInfluences;edge.morphTargetDictionary=body.morphTargetDictionary;}body.parent.add(edge);
+  addResidentFace(r);
+  if(kind==='button'){
+    const wingFile=await residentGLTF('button-wings');
+    const parts=[];wingFile.scene.traverse(o=>{if(o.isMesh)parts.push(o);});
+    for(const p of parts){
+      const n=originalNodeName(p),root=residentWingRoots[n],bone=bones[n];if(!root||!bone)throw Error('unknown wing '+n);
+      if(!p.geometry.morphTargetsRelative)throw Error('expected relative wing morphs');
+      // The GLB's vertices are in model space. Convert the rest positions to
+      // the joint's local frame; relative wrap deltas must remain unchanged.
+      residentTint(p.geometry,'wing');
+      const pos=p.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++)pos.setXYZ(i,pos.getX(i)-root[0],pos.getY(i)-root[1],pos.getZ(i)-root[2]);
+      pos.needsUpdate=true;p.geometry.computeBoundingBox();p.geometry.computeBoundingSphere();
+      p.position.set(0,0,0);p.quaternion.identity();p.scale.setScalar(1);p.material=residentFelt('wing');p.castShadow=true;p.frustumCulled=false;
+      bone.add(p);r.parts[n]=p;
+    }
+    if(Object.keys(r.parts).length!==2)throw Error('Button needs both wings');
+    setResidentPose(r,residentMotion['perch grip']);
+  }else setResidentPose(r,{});
+  return r;
+}
+function tagResident(o,kind){o.traverse(p=>{delete p.userData.player;if(kind==='angler'){p.userData.dock=true;p.userData.angler=true;}else{p.userData.hill=true;if(kind==='birdsong')p.userData.birdsong=true;}});}
+function installHuman(r,legacy){
+  const oldRig=legacy.root.children[0],head=r.bones.Head;
+  // Keep the interaction's original height target and the seasonal hat anchors.
+  r.model.updateMatrixWorld(true);
+  const aim=new T.Group();aim.position.copy(head.worldToLocal(new T.Vector3(0,1.27,.12)));head.add(aim);
+  Object.defineProperty(legacy,'head',{configurable:true,get:()=>aim});
+  if(r.kind==='birdsong'){
+    const hat=new T.Group();hat.position.copy(head.worldToLocal(new T.Vector3(0,1.47,0)));hat.scale.setScalar(.84);head.add(hat);
+    hat.add(birdHat,birdCap,birdHatTrim);r.hat=hat;
+  }else{
+    // The bench surface is at .705 in dock coordinates; align the seated pelvis.
+    r.model.position.y=.705-legacy.root.position.y+.06-r.bones.Hips.position.y;
+    legacy.fishingPose=lift=>{
+      setResidentPose(r,{LeftUpLeg:{x:-1.35},RightUpLeg:{x:-1.35},LeftLeg:{x:1.35},RightLeg:{x:1.35},
+        LeftArm:{x:-.6-lift*.65},RightArm:{x:-.6-lift*.45},LeftForeArm:{x:-.5},RightForeArm:{x:-.5},Head:{x:.15+lift*.22}});
+      legacy.root.updateWorldMatrix(true,true);
+      rod.position.copy(legacy.root.worldToLocal(r.bones.LeftHand.getWorldPosition(new T.Vector3())));
+      rod.position.y+=.02;rod.position.z+=.025;
+    };
+  }
+  legacy.root.remove(oldRig);legacy.root.add(r.model);tagResident(r.model,r.kind);
+  if(r.kind==='angler')legacy.fishingPose(0);
+}
+function startResidentModels(){
+  function fail(n,e){residentModels[n]={state:'failed',error:String(e?.message||e)};console.warn('resident '+n,e);}
+  makeResident('angler').then(r=>{installHuman(r,angler);residentModels.angler={state:'ready',rig:r};}).catch(e=>fail('angler',e));
+  makeResident('birdsong').then(r=>{
+    installHuman(r,bird);residentModels.birdsong={state:'ready',rig:r};
+    return makeResident('button').then(b=>{
+      // Button has no previous live actor on this revision. His approved home is
+      // the hat; keep him perched without adding activity schedules or delivery.
+      const stand=new T.Group();stand.position.set(-.035,.645,0);r.hat.add(stand);
+      b.model.scale.setScalar(.43/1.8995);b.model.position.y=.9519*b.model.scale.y;
+      stand.add(b.model);tagResident(b.model,'button');residentModels.button={state:'ready',rig:b};
+    }).catch(e=>fail('button',e));
+  }).catch(e=>{fail('birdsong',e);fail('button',Error('waiting for Birdsong'))});
+}
+function residentState(){
+  return Object.fromEntries(residentNames.map(n=>{const s=residentModels[n],r=s.rig;
+    return [n,{state:s.state,error:s.error,bones:r?Object.keys(r.bones).length:0,colored:!!r?.body.geometry.attributes.color,
+      correctives:r&&n!=='button'?Object.keys(r.body.morphTargetDictionary||{}).length:0,wings:r?Object.keys(r.parts):[]}];}));
+}
+function residentPoseProbe(name,poseName){
+  const r=residentModels[name]?.rig;if(!r)return null;
+  if(name==='button'){
+    const pose=residentMotion[poseName];if(!pose)return null;setResidentPose(r,pose);
+    const result=Object.fromEntries(Object.entries(r.parts).map(([n,p])=>[n,Array.from(p.morphTargetInfluences)]));
+    setResidentPose(r,residentMotion['perch grip']);return result;
+  }
+  const a=r.body.morphTargetDictionary,w=r.body.morphTargetInfluences,read=()=>Object.fromEntries(Object.entries(a).map(([k,i])=>[k,w[i]]));
+  const previous=Object.fromEntries(Object.entries(r.bones).map(([n,b])=>[n,{q:b.quaternion.clone(),s:b.scale.clone()}]));
+  setResidentPose(r,{LeftUpLeg:{x:-.675},RightUpLeg:{x:-.3375}});const result=read();
+  for(const [n,v] of Object.entries(previous)){r.bones[n].quaternion.copy(v.q);r.bones[n].scale.copy(v.s);}humanCorrectives(r);return result;
+}
+
+// The existing dock actor, kept as a loading fallback until its approved sculpt is ready.
 const angler = makePlayer({skin:5, hair:1, sweater:3, style:'crop'});
 angler.root.position.set(1.49, .22, .74);
 angler.root.rotation.y = -1.75;
@@ -901,7 +1107,7 @@ for(const x of [-.13,.13]){
 hp(bird.head,new T.BoxGeometry(.08,.025,.035),'#805b46',0,0,.35);
 const birdHat=hp(bird.head,new T.CylinderGeometry(.35,.39,.12,18),'#925d72',0,.26,0);
 const birdCap=hp(bird.head,new T.SphereGeometry(.34,18,12,0,Math.PI*2,0,Math.PI/2),'#925d72',0,.29,0);
-hp(bird.head,S(.09,10,8),'#f6ddae',.23,.48,0);
+const birdHatTrim=hp(bird.head,S(.09,10,8),'#f6ddae',.23,.48,0);
 const table=new T.Group();table.position.set(.85,-.08,-.75);hill.add(table);
 hp(table,new T.CylinderGeometry(.54,.54,.12,18),'#b48a65',0,.74,0).material=folk('#b48a65','wood');
 hp(table,new T.CylinderGeometry(.09,.14,.72,10),'#84644e',0,.36,0);
@@ -924,12 +1130,14 @@ const yarn=hp(chair,S(.15,12,10),'#e5b0b5',-.18,.62,.02);
 for(const a of [-.6,.6]){const needle=hp(chair,new T.CylinderGeometry(.014,.014,.58,6),'#d9b57e',.07,.72,.02);needle.rotation.z=a;}
 hill.traverse(o=>{o.userData.hill=true;delete o.userData.player;});
 bird.root.traverse(o=>{o.userData.birdsong=true;});
+startResidentModels();
 let hillKnown=false,birdTalkCount=0,birdSeason='';
 function animateHill(){
   const se=seasonNow();
-  if(se!==birdSeason){birdSeason=se;const colors={winter:'#788ea8',spring:'#ae779c',summer:'#d0a364',autumn:'#925d72'};birdHat.material=toon(colors[se]||colors.autumn);birdCap.material=birdHat.material;}
+  if(se!==birdSeason){birdSeason=se;const colors={winter:'#788ea8',spring:'#ae779c',summer:'#d0a364',autumn:'#925d72'};birdHat.material=folk(colors[se]||colors.autumn,'felt');birdCap.material=birdHat.material;}
   hillTube.rotation.z=-.92+night*.32;
   hillTube.rotation.y=reduce?0:Math.sin(t*.24)*.06;
+  if(residentModels.birdsong.rig)humanCorrectives(residentModels.birdsong.rig);
   if(active==='out'&&player.root.position.distanceTo(hillStand)<2.2)hillKnown=true;
 }
 // Orchard: paired apple trees flank the existing return trail. Select the
@@ -3419,6 +3627,7 @@ window.__world = {petStill:(sec = 3) => { pal.path = []; pal.chasing = false; pa
   get book() { return {found:found.size, total:pages.length, ids:[...found]}; },
   get state() { return {active, floorOf, items:items.length, threads:threads.length, near:nearby(), hatchPhase:H && H.phase, player:player.root.position.toArray().map(v => +v.toFixed(2))}; },
   mapState:mapSnapshot, mapRelocationProbe,
+  residentState, residentPoseProbe,
   hillState:()=>({position:hill.position.toArray(),stand:hillStand.toArray(),bank:hillSite.bank.toArray(),index:hillSite.index,score:hillSite.score,head:bird.head.getWorldPosition(new T.Vector3()).toArray(),lens:hillTube.localToWorld(hillLens.clone()).toArray(),known:hillKnown}),
   hillTapProbe:(x,y)=>{const h=pickTap(x,y);return {hill:!!h?.object.userData.hill,birdsong:!!h?.object.userData.birdsong,canvas:document.elementFromPoint(x,y)===canvas};},
   orchardState:()=>({position:orchard.position.toArray(),index:orchardSite.index,known:orchardKnown,score:orchardSite.score,clearance:orchardSite.clearance,pathClear:orchardSite.pathClear,signPath:orchardSite.signPath,sign:orchardSign.localToWorld(new T.Vector3(0,1.31,0)).toArray(),trees:orchardTrees.map(tr=>({position:tr.position.toArray(),kind:tr.userData.kind,fruitVisible:tr.userData.crown.children.filter(m=>m.userData.treeRole==='fruit').every(m=>m.visible),fruitColor:tr.userData.crown.children.find(m=>m.userData.treeRole==='fruit').material.color.getHexString()}))}),

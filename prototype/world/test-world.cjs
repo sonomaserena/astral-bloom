@@ -55,6 +55,26 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       await page.waitForTimeout(800); await shot(page, `r-meet-${w}`);
       await page.click('#meet-go');
       await until(page, () => __world.state.active === 'out');
+
+      await until(page,()=>Object.values(__world.residentState()).every(s=>s.state!=='loading'));
+      const residents=await page.evaluate(()=>__world.residentState());
+      for(const [n,bones] of [['angler',24],['birdsong',24],['button',10]]){
+        assert.equal(residents[n].state,'ready',n+': '+residents[n].error);
+        assert.equal(residents[n].bones,bones);assert(residents[n].colored,n+' must be colored');
+      }
+      assert.deepEqual(residents.button.wings.sort(),['wing.L','wing.R']);
+      for(const n of ['angler','birdsong']){
+        assert.equal(residents[n].correctives,12);
+        const p=await page.evaluate(n=>__world.residentPoseProbe(n),n);
+        assert(Math.abs(p.seat_1-1)<1e-6);assert(Math.abs(p.strideL_1-1)<1e-6);
+        for(const [k,v] of Object.entries(p))if(k!=='seat_1'&&k!=='strideL_1')assert(Math.abs(v)<1e-6,k);
+      }
+      for(const [pose,expected] of [['sleep',[0,0,0,0,.9,.1]],['guilty pebble',[0,0,0,0,0,1]],['flight',[0,0,0,0,0,0]]]){
+        const p=await page.evaluate(n=>__world.residentPoseProbe('button',n),pose);
+        for(const name of ['wing.L','wing.R']){assert.equal(p[name].length,6);p[name].forEach((v,i)=>assert(Math.abs(v-expected[i])<1e-6,name+' '+pose+' stage '+i));}
+      }
+      console.log('  founding residents: colored, approved rigs, corrective and wrap blending verified');
+
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       // The real creature hit path must produce a voice while preserving its bubble.
       await until(page,()=>__world.sound.ctx==='running');

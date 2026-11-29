@@ -467,29 +467,76 @@ def cmd_manifest(reg, name, args):
 
 
 def cmd_check(reg, name, args):
-    """Release preflight: shipped models are registered, unchanged since approval, and pass the checks."""
+    """Release preflight: exact approved body and procedural assets, registered and passing."""
     problems = []
     shipped = os.path.join(ROOT, 'prototype', 'world', 'models')
     files = sorted(f for f in os.listdir(shipped) if f.endswith('.glb')) if os.path.isdir(shipped) else []
     by_path = {a.get('model', {}).get('path'): (n, a) for n, a in reg['assets'].items()}
+    parts = {p['path']: (n, a, k, p) for n, a in reg['assets'].items()
+             for k, p in a.get('procedural', {}).items() if isinstance(p, dict) and p.get('path')}
+    present = {f'prototype/world/models/{f}' for f in files}
+    for n, a in reg['assets'].items():
+        if a.get('kind') == 'resident' and a.get('status') == 'integrated':
+            expected = [a.get('model', {}).get('path')] + [p['path'] for p in a.get('procedural', {}).values() if isinstance(p, dict) and p.get('path')]
+            for path in expected:
+                if path not in present:
+                    problems.append(f'{n}: approved integrated file is missing: {path}')
     for f in files:
         p = f'prototype/world/models/{f}'
+        full = os.path.join(ROOT, p)
+        h = sha_file(full)
+        if p in parts:
+            n, a, k, part = parts[p]
+            approval = a.get('approvals', {}).get('shape', {}).get('procedural', {}).get(k, {})
+            if h != part['sha256'] or h != approval.get('sha256'):
+                problems.append(f'{p}: differs from the approved procedural asset ({n})')
+                continue
+            if k != 'wings':
+                problems.append(f'{p}: unknown procedural part kind {k}')
+                continue
+            g = geometry.Glb(full)
+            j = g.json
+            if j.get('images') or j.get('textures') or j.get('skins') or j.get('materials') or any('COLOR_0' in prim['attributes'] for mesh in j['meshes'] for prim in mesh['primitives']):
+                problems.append(f'{p}: unexpected rig, texture, material or vertex colour')
+            actual = procedural_wings.load_parts(full)
+            if set(actual) != set(part['parts']) or any(
+                len(v[0]) != part['parts'][k2]['vertices'] or len(v[1]) != part['parts'][k2]['triangles'] or set(v[2]) != {f'wrap_{i}' for i in range(1, 7)}
+                for k2, v in actual.items() if k2 in part['parts']):
+                problems.append(f'{p}: procedural topology or wrap stages differ from approval')
+            print(f'{p}: {n}, approved procedural wing pair and wrap stages')
+            continue
         if p not in by_path:
             problems.append(f'{p} is not in workshop/registry.json')
             continue
         n, a = by_path[p]
-        h = sha_file(os.path.join(ROOT, p))
+        approval = a.get('approvals', {}).get('shape', {})
         if h != a['model']['sha256']:
             problems.append(f'{p} differs from the registered model ({n})')
-        if a.get('approvals', {}).get('shape', {}).get('model_sha256') not in (None, h):
+        if approval.get('model_sha256') not in (None, h):
             problems.append(f'{p} is not the model whose shape was approved ({n})')
-        info = geometry.inspect(os.path.join(ROOT, p), a.get('limits'))
+        if a.get('kind') == 'resident':
+            if approval.get('model_sha256') != h:
+                problems.append(f'{p}: resident requires explicit shape approval')
+            with open(os.path.join(STAGING, n, 'manifest.json'), encoding='utf-8') as mf:
+                reviewed = json.load(mf)
+            if not reviewed.get('ok') or reviewed['file']['sha256'] != h:
+                problems.append(f'{p}: reviewed manifest does not match the approved model')
+            if a.get('rig') == 'none':
+                if articulation.spec_hash(read_spec(n)) != approval.get('spec_sha256'):
+                    problems.append(f'{p}: articulation spec differs from approval')
+            else:
+                j = geometry.Glb(full).json
+                expected_targets = {f'{group}_{i}' for group in ('seat', 'strideL', 'strideR') for i in range(1, 5)}
+                targets = {k for m in j['meshes'] for k in m.get('extras', {}).get('targetNames', [])}
+                if not expected_targets <= targets:
+                    problems.append(f'{p}: missing approved humanoid corrective morphs')
+        info = geometry.inspect(full, a.get('limits'))
         problems += [f'{p}: {c["check"]}' for c in info['checks'] if not c['pass'] and not c.get('warn')]
         print(f'{p}: {n}, {info["geometry"]["triangles"]} triangles, {info["rig"]["bone_count"]} bones')
     if problems:
         print('\n'.join('FAIL ' + x for x in problems))
         sys.exit(1)
-    print(f'workshop check: {len(files)} shipped model(s) registered, unchanged and passing.')
+    print(f'workshop check: {len(files)} shipped model/part file(s) registered, unchanged and passing.')
 
 
 def cmd_status(reg, name, args):

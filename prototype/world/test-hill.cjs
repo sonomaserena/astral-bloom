@@ -22,6 +22,9 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
    const aim=async (v,offset=0)=>{await p.evaluate(([v,o])=>__world.aimAt(v,o),[v,offset]);await wait(()=>Math.abs(__world.cam.az-__world.cam.tAz)<.025,null,60000);};
    const settle=()=>wait(()=>!__world.landscape().moving,null,420000);
    const world=()=>p.evaluate(()=>__world.landscape());
+   await wait(()=>Object.values(__world.residentState()).every(s=>s.state!=='loading'));
+   const residents=await p.evaluate(()=>__world.residentState());
+   for(const n of ['angler','birdsong','button']){assert.equal(residents[n].state,'ready',n+': '+residents[n].error);assert(residents[n].colored);}
    const hill=await p.evaluate(()=>__world.hillState());
    const map=()=>p.evaluate(()=>__world.mapState());
    assert.equal((await map()).markers.find(m=>m.id==='hill').name,'Unexplored hill');

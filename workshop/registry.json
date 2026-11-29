@@ -585,7 +585,7 @@
       "label": "The Angler (CH-01)",
       "kind": "resident",
       "resident": "angler",
-      "status": "shape-approved",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
         "sha256": "e006754676aa121fe2fbe829326041411627c4131be36c22bb07565c087f0306",
@@ -641,7 +641,8 @@
         "2026-11-28 validated",
         "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 5c96bd67f85b",
         "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 9377f6f61c15",
-        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration."
+        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration.",
+        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines."
       ],
       "accessories": {
         "rod": "The reed rod, line and cork float are separate accessories the game builds and animates in code. They are never part of the body mesh, and CH-01-P deliberately leaves them out."
@@ -708,7 +709,7 @@
         }
       },
       "model": {
-        "path": "workshop/staging/resident-angler/model.glb",
+        "path": "prototype/world/models/resident-angler.glb",
         "sha256": "9377f6f61c15fcfa397d885aa8a01a463f5af1f5b5f958b30a7cbf70d2a980e8",
         "bytes": 1803060
       },
@@ -749,7 +750,7 @@
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "shape-approved",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
@@ -795,7 +796,8 @@
         "2026-11-28 validated",
         "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 28bebbd06d79",
         "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 a0693e6011a4",
-        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration."
+        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration.",
+        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines."
       ],
       "approvals": {
         "crops": {
@@ -859,7 +861,7 @@
         }
       },
       "model": {
-        "path": "workshop/staging/resident-birdsong/model.glb",
+        "path": "prototype/world/models/resident-birdsong.glb",
         "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
         "bytes": 2493276
       },
@@ -900,7 +902,7 @@
       "label": "Button (CH-03)",
       "kind": "resident",
       "resident": "button",
-      "status": "shape-approved",
+      "status": "integrated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-03-Button.png",
         "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
@@ -959,7 +961,8 @@
         "2026-11-29 validated",
         "2026-11-29 articulated locally: 10 joints, model sha256 7b48588e240f",
         "2026-11-29 validated",
-        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration."
+        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration.",
+        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines."
       ],
       "approvals": {
         "crops": {
@@ -1062,7 +1065,7 @@
         "note": "unrigged remeshed model from Meshy; articulate builds model.glb from it"
       },
       "model": {
-        "path": "workshop/staging/resident-button/model.glb",
+        "path": "prototype/world/models/resident-button.glb",
         "sha256": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea",
         "bytes": 764352
       },
@@ -1102,7 +1105,7 @@
       ],
       "procedural": {
         "wings": {
-          "path": "workshop/staging/resident-button/wings.glb",
+          "path": "prototype/world/models/resident-button-wings.glb",
           "sha256": "6b6c1558ee1be5b5cbfffdb6779fd2f5d26423dfa58a00b9dc759652f8d3f03e",
           "bytes": 333628,
           "generator": "workshop/procedural_wings.py",
