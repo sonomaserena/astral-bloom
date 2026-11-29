@@ -1,5 +1,5 @@
 {
-  "about": "First measured articulation proposal for resident-button, based on the four grey base renders supplied from d74fdbd (base SHA-256 b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640). Pivots/regions/sockets are estimates read from the model-space grids, not vertex measurements. Preserve template joint names, motions and transitions; tune regions after free local validation. +X is Button's own left; +Z is forward.",
+  "about": "First measured articulation proposal for resident-button, based on the four grey base renders supplied from d74fdbd (base SHA-256 b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640). Pivots/regions/sockets are estimates read from the model-space grids, not vertex measurements. Preserve template joint names, motions and transitions; tune regions after free local validation. +X is Button's own left; +Z is forward. Revision 2: adopts the empirically tested head and fused-wing blend tuning from ARTICULATION-RUN-1.md. Full flight still fails; this is a reproducible diagnostic baseline, not final validation. Await owner decision on procedural-wing fallback.",
   "articulation": {
     "orient_y": 0,
     "joints": [
@@ -66,8 +66,8 @@
           "gates": [
             [
               "y",
-              -0.28,
-              0.13
+              -0.35,
+              0.4
             ]
           ]
         }
@@ -137,9 +137,9 @@
         "mirror": true,
         "parent": "chest",
         "pivot": [
-          0.48,
-          -0.12,
-          0.17
+          0.58,
+          -0.1,
+          0.15
         ],
         "purpose": "One per side. Folding, fluttering, flight, scolding flares, wrapping over the chest to sleep and clutching the pebble. If the fused sculpt can't take these motions, set \"skin\": false, drop the region and hang a procedural wing on this joint instead.",
         "region": {
@@ -149,21 +149,21 @@
             0.14
           ],
           "radii": [
-            0.34,
-            0.43,
-            0.6
+            0.42,
+            0.52,
+            0.66
           ],
-          "soft": 0.75,
+          "soft": 0.9,
           "gates": [
             [
               "sx",
-              0.33,
-              0.55
+              0.2,
+              0.65
             ],
             [
               "-y",
-              -0.07,
-              0.15
+              -0.2,
+              0.25
             ]
           ]
         }
