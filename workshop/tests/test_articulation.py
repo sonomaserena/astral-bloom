@@ -177,6 +177,67 @@ class BirdTests(Scratch):
         self.assertTrue(6000 <= n <= 10000, n)
 
 
+# ---------------------------------------------------------------- procedural wings on attach-only joints
+WINGS = {"centre": [0, -0.1, 0], "azimuth": 90, "elevation": -10, "half_azimuth": 34, "half_elevation": 22, "tilt": 30,
+         "taper": 0.6, "scallops": 3, "scallop_depth": 0.25, "scallop_arc": [255, 345], "thickness": 0.1, "gap": 0.004,
+         "flare": 0.1, "root": [-0.3, 0.95], "rings": 8, "segments": 48, "wrap_azimuth": 36, "wrap_elevation": -14,
+         "wrap_steps": 6}
+
+
+class ProceduralWingTests(Scratch):
+    """The pressed-wing bird wearing procedural wings, the way Button does."""
+
+    def setUp(self):
+        super().setUp()
+        import procedural_wings as P
+        birds.make_bird(self.path('base.glb'), wings=False)
+        info = P.build(self.path('base.glb'), WINGS, self.path('wings.glb'))
+        spec = fallback(load(TEMPLATE))
+        w = next(j for j in spec['articulation']['joints'] if j['name'] == 'wing')
+        w['pivot'] = info['roots']['wing.L']
+        spec['procedural_wings'] = WINGS
+        for m in spec['motions']:
+            if m['name'] in ('wing wrap (sleep)', 'sleep'):
+                m['pose'].update({'wing.L': {'wrap': 0.85}, 'wing.R': {'wrap': 0.85}})
+            if m['name'] in ('wing clutch', 'guilty pebble'):
+                m['pose'].update({'wing.L': {'wrap': 1.0}, 'wing.R': {'wrap': 1.0}})
+        self.spec, self.info = spec, info
+        A.build(self.path('base.glb'), spec, self.path('model.glb'))
+
+    def test_wings_round_trip_with_their_wrap_stages(self):
+        import procedural_wings as P
+        parts = P.load_parts(self.path('wings.glb'))
+        self.assertEqual(set(parts), {'wing.L', 'wing.R'})
+        verts, tris, targets, root = parts['wing.L']
+        self.assertEqual(sorted(targets), [f'wrap_{i}' for i in range(1, 7)])
+        self.assertTrue(all(len(t) == len(verts) for t in targets.values()))
+        self.assertIsNotNone(root)
+        mirrored = parts['wing.R'][0]
+        self.assertAlmostEqual(verts[0][0], -mirrored[0][0], places=1)
+
+    def test_every_pose_and_step_keeps_the_wings_attached_and_clear(self):
+        checks, detail = A.validate(self.path('model.glb'), self.spec, self.tmp)
+        self.assertEqual([c for c in checks if not c['pass']], [])
+        self.assertIn('procedural parts (wing.L, wing.R) stay attached', ' '.join(c['check'] for c in checks))
+        flight = detail['motions']['flight']['attachments']['wing.L']
+        self.assertLessEqual(flight['clipping'], A.CLIP_MAX)
+
+    def test_wrap_closes_on_the_clutch_socket(self):
+        _, rest, _, _ = G.pose(self.path('model.glb'), {})
+        atts = A.load_attachments(self.spec, self.tmp)
+        reach = [A.attachment_report(self.path('model.glb'), {'wing.L': {'wrap': w}, 'wing.R': {'wrap': w}}, rest, atts,
+                                     self.spec['sockets'])['wing.L']['reach_clutch'] for w in (0, 0.5, 1)]
+        self.assertGreater(reach[0], reach[1])
+        self.assertGreater(reach[1], reach[2])
+
+    def test_a_sunken_wing_is_caught(self):
+        import procedural_wings as P
+        P.build(self.path('base.glb'), dict(WINGS, gap=-0.12), self.path('wings.glb'))
+        checks, _ = A.validate(self.path('model.glb'), self.spec, self.tmp)
+        clear = next(c for c in checks if 'stay clear of the body' in c['check'])
+        self.assertFalse(clear['pass'])
+
+
 # ---------------------------------------------------------------- the command line, with a fake Meshy
 class FakeMeshy(http.server.BaseHTTPRequestHandler):
     calls, files, spent = [], {}, [0]

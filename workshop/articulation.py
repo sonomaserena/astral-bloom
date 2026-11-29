@@ -38,6 +38,10 @@ import glbedit as E  # noqa: E402
 
 TEAR_MAX, CRUSH_MAX, LEAK_MAX = 25, 25, 30  # per pose; the same tearing and leaking limits the hatchlings meet
 OWN_MIN = 20  # every skinned joint must be the strongest influence on at least this many vertices
+# Rigid procedural parts (Button's wings) hung on attach-only joints, checked in every pose and transition step:
+ROOT_MAX = 0.06     # a part's root may drift at most this far from the body's surface (it stays attached)
+CLIP_DEPTH = 0.03   # a part's point counts as clipping when it sits deeper than this inside the body
+CLIP_MAX = 25       # at most this many clipping points per part per pose, the same count as the tearing limit
 
 
 def _smooth(a, b, x):
@@ -240,7 +244,108 @@ def blend(a, b, t):
     return out
 
 
-def check_pose(model, pose, leak=False):
+def load_attachments(spec, attach_dir):
+    """The rigid procedural parts a spec hangs on its attach-only joints, as built in attach_dir, or []."""
+    w = spec.get('procedural_wings')
+    path = os.path.join(attach_dir or '', 'wings.glb')
+    if not w or not attach_dir or not os.path.exists(path):
+        return []
+    import procedural_wings
+    parts = procedural_wings.load_parts(path)
+    pivots = {j['name']: j['pivot'] for j in expand_joints(spec['articulation'])}
+    return [{'name': n, 'joint': n, 'verts': v, 'tris': t, 'targets': tg, 'root_vertex': rv, 'root': pivots[n],
+             'centre': w['centre']} for n, (v, t, tg, rv) in sorted(parts.items())]
+
+
+def part_shape(a, pose):
+    """A part's rest-space vertices for the pose's "wrap" (0 to 1), blended between neighbouring wrap stages."""
+    turn = pose.get(a['joint'], {})
+    w = min(1.0, max(0.0, turn.get('wrap', 0) if isinstance(turn, dict) else 0))
+    stages = [a['verts']] + [a['targets'][k] for k in sorted((k for k in a.get('targets', {}) if k.startswith('wrap_')),
+                                                            key=lambda k: int(k.split('_')[1]))]
+    if w <= 0 or len(stages) == 1:
+        return a['verts']
+    s = w * (len(stages) - 1)
+    i = min(int(s), len(stages) - 2)
+    f = s - i
+    return [tuple(p[k] + f * (q[k] - p[k]) for k in range(3)) for p, q in zip(stages[i], stages[i + 1])]
+
+
+def _vertex_normals(pos, tris):
+    acc = [[0.0, 0.0, 0.0] for _ in pos]
+    for t in tris:
+        a, b, c = (pos[k] for k in t)
+        u = [b[i] - a[i] for i in range(3)]
+        v = [c[i] - a[i] for i in range(3)]
+        n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+        for k in t:
+            for i in range(3):
+                acc[k][i] += n[i]
+    out = []
+    for n in acc:
+        ln = math.sqrt(sum(x * x for x in n)) or 1.0
+        out.append([x / ln for x in n])
+    return out
+
+
+class _Nearest:
+    def __init__(self, pts, cell=0.06):
+        self.pts, self.cell, self.grid = pts, cell, {}
+        for i, p in enumerate(pts):
+            self.grid.setdefault(tuple(int(math.floor(x / cell)) for x in p), []).append(i)
+
+    def __call__(self, q):
+        c = tuple(int(math.floor(x / self.cell)) for x in q)
+        for reach in (1, 2, 4, 8):
+            best, bi = None, None
+            for dx in range(-reach, reach + 1):
+                for dy in range(-reach, reach + 1):
+                    for dz in range(-reach, reach + 1):
+                        for i in self.grid.get((c[0] + dx, c[1] + dy, c[2] + dz), ()):
+                            d = math.dist(q, self.pts[i])
+                            if best is None or d < best:
+                                best, bi = d, i
+            if bi is not None and best <= reach * self.cell:
+                return bi, best
+        return bi, best
+
+
+def attachment_report(model, pose, posed, atts, sockets=None):
+    """Where each rigid part lands in a pose: root drift from the body, clipping into it, reach to sockets.
+
+    Clipping uses the posed body's outline seen from the parts' centre inside it (the outermost surface in
+    each direction, as procedural_wings measures it), which suits a round body like Button's: a part's
+    point clips when it lies more than CLIP_DEPTH inside that outline.
+    """
+    import procedural_wings
+    skin = G.skin_matrices(model, _norm(pose))
+    near = _Nearest(posed)
+    out = {}
+    for a in atts:
+        C = a['centre']
+        outline = procedural_wings.body_radius(posed, C)
+        M = skin[a['joint']]
+        pv = [G._apply(M, v) for v in part_shape(a, _norm(pose))]
+        root = pv[a['root_vertex']] if a.get('root_vertex') is not None else G._apply(M, a['root'])
+        _, gap = near(root)
+        clip, deepest = 0, 0.0
+        for p in pv:
+            x, y, z = p[0] - C[0], p[1] - C[1], p[2] - C[2]
+            r = math.sqrt(x * x + y * y + z * z) or 1e-9
+            az, el = math.degrees(math.atan2(x, z)), math.degrees(math.asin(max(-1.0, min(1.0, y / r))))
+            depth = outline(az, el) - r
+            if depth > CLIP_DEPTH:
+                clip += 1
+            deepest = max(deepest, depth)
+        rep = {'root_gap': round(gap, 4), 'clipping': clip, 'deepest': round(deepest, 4)}
+        for k, s in (sockets or {}).items():
+            sp = G._apply(skin[s['joint']], s['at'])
+            rep[f'reach_{k}'] = round(min(math.dist(sp, p) for p in pv), 4)
+        out[a['name']] = rep
+    return out
+
+
+def check_pose(model, pose, leak=False, atts=None, sockets=None):
     r = G.deform(model, _norm(pose))
     fails = []
     if r['stretched'] > TEAR_MAX:
@@ -249,13 +354,25 @@ def check_pose(model, pose, leak=False):
         fails.append(f'{r["crushed"]} triangles crushed (max {CRUSH_MAX})')
     if leak and r['leaked'] > LEAK_MAX:
         fails.append(f'{r["leaked"]} vertices dragged outside the turned bones (max {LEAK_MAX})')
-    return {'stretched': r['stretched'], 'crushed': r['crushed'], 'leaked': r['leaked'] if leak else None,
-            'pass': not fails, 'fails': fails}
+    out = {'stretched': r['stretched'], 'crushed': r['crushed'], 'leaked': r['leaked'] if leak else None,
+           'pass': not fails, 'fails': fails}
+    if atts:
+        rep = attachment_report(model, pose, r['posed'], atts, sockets)
+        af = [f'{n}: root {v["root_gap"]:.3f} from the body (max {ROOT_MAX})' for n, v in rep.items() if v['root_gap'] > ROOT_MAX]
+        af += [f'{n}: {v["clipping"]} points deeper than {CLIP_DEPTH} inside the body (max {CLIP_MAX})' for n, v in rep.items() if v['clipping'] > CLIP_MAX]
+        out.update(attachments=rep, attach_pass=not af, attach_fails=af)
+    return out
 
 
-def validate(model, spec):
-    """Every motion, every transition step, joint ownership and sockets, as manifest checks plus detail."""
+def validate(model, spec, attach_dir=None):
+    """Every motion, every transition step, joint ownership and sockets, as manifest checks plus detail.
+
+    With attach_dir holding a spec's built procedural parts (wings.glb), every pose and transition step also
+    checks that each part stays attached and clear of the body, and measures its reach to the sockets.
+    """
     checks, detail = [], {'motions': {}, 'transitions': {}}
+    atts = load_attachments(spec, attach_dir)
+    socks_for_parts = spec.get('sockets') if atts else None
     art = spec.get('articulation')
     names = G.Glb(model).json['nodes']
     bones = {nd.get('name') for nd in names}
@@ -274,20 +391,34 @@ def validate(model, spec):
     checks.append(G._check('every bone a motion turns exists in the model', not unknown, unknown or None))
     if unknown:
         return checks, detail
+    if atts:
+        detail['rest'] = check_pose(model, {}, False, atts, socks_for_parts)
     for m in spec.get('motions', []):
-        detail['motions'][m['name']] = check_pose(model, m['pose'], m.get('leak', False))
+        detail['motions'][m['name']] = check_pose(model, m['pose'], m.get('leak', False), atts, socks_for_parts)
     bad = {k: v['fails'] for k, v in detail['motions'].items() if not v['pass']}
     if spec.get('motions'):
         checks.append(G._check(f'all {len(spec["motions"])} motions keep the skin whole', not bad, bad or None))
     for tr in spec.get('transitions', []):
         a, b, n = _pose_of(spec, tr['from']), _pose_of(spec, tr['to']), tr.get('steps', 4)
-        steps = [check_pose(model, blend(a, b, k / n)) for k in range(1, n + 1)]
+        steps = [check_pose(model, blend(a, b, k / n), False, atts, socks_for_parts) for k in range(1, n + 1)]
         detail['transitions'][f'{tr["from"]} -> {tr["to"]}'] = steps
     tbad = {k: [f'step {i + 1}/{len(v)}: ' + '; '.join(s['fails']) for i, s in enumerate(v) if not s['pass']]
             for k, v in detail['transitions'].items()}
     tbad = {k: v for k, v in tbad.items() if v}
     if spec.get('transitions'):
         checks.append(G._check(f'all {len(spec["transitions"])} transitions stay whole at every step', not tbad, tbad or None))
+    if atts:
+        poses = [('rest', detail['rest'])] + list(detail['motions'].items()) + \
+            [(f'{k} step {i + 1}/{len(v)}', s) for k, v in detail['transitions'].items() for i, s in enumerate(v)]
+        drift = {k: [f for f in s['attach_fails'] if 'root' in f] for k, s in poses}
+        drift = {k: v for k, v in drift.items() if v}
+        clip = {k: [f for f in s['attach_fails'] if 'deeper' in f] for k, s in poses}
+        clip = {k: v for k, v in clip.items() if v}
+        names = ', '.join(a['name'] for a in atts)
+        checks.append(G._check(f'procedural parts ({names}) stay attached within {ROOT_MAX} in all {len(poses)} poses and steps',
+                               not drift, drift or None))
+        checks.append(G._check(f'procedural parts stay clear of the body (at most {CLIP_MAX} points deeper than {CLIP_DEPTH}) in all {len(poses)} poses and steps',
+                               not clip, clip or None))
     socks = spec.get('sockets', {})
     if socks:
         pos = G.Glb(model).mesh()[0]
@@ -300,21 +431,38 @@ def validate(model, spec):
     return checks, detail
 
 
-def render_poses(model, spec, out_png, size=300):
-    """Front and side of the model in each motion that asks to be drawn (all, by default)."""
+def posed_with_parts(model, pose, atts, out_glb):
+    """One mesh of the posed body plus its posed rigid parts, for pictures."""
+    _, q, tris, _ = G.pose(model, _norm(pose))
+    pos, all_tris = list(q), list(tris)
+    skin = G.skin_matrices(model, _norm(pose)) if atts else {}
+    for a in atts:
+        o = len(pos)
+        pos += [G._apply(skin[a['joint']], v) for v in part_shape(a, _norm(pose))]
+        all_tris += [(x + o, y + o, z + o) for x, y, z in a['tris']]
+    E.write_meshes(out_glb, [('posed', pos, all_tris)])
+    return out_glb
+
+
+def render_poses(model, spec, out_png, size=300, attach_dir=None, views=('front', 'side')):
+    """Views of the model in each motion that asks to be drawn (all, by default), with any procedural parts."""
     import tempfile
     from PIL import Image, ImageDraw
+    atts = load_attachments(spec, attach_dir)
     rows = [('rest', {})] + [(m['name'], m['pose']) for m in spec.get('motions', []) if m.get('render', True)]
     tmp = tempfile.mkdtemp()
     sheet = Image.new('RGB', (size * 3, size * ((len(rows) + 1) // 2)), (255, 255, 255))
     for k, (title, pose) in enumerate(rows):
-        _, q, _, _ = G.pose(model, _norm(pose))
-        g = E.Edit(model)
-        g.write(g.attr('POSITION'), [list(p) for p in q])
         p = os.path.join(tmp, 'p.glb')
-        g.save(p)
+        if atts:
+            posed_with_parts(model, pose, atts, p)
+        else:
+            _, q, _, _ = G.pose(model, _norm(pose))
+            g = E.Edit(model)
+            g.write(g.attr('POSITION'), [list(x) for x in q])
+            g.save(p)
         cell = Image.new('RGB', (int(size * 1.5), size), (255, 255, 255))
-        for i, v in enumerate(('front', 'side')):
+        for i, v in enumerate(views):
             G.render(p, os.path.join(tmp, 'v.png'), v, size=size)
             im = Image.open(os.path.join(tmp, 'v.png')).convert('RGB').resize((int(size * 0.75), int(size * 0.75)))
             cell.paste(im, (int(size * 0.75) * i, int(size * 0.2)))

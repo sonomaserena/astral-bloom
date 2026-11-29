@@ -217,6 +217,26 @@ def _turn_matrix(v):
     return m
 
 
+def skin_matrices(path, turns):
+    """{joint name: posed world matrix x inverse bind matrix}: what carries a rigid part hung on that joint."""
+    g = Glb(path)
+    nodes, skin = g.json['nodes'], g.json['skins'][0]
+    parent = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
+    names = {nd.get('name'): i for i, nd in enumerate(nodes)}
+    turn = {names[n]: _turn_matrix(v) for n, v in turns.items()}
+    posed = {}
+
+    def world(i):
+        if i not in posed:
+            m = _local(nodes[i])
+            if i in turn:
+                m = _mul(m, turn[i])
+            posed[i] = m if i not in parent else _mul(world(parent[i]), m)
+        return posed[i]
+    ibm = [[[f[c * 4 + r] for c in range(4)] for r in range(4)] for f in g.accessor(skin['inverseBindMatrices'])]
+    return {nodes[j].get('name'): _mul(world(j), ibm[k]) for k, j in enumerate(skin['joints'])}
+
+
 def pose(path, turns):
     """Model-space positions after linear-blend skinning with some joints turned.
 
