@@ -1,7 +1,9 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const {chromium}=require('playwright');
+// PLACES_DATA_ONLY=1 runs the data, time-zone and server-validation assertions without a browser,
+// for build machines that cannot run Chromium. The full release runs the whole file.
+const DATA_ONLY=process.env.PLACES_DATA_ONLY==='1';
 const path='dist/places-data/';
 const read=n=>JSON.parse(fs.readFileSync(path+n+'.json','utf8'));
 const ctx=vm.createContext({window:{},Intl,Date});
@@ -41,6 +43,8 @@ assert.equal(P.toBirth({name:'Legacy',date:'1994-04-21',time:'08:15',city:0}).ci
   assert.equal((await post({...a,city:{...a.city,lat:100}},b)).status,400);
   assert.equal((await post({...a,utc:'bad'},b)).status,400);
   assert.equal((await post({...a,city:0,utc:undefined},{...b,city:1,utc:undefined})).status,200);assert.equal(captured.a.city,0);
+  if(DATA_ONLY){console.log('PASS worldwide index data, DST gap/fold, historical and fractional offsets, legacy saves, shared birth validation (no browser)');return;}
+  const {chromium}=require('playwright');
   const browser=await chromium.launch({headless:true,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   try{
     const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,timezoneId:'America/Los_Angeles'});
