@@ -28,3 +28,9 @@ Method: Meshy, mesh-only. Rig: biped. Inspect initial neutral mesh for unwanted 
 ## Decision
 
 Visual candidate accepted with the noted small profile discrepancy; no further reference revision recommended. Full production readiness remains BLOCKED pending isolated candidate registry entry with approved review and crop record, owner approval of this exact reference/plan and separately authorized generation. This document does not change the integrated asset, its live model, its sheet, its approvals or the legacy release baseline. Do not promote this review into a passing automated record until pending requirements are resolved.
+
+## Owner decisions — November 29, 2026
+
+- Serena: "I approve the CH-01-P2 sheet, its production plan and the three crop boxes." Recorded with `workshop.py approve` on the isolated candidate `resident-angler-p2`. The approval is bound to the readiness digest and to the hashes of the workshop-cut crops.
+- Meshy generation is authorized, to run only when Serena decides. Credit-log, reserve and no-automatic-retry rules apply.
+- `resident-angler-p2` now clears the readiness gate. CH-01-A1 still waits on fit against the generated mesh. CH-01-A2 still waits on the tackle tin and cork colour decisions and on the grip check. The integrated Angler, its approvals and legacy pins are unchanged.

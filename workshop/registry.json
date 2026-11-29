@@ -760,7 +760,7 @@
       },
       "candidate_reference": {
         "id": "CH-01-P2",
-        "state": "uploaded-hash-verified-approval-pending",
+        "state": "owner-approved-isolated-as-resident-angler-p2",
         "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
         "sha256": "a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c",
         "pixels": [
@@ -820,10 +820,8 @@
         "note": "Uploaded 2026-11-29; repository bytes match the registered sha256, size and 3258 x 1448 dimensions. Isolated as resident-angler-p2. Do not replace the live sheet, model, approvals or legacy pin. No production authorized.",
         "review": {
           "path": "workshop/reviews/CH-01-P2-readiness-review.md",
-          "result": "visual-pass",
-          "blockers": [
-            "Owner approval of exact production reference and plan; crop approval; authorized generation"
-          ],
+          "result": "visual-pass; owner approved 2026-11-29 (see resident-angler-p2)",
+          "blockers": [],
           "note": "Minor side-profile foot/depth variation accepted at illustration scale; no mesh or rig validation yet."
         },
         "isolated_as": "resident-angler-p2"
@@ -833,7 +831,7 @@
       "label": "Angler replacement candidate (CH-01-P2)",
       "kind": "resident-candidate",
       "resident": "angler",
-      "status": "planned",
+      "status": "crops-approved",
       "replaces": "resident-angler",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
@@ -870,12 +868,19 @@
             1448
           ]
         },
-        "note": "Proposed boxes from the assembled plate; owner crop approval pending."
+        "note": "Owner approved 2026-11-29. Hashes are of the workshop-cut 768 px crops.",
+        "pixel_sha256": {
+          "front": "11d065d823fb1e98034318fe163ff461ef5a209d6f9a923b74f07032a41ac2fd",
+          "side": "e94bd0dff39116cecc0c5e781d97149d93c6d3c9a52a7a4ac673b77ee159bb26",
+          "back": "83166e19a45e85f66d67a4e421b1a263cf740f1d0c511f1a22a17e4535080e5b"
+        }
       },
       "target_triangles": 12000,
       "rig": "biped",
       "history": [
-        "2026-11-29 isolated candidate registered from verified CH-01-P2 upload; the integrated resident-angler, its approvals and the legacy release pin are unchanged. Nothing generated."
+        "2026-11-29 isolated candidate registered from verified CH-01-P2 upload; the integrated resident-angler, its approvals and the legacy release pin are unchanged. Nothing generated.",
+        "2026-11-29 production reference and plan approved by Serena",
+        "2026-11-29 crops approved by Serena"
       ],
       "accessory_references": {
         "CH-01-A1": {
@@ -999,8 +1004,8 @@
             "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
           },
           "common.profile_checks_no_blockers": {
-            "result": "pending",
-            "evidence": "owner approval, crop approval and generation authorization outstanding"
+            "result": "pass",
+            "evidence": "All visual checks pass (CH-01-P2 review); owner approval of reference, plan and crops given 2026-11-29."
           }
         },
         "plan": {
@@ -1035,11 +1040,50 @@
         },
         "reviewer": "ChatGPT (visual), Claude (registration)",
         "date": "2026-11-29",
-        "blockers": [
-          "Owner approval of exact CH-01-P2 reference and plan",
-          "Crop approval",
-          "Separately authorized Meshy generation"
-        ]
+        "blockers": [],
+        "approval": {
+          "by": "Serena",
+          "date": "2026-11-29",
+          "note": "I approve the CH-01-P2 sheet, its production plan and the three crop boxes",
+          "digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f"
+        }
+      },
+      "generation_authorization": {
+        "by": "Serena",
+        "date": "2026-11-29",
+        "note": "\"We are not doing mesh tonight but it's approved for her as well as the angler ... for when I decide to do them.\" Standing authorization for one Meshy production run of this exact approved reference, started only when Serena decides. No automatic retries; credit log and reserve rules apply."
+      },
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-29",
+          "note": "I approve the CH-01-P2 sheet, its production plan and the three crop boxes",
+          "pixel_sha256": {
+            "front": "11d065d823fb1e98034318fe163ff461ef5a209d6f9a923b74f07032a41ac2fd",
+            "side": "e94bd0dff39116cecc0c5e781d97149d93c6d3c9a52a7a4ac673b77ee159bb26",
+            "back": "83166e19a45e85f66d67a4e421b1a263cf740f1d0c511f1a22a17e4535080e5b"
+          },
+          "boxes": {
+            "front": [
+              0,
+              0,
+              1086,
+              1448
+            ],
+            "side": [
+              1086,
+              0,
+              2172,
+              1448
+            ],
+            "back": [
+              2172,
+              0,
+              3258,
+              1448
+            ]
+          }
+        }
       }
     },
     "resident-birdsong": {
