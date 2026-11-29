@@ -87,19 +87,19 @@
   "credits_spent": 30,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong/model.glb",
-    "sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
-    "bytes": 1524596
+    "sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69",
+    "bytes": 1599916
   },
   "geometry": {
-    "triangles": 12518,
-    "vertices": 21240,
+    "triangles": 12522,
+    "vertices": 21244,
     "bounds_min": [
-      -0.5553,
+      -0.5615,
       0.0,
       -0.4433
     ],
     "bounds_max": [
-      0.5553,
+      0.5572,
       1.7,
       0.4433
     ],
@@ -158,7 +158,7 @@
     {
       "check": "triangles within 8000-15000",
       "pass": true,
-      "detail": 12518
+      "detail": 12522
     },
     {
       "check": "rigged with skin weights",
@@ -185,7 +185,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 1524596
+      "detail": 1599916
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -205,6 +205,7 @@
   "ok": true,
   "landmarks": {},
   "articulation": null,
+  "procedural": null,
   "motions": null,
   "sockets": null,
   "game": null,
@@ -240,5 +241,5 @@
       }
     }
   },
-  "generated": "2026-11-28"
+  "generated": "2026-11-29"
 }
