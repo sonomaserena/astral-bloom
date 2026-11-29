@@ -3,7 +3,7 @@
   "label": "Mrs. Birdsong replacement candidate (CH-02-P)",
   "kind": "resident-candidate",
   "family": null,
-  "status": "rigged",
+  "status": "validated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
@@ -96,8 +96,8 @@
   "credits_spent": 30,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong-p/model.glb",
-    "sha256": "e51a5125f74a8dd06db83a7fb61643513e1560f840f47530e451883c17b7410f",
-    "bytes": 2878220
+    "sha256": "71e595fefb62b638813f955d6faddeb808f035fd5479a2cf4449b81c238458a8",
+    "bytes": 2299028
   },
   "geometry": {
     "triangles": 12051,
@@ -158,8 +158,6 @@
       "JOINTS_0",
       "NORMAL",
       "POSITION",
-      "TANGENT",
-      "TEXCOORD_0",
       "WEIGHTS_0"
     ]
   },
@@ -193,8 +191,8 @@
     },
     {
       "check": "file under 2500000 bytes",
-      "pass": false,
-      "detail": 2878220
+      "pass": true,
+      "detail": 2299028
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -211,7 +209,7 @@
       "pass": true
     }
   ],
-  "ok": false,
+  "ok": true,
   "landmarks": {},
   "articulation": null,
   "procedural": null,

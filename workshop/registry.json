@@ -1316,7 +1316,7 @@
       "label": "Mrs. Birdsong replacement candidate (CH-02-P)",
       "kind": "resident-candidate",
       "resident": "birdsong",
-      "status": "rigged",
+      "status": "validated",
       "replaces": "resident-birdsong",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
@@ -1375,7 +1375,9 @@
         "2026-11-29 rig succeeded, 5 credits",
         "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 a287fd07e877",
         "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 0e490ead030d",
-        "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, solved fresh for this mesh; new sha256 e51a5125f74a"
+        "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, solved fresh for this mesh; new sha256 e51a5125f74a",
+        "2026-11-29 local edit (strip_unused_attributes.py) on model: drop TEXCOORD_0 and TANGENT, which residentFelt never reads, and compact the buffer: 2.88 MB to 2.30 MB; positions, normals, skin and every morph target unchanged; new sha256 71e595fefb62",
+        "2026-11-29 validated"
       ],
       "accessory_references": {
         "CH-02-A1": {
@@ -1626,8 +1628,8 @@
       },
       "model": {
         "path": "workshop/staging/resident-birdsong-p/model.glb",
-        "sha256": "e51a5125f74a8dd06db83a7fb61643513e1560f840f47530e451883c17b7410f",
-        "bytes": 2878220
+        "sha256": "71e595fefb62b638813f955d6faddeb808f035fd5479a2cf4449b81c238458a8",
+        "bytes": 2299028
       },
       "remeshed": {
         "path": "workshop/staging/resident-birdsong-p/remeshed.glb",
@@ -1660,6 +1662,14 @@
           "target": "model",
           "from_sha256": "0e490ead030d9ac0a883f8c992c966410053c171916d6e99f5532bb604952d65",
           "to_sha256": "e51a5125f74a8dd06db83a7fb61643513e1560f840f47530e451883c17b7410f"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/strip_unused_attributes.py",
+          "what": "drop TEXCOORD_0 and TANGENT, which residentFelt never reads, and compact the buffer: 2.88 MB to 2.30 MB; positions, normals, skin and every morph target unchanged",
+          "target": "model",
+          "from_sha256": "e51a5125f74a8dd06db83a7fb61643513e1560f840f47530e451883c17b7410f",
+          "to_sha256": "71e595fefb62b638813f955d6faddeb808f035fd5479a2cf4449b81c238458a8"
         }
       ]
     },
