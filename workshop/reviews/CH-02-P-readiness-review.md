@@ -74,3 +74,10 @@ Candidate: `docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Tu
 Proposed crop boxes are the three exact thirds: front [0, 0, 1024, 1536], side [1024, 0, 2048, 1536], back [2048, 0, 3072, 1536]. Pixel SHA-256 of each box, in that order: `3abe3f45…087f6`, `ec1ab8f8…ffb3f`, `2ffd0f56…f7782`.
 
 **Decision: visual readiness passed.** Registered as the isolated candidate `resident-birdsong-p`; the integrated model, its approvals and the legacy pins are unchanged. Remaining: owner approval of this exact reference and plan, crop approval, and a separately authorized Meshy generation.
+
+## Owner decisions — November 29, 2026
+
+- Serena approved the CH-02-P sheet, its production plan and the three crop boxes. The approvals were recorded with `workshop.py approve` and bound to the readiness digest and to the hashes of the workshop-cut crops. The raw-third hashes listed above were taken before cropping and are superseded.
+- Meshy generation is authorized and runs only when Serena decides. Credit-log, reserve and no-automatic-retry rules apply.
+- The handheld telescope and teacup stay deferred (CH-02-A2).
+- `resident-birdsong-p` now clears the readiness gate. CH-02-A1 and CH-02-A2 still wait on fit validation against the generated mesh.
