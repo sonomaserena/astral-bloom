@@ -92,12 +92,12 @@
   "credits_spent": 30,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-angler/model.glb",
-    "sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7",
-    "bytes": 1445224
+    "sha256": "5c96bd67f85b8ae8df7fd22e5f7d98dfbb79e20ba920cad370dbc94f3fc444a0",
+    "bytes": 1520808
   },
   "geometry": {
-    "triangles": 12457,
-    "vertices": 20078,
+    "triangles": 12451,
+    "vertices": 20093,
     "bounds_min": [
       -0.5376,
       0.0,
@@ -163,7 +163,7 @@
     {
       "check": "triangles within 8000-15000",
       "pass": true,
-      "detail": 12457
+      "detail": 12451
     },
     {
       "check": "rigged with skin weights",
@@ -190,7 +190,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 1445224
+      "detail": 1520808
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -210,6 +210,7 @@
   "ok": true,
   "landmarks": {},
   "articulation": null,
+  "procedural": null,
   "motions": null,
   "sockets": null,
   "game": null,
@@ -245,5 +246,5 @@
       }
     }
   },
-  "generated": "2026-11-28"
+  "generated": "2026-11-29"
 }
