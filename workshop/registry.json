@@ -1373,7 +1373,8 @@
         "2026-11-29 rig submitted (01a226fd)",
         "2026-11-29 rig succeeded, 5 credits",
         "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 a287fd07e877",
-        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 0e490ead030d"
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 0e490ead030d",
+        "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, solved fresh for this mesh; new sha256 e51a5125f74a"
       ],
       "accessory_references": {
         "CH-02-A1": {
@@ -1624,8 +1625,8 @@
       },
       "model": {
         "path": "workshop/staging/resident-birdsong-p/model.glb",
-        "sha256": "0e490ead030d9ac0a883f8c992c966410053c171916d6e99f5532bb604952d65",
-        "bytes": 1790264
+        "sha256": "e51a5125f74a8dd06db83a7fb61643513e1560f840f47530e451883c17b7410f",
+        "bytes": 2878220
       },
       "remeshed": {
         "path": "workshop/staging/resident-birdsong-p/remeshed.glb",
@@ -1650,6 +1651,14 @@
           "target": "model",
           "from_sha256": "a287fd07e877ead35d6df9f988b21f2e72a7e198577e81f4a63c6f7501c5290c",
           "to_sha256": "0e490ead030d9ac0a883f8c992c966410053c171916d6e99f5532bb604952d65"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_seat_correctives.py",
+          "what": "seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, solved fresh for this mesh",
+          "target": "model",
+          "from_sha256": "0e490ead030d9ac0a883f8c992c966410053c171916d6e99f5532bb604952d65",
+          "to_sha256": "e51a5125f74a8dd06db83a7fb61643513e1560f840f47530e451883c17b7410f"
         }
       ]
     },
