@@ -26,12 +26,26 @@ class Glb:
 
     def accessor(self, i):
         a = self.json['accessors'][i]
-        v = self.json['bufferViews'][a['bufferView']]
         fmt, width = COMPONENT[a['componentType']], WIDTH[a['type']]
         size = struct.calcsize('<' + fmt) * width
-        stride = v.get('byteStride') or size
-        base = v.get('byteOffset', 0) + a.get('byteOffset', 0)
-        return [struct.unpack_from('<' + fmt * width, self.bin, base + k * stride) for k in range(a['count'])]
+        if 'bufferView' in a:
+            v = self.json['bufferViews'][a['bufferView']]
+            stride = v.get('byteStride') or size
+            base = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+            rows = [struct.unpack_from('<' + fmt * width, self.bin, base + k * stride) for k in range(a['count'])]
+        else:
+            rows = [(0,) * width for _ in range(a['count'])]
+        sp = a.get('sparse')
+        if sp:  # a sparse accessor (as the corrective morph targets use) overwrites a few rows
+            iv, vv = self.json['bufferViews'][sp['indices']['bufferView']], self.json['bufferViews'][sp['values']['bufferView']]
+            ifmt = COMPONENT[sp['indices']['componentType']]
+            ib = iv.get('byteOffset', 0) + sp['indices'].get('byteOffset', 0)
+            vb = vv.get('byteOffset', 0) + sp['values'].get('byteOffset', 0)
+            isz = struct.calcsize('<' + ifmt)
+            for k in range(sp['count']):
+                idx = struct.unpack_from('<' + ifmt, self.bin, ib + k * isz)[0]
+                rows[idx] = struct.unpack_from('<' + fmt * width, self.bin, vb + k * size)
+        return rows
 
     def node_matrices(self):
         """World matrix of every node, as row-major 4x4 lists."""
@@ -237,6 +251,39 @@ def skin_matrices(path, turns):
     return {nodes[j].get('name'): _mul(world(j), ibm[k]) for k, j in enumerate(skin['joints'])}
 
 
+def corrective_weights(rules, turns):
+    """{morph target name: weight} for a pose, from a model's corrective rules (mesh extras "correctives").
+
+    rules = {"flexion": {joint: {"axis": "x", "full": -1.35}}, "sets": [{"name", "drive", "targets"}]}.
+    A joint's flexion is its turn about the axis divided by "full", clamped to 0..1. A set's drive is
+    ["min", a, b] (both joints bent together: the smaller flexion) or ["excess", a, b] (a bent beyond b).
+    A set's weight w picks its stage pair: with N targets, w*N falls between target floor(w*N) and the next
+    (target 0 is no change), blended linearly, as procedural_wings' wrap stages are.
+    """
+    flex = {}
+    for j, f in rules.get('flexion', {}).items():
+        v = turns.get(j, {})
+        ang = v.get(f['axis'], 0) if isinstance(v, dict) else (v[1] if v and v[0] == f['axis'] else 0)
+        flex[j] = max(0.0, min(1.0, ang / f['full']))
+    out = {}
+    for st in rules.get('sets', []):
+        kind, a, b = st['drive']
+        w = min(flex.get(a, 0), flex.get(b, 0)) if kind == 'min' else max(0.0, flex.get(a, 0) - min(flex.get(a, 0), flex.get(b, 0)))
+        n = len(st['targets'])
+        if w <= 0 or not n:
+            continue
+        x = w * n
+        i = min(int(x), n - 1) if x < n else n - 1
+        frac = x - i if x < n else 1.0
+        if x >= n:
+            out[st['targets'][-1]] = 1.0
+            continue
+        if i > 0:
+            out[st['targets'][i - 1]] = out.get(st['targets'][i - 1], 0) + (1 - frac)
+        out[st['targets'][i]] = out.get(st['targets'][i], 0) + frac
+    return out
+
+
 def pose(path, turns):
     """Model-space positions after linear-blend skinning with some joints turned.
 
@@ -246,6 +293,19 @@ def pose(path, turns):
     """
     g = Glb(path)
     pos, tris, prim = g.mesh()
+    src = pos
+    mesh_json = next(g.json['meshes'][nd['mesh']] for nd in g.json['nodes'] if 'mesh' in nd)
+    rules = mesh_json.get('extras', {}).get('correctives')
+    if rules and prim.get('targets'):
+        weights = corrective_weights(rules, turns)
+        if weights:
+            names_t = mesh_json['extras'].get('targetNames', [])
+            src = [list(p) for p in pos]
+            for tname, wgt in weights.items():
+                delta = g.accessor(prim['targets'][names_t.index(tname)]['POSITION'])
+                for p, d in zip(src, delta):
+                    for k in range(3):
+                        p[k] += wgt * d[k]
     nodes, skin = g.json['nodes'], g.json['skins'][0]
     joints = skin['joints']
     parent = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
@@ -264,7 +324,7 @@ def pose(path, turns):
     skinm = [_mul(world(j), ibm[k]) for k, j in enumerate(joints)]
     J, W = g.accessor(prim['attributes']['JOINTS_0']), g.accessor(prim['attributes']['WEIGHTS_0'])
     out = []
-    for p, js, ws in zip(pos, J, W):
+    for p, js, ws in zip(src, J, W):
         q = [0.0, 0.0, 0.0]
         for j, w in zip(js, ws):
             if w:
