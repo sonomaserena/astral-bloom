@@ -79,6 +79,13 @@ Two sockets hang carried objects: `beak` on the head (the sealed letter) and `cl
 
 It also records how close each wing comes to every socket. `renders/poses.png` draws the wings in place. The game builds the same wings from the same file: one mesh per wing hung on its joint, with the wrap stages as morph targets.
 
+**Held props.** A spec's `props` names proxy objects, each a `box` or `ellipsoid`, hung on a socket at an offset. A motion's `holds` lists the props it holds; a transition holds what its target motion holds, at its last step. Wherever a prop is held, the manifest checks two things:
+
+- It comes within 0.03 of its holders: the body (Button's beak, for the letter), or each procedural wing (for the pebble).
+- No more than 25 points sink deeper than 0.03, whether the prop into the body or a wing into the prop.
+
+Pose sheets draw the props in place. The proxies prove the sockets, the reach and the clearance; the game supplies the real objects. `procedural_wings` also takes `shape` (`teardrop`), `pad` (a padded thickness profile) and `scallop_round` (rounded feather lobes). Their defaults leave earlier wings unchanged.
+
 **A beak for later.** Button's first beak is solid: his chirps and scolding come from head movement, the puff and his voice. An opening beak can come later as an eleventh joint, `beak`, a child of `head` with a region over the beak. Opening it cleanly may also need the lower beak separated from the head on the base. Adding it changes the model's hash, so it needs a fresh shape approval. It renames nothing, so game code written for the ten joints keeps working. The name `beak` is reserved for it.
 
 **Tests.** `python3 workshop/tests/test_articulation.py` (about a minute, no network, no credits) covers it end to end:
