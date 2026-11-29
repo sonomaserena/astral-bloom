@@ -3,7 +3,7 @@
   "label": "Button (CH-03)",
   "kind": "resident",
   "family": null,
-  "status": "articulated",
+  "status": "validated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-03-Button.png",
@@ -80,19 +80,19 @@
   "credits_spent": 25,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-button/model.glb",
-    "sha256": "9d5c4160cc43bed93ac280d131dfbdf4d00a6fff1107913667b62c9151a1d515",
-    "bytes": 764332
+    "sha256": "14867b1c7ec05716b11896c8acfae49f2b3ab31b391c135d005b24cf24c10045",
+    "bytes": 764352
   },
   "geometry": {
     "triangles": 8349,
     "vertices": 13680,
     "bounds_min": [
-      -0.7506,
+      -0.633,
       -0.9519,
       -0.8597
     ],
     "bounds_max": [
-      0.7521,
+      0.6366,
       0.9476,
       0.8553
     ],
@@ -163,7 +163,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 764332
+      "detail": 764352
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -193,33 +193,19 @@
     },
     {
       "check": "all 22 motions keep the skin whole",
-      "pass": false,
-      "detail": {
-        "wing spread (flight)": [
-          "538 edges torn (max 25)"
-        ],
-        "flight": [
-          "539 edges torn (max 25)"
-        ]
-      }
+      "pass": true
     },
     {
       "check": "all 7 transitions stay whole at every step",
-      "pass": false,
-      "detail": {
-        "rest -> flight": [
-          "step 3/4: 184 edges torn (max 25)",
-          "step 4/4: 539 edges torn (max 25)"
-        ],
-        "wing flutter -> flight": [
-          "step 2/3: 251 edges torn (max 25)",
-          "step 3/3: 539 edges torn (max 25)"
-        ],
-        "perch grip -> flight": [
-          "step 3/4: 184 edges torn (max 25)",
-          "step 4/4: 539 edges torn (max 25)"
-        ]
-      }
+      "pass": true
+    },
+    {
+      "check": "procedural parts (wing.L, wing.R) stay attached within 0.06 in all 47 poses and steps",
+      "pass": true
+    },
+    {
+      "check": "procedural parts stay clear of the body (at most 25 points deeper than 0.03) in all 47 poses and steps",
+      "pass": true
     },
     {
       "check": "every socket sits on a real joint, within 0.2 of the surface",
@@ -230,13 +216,13 @@
       "pass": true
     }
   ],
-  "ok": false,
+  "ok": true,
   "landmarks": {},
   "articulation": {
     "date": "2026-11-29",
-    "base_sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
-    "spec_sha256": "24e54112cc7224e86c087b22c99443344304fa94f92599995d95145dac1215ef",
-    "model_sha256": "9d5c4160cc43bed93ac280d131dfbdf4d00a6fff1107913667b62c9151a1d515",
+    "base_sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+    "spec_sha256": "7311fb74a9fb108ce1cc033db6f43b990812776a85bdf44da61d548bb82ff9d2",
+    "model_sha256": "14867b1c7ec05716b11896c8acfae49f2b3ab31b391c135d005b24cf24c10045",
     "joints": [
       "body",
       "chest",
@@ -250,6 +236,38 @@
       "foot.R"
     ]
   },
+  "procedural": {
+    "wings": {
+      "path": "workshop/staging/resident-button/wings.glb",
+      "sha256": "b6445ff68aaa61730f0a1e5f9ac722f2d5bc628242d852705328cd7cf71457c4",
+      "bytes": 333632,
+      "generator": "workshop/procedural_wings.py",
+      "built_from_base": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+      "params_sha256": "bcca1f8d32727bb3cc7d6177131a2a4e4412a2e51ae65acd94f42205456c3522",
+      "parts": {
+        "wing.L": {
+          "vertices": 1370,
+          "triangles": 2736
+        },
+        "wing.R": {
+          "vertices": 1370,
+          "triangles": 2736
+        }
+      },
+      "roots": {
+        "wing.L": [
+          0.60443,
+          -0.21569,
+          0.33993
+        ],
+        "wing.R": [
+          -0.60483,
+          -0.21563,
+          0.34009
+        ]
+      }
+    }
+  },
   "motions": {
     "motions": {
       "head tilt left": {
@@ -257,158 +275,550 @@
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.826,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.7963,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "head tilt right": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.7959,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8263,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "head nod down": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.719,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.72,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "head look up": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8708,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8712,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "head turn": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.4882,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 1.0991,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "tuft sway": {
         "stretched": 0,
         "crushed": 0,
         "leaked": 0,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "tuft droop": {
         "stretched": 0,
         "crushed": 0,
         "leaked": 0,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "puff": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0247,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.9097,
+            "reach_clutch": 0.6471
+          },
+          "wing.R": {
+            "root_gap": 0.0285,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.9101,
+            "reach_clutch": 0.649
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "wing flutter": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.023,
+            "reach_beak": 0.8094,
+            "reach_clutch": 0.6902
+          },
+          "wing.R": {
+            "root_gap": 0.0258,
+            "clipping": 0,
+            "deepest": 0.0235,
+            "reach_beak": 0.8095,
+            "reach_clutch": 0.6912
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "wing spread (flight)": {
-        "stretched": 538,
-        "crushed": 1,
+        "stretched": 0,
+        "crushed": 0,
         "leaked": null,
-        "pass": false,
-        "fails": [
-          "538 edges torn (max 25)"
-        ]
+        "pass": true,
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0217,
+            "clipping": 19,
+            "deepest": 0.0562,
+            "reach_beak": 0.8064,
+            "reach_clutch": 0.6884
+          },
+          "wing.R": {
+            "root_gap": 0.0264,
+            "clipping": 18,
+            "deepest": 0.0549,
+            "reach_beak": 0.806,
+            "reach_clutch": 0.6884
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "wing wrap (sleep)": {
         "stretched": 0,
-        "crushed": 1,
+        "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0051,
+            "clipping": 0,
+            "deepest": 0.0191,
+            "reach_beak": 0.4278,
+            "reach_clutch": 0.1582
+          },
+          "wing.R": {
+            "root_gap": 0.0229,
+            "clipping": 0,
+            "deepest": 0.0062,
+            "reach_beak": 0.4268,
+            "reach_clutch": 0.1549
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "wing clutch": {
         "stretched": 0,
-        "crushed": 1,
+        "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.015,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.3815,
+            "reach_clutch": 0.084
+          },
+          "wing.R": {
+            "root_gap": 0.0323,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.3808,
+            "reach_clutch": 0.0856
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "tail flick": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "foot step": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "foot tuck": {
         "stretched": 1,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "scold": {
         "stretched": 0,
-        "crushed": 1,
+        "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0242,
+            "clipping": 0,
+            "deepest": 0.0232,
+            "reach_beak": 0.9383,
+            "reach_clutch": 0.7437
+          },
+          "wing.R": {
+            "root_gap": 0.0283,
+            "clipping": 0,
+            "deepest": 0.0186,
+            "reach_beak": 0.9384,
+            "reach_clutch": 0.7451
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "sleep": {
         "stretched": 0,
-        "crushed": 1,
+        "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0065,
+            "clipping": 0,
+            "deepest": 0.0188,
+            "reach_beak": 0.2639,
+            "reach_clutch": 0.1582
+          },
+          "wing.R": {
+            "root_gap": 0.024,
+            "clipping": 0,
+            "deepest": 0.0062,
+            "reach_beak": 0.2645,
+            "reach_clutch": 0.1549
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "flight": {
-        "stretched": 539,
-        "crushed": 1,
+        "stretched": 1,
+        "crushed": 0,
         "leaked": null,
-        "pass": false,
-        "fails": [
-          "539 edges torn (max 25)"
-        ]
+        "pass": true,
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0217,
+            "clipping": 19,
+            "deepest": 0.0562,
+            "reach_beak": 0.8406,
+            "reach_clutch": 0.6884
+          },
+          "wing.R": {
+            "root_gap": 0.0264,
+            "clipping": 18,
+            "deepest": 0.0549,
+            "reach_beak": 0.84,
+            "reach_clutch": 0.6884
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "carry letter": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0041,
+            "reach_beak": 0.835,
+            "reach_clutch": 0.6201
+          },
+          "wing.R": {
+            "root_gap": 0.0255,
+            "clipping": 0,
+            "deepest": 0.0044,
+            "reach_beak": 0.8353,
+            "reach_clutch": 0.6206
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "guilty pebble": {
         "stretched": 0,
-        "crushed": 2,
+        "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.0132,
+            "clipping": 0,
+            "deepest": 0.0071,
+            "reach_beak": 0.3307,
+            "reach_clutch": 0.084
+          },
+          "wing.R": {
+            "root_gap": 0.0317,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.4924,
+            "reach_clutch": 0.0856
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "perch grip": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       },
       "hop crouch": {
         "stretched": 0,
         "crushed": 0,
         "leaked": null,
         "pass": true,
-        "fails": []
+        "fails": [],
+        "attachments": {
+          "wing.L": {
+            "root_gap": 0.022,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8122,
+            "reach_clutch": 0.5777
+          },
+          "wing.R": {
+            "root_gap": 0.0254,
+            "clipping": 0,
+            "deepest": 0.0,
+            "reach_beak": 0.8126,
+            "reach_clutch": 0.5794
+          }
+        },
+        "attach_pass": true,
+        "attach_fails": []
       }
     },
     "transitions": {
@@ -418,28 +828,100 @@
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0334,
+              "clipping": 0,
+              "deepest": 0.0222,
+              "reach_beak": 0.6836,
+              "reach_clutch": 0.4633
+            },
+            "wing.R": {
+              "root_gap": 0.0301,
+              "clipping": 0,
+              "deepest": 0.0113,
+              "reach_beak": 0.6877,
+              "reach_clutch": 0.4648
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0427,
+              "clipping": 5,
+              "deepest": 0.0377,
+              "reach_beak": 0.5404,
+              "reach_clutch": 0.3621
+            },
+            "wing.R": {
+              "root_gap": 0.0312,
+              "clipping": 1,
+              "deepest": 0.0316,
+              "reach_beak": 0.5468,
+              "reach_clutch": 0.3625
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0159,
+              "clipping": 1,
+              "deepest": 0.0466,
+              "reach_beak": 0.4049,
+              "reach_clutch": 0.2635
+            },
+            "wing.R": {
+              "root_gap": 0.0166,
+              "clipping": 0,
+              "deepest": 0.0241,
+              "reach_beak": 0.4049,
+              "reach_clutch": 0.2626
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
-          "crushed": 1,
+          "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0065,
+              "clipping": 0,
+              "deepest": 0.0188,
+              "reach_beak": 0.2639,
+              "reach_clutch": 0.1582
+            },
+            "wing.R": {
+              "root_gap": 0.024,
+              "clipping": 0,
+              "deepest": 0.0062,
+              "reach_beak": 0.2645,
+              "reach_clutch": 0.1549
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ],
       "rest -> flight": [
@@ -448,59 +930,177 @@
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 0,
+              "deepest": 0.0136,
+              "reach_beak": 0.8195,
+              "reach_clutch": 0.6616
+            },
+            "wing.R": {
+              "root_gap": 0.0257,
+              "clipping": 0,
+              "deepest": 0.0142,
+              "reach_beak": 0.8197,
+              "reach_clutch": 0.6629
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
-          "crushed": 1,
+          "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 3,
+              "deepest": 0.0307,
+              "reach_beak": 0.8232,
+              "reach_clutch": 0.6967
+            },
+            "wing.R": {
+              "root_gap": 0.0259,
+              "clipping": 4,
+              "deepest": 0.0309,
+              "reach_beak": 0.8231,
+              "reach_clutch": 0.6973
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
-          "stretched": 184,
-          "crushed": 4,
+          "stretched": 0,
+          "crushed": 0,
           "leaked": null,
-          "pass": false,
-          "fails": [
-            "184 edges torn (max 25)"
-          ]
+          "pass": true,
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0219,
+              "clipping": 10,
+              "deepest": 0.0453,
+              "reach_beak": 0.8296,
+              "reach_clutch": 0.6943
+            },
+            "wing.R": {
+              "root_gap": 0.0262,
+              "clipping": 10,
+              "deepest": 0.0449,
+              "reach_beak": 0.8293,
+              "reach_clutch": 0.6946
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
-          "stretched": 539,
-          "crushed": 1,
+          "stretched": 1,
+          "crushed": 0,
           "leaked": null,
-          "pass": false,
-          "fails": [
-            "539 edges torn (max 25)"
-          ]
+          "pass": true,
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0217,
+              "clipping": 19,
+              "deepest": 0.0562,
+              "reach_beak": 0.8406,
+              "reach_clutch": 0.6884
+            },
+            "wing.R": {
+              "root_gap": 0.0264,
+              "clipping": 18,
+              "deepest": 0.0549,
+              "reach_beak": 0.84,
+              "reach_clutch": 0.6884
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ],
       "wing flutter -> flight": [
         {
-          "stretched": 4,
-          "crushed": 1,
+          "stretched": 0,
+          "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0219,
+              "clipping": 8,
+              "deepest": 0.0363,
+              "reach_beak": 0.8169,
+              "reach_clutch": 0.697
+            },
+            "wing.R": {
+              "root_gap": 0.026,
+              "clipping": 8,
+              "deepest": 0.0363,
+              "reach_beak": 0.8168,
+              "reach_clutch": 0.6976
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
-          "stretched": 251,
-          "crushed": 3,
+          "stretched": 0,
+          "crushed": 0,
           "leaked": null,
-          "pass": false,
-          "fails": [
-            "251 edges torn (max 25)"
-          ]
+          "pass": true,
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0219,
+              "clipping": 12,
+              "deepest": 0.0476,
+              "reach_beak": 0.827,
+              "reach_clutch": 0.6932
+            },
+            "wing.R": {
+              "root_gap": 0.0263,
+              "clipping": 11,
+              "deepest": 0.047,
+              "reach_beak": 0.8266,
+              "reach_clutch": 0.6935
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
-          "stretched": 539,
-          "crushed": 1,
+          "stretched": 1,
+          "crushed": 0,
           "leaked": null,
-          "pass": false,
-          "fails": [
-            "539 edges torn (max 25)"
-          ]
+          "pass": true,
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0217,
+              "clipping": 19,
+              "deepest": 0.0562,
+              "reach_beak": 0.8406,
+              "reach_clutch": 0.6884
+            },
+            "wing.R": {
+              "root_gap": 0.0264,
+              "clipping": 18,
+              "deepest": 0.0549,
+              "reach_beak": 0.84,
+              "reach_clutch": 0.6884
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ],
       "rest -> guilty pebble": [
@@ -509,21 +1109,75 @@
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0357,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.5953,
+              "reach_clutch": 0.4067
+            },
+            "wing.R": {
+              "root_gap": 0.0305,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.7085,
+              "reach_clutch": 0.4077
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0248,
+              "clipping": 0,
+              "deepest": 0.0056,
+              "reach_beak": 0.417,
+              "reach_clutch": 0.2512
+            },
+            "wing.R": {
+              "root_gap": 0.0181,
+              "clipping": 0,
+              "deepest": 0.0016,
+              "reach_beak": 0.5886,
+              "reach_clutch": 0.2478
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
-          "crushed": 2,
+          "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0132,
+              "clipping": 0,
+              "deepest": 0.0071,
+              "reach_beak": 0.3307,
+              "reach_clutch": 0.084
+            },
+            "wing.R": {
+              "root_gap": 0.0317,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.4924,
+              "reach_clutch": 0.0856
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ],
       "scold -> rest": [
@@ -532,21 +1186,75 @@
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0235,
+              "clipping": 0,
+              "deepest": 0.0148,
+              "reach_beak": 0.8967,
+              "reach_clutch": 0.6924
+            },
+            "wing.R": {
+              "root_gap": 0.0273,
+              "clipping": 0,
+              "deepest": 0.0102,
+              "reach_beak": 0.8969,
+              "reach_clutch": 0.6934
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0228,
+              "clipping": 0,
+              "deepest": 0.0066,
+              "reach_beak": 0.8555,
+              "reach_clutch": 0.6362
+            },
+            "wing.R": {
+              "root_gap": 0.0264,
+              "clipping": 0,
+              "deepest": 0.0036,
+              "reach_beak": 0.8558,
+              "reach_clutch": 0.6367
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.8122,
+              "reach_clutch": 0.5777
+            },
+            "wing.R": {
+              "root_gap": 0.0254,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.8126,
+              "reach_clutch": 0.5794
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ],
       "perch grip -> flight": [
@@ -555,32 +1263,100 @@
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 0,
+              "deepest": 0.0136,
+              "reach_beak": 0.8195,
+              "reach_clutch": 0.6616
+            },
+            "wing.R": {
+              "root_gap": 0.0257,
+              "clipping": 0,
+              "deepest": 0.0142,
+              "reach_beak": 0.8197,
+              "reach_clutch": 0.6629
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
-          "crushed": 1,
+          "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 3,
+              "deepest": 0.0307,
+              "reach_beak": 0.8232,
+              "reach_clutch": 0.6967
+            },
+            "wing.R": {
+              "root_gap": 0.0259,
+              "clipping": 4,
+              "deepest": 0.0309,
+              "reach_beak": 0.8231,
+              "reach_clutch": 0.6973
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
-          "stretched": 184,
-          "crushed": 4,
+          "stretched": 0,
+          "crushed": 0,
           "leaked": null,
-          "pass": false,
-          "fails": [
-            "184 edges torn (max 25)"
-          ]
+          "pass": true,
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0219,
+              "clipping": 10,
+              "deepest": 0.0453,
+              "reach_beak": 0.8296,
+              "reach_clutch": 0.6943
+            },
+            "wing.R": {
+              "root_gap": 0.0262,
+              "clipping": 10,
+              "deepest": 0.0449,
+              "reach_beak": 0.8293,
+              "reach_clutch": 0.6946
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
-          "stretched": 539,
-          "crushed": 1,
+          "stretched": 1,
+          "crushed": 0,
           "leaked": null,
-          "pass": false,
-          "fails": [
-            "539 edges torn (max 25)"
-          ]
+          "pass": true,
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.0217,
+              "clipping": 19,
+              "deepest": 0.0562,
+              "reach_beak": 0.8406,
+              "reach_clutch": 0.6884
+            },
+            "wing.R": {
+              "root_gap": 0.0264,
+              "clipping": 18,
+              "deepest": 0.0549,
+              "reach_beak": 0.84,
+              "reach_clutch": 0.6884
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ],
       "hop crouch -> carry letter": [
@@ -589,35 +1365,114 @@
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.8205,
+              "reach_clutch": 0.592
+            },
+            "wing.R": {
+              "root_gap": 0.0254,
+              "clipping": 0,
+              "deepest": 0.0,
+              "reach_beak": 0.8209,
+              "reach_clutch": 0.5937
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 0,
+              "deepest": 0.0033,
+              "reach_beak": 0.828,
+              "reach_clutch": 0.6063
+            },
+            "wing.R": {
+              "root_gap": 0.0255,
+              "clipping": 0,
+              "deepest": 0.0038,
+              "reach_beak": 0.8284,
+              "reach_clutch": 0.6074
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         },
         {
           "stretched": 0,
           "crushed": 0,
           "leaked": null,
           "pass": true,
-          "fails": []
+          "fails": [],
+          "attachments": {
+            "wing.L": {
+              "root_gap": 0.022,
+              "clipping": 0,
+              "deepest": 0.0041,
+              "reach_beak": 0.835,
+              "reach_clutch": 0.6201
+            },
+            "wing.R": {
+              "root_gap": 0.0255,
+              "clipping": 0,
+              "deepest": 0.0044,
+              "reach_beak": 0.8353,
+              "reach_clutch": 0.6206
+            }
+          },
+          "attach_pass": true,
+          "attach_fails": []
         }
       ]
     },
     "ownership": {
-      "body": 2493,
-      "chest": 3402,
-      "head": 3222,
+      "body": 1842,
+      "chest": 6176,
+      "head": 3096,
       "tuft.1": 461,
       "tuft.2": 335,
-      "wing.L": 1008,
-      "wing.R": 989,
+      "wing.L": 0,
+      "wing.R": 0,
       "tail": 837,
       "foot.L": 481,
       "foot.R": 452
+    },
+    "rest": {
+      "stretched": 0,
+      "crushed": 0,
+      "leaked": null,
+      "pass": true,
+      "fails": [],
+      "attachments": {
+        "wing.L": {
+          "root_gap": 0.022,
+          "clipping": 0,
+          "deepest": 0.0,
+          "reach_beak": 0.8122,
+          "reach_clutch": 0.5777
+        },
+        "wing.R": {
+          "root_gap": 0.0254,
+          "clipping": 0,
+          "deepest": 0.0,
+          "reach_beak": 0.8126,
+          "reach_clutch": 0.5794
+        }
+      },
+      "attach_pass": true,
+      "attach_fails": []
     }
   },
   "sockets": {

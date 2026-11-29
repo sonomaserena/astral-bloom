@@ -625,7 +625,7 @@
       "label": "Button (CH-03)",
       "kind": "resident",
       "resident": "button",
-      "status": "articulated",
+      "status": "validated",
       "sheet": {
         "path": "docs/visual-references/characters/CH-03-Button.png",
         "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
@@ -677,7 +677,11 @@
         "2026-11-28 remesh succeeded, 5 credits",
         "2026-11-28 articulated locally: 10 joints, model sha256 8003a88a1cd2",
         "2026-11-28 articulated locally: 10 joints, model sha256 8003a88a1cd2",
-        "2026-11-29 articulated locally: 10 joints, model sha256 9d5c4160cc43"
+        "2026-11-29 articulated locally: 10 joints, model sha256 9d5c4160cc43",
+        "2026-11-29 local edit (button_wings_press.py) on base: press the fused sculpted wings into the body for the procedural-wing fallback (owner approved November 29, 2026); positions and normals inside the two wing patches only; new sha256 6da39f957862; re-run articulate",
+        "2026-11-29 articulated locally: 10 joints, model sha256 14867b1c7ec0",
+        "2026-11-29 articulated locally: 10 joints, model sha256 14867b1c7ec0",
+        "2026-11-29 validated"
       ],
       "approvals": {
         "crops": {
@@ -736,20 +740,20 @@
       },
       "base": {
         "path": "workshop/staging/resident-button/base.glb",
-        "sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
-        "bytes": 488904,
+        "sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+        "bytes": 488908,
         "note": "unrigged remeshed model from Meshy; articulate builds model.glb from it"
       },
       "model": {
         "path": "workshop/staging/resident-button/model.glb",
-        "sha256": "9d5c4160cc43bed93ac280d131dfbdf4d00a6fff1107913667b62c9151a1d515",
-        "bytes": 764332
+        "sha256": "14867b1c7ec05716b11896c8acfae49f2b3ab31b391c135d005b24cf24c10045",
+        "bytes": 764352
       },
       "articulation": {
         "date": "2026-11-29",
-        "base_sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
-        "spec_sha256": "24e54112cc7224e86c087b22c99443344304fa94f92599995d95145dac1215ef",
-        "model_sha256": "9d5c4160cc43bed93ac280d131dfbdf4d00a6fff1107913667b62c9151a1d515",
+        "base_sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+        "spec_sha256": "7311fb74a9fb108ce1cc033db6f43b990812776a85bdf44da61d548bb82ff9d2",
+        "model_sha256": "14867b1c7ec05716b11896c8acfae49f2b3ab31b391c135d005b24cf24c10045",
         "joints": [
           "body",
           "chest",
@@ -762,6 +766,54 @@
           "foot.L",
           "foot.R"
         ]
+      },
+      "base_original": {
+        "path": "workshop/staging/resident-button/base-meshy.glb",
+        "sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+        "bytes": 488904,
+        "note": "Meshy's unrigged remesh exactly as downloaded (task 01a222fe). Never modified; base.glb carries the local fixes."
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/button_wings_press.py",
+          "what": "press the fused sculpted wings into the body for the procedural-wing fallback (owner approved November 29, 2026); positions and normals inside the two wing patches only",
+          "target": "base",
+          "from_sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+          "to_sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd"
+        }
+      ],
+      "procedural": {
+        "wings": {
+          "path": "workshop/staging/resident-button/wings.glb",
+          "sha256": "b6445ff68aaa61730f0a1e5f9ac722f2d5bc628242d852705328cd7cf71457c4",
+          "bytes": 333632,
+          "generator": "workshop/procedural_wings.py",
+          "built_from_base": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+          "params_sha256": "bcca1f8d32727bb3cc7d6177131a2a4e4412a2e51ae65acd94f42205456c3522",
+          "parts": {
+            "wing.L": {
+              "vertices": 1370,
+              "triangles": 2736
+            },
+            "wing.R": {
+              "vertices": 1370,
+              "triangles": 2736
+            }
+          },
+          "roots": {
+            "wing.L": [
+              0.60443,
+              -0.21569,
+              0.33993
+            ],
+            "wing.R": [
+              -0.60483,
+              -0.21563,
+              0.34009
+            ]
+          }
+        }
       }
     }
   }

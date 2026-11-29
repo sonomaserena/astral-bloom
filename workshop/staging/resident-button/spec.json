@@ -1,5 +1,5 @@
 {
-  "about": "First measured articulation proposal for resident-button, based on the four grey base renders supplied from d74fdbd (base SHA-256 b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640). Pivots/regions/sockets are estimates read from the model-space grids, not vertex measurements. Preserve template joint names, motions and transitions; tune regions after free local validation. +X is Button's own left; +Z is forward. Revision 2: adopts the empirically tested head and fused-wing blend tuning from ARTICULATION-RUN-1.md. Full flight still fails; this is a reproducible diagnostic baseline, not final validation. Await owner decision on procedural-wing fallback.",
+  "about": "First measured articulation proposal for resident-button, based on the four grey base renders supplied from d74fdbd (base SHA-256 b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640). Pivots/regions/sockets are estimates read from the model-space grids, not vertex measurements. Preserve template joint names, motions and transitions; tune regions after free local validation. +X is Button's own left; +Z is forward. Revision 2: adopts the empirically tested head and fused-wing blend tuning from ARTICULATION-RUN-1.md. Full flight still fails; this is a reproducible diagnostic baseline, not final validation. Await owner decision on procedural-wing fallback. Revision 3 (Claude Code, November 29, 2026): procedural-wing fallback. The sculpted wings are pressed into the base; the wing joints are attach-only, pivoting at the wing root [0.60443, -0.21569, 0.33993] (fused-wing pivot was [0.58, -0.1, 0.15]); procedural_wings defines the felt wings. The fused-wing spec is preserved in baseline-fused/spec.json. Joint names, hierarchy, motions, transitions and sockets unchanged. Wrapping motions (wing wrap (sleep), sleep, wing clutch, guilty pebble) now use the procedural wings' staged 'wrap' shape instead of the skinned-wing yaw angles, which can't bring a rigid wing hinged at its root to the chest; see ARTICULATION-RUN-2.md.",
   "articulation": {
     "orient_y": 0,
     "joints": [
@@ -137,36 +137,12 @@
         "mirror": true,
         "parent": "chest",
         "pivot": [
-          0.58,
-          -0.1,
-          0.15
+          0.60443,
+          -0.21569,
+          0.33993
         ],
-        "purpose": "One per side. Folding, fluttering, flight, scolding flares, wrapping over the chest to sleep and clutching the pebble. If the fused sculpt can't take these motions, set \"skin\": false, drop the region and hang a procedural wing on this joint instead.",
-        "region": {
-          "centre": [
-            0.58,
-            -0.35,
-            0.14
-          ],
-          "radii": [
-            0.42,
-            0.52,
-            0.66
-          ],
-          "soft": 0.9,
-          "gates": [
-            [
-              "sx",
-              0.2,
-              0.65
-            ],
-            [
-              "-y",
-              -0.2,
-              0.25
-            ]
-          ]
-        }
+        "purpose": "One per side, attach-only (owner approved the procedural-wing fallback, November 29, 2026): owns no skin; the procedural felt wing built from procedural_wings hangs on it, pivoting at the wing's root on the shoulder. Folding, fluttering, flight, scolding flares, wrapping over the chest to sleep and clutching the pebble.",
+        "skin": false
       },
       {
         "name": "tail",
@@ -350,10 +326,10 @@
       "name": "wing wrap (sleep)",
       "pose": {
         "wing.L": {
-          "y": -0.6
+          "wrap": 0.85
         },
         "wing.R": {
-          "y": 0.6
+          "wrap": 0.85
         }
       }
     },
@@ -361,12 +337,10 @@
       "name": "wing clutch",
       "pose": {
         "wing.L": {
-          "y": -0.5,
-          "z": -0.1
+          "wrap": 1.0
         },
         "wing.R": {
-          "y": 0.5,
-          "z": 0.1
+          "wrap": 1.0
         }
       }
     },
@@ -432,17 +406,17 @@
         "tuft.2": {
           "x": 0.6
         },
-        "wing.L": {
-          "y": -0.6
-        },
-        "wing.R": {
-          "y": 0.6
-        },
         "foot.L": {
           "x": -0.3
         },
         "foot.R": {
           "x": -0.3
+        },
+        "wing.L": {
+          "wrap": 0.85
+        },
+        "wing.R": {
+          "wrap": 0.85
         }
       }
     },
@@ -486,17 +460,15 @@
     {
       "name": "guilty pebble",
       "pose": {
-        "wing.L": {
-          "y": -0.5,
-          "z": -0.1
-        },
-        "wing.R": {
-          "y": 0.5,
-          "z": 0.1
-        },
         "head": {
           "y": 0.3,
           "z": 0.15
+        },
+        "wing.L": {
+          "wrap": 1.0
+        },
+        "wing.R": {
+          "wrap": 1.0
         }
       }
     },
@@ -568,5 +540,37 @@
       "to": "carry letter",
       "steps": 3
     }
-  ]
+  ],
+  "procedural_wings": {
+    "centre": [
+      0,
+      -0.3,
+      0.1
+    ],
+    "azimuth": 90,
+    "elevation": -8,
+    "half_azimuth": 40,
+    "half_elevation": 23,
+    "tilt": 30,
+    "taper": 0.65,
+    "scallops": 3,
+    "scallop_depth": 0.26,
+    "scallop_arc": [
+      255,
+      345
+    ],
+    "thickness": 0.11,
+    "gap": 0.004,
+    "flare": 0.12,
+    "root": [
+      -0.3,
+      0.85
+    ],
+    "rings": 10,
+    "segments": 72,
+    "purpose": "Felt wings built by workshop/procedural_wings.py over the patch where the sculpted wings stood (pressed by fixes/button_wings_press.py). Tune against CH-03; the wing joints' pivots sit at `root`.",
+    "wrap_azimuth": 36,
+    "wrap_elevation": -14,
+    "wrap_steps": 6
+  }
 }
