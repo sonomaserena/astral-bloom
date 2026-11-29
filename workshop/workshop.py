@@ -5,8 +5,8 @@ Run from the repository root:  python3 workshop/workshop.py <command> [asset] [o
 
   status                     every asset, its stage and what it's waiting for
   crop ASSET                 cut the approved sheet's turnaround views into staging/ASSET/crops/
-  approve ASSET crops|shape --by NAME --note TEXT
-                             record an owner approval (or edit approvals in the registry by hand;
+  approve ASSET crops|shape|production --by NAME --note TEXT
+                             record an owner approval (production: binds the readiness record's digest) (or edit approvals in the registry by hand;
                              a crop approval must repeat the exact boxes it approves)
   produce ASSET              generate -> remesh -> rig, resuming where it left off   [needs MESHY_API_KEY]
                              (rig "none": generate -> remesh only, then download the unrigged base model)
@@ -18,11 +18,12 @@ Run from the repository root:  python3 workshop/workshop.py <command> [asset] [o
   inspect ASSET|FILE         geometry and rig checks as JSON
   render ASSET               grey gridded pictures in staging/ASSET/renders/ (needs Pillow)
   manifest ASSET             write staging/ASSET/manifest.json from the registry, checks and spec.json
+  readiness ASSET            read-only production readiness report; never contacts Meshy
   check                      CI check: every shipped model is registered, unchanged and passes
 
 Standard library only, except crop and render (Pillow). The Meshy key is read from the
 MESHY_API_KEY environment variable and never written anywhere. Paid steps refuse to run without
-owner-approved crops, refuse to repeat a step that already has a task unless --retry is given, keep
+a passing, owner-approved production_readiness record (readiness.py) and owner-approved crops, refuse to repeat a step that already has a task unless --retry is given, keep
 a credit reserve, record every task in the registry the moment Meshy accepts it, and append the
 actual credits Meshy charged to docs/Meshy-Credit-Log.md.
 """
@@ -33,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import geometry  # noqa: E402
 import articulation  # noqa: E402
 import procedural_wings  # noqa: E402
+import readiness  # noqa: E402
 
 # The WORKSHOP_* overrides exist for the automated tests, which run against a scratch registry, staging
 # folder and credit log. Real work never sets them.
@@ -92,6 +94,18 @@ def note(a, text):
     a.setdefault('history', []).append(f'{today()} {text}')
 
 
+def gate(a, name, method=None):
+    """The shared fail-closed production preflight; exits before any Meshy request or local build."""
+    bad = readiness.problems(a, ROOT, method)
+    if bad:
+        sys.exit(f'{name} is not cleared for production (workshop/PRODUCTION-READINESS.md). Nothing was sent.\n  - '
+                 + '\n  - '.join(bad))
+
+
+def legacy_pinned(reg, path, h):
+    return (reg.get('legacy_release_baseline') or {}).get('files', {}).get(path) == h
+
+
 def sha_file(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
@@ -143,6 +157,14 @@ def cmd_approve(reg, name, args):
     if not args.by:
         sys.exit('Say who approved it: --by "Serena"')
     rec = {'by': args.by, 'date': today(), 'note': args.note or ''}
+    if args.what == 'production':
+        bad = [x for x in readiness.problems(a, ROOT) if 'production approval' not in x]
+        if bad:
+            sys.exit('The readiness record does not pass review yet; nothing approved:\n  - ' + '\n  - '.join(bad))
+        a['production_readiness']['approval'] = dict(rec, digest=readiness.digest(a))
+        note(a, f'production reference and plan approved by {args.by}')
+        save(reg)
+        return print(f'Recorded production approval for {name}.')
     if args.what == 'crops':
         rec['pixel_sha256'] = crop_hashes(cut_crops(a))
         rec['boxes'] = a['crops']['boxes']
@@ -227,9 +249,12 @@ def run_step(reg, name, step, args):
     if step not in steps_for(a):
         sys.exit(f'{name} has rig "{rig_of(a)}", so it is never sent to Meshy\'s rigger; its skeleton is built with '
                  f'`workshop.py articulate {name}`. Nothing was sent.')
+    gate(a, name, 'meshy')  # before any dry run, balance request or new/retry submission
     need = {'generate': None, 'remesh': 'generate', 'rig': 'remesh'}[step]
     if need and (m.get(need, {}).get('status') != 'SUCCEEDED'):
         sys.exit(f'{step} needs a successful {need} first.')
+    if need and m[need].get('readiness_digest') != readiness.digest(a):
+        sys.exit(f'The {need} task was not made under the current approved reference and plan. Nothing was sent.')
     images = None
     if step == 'generate':
         ap = a.get('approvals', {}).get('crops')
@@ -255,7 +280,7 @@ def run_step(reg, name, step, args):
     if prev:
         m.setdefault('attempts', []).append(dict(prev, step=step, superseded=today(), reason=args.retry or prev.get('status')))
     task = meshy('POST', '/' + ENDPOINT[step], body)['result']
-    m[step] = {'task': task, 'status': 'submitted', 'date': today()}
+    m[step] = {'task': task, 'status': 'submitted', 'date': today(), 'readiness_digest': readiness.digest(a)}
     note(a, f'{step} submitted ({task[:8]})' + (f' retry: {args.retry}' if args.retry else ''))
     save(reg)  # recorded before waiting, so a crash can never lead to paying twice
     return finish_step(reg, name, step, task, args)
@@ -322,6 +347,7 @@ def cmd_articulate(reg, name, args):
         sys.exit(f'{name} has rig "{rig_of(a)}"; articulate is only for assets whose rig is "none".')
     if a['status'] in ('shape-approved', 'integrated'):
         sys.exit(f'{name} is {a["status"]}; rebuilding would change the approved model. Ask Serena first.')
+    gate(a, name)  # new geometry, including procedural parts, needs a cleared readiness record
     base = a.get('base')
     if not base:
         sys.exit(f'{name} has no unrigged base model yet (produce stops after remesh and downloads it).')
@@ -485,6 +511,10 @@ def cmd_check(reg, name, args):
         p = f'prototype/world/models/{f}'
         full = os.path.join(ROOT, p)
         h = sha_file(full)
+        owner = parts.get(p) or by_path.get(p)
+        if owner and not legacy_pinned(reg, p, h):  # legacy files are pinned by exact hash, never by a general bypass
+            problems += [f'{p}: not a pinned legacy file and production readiness fails ({owner[0]}): {x}'
+                         for x in readiness.problems(owner[1], ROOT)]
         if p in parts:
             n, a, k, part = parts[p]
             approval = a.get('approvals', {}).get('shape', {}).get('procedural', {}).get(k, {})
@@ -539,6 +569,14 @@ def cmd_check(reg, name, args):
     print(f'workshop check: {len(files)} shipped model/part file(s) registered, unchanged and passing.')
 
 
+def cmd_readiness(reg, name, args):
+    """Read-only: list exactly what blocks production. Never contacts Meshy."""
+    bad = readiness.problems(asset(reg, name), ROOT)
+    print(json.dumps({'asset': name, 'cleared': not bad, 'problems': bad}, indent=2))
+    if bad:
+        sys.exit(1)
+
+
 def cmd_status(reg, name, args):
     for n, a in reg['assets'].items():
         spent = sum(v.get('credits', 0) for v in a.get('meshy', {}).values() if isinstance(v, dict))
@@ -547,9 +585,9 @@ def cmd_status(reg, name, args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=['status', 'crop', 'approve', 'produce', 'generate', 'remesh', 'rig', 'articulate', 'inspect', 'render', 'manifest', 'check'])
+    p.add_argument('command', choices=['status', 'crop', 'approve', 'produce', 'generate', 'remesh', 'rig', 'articulate', 'inspect', 'render', 'manifest', 'check', 'readiness'])
     p.add_argument('asset', nargs='?')
-    p.add_argument('what', nargs='?', choices=['crops', 'shape'])
+    p.add_argument('what', nargs='?', choices=['crops', 'shape', 'production'])
     p.add_argument('--by')
     p.add_argument('--note')
     p.add_argument('--retry', help='reason for deliberately repeating a paid step')
@@ -565,7 +603,7 @@ def main():
             cmd_manifest(load(), args.asset, args)
         return
     {'status': cmd_status, 'crop': cmd_crop, 'approve': cmd_approve, 'produce': cmd_produce, 'articulate': cmd_articulate, 'inspect': cmd_inspect,
-     'render': cmd_render, 'manifest': cmd_manifest, 'check': cmd_check}[args.command](reg, args.asset, args)
+     'render': cmd_render, 'manifest': cmd_manifest, 'check': cmd_check, 'readiness': cmd_readiness}[args.command](reg, args.asset, args)
 
 
 if __name__ == '__main__':

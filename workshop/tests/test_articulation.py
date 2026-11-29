@@ -43,6 +43,18 @@ def read(p, mode='r'):
         return f.read()
 
 
+def ready(sheet, rig, profiles=('humanoid',)):
+    """A complete production_readiness record for a scratch asset (still needs `approve ... production`)."""
+    import readiness as R
+    checks = {f'common.{c}': {'result': 'pass', 'evidence': 'inspected'} for c in R.COMMON}
+    checks.update({f'{p}.{c}': {'result': 'pass', 'evidence': 'inspected'} for p in profiles for c in R.PROFILES[p]})
+    ref = {'path': sheet, 'sha256': sha(sheet)}
+    return {'profiles': list(profiles), 'method': 'meshy', 'canonical': dict(ref, approval='test canon'), 'reference': ref,
+            'checks': checks, 'reviewer': 'Test', 'date': '2026-11-29', 'blockers': [],
+            'plan': {'rig': rig, 'actions': ['stand', 'walk'], 'scale': '1.6 m', 'collision': 'capsule',
+                     'components': [{'name': 'hat', 'attachment': 'head', 'method': 'fused'}]}}
+
+
 def fallback(spec):
     """The procedural-wing fallback: wing joints stay (the game hangs its wings on them) but own no skin."""
     spec = copy.deepcopy(spec)
@@ -321,7 +333,8 @@ class CommandLineTests(Scratch):
         entry = lambda rig, **kw: dict({'label': f'Test ({rig})', 'kind': 'resident', 'status': 'planned', 'rig': rig,
                                         'sheet': {'path': sheet, 'sha256': sha(sheet)},
                                         'crops': {'size': 256, 'boxes': boxes}, 'target_triangles': 8000,
-                                        'limits': {'tri_min': 6000, 'tri_max': 10000, 'bones_min': 10}, 'history': []}, **kw)
+                                        'limits': {'tri_min': 6000, 'tri_max': 10000, 'bones_min': 10}, 'history': [],
+                                        'production_readiness': ready(sheet, rig)}, **kw)
         reg = {'about': 'scratch registry for workshop tests', 'version': 1, 'budget': {'reserve_credits': 100},
                'assets': {'test-bird': entry('none'), 'test-biped': entry('biped'), 'test-undecided': entry('undecided')}}
         dump(reg, self.path('registry.json'))
@@ -333,6 +346,8 @@ class CommandLineTests(Scratch):
                         NO_PROXY='127.0.0.1,localhost', no_proxy='127.0.0.1,localhost')
         for n in ('test-bird', 'test-biped', 'test-undecided'):
             self.run_ws('approve', n, 'crops', '--by', 'Test')
+        for n in ('test-bird', 'test-biped'):  # test-undecided cannot pass review: its rig is unresolved
+            self.run_ws('approve', n, 'production', '--by', 'Test')
 
     def run_ws(self, *args, ok=True, script=None):
         cmd = [sys.executable, script or os.path.join(WS, 'workshop.py'), *args]
@@ -444,7 +459,7 @@ class CompatibilityTests(Scratch):
     def test_release_check_still_passes(self):
         r = subprocess.run([sys.executable, os.path.join(WS, 'workshop.py'), 'check'], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn('4 shipped model(s) registered, unchanged and passing', r.stdout)
+        self.assertIn('8 shipped model/part file(s) registered, unchanged and passing', r.stdout)
 
     def test_hatchling_manifests_recompute_identically(self):
         """Every check in each integrated hatchling's committed manifest recomputes identically.

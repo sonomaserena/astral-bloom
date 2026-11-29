@@ -124,6 +124,7 @@ Pose sheets draw the props in place. The proxies prove the sockets, the reach an
 - Only the turnaround views of the stage being modelled go to Meshy. Mesh only, no texture. Crops are cut on demand and never committed.
 - No colour, texture or pixel from a sheet reaches the game. A model with textures, images or vertex colours fails its checks.
 - The game's release refuses any shipped model that is missing from this registry, differs from its registered file, or differs from the file Serena approved (`workshop.py check` runs in every release).
+- Every paid Meshy step (produce, generate, remesh, rig, dry runs and retries) and every local `articulate` first passes the shared readiness gate (`workshop/readiness.py`): a complete `production_readiness` record whose reference bytes still match and whose owner approval (`approve ASSET production`) matches the current record and plan. A refusal sends nothing to Meshy. Resuming an already-submitted task needs no gate. The release refuses any shipped file, separate parts included, that is neither pinned by exact hash in `legacy_release_baseline` nor backed by a passing readiness record.
 - The Meshy key lives only in `MESHY_API_KEY`. It is never written to the repo, a log, a manifest or a chat.
 
 ## Commands
@@ -137,7 +138,10 @@ python3 workshop/workshop.py produce hatchling-fox --dry-run
 python3 workshop/workshop.py produce hatchling-fox         # needs MESHY_API_KEY; resumable
 python3 workshop/workshop.py render hatchling-fox
 python3 workshop/workshop.py manifest hatchling-fox
+python3 workshop/workshop.py readiness hatchling-fox       # read-only: what blocks production (never contacts Meshy)
+python3 workshop/workshop.py approve hatchling-fox production --by Serena   # binds the reviewed record's digest
 python3 workshop/workshop.py check                         # what the release runs
 python3 workshop/workshop.py articulate resident-button    # rig "none": skeleton, poses, manifest (free)
 python3 workshop/tests/test_articulation.py                # the workshop's own tests (no network, no credits)
+python3 workshop/tests/test_readiness.py                   # readiness gate tests (no network, no credits)
 ```

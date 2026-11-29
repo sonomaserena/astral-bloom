@@ -5,6 +5,19 @@
     "reserve_credits": 100,
     "note": "Paid steps refuse to run if they would leave fewer credits than this. Ask Serena before buying credits."
   },
+  "legacy_release_baseline": {
+    "note": "Already-shipped approved files as of the production readiness gate (2026-11-28), pinned by exact SHA-256. Only these exact bytes ship without a production_readiness record; any new, replacement or changed file needs one (workshop/PRODUCTION-READINESS.md).",
+    "files": {
+      "prototype/world/models/hatchling-axolotl.glb": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662",
+      "prototype/world/models/hatchling-bear.glb": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
+      "prototype/world/models/hatchling-bunny.glb": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
+      "prototype/world/models/hatchling-fox.glb": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
+      "prototype/world/models/resident-angler.glb": "9377f6f61c15fcfa397d885aa8a01a463f5af1f5b5f958b30a7cbf70d2a980e8",
+      "prototype/world/models/resident-birdsong.glb": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+      "prototype/world/models/resident-button-wings.glb": "6b6c1558ee1be5b5cbfffdb6779fd2f5d26423dfa58a00b9dc759652f8d3f03e",
+      "prototype/world/models/resident-button.glb": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea"
+    }
+  },
   "assets": {
     "hatchling-axolotl": {
       "label": "Axolotl Hatchling (CH-07)",
