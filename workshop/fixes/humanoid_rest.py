@@ -44,7 +44,14 @@ def compact(g):
         if 'inverseBindMatrices' in s:
             used.add(s['inverseBindMatrices'])
     amap = {old: new for new, old in enumerate(sorted(used))}
-    views = sorted({j['accessors'][a]['bufferView'] for a in used})
+    views = set()
+    for a in used:
+        acc = j['accessors'][a]
+        if 'bufferView' in acc:
+            views.add(acc['bufferView'])
+        if 'sparse' in acc:
+            views |= {acc['sparse']['indices']['bufferView'], acc['sparse']['values']['bufferView']}
+    views = sorted(views)
     blob, vmap, new_views = bytearray(), {}, []
     for old in views:
         v = dict(j['bufferViews'][old])
@@ -58,8 +65,12 @@ def compact(g):
         new_views.append(v)
     accessors = []
     for old in sorted(used):
-        a = dict(j['accessors'][old])
-        a['bufferView'] = vmap[a['bufferView']]
+        a = json.loads(json.dumps(j['accessors'][old]))
+        if 'bufferView' in a:
+            a['bufferView'] = vmap[a['bufferView']]
+        if 'sparse' in a:
+            a['sparse']['indices']['bufferView'] = vmap[a['sparse']['indices']['bufferView']]
+            a['sparse']['values']['bufferView'] = vmap[a['sparse']['values']['bufferView']]
         accessors.append(a)
     j['accessors'], j['bufferViews'] = accessors, new_views
     for m in j.get('meshes', []):
