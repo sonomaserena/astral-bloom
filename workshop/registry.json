@@ -649,7 +649,8 @@
         "2026-11-28 rig succeeded, 5 credits",
         "2026-11-28 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 ab7e5fdf44c8",
         "2026-11-28 validated",
-        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 28bebbd06d79"
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 28bebbd06d79",
+        "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 a0693e6011a4"
       ],
       "approvals": {
         "crops": {
@@ -708,8 +709,8 @@
       },
       "model": {
         "path": "workshop/staging/resident-birdsong/model.glb",
-        "sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69",
-        "bytes": 1599916
+        "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+        "bytes": 2493276
       },
       "local_edits": [
         {
@@ -727,6 +728,14 @@
           "target": "model",
           "from_sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
           "to_sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_seat_correctives.py",
+          "what": "seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026)",
+          "target": "model",
+          "from_sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69",
+          "to_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178"
         }
       ],
       "model_normalised": {

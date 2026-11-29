@@ -87,8 +87,8 @@
   "credits_spent": 30,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong/model.glb",
-    "sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69",
-    "bytes": 1599916
+    "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+    "bytes": 2493276
   },
   "geometry": {
     "triangles": 12522,
@@ -185,7 +185,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 1599916
+      "detail": 2493276
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
