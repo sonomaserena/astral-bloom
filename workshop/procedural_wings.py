@@ -23,6 +23,12 @@ Parameters (spec.json "procedural_wings"), angles in degrees, seen from `centre`
                               curve instead of cutting through it. A pose's "wrap" (0 to 1) picks the pair:
                               wrap w sits between target floor(wN) and the next (target 0 is the folded wing).
                               The joint's turn applies on top.
+  shape                       "ellipse" (default) or "teardrop": the outline narrows steadily from its rounded
+                              bottom to a rounded top at the shoulder, by `taper`
+  pad                         thickness profile exponent: 2 (default) is a lens; 4 or more is a padded pillow,
+                              full across the middle and rounding off near the rim
+  scallop_round               feather scallop profile exponent: 2 (default) gives pointed notches; about 0.6
+                              gives rounded lobes like stitched felt feathers
   rings, segments             mesh density
 
 Standard library only. build() writes a GLB with one mesh per wing, in model space at rest.
@@ -76,13 +82,16 @@ def _outline(alpha, w):
     s = ((alpha - a0) % 360) / ((a1 - a0) % 360 or 360)
     if 0 <= s <= 1:
         window = math.sin(math.pi * s) ** 0.5
-        return 1 + w['scallop_depth'] * window * math.sin(math.pi * w['scallops'] * s) ** 2
+        return 1 + w['scallop_depth'] * window * abs(math.sin(math.pi * w['scallops'] * s)) ** w.get('scallop_round', 2)
     return 1.0
 
 
 def _local_to_angles(u, v, w):
     """Outline coordinates (u across, v up) to azimuth/elevation for the left wing."""
-    u = u * (1 - w['taper'] * max(0.0, v))
+    if w.get('shape', 'ellipse') == 'teardrop':
+        u = u * (1 - w['taper'] * (v + 1) / 2)
+    else:
+        u = u * (1 - w['taper'] * max(0.0, v))
     t = math.radians(w['tilt'])
     ur, vr = u * math.cos(t) - v * math.sin(t), u * math.sin(t) + v * math.cos(t)
     return w['azimuth'] + ur * w['half_azimuth'], w['elevation'] + vr * w['half_elevation']
@@ -99,7 +108,7 @@ def build(base_glb, w, out_glb):
         az, el = az + shift[0], el + shift[1]
         r = Rb(side * az, el) + w['gap'] + w['flare'] * max(0.0, -v) * d  # each side hugs its own half of the body
         if outer:
-            r += w['thickness'] * math.sqrt(max(0.0, 1 - d * d))
+            r += w['thickness'] * math.sqrt(max(0.0, 1 - d ** w.get('pad', 2)))
         x, y, z = _dir(az, el)
         return [C[0] + side * r * x, C[1] + r * y, C[2] + r * z]
 

@@ -42,6 +42,51 @@ OWN_MIN = 20  # every skinned joint must be the strongest influence on at least 
 ROOT_MAX = 0.06     # a part's root may drift at most this far from the body's surface (it stays attached)
 CLIP_DEPTH = 0.03   # a part's point counts as clipping when it sits deeper than this inside the body
 CLIP_MAX = 25       # at most this many clipping points per part per pose, the same count as the tearing limit
+CONTACT_MAX = 0.03  # a held prop must come within this of whatever holds it (the beak, each wing)
+
+
+def prop_mesh(prop):
+    """Proxy geometry for a held prop, centred on its socket plus offset, in the socket joint's rest frame."""
+    c = prop.get('offset', [0, 0, 0])
+    pos, tris = [], []
+    if prop['shape'] == 'box':
+        sx, sy, sz = (x / 2 for x in prop['size'])
+        n = 6
+        for face in range(6):
+            axis, sign = face // 2, 1 if face % 2 == 0 else -1
+            base = len(pos)
+            for i in range(n + 1):
+                for j in range(n + 1):
+                    u, v = -1 + 2 * i / n, -1 + 2 * j / n
+                    q = [0.0, 0.0, 0.0]
+                    q[axis] = sign
+                    q[(axis + 1) % 3], q[(axis + 2) % 3] = u, v
+                    pos.append([c[0] + q[0] * sx, c[1] + q[1] * sy, c[2] + q[2] * sz])
+            for i in range(n):
+                for j in range(n):
+                    a, b = base + i * (n + 1) + j, base + (i + 1) * (n + 1) + j
+                    t1, t2 = (a, b, a + 1), (b, b + 1, a + 1)
+                    tris += [t1, t2] if sign > 0 else [(t1[0], t1[2], t1[1]), (t2[0], t2[2], t2[1])]
+    else:  # ellipsoid
+        rx, ry, rz = prop['radii']
+        nl, nm = 10, 16
+        for i in range(nl + 1):
+            th = math.pi * i / nl
+            for j in range(nm):
+                ph = 2 * math.pi * j / nm
+                pos.append([c[0] + rx * math.sin(th) * math.cos(ph), c[1] + ry * math.cos(th), c[2] + rz * math.sin(th) * math.sin(ph)])
+        for i in range(nl):
+            for j in range(nm):
+                a, b = i * nm + j, i * nm + (j + 1) % nm
+                tris += [(a, a + nm, b), (b, a + nm, b + nm)]
+    return pos, tris
+
+
+def _held(spec, pose_name):
+    for m in spec.get('motions', []):
+        if m['name'] == pose_name:
+            return m.get('holds', [])
+    return []
 
 
 def _smooth(a, b, x):
@@ -345,7 +390,50 @@ def attachment_report(model, pose, posed, atts, sockets=None):
     return out
 
 
-def check_pose(model, pose, leak=False, atts=None, sockets=None):
+def prop_report(model, pose, posed, props, atts, sockets):
+    """Each held prop in a pose: how close it comes to its holders, and how deep things sink into each other."""
+    import procedural_wings
+    skin = G.skin_matrices(model, _norm(pose))
+    near = _Nearest(posed)
+    wings = {a['name']: [G._apply(skin[a['joint']], v) for v in part_shape(a, _norm(pose))] for a in (atts or [])}
+    out = {}
+    for name, prop in props.items():
+        sock = sockets[prop['socket']]
+        M = skin[sock['joint']]
+        local, _ = prop_mesh(prop)
+        pv = [G._apply(M, [sock['at'][k] + p[k] for k in range(3)]) for p in local]
+        rep = {'touch_body': round(min(near(p)[1] for p in pv), 4)}
+        C = prop.get('centre_for_clipping') or (atts[0]['centre'] if atts else None)
+        if C:
+            outline = procedural_wings.body_radius(posed, C)
+            deep = 0
+            for p in pv:
+                x, y, z = p[0] - C[0], p[1] - C[1], p[2] - C[2]
+                r = math.sqrt(x * x + y * y + z * z) or 1e-9
+                az, el = math.degrees(math.atan2(x, z)), math.degrees(math.asin(max(-1.0, min(1.0, y / r))))
+                if outline(az, el) - r > CLIP_DEPTH:
+                    deep += 1
+            rep['into_body'] = deep
+        if prop['shape'] == 'ellipsoid':
+            centre = G._apply(M, [sock['at'][k] + prop.get('offset', [0, 0, 0])[k] for k in range(3)])
+            inv = [[M[c][r] for c in range(3)] for r in range(3)]  # rest bones are unrotated: M's 3x3 is a rotation (and scale)
+            for wn, wv in wings.items():
+                touch, inside = 1e9, 0
+                for p in wv:
+                    d = [p[k] - centre[k] for k in range(3)]
+                    q = [sum(inv[i][k] * d[k] for k in range(3)) for i in range(3)]
+                    e = math.sqrt(sum((q[k] / prop['radii'][k]) ** 2 for k in range(3)))
+                    gap = (e - 1) * min(prop['radii'])
+                    touch = min(touch, max(gap, 0.0))
+                    if gap < -CLIP_DEPTH:
+                        inside += 1
+                rep[f'touch_{wn}'] = round(touch, 4)
+                rep[f'{wn}_into_prop'] = inside
+        out[name] = rep
+    return out
+
+
+def check_pose(model, pose, leak=False, atts=None, sockets=None, props=None, holds=(), spec_sockets=None):
     r = G.deform(model, _norm(pose))
     fails = []
     if r['stretched'] > TEAR_MAX:
@@ -361,6 +449,20 @@ def check_pose(model, pose, leak=False, atts=None, sockets=None):
         af = [f'{n}: root {v["root_gap"]:.3f} from the body (max {ROOT_MAX})' for n, v in rep.items() if v['root_gap'] > ROOT_MAX]
         af += [f'{n}: {v["clipping"]} points deeper than {CLIP_DEPTH} inside the body (max {CLIP_MAX})' for n, v in rep.items() if v['clipping'] > CLIP_MAX]
         out.update(attachments=rep, attach_pass=not af, attach_fails=af)
+    held = {k: props[k] for k in holds if props and k in props}
+    if held:
+        rep = prop_report(model, pose, r['posed'], held, atts, spec_sockets)
+        pf = []
+        for k, v in rep.items():
+            holders = ['body'] if props[k]['shape'] != 'ellipsoid' else [x for x in v if x.startswith('touch_wing')]
+            for h in holders:
+                gap = v['touch_body'] if h == 'body' else v[h]
+                if gap > CONTACT_MAX:
+                    pf.append(f'{k}: {gap:.3f} from {h.replace("touch_", "")} (max {CONTACT_MAX})')
+            for x, n in v.items():
+                if (x == 'into_body' or x.endswith('_into_prop')) and n > CLIP_MAX:
+                    pf.append(f'{k}: {n} points of {x.replace("_into_prop", " inside it").replace("into_body", "it inside the body")} deeper than {CLIP_DEPTH} (max {CLIP_MAX})')
+        out.update(props=rep, props_pass=not pf, props_fails=pf)
     return out
 
 
@@ -391,16 +493,20 @@ def validate(model, spec, attach_dir=None):
     checks.append(G._check('every bone a motion turns exists in the model', not unknown, unknown or None))
     if unknown:
         return checks, detail
+    props = spec.get('props') or {}
     if atts:
         detail['rest'] = check_pose(model, {}, False, atts, socks_for_parts)
     for m in spec.get('motions', []):
-        detail['motions'][m['name']] = check_pose(model, m['pose'], m.get('leak', False), atts, socks_for_parts)
+        detail['motions'][m['name']] = check_pose(model, m['pose'], m.get('leak', False), atts, socks_for_parts,
+                                                  props, m.get('holds', ()), spec.get('sockets'))
     bad = {k: v['fails'] for k, v in detail['motions'].items() if not v['pass']}
     if spec.get('motions'):
         checks.append(G._check(f'all {len(spec["motions"])} motions keep the skin whole', not bad, bad or None))
     for tr in spec.get('transitions', []):
         a, b, n = _pose_of(spec, tr['from']), _pose_of(spec, tr['to']), tr.get('steps', 4)
-        steps = [check_pose(model, blend(a, b, k / n), False, atts, socks_for_parts) for k in range(1, n + 1)]
+        held = _held(spec, tr['to']) if props else []
+        steps = [check_pose(model, blend(a, b, k / n), False, atts, socks_for_parts,
+                            props, held if k == n else (), spec.get('sockets')) for k in range(1, n + 1)]
         detail['transitions'][f'{tr["from"]} -> {tr["to"]}'] = steps
     tbad = {k: [f'step {i + 1}/{len(v)}: ' + '; '.join(s['fails']) for i, s in enumerate(v) if not s['pass']]
             for k, v in detail['transitions'].items()}
@@ -419,6 +525,13 @@ def validate(model, spec, attach_dir=None):
                                not drift, drift or None))
         checks.append(G._check(f'procedural parts stay clear of the body (at most {CLIP_MAX} points deeper than {CLIP_DEPTH}) in all {len(poses)} poses and steps',
                                not clip, clip or None))
+    if props:
+        held_poses = [(k, s) for k, s in list(detail['motions'].items()) +
+                      [(f'{t} step {i + 1}/{len(v)}', s) for t, v in detail['transitions'].items() for i, s in enumerate(v)]
+                      if 'props' in s]
+        pbad = {k: s['props_fails'] for k, s in held_poses if s['props_fails']}
+        checks.append(G._check(f'held props ({", ".join(props)}) touch their holders within {CONTACT_MAX} and nothing sinks past {CLIP_DEPTH} '
+                               f'in all {len(held_poses)} poses and steps that hold them', not pbad and held_poses, pbad or None))
     socks = spec.get('sockets', {})
     if socks:
         pos = G.Glb(model).mesh()[0]
@@ -431,11 +544,17 @@ def validate(model, spec, attach_dir=None):
     return checks, detail
 
 
-def posed_with_parts(model, pose, atts, out_glb):
-    """One mesh of the posed body plus its posed rigid parts, for pictures."""
+def posed_with_parts(model, pose, atts, out_glb, props=None, sockets=None):
+    """One mesh of the posed body plus its posed rigid parts (and any held props), for pictures."""
     _, q, tris, _ = G.pose(model, _norm(pose))
     pos, all_tris = list(q), list(tris)
-    skin = G.skin_matrices(model, _norm(pose)) if atts else {}
+    skin = G.skin_matrices(model, _norm(pose)) if (atts or props) else {}
+    for prop in (props or {}).values():
+        sock = sockets[prop['socket']]
+        local, t = prop_mesh(prop)
+        o = len(pos)
+        pos += [G._apply(skin[sock['joint']], [sock['at'][k] + p[k] for k in range(3)]) for p in local]
+        all_tris += [(x + o, y + o, z + o) for x, y, z in t]
     for a in atts:
         o = len(pos)
         pos += [G._apply(skin[a['joint']], v) for v in part_shape(a, _norm(pose))]
@@ -449,13 +568,15 @@ def render_poses(model, spec, out_png, size=300, attach_dir=None, views=('front'
     import tempfile
     from PIL import Image, ImageDraw
     atts = load_attachments(spec, attach_dir)
-    rows = [('rest', {})] + [(m['name'], m['pose']) for m in spec.get('motions', []) if m.get('render', True)]
+    rows = [('rest', {}, ())] + [(m['name'], m['pose'], m.get('holds', ())) for m in spec.get('motions', []) if m.get('render', True)]
+    props = spec.get('props') or {}
     tmp = tempfile.mkdtemp()
     sheet = Image.new('RGB', (size * 3, size * ((len(rows) + 1) // 2)), (255, 255, 255))
-    for k, (title, pose) in enumerate(rows):
+    for k, (title, pose, holds) in enumerate(rows):
         p = os.path.join(tmp, 'p.glb')
-        if atts:
-            posed_with_parts(model, pose, atts, p)
+        held = {h: props[h] for h in holds if h in props}
+        if atts or held:
+            posed_with_parts(model, pose, atts, p, held, spec.get('sockets'))
         else:
             _, q, _, _ = G.pose(model, _norm(pose))
             g = E.Edit(model)
