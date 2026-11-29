@@ -585,62 +585,553 @@
       "label": "The Angler (CH-01)",
       "kind": "resident",
       "resident": "angler",
-      "status": "planned",
+      "status": "shape-approved",
       "sheet": {
+        "path": "docs/visual-references/characters/CH-01-P-The-Angler-Production-Turnaround.png",
+        "sha256": "e006754676aa121fe2fbe829326041411627c4131be36c22bb07565c087f0306",
+        "kind": "production turnaround",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "concept_sheet": {
         "path": "docs/visual-references/characters/CH-01-The-Angler.png",
-        "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075"
+        "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075",
+        "note": "CH-01 stays the canonical design reference. It is no longer cropped: its turnaround views all hold the rod."
       },
       "crops": {
         "size": 768,
-        "boxes": {},
-        "note": "Top row of the sheet: front, three-quarter (not sent), side, back. He holds the reed rod with its cork float in all four views, and the rod is drawn close against his body. The character README keeps the line driven by the game's existing rod and cork animation. Before Serena approves crops, decide whether the rod may go to Meshy as part of the body or must be left out of the crops (or removed locally afterwards). Keep the hat ribbon tails only if they read at phone size."
+        "boxes": {
+          "front": [
+            45,
+            135,
+            505,
+            875
+          ],
+          "side": [
+            505,
+            135,
+            945,
+            875
+          ],
+          "back": [
+            950,
+            135,
+            1415,
+            875
+          ]
+        },
+        "note": "Crop from CH-01-P (1448 x 1086), not CH-01. It has exactly three views in one row: front, side (facing right) and back, with no three-quarter view. Keep each box around one view with the whole hat brim and a little paper; in the side view the teal ribbon tails trail out to the left of the hat, so take them in. Leave out the caption along the bottom. Whether the ribbon tails survive at phone size is a shape-review question (the character README lets them go if they cost readability)."
       },
       "target_triangles": 12000,
       "rig": "biped",
       "history": [
-        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig)."
-      ]
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
+        "2026-11-28 sheet switched to the CH-01-P production turnaround Serena supplied (empty-handed front, side and back); CH-01 kept as concept_sheet. No crop boxes had been proposed on CH-01, so none were cleared. Still planned: ChatGPT proposes crops from CH-01-P, then Serena approves.",
+        "2026-11-28 ChatGPT proposed rod-free CH-01-P front/side/back crops from the exact registered 1448 x 1086 PNG (source SHA-256 verified); complete hat, ribbon tails, hands and shoes; caption excluded. Awaiting owner crop approval.",
+        "2026-11-28 Serena approved Angler crops; registered source SHA-256 and exact 768 x 768 RGB crop pixel hashes verified. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 generate submitted (01a222fd)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a222fd)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a222fe)",
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-28 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 3c49a8932005",
+        "2026-11-28 validated",
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 5c96bd67f85b",
+        "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 9377f6f61c15",
+        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration."
+      ],
+      "accessories": {
+        "rod": "The reed rod, line and cork float are separate accessories the game builds and animates in code. They are never part of the body mesh, and CH-01-P deliberately leaves them out."
+      },
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I approve all three crop proposals visually. Record the Angler's crop approval ... Do not initiate Meshy yet.",
+          "boxes": {
+            "front": [
+              45,
+              135,
+              505,
+              875
+            ],
+            "side": [
+              505,
+              135,
+              945,
+              875
+            ],
+            "back": [
+              950,
+              135,
+              1415,
+              875
+            ]
+          },
+          "pixel_sha256": {
+            "front": "c8d751f29dcc1257125f927a94ef661c01e88303df04bf4af0410031aac88d21",
+            "side": "1bffa60823bd662c376f247b233b25c970fd35517e21fe812690fd759801901e",
+            "back": "95c418e0c81f6962e07399095ba2c1e5806d8689e1d8713bc38b704e7e4b7344"
+          }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "model_sha256": "9377f6f61c15fcfa397d885aa8a01a463f5af1f5b5f958b30a7cbf70d2a980e8",
+          "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes."
+        }
+      },
+      "meshy": {
+        "generate": {
+          "task": "01a222fd-6a78-7022-9346-59288feeaf09",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a222fd-ee7f-73a6-a2ca-3e1aa287b0b6",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a222fe-e182-7552-8325-4430a86df168",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        }
+      },
+      "model": {
+        "path": "workshop/staging/resident-angler/model.glb",
+        "sha256": "9377f6f61c15fcfa397d885aa8a01a463f5af1f5b5f958b30a7cbf70d2a980e8",
+        "bytes": 1803060
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-28",
+          "script": "workshop/fixes/humanoid_rest.py",
+          "what": "normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged",
+          "target": "model",
+          "from_sha256": "98d06e85ccd523477c200a87da20d12c84f4a3238d1d8438782f374670e998d8",
+          "to_sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_free_hands.py",
+          "what": "free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026)",
+          "target": "model",
+          "from_sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7",
+          "to_sha256": "5c96bd67f85b8ae8df7fd22e5f7d98dfbb79e20ba920cad370dbc94f3fc444a0"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_seat_correctives.py",
+          "what": "seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026)",
+          "target": "model",
+          "from_sha256": "5c96bd67f85b8ae8df7fd22e5f7d98dfbb79e20ba920cad370dbc94f3fc444a0",
+          "to_sha256": "9377f6f61c15fcfa397d885aa8a01a463f5af1f5b5f958b30a7cbf70d2a980e8"
+        }
+      ],
+      "model_normalised": {
+        "path": "workshop/staging/resident-angler/model-normalised.glb",
+        "sha256": "3c49a89320055eaa3075eb4106468e7bf2426fe5d116199d38afffbf314b41b7",
+        "bytes": 1445224,
+        "note": "The normalised Meshy model before the hand-freeing correction, kept for recovery."
+      }
     },
     "resident-birdsong": {
       "label": "Mrs. Birdsong (CH-02)",
       "kind": "resident",
       "resident": "birdsong",
-      "status": "planned",
+      "status": "shape-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
         "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
       },
       "crops": {
         "size": 768,
-        "boxes": {},
+        "boxes": {
+          "front": [
+            212,
+            2,
+            448,
+            314
+          ],
+          "side": [
+            786,
+            2,
+            1003,
+            314
+          ],
+          "back": [
+            1065,
+            2,
+            1306,
+            313
+          ]
+        },
         "note": "Top row of the sheet: front, three-quarter (not sent), side, back. She is bareheaded in all four views, so the four seasonal hats stay separate pieces, not part of the body mesh. The thin brass glasses may sculpt poorly at this size; watch them in the shape review. Leave out the hat row, the gesture row, the teacup, the yarn and needles, and the handheld telescope. Mr. Birdsong is never shown."
       },
       "target_triangles": 12000,
       "rig": "biped",
       "history": [
-        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig)."
-      ]
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig is biped (Meshy's humanoid rig).",
+        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; complete hair, glasses, hands and shoes; hats and other poses excluded. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval.",
+        "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 generate submitted (01a222fd)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a222fe)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 rig submitted (01a222ff)",
+        "2026-11-28 rig succeeded, 5 credits",
+        "2026-11-28 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 ab7e5fdf44c8",
+        "2026-11-28 validated",
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 28bebbd06d79",
+        "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 a0693e6011a4",
+        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration."
+      ],
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+          "boxes": {
+            "front": [
+              212,
+              2,
+              448,
+              314
+            ],
+            "side": [
+              786,
+              2,
+              1003,
+              314
+            ],
+            "back": [
+              1065,
+              2,
+              1306,
+              313
+            ]
+          },
+          "pixel_sha256": {
+            "front": "6c2b4057a266b1ff16b6ed48d3edd07e60962de38867162f93cf9a446247822e",
+            "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
+            "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
+          }
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "model_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+          "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes."
+        }
+      },
+      "meshy": {
+        "generate": {
+          "task": "01a222fd-a98d-734c-bf4c-3c22fdeda157",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a222fe-2eba-76e5-a8a8-85f92cf6cd89",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        },
+        "rig": {
+          "task": "01a222ff-22f6-7550-9a28-542ffb8a9a5b",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        }
+      },
+      "model": {
+        "path": "workshop/staging/resident-birdsong/model.glb",
+        "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+        "bytes": 2493276
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-28",
+          "script": "workshop/fixes/humanoid_rest.py",
+          "what": "normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged",
+          "target": "model",
+          "from_sha256": "cea3f5c8c4250cdb99f82a341e147394d7b03bc98822aeb18f3e2e4c196859e9",
+          "to_sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_free_hands.py",
+          "what": "free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026)",
+          "target": "model",
+          "from_sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
+          "to_sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_seat_correctives.py",
+          "what": "seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026)",
+          "target": "model",
+          "from_sha256": "28bebbd06d79a39f00b0d977864beabee5689a40c7831d60320afc9e9ca9cf69",
+          "to_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178"
+        }
+      ],
+      "model_normalised": {
+        "path": "workshop/staging/resident-birdsong/model-normalised.glb",
+        "sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
+        "bytes": 1524596,
+        "note": "The normalised Meshy model before the hand-freeing correction, kept for recovery."
+      }
     },
     "resident-button": {
       "label": "Button (CH-03)",
       "kind": "resident",
       "resident": "button",
-      "status": "planned",
+      "status": "shape-approved",
       "sheet": {
         "path": "docs/visual-references/characters/CH-03-Button.png",
         "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
       },
       "crops": {
         "size": 768,
-        "boxes": {},
+        "boxes": {
+          "front": [
+            34,
+            20,
+            296,
+            342
+          ],
+          "side": [
+            553,
+            20,
+            827,
+            342
+          ],
+          "back": [
+            861,
+            20,
+            1120,
+            342
+          ]
+        },
         "note": "Top row of the sheet: front, three-quarter (not sent), side, back. Never include the beret drawn on this sheet: CH-02's autumn beret is authoritative. He is small enough to perch on a hat, so he needs fewer triangles than a hatchling."
       },
       "target_triangles": 8000,
-      "rig": "undecided",
-      "rig_note": "Meshy's rigger takes only biped (humanoid) or quadruped (four-legged) bodies, and Button is a bird, so neither fits. Decide before production: try one of Meshy's rigs anyway, or leave him unrigged and move his head, wings and tuft in code. workshop.py refuses the rig step until this says biped or quadruped.",
+      "rig": "none",
+      "rig_note": "Owner approved custom procedural animation instead of Meshy auto-rigging on 2026-11-28. Implemented as the workshop's local articulation pathway (workshop/PROTOCOL.md, 'Local articulation'): `workshop.py produce` sends only generate and remesh, downloads the unrigged base to staging/resident-button/base.glb and stops at remeshed; ChatGPT writes spec.json from workshop/templates/button-spec.json (ten joints: body, chest, head, tuft.1, tuft.2, wing.L/R, tail, foot.L/R; beak and chest sockets); `workshop.py articulate resident-button` then builds the skeleton locally, checks 22 motions and 7 transitions and writes the manifest. Full wing articulation is required; if the fused sculpt can't fly cleanly, the wing joints become attach-only for procedural wings. Meshy's rigger is never called for this asset.",
+      "limits": {
+        "tri_min": 6000,
+        "tri_max": 10000,
+        "bones_min": 10,
+        "note": "Approved window around the 8,000-triangle target; bones_min is the ten-joint skeleton built by workshop.py articulate."
+      },
       "history": [
-        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig undecided: Meshy rigs only humanoids and four-legged animals."
-      ]
+        "2026-11-28 registered as planned at Serena's request; ChatGPT proposes crops next. Rig undecided: Meshy rigs only humanoids and four-legged animals.",
+        "2026-11-28 ChatGPT proposed corrected top-row crops from owner-uploaded 1536 x 1024 JPEG; full tuft, wings, beak, feet and tail, no beret or neighboring figures. Verify exact boxes and preview against registered PNG before approval/production; JPEG bytes are not the registered PNG. Awaiting owner crop approval; rig undecided.",
+        "2026-11-28 Serena visually approved the proposed crops, conditional on exact registered PNG verification before final crop approval. Keep crops-proposed; do not populate approvals.crops or run paid production. Verify source SHA-256, recut the exact boxes with workshop.py crop, inspect the results against the approved visual previews, and return for final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 Claude Code reported matching registered PNG SHA-256 and clean recuts from committed boxes; ChatGPT independently recomputed matching 768 x 768 RGB pixel hashes from the owner-uploaded recuts. Serena granted final crop approval. Owner explicitly instructed not to initiate Meshy yet.",
+        "2026-11-28 Serena approved custom procedural animation for Button instead of Meshy auto-rigging; rig set to none to block Meshy auto-rig. Claude Code must establish the compatible local articulation and validation path before paid production; no Meshy authorized.",
+        "2026-11-28 local articulation pathway added to the workshop (main 343f6b6): produce sends only generate and remesh for rig none; `workshop.py articulate` builds the ten-joint skeleton from spec.json (template workshop/templates/button-spec.json). Validation window 6,000-10,000 triangles, ten joints. No Meshy authorized.",
+        "2026-11-28 rig_note updated to describe the implemented local articulation pathway.",
+        "2026-11-28 generate submitted (01a222fd)",
+        "2026-11-28 generate succeeded, 20 credits",
+        "2026-11-28 remesh submitted (01a222fe)",
+        "2026-11-28 remesh succeeded, 5 credits",
+        "2026-11-28 articulated locally: 10 joints, model sha256 8003a88a1cd2",
+        "2026-11-28 articulated locally: 10 joints, model sha256 8003a88a1cd2",
+        "2026-11-29 articulated locally: 10 joints, model sha256 9d5c4160cc43",
+        "2026-11-29 local edit (button_wings_press.py) on base: press the fused sculpted wings into the body for the procedural-wing fallback (owner approved November 29, 2026); positions and normals inside the two wing patches only; new sha256 6da39f957862; re-run articulate",
+        "2026-11-29 articulated locally: 10 joints, model sha256 14867b1c7ec0",
+        "2026-11-29 articulated locally: 10 joints, model sha256 14867b1c7ec0",
+        "2026-11-29 validated",
+        "2026-11-29 articulated locally: 10 joints, model sha256 7b48588e240f",
+        "2026-11-29 validated",
+        "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration."
+      ],
+      "approvals": {
+        "crops": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+          "boxes": {
+            "front": [
+              34,
+              20,
+              296,
+              342
+            ],
+            "side": [
+              553,
+              20,
+              827,
+              342
+            ],
+            "back": [
+              861,
+              20,
+              1120,
+              342
+            ]
+          },
+          "pixel_sha256": {
+            "front": "7627a84033eb473663c0bf3943ea1fedc13f3d7c19c6b7460031a184e7763666",
+            "side": "43fcdab84afac3a76c8cef47c0537848f004c430f256aa342d7afb0c33e1c451",
+            "back": "ba2018be0d1aa6bb55e5a33caf99be8ed701a8531321a997dd0e6c79b15b8ec0"
+          }
+        },
+        "animation": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "note": "I also approve custom procedural animation for Button instead of Meshy auto-rigging.",
+          "method": "custom procedural animation",
+          "meshy_auto_rig": false
+        },
+        "shape": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "model_sha256": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea",
+          "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes.",
+          "spec_sha256": "f25cb6cd0c91a6e5ae9ccb138fc5f417a50896f090f164b638143cd60c747e2e",
+          "procedural": {
+            "wings": {
+              "path": "workshop/staging/resident-button/wings.glb",
+              "sha256": "6b6c1558ee1be5b5cbfffdb6779fd2f5d26423dfa58a00b9dc759652f8d3f03e",
+              "bytes": 333628,
+              "generator": "workshop/procedural_wings.py",
+              "built_from_base": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+              "params_sha256": "6633264488d45b09cb89177b5c1817fca9a2661989f335820b2555fc18b931a7",
+              "parts": {
+                "wing.L": {
+                  "vertices": 1370,
+                  "triangles": 2736
+                },
+                "wing.R": {
+                  "vertices": 1370,
+                  "triangles": 2736
+                }
+              },
+              "roots": {
+                "wing.L": [
+                  0.58239,
+                  -0.12589,
+                  0.37911
+                ],
+                "wing.R": [
+                  -0.58258,
+                  -0.12583,
+                  0.3792
+                ]
+              }
+            }
+          }
+        }
+      },
+      "meshy": {
+        "generate": {
+          "task": "01a222fd-a97e-771e-ab2a-7901b1dfda36",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 20,
+          "error": null
+        },
+        "remesh": {
+          "task": "01a222fe-2d69-76f0-947f-7ccbc2c32cf4",
+          "status": "SUCCEEDED",
+          "date": "2026-11-28",
+          "credits": 5,
+          "error": null
+        }
+      },
+      "base": {
+        "path": "workshop/staging/resident-button/base.glb",
+        "sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+        "bytes": 488908,
+        "note": "unrigged remeshed model from Meshy; articulate builds model.glb from it"
+      },
+      "model": {
+        "path": "workshop/staging/resident-button/model.glb",
+        "sha256": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea",
+        "bytes": 764352
+      },
+      "articulation": {
+        "date": "2026-11-29",
+        "base_sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+        "spec_sha256": "f25cb6cd0c91a6e5ae9ccb138fc5f417a50896f090f164b638143cd60c747e2e",
+        "model_sha256": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea",
+        "joints": [
+          "body",
+          "chest",
+          "head",
+          "tuft.1",
+          "tuft.2",
+          "wing.L",
+          "wing.R",
+          "tail",
+          "foot.L",
+          "foot.R"
+        ]
+      },
+      "base_original": {
+        "path": "workshop/staging/resident-button/base-meshy.glb",
+        "sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+        "bytes": 488904,
+        "note": "Meshy's unrigged remesh exactly as downloaded (task 01a222fe). Never modified; base.glb carries the local fixes."
+      },
+      "local_edits": [
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/button_wings_press.py",
+          "what": "press the fused sculpted wings into the body for the procedural-wing fallback (owner approved November 29, 2026); positions and normals inside the two wing patches only",
+          "target": "base",
+          "from_sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+          "to_sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd"
+        }
+      ],
+      "procedural": {
+        "wings": {
+          "path": "workshop/staging/resident-button/wings.glb",
+          "sha256": "6b6c1558ee1be5b5cbfffdb6779fd2f5d26423dfa58a00b9dc759652f8d3f03e",
+          "bytes": 333628,
+          "generator": "workshop/procedural_wings.py",
+          "built_from_base": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
+          "params_sha256": "6633264488d45b09cb89177b5c1817fca9a2661989f335820b2555fc18b931a7",
+          "parts": {
+            "wing.L": {
+              "vertices": 1370,
+              "triangles": 2736
+            },
+            "wing.R": {
+              "vertices": 1370,
+              "triangles": 2736
+            }
+          },
+          "roots": {
+            "wing.L": [
+              0.58239,
+              -0.12589,
+              0.37911
+            ],
+            "wing.R": [
+              -0.58258,
+              -0.12583,
+              0.3792
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,245 @@
+{
+  "asset": "resident-birdsong",
+  "label": "Mrs. Birdsong (CH-02)",
+  "kind": "resident",
+  "family": null,
+  "status": "validated",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+      "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
+    },
+    "crop_boxes": {
+      "front": [
+        212,
+        2,
+        448,
+        314
+      ],
+      "side": [
+        786,
+        2,
+        1003,
+        314
+      ],
+      "back": [
+        1065,
+        2,
+        1306,
+        313
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+      "boxes": {
+        "front": [
+          212,
+          2,
+          448,
+          314
+        ],
+        "side": [
+          786,
+          2,
+          1003,
+          314
+        ],
+        "back": [
+          1065,
+          2,
+          1306,
+          313
+        ]
+      },
+      "pixel_sha256": {
+        "front": "6c2b4057a266b1ff16b6ed48d3edd07e60962de38867162f93cf9a446247822e",
+        "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
+        "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a222fd-a98d-734c-bf4c-3c22fdeda157",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 20,
+      "error": null
+    },
+    "remesh": {
+      "task": "01a222fe-2eba-76e5-a8a8-85f92cf6cd89",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    },
+    "rig": {
+      "task": "01a222ff-22f6-7550-9a28-542ffb8a9a5b",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    }
+  },
+  "credits_spent": 30,
+  "file": {
+    "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong/model.glb",
+    "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+    "bytes": 2493276
+  },
+  "geometry": {
+    "triangles": 12522,
+    "vertices": 21244,
+    "bounds_min": [
+      -0.5615,
+      0.0,
+      -0.4433
+    ],
+    "bounds_max": [
+      0.5572,
+      1.7,
+      0.4433
+    ],
+    "height": 1.7,
+    "floor_y": 0.0,
+    "facing": "check: the +Z end sits lower than the -Z end"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "Hips",
+      "Spine02",
+      "Spine01",
+      "Spine",
+      "neck",
+      "Head",
+      "head_end",
+      "headfront",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "bone_count": 24,
+    "rotated_rest_bones": [],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 0,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 8000-15000",
+      "pass": true,
+      "detail": 12522
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 20 bones",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 2493276
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": false,
+      "detail": "check: the +Z end sits lower than the -Z end",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": true,
+  "landmarks": {},
+  "articulation": null,
+  "procedural": null,
+  "motions": null,
+  "sockets": null,
+  "game": null,
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+      "boxes": {
+        "front": [
+          212,
+          2,
+          448,
+          314
+        ],
+        "side": [
+          786,
+          2,
+          1003,
+          314
+        ],
+        "back": [
+          1065,
+          2,
+          1306,
+          313
+        ]
+      },
+      "pixel_sha256": {
+        "front": "6c2b4057a266b1ff16b6ed48d3edd07e60962de38867162f93cf9a446247822e",
+        "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
+        "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
+      }
+    }
+  },
+  "generated": "2026-11-29"
+}

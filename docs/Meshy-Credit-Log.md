@@ -7,9 +7,9 @@ Check this log before every paid Meshy task and add a row after it. Ask the owne
 ## Current month
 
 Billing date: credits reset on December 28, 2026 (the API reports the reset time).
-Credits left: 980 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
+Credits left: 895 (the account opened with 1,100 monthly credits, not the 1,000 this log first assumed).
 
-| Date | Model | Task | Credits | Left | Notes |
+| Date | Model | Task | Credits | Left (reported) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-28 | Axolotl Hatchling (CH-07) | Multi-image to 3D, mesh only, front/side/back crops, Meshy 7.1 | 20 | 1,080 | Task 01a21f96. First try; no retry needed. |
 | 2026-11-28 | Axolotl Hatchling (CH-07) | Remesh to 12,000 triangles | 5 | 1,075 | Task 01a21f97. Result 12,471 triangles. |
@@ -23,6 +23,17 @@ Credits left: 980 (the account opened with 1,100 monthly credits, not the 1,000 
 | 2026-11-28 | Bunny Hatchling (CH-06) | Multi-image to 3D, mesh only | 20 | 990 | Task 01a22095. (workshop) |
 | 2026-11-28 | Bunny Hatchling (CH-06) | Remesh | 5 | 985 | Task 01a22096. (workshop) |
 | 2026-11-28 | Bunny Hatchling (CH-06) | Rig | 5 | 980 | Task 01a22096. (workshop) |
+
+| 2026-11-28 | The Angler (CH-01) | Multi-image to 3D, mesh only | 20 | 920 | Task 01a222fd. (workshop) |
+| 2026-11-28 | The Angler (CH-01) | Remesh | 5 | 905 | Task 01a222fd. (workshop) |
+| 2026-11-28 | The Angler (CH-01) | Rig | 5 | 900 | Task 01a222fe. (workshop) |
+| 2026-11-28 | Mrs. Birdsong (CH-02) | Multi-image to 3D, mesh only | 20 | 915 | Task 01a222fd. (workshop) |
+| 2026-11-28 | Mrs. Birdsong (CH-02) | Remesh | 5 | 900 | Task 01a222fe. (workshop) |
+| 2026-11-28 | Mrs. Birdsong (CH-02) | Rig | 5 | 895 | Task 01a222ff. (workshop) |
+| 2026-11-28 | Button (CH-03) | Multi-image to 3D, mesh only | 20 | 915 | Task 01a222fd. (workshop) |
+| 2026-11-28 | Button (CH-03) | Remesh | 5 | 905 | Task 01a222fe. (workshop) |
+
+Resident tasks ran concurrently; the per-task balance is the balance reported at that task's completion, rather than a sequential ledger. Total resident spend: 85 credits; confirmed final balance: 895.
 
 ## Estimate for the whole pass
 

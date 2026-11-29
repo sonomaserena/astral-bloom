@@ -4,6 +4,10 @@ The Where Stars Hatch Asset Workshop turns an approved concept sheet into a chec
 
 The [Meshy Character Pass](../docs/Meshy-Character-Pass.md) still decides what gets made and in what order. The [character README](../docs/visual-references/characters/README.md) still governs what may be taken from a sheet.
 
+## Which sheet an asset crops from
+
+An asset's registry `sheet` is the image its crops are cut from. Usually that's the approved concept sheet. When the concept sheet's turnaround can't give Meshy a clean body (a prop held against it, overlapping views), Serena can supply a **production turnaround** with a `-P` suffix, such as CH-01-P. The registry's `sheet` then points at the production turnaround and `concept_sheet` keeps the canonical design for reference. Whoever changes an asset's `sheet` also clears its crop boxes and any crop approval, because boxes are measured in that sheet's pixels. Props a production turnaround leaves out (the Angler's rod, line and cork) stay separate pieces the game builds in code. See the [character README](../docs/visual-references/characters/README.md#concept-sheets-and-production-turnarounds).
+
 ## Who does what
 
 | Step | Who | Writes |

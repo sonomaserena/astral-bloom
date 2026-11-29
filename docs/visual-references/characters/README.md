@@ -21,6 +21,19 @@ What the exception covers:
 
 Everything else above still holds. No sheet pixels, crops, backdrops, overlays or flat pictures go into the game, and the concept art is never shown as the live game.
 
+## Concept sheets and production turnarounds
+
+There are two kinds of sheet here.
+
+- **Concept sheets** (CH-01, CH-02 and so on) are the canonical character designs. They settle how a character looks, what they wear and how they move. They are never replaced.
+- **Production turnarounds** carry a `-P` suffix (CH-01-P). Each is drawn from its concept sheet for one job only: giving Meshy clean front, side and back views of the body, with nothing held, overlapping or drawn alongside. A production turnaround changes no design decision. If it ever disagrees with its concept sheet, the concept sheet wins, and the turnaround is redrawn rather than the design changed.
+
+When a character has a production turnaround, the Asset Workshop crops from it instead of the concept sheet. Every rule in the exception above applies to it just the same.
+
+| Production turnaround | Concept sheet | Why it exists | Approved |
+| --- | --- | --- | --- |
+| [CH-01-P · The Angler](CH-01-P-The-Angler-Production-Turnaround.png) | [CH-01](CH-01-The-Angler.png) | The Angler holds his rod in all four CH-01 turnaround views, which would fuse it into the body mesh. CH-01-P shows the same character empty-handed in front, side and back views. | Supplied by Serena November 28, 2026 for Meshy geometry |
+
 ## Wave 1 · The first cast, for Living World Foundation (§18)
 
 | Sheet (documentation only) | Transfer into the game | Ignore or defer |
@@ -35,9 +48,10 @@ Everything else above still holds. No sheet pixels, crops, backdrops, overlays o
 - A sage knit sweater under a darker felt cardigan with wooden buttons and stitched pockets.
 - Brown felt trousers, replacing the current plum, and honey felt shoes.
 - A cream woven straw hat with a teal band.
-- A reed rod with a cork float.
+- A reed rod with a cork float, as a separate accessory the game builds and animates itself. The rod, line and cork are never part of the body mesh.
 - The low wooden bench and its seated pose.
 - The four gesture poses as animation targets: untangling line, lifting the rod, a knowing sideways glance, shifting along the bench to make room.
+- **Meshy geometry comes from [CH-01-P](CH-01-P-The-Angler-Production-Turnaround.png),** the empty-handed production turnaround, not from CH-01. CH-01 stays the design reference for everything else on this list.
 
 ### CH-02 transfer details
 

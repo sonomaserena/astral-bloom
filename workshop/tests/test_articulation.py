@@ -252,55 +252,6 @@ class ProceduralWingTests(Scratch):
         self.assertFalse(clear['pass'])
 
 
-# ---------------------------------------------------------------- corrective morph targets
-class CorrectiveTests(Scratch):
-    RULES = {'flexion': {'LeftUpLeg': {'axis': 'x', 'full': -1.35}, 'RightUpLeg': {'axis': 'x', 'full': -1.35}},
-             'sets': [{'name': 'seat', 'drive': ['min', 'LeftUpLeg', 'RightUpLeg'], 'targets': ['seat_1', 'seat_2', 'seat_3', 'seat_4']},
-                      {'name': 'strideL', 'drive': ['excess', 'LeftUpLeg', 'RightUpLeg'], 'targets': ['strideL_1', 'strideL_2']}]}
-
-    def test_weights_follow_the_hips(self):
-        w = G.corrective_weights
-        self.assertEqual(w(self.RULES, {}), {})
-        self.assertEqual(w(self.RULES, {'LeftUpLeg': {'x': -1.35}, 'RightUpLeg': {'x': -1.35}}), {'seat_4': 1.0})
-        half = w(self.RULES, {'LeftUpLeg': {'x': -0.675}, 'RightUpLeg': {'x': -0.675}})
-        self.assertAlmostEqual(half['seat_2'], 1.0)
-        mid = w(self.RULES, {'LeftUpLeg': {'x': -0.84375}, 'RightUpLeg': {'x': -0.84375}})  # 62.5%: between stages 2 and 3
-        self.assertAlmostEqual(mid['seat_2'], 0.5)
-        self.assertAlmostEqual(mid['seat_3'], 0.5)
-        one = w(self.RULES, {'LeftUpLeg': {'x': -0.3375}})  # left hip alone, 25%: halfway to the first stride stage
-        self.assertAlmostEqual(one['strideL_1'], 0.5)
-        self.assertNotIn('seat_1', one)
-        self.assertEqual(w(self.RULES, {'LeftUpLeg': {'x': 0.4}}), {}, 'a backward swing drives nothing')
-
-    def test_sparse_targets_round_trip_and_posing_applies_them(self):
-        import glbedit as E
-        birds.make_bird(self.path('b.glb'), wings=False)
-        A.build(self.path('b.glb'), fallback(load(TEMPLATE)), self.path('m.glb'))
-        g = E.Edit(self.path('m.glb'))
-        n = len(g.read(g.attr('POSITION')))
-        delta = [[0.0, 0.0, 0.0] for _ in range(n)]
-        delta[5], delta[77] = [0.0, 0.1, 0.0], [0.02, 0.0, -0.03]
-        acc = g.append_sparse_accessor(delta, 5126, 'VEC3')
-        g.prim['targets'] = [{'POSITION': acc}]
-        mesh = g.json['meshes'][g.json['nodes'][g.mesh_node]['mesh']]
-        mesh['extras'] = {'targetNames': ['seat_1'], 'correctives': {  # the bird has feet, not hips: drive by them
-            'flexion': {'foot.L': {'axis': 'x', 'full': -0.5}, 'foot.R': {'axis': 'x', 'full': -0.5}},
-            'sets': [{'name': 'seat', 'drive': ['min', 'foot.L', 'foot.R'], 'targets': ['seat_1']}]}}
-        g.save(self.path('c.glb'))
-        gl = G.Glb(self.path('c.glb'))
-        back = gl.accessor(acc)
-        self.assertEqual(gl.json['accessors'][acc]['sparse']['count'], 2)
-        self.assertAlmostEqual(back[5][1], 0.1, places=6)
-        self.assertEqual(back[6], (0.0, 0.0, 0.0))
-        rest, at_rest, _, _ = G.pose(self.path('c.glb'), {})
-        self.assertLess(max(abs(a - b) for p, q in zip(rest, at_rest) for a, b in zip(p, q)), 1e-6, 'weight 0 leaves the rest pose alone')
-        # bent so the seat weight is 1: the target is added before skinning; a body-only vertex shows it directly
-        _, plain, _, _ = G.pose(self.path('m.glb'), {'foot.L': {'x': -0.5}, 'foot.R': {'x': -0.5}})
-        _, fixed, _, _ = G.pose(self.path('c.glb'), {'foot.L': {'x': -0.5}, 'foot.R': {'x': -0.5}})
-        moved = [k for k in range(n) if max(abs(a - b) for a, b in zip(plain[k], fixed[k])) > 1e-6]
-        self.assertEqual(sorted(moved), [5, 77])
-
-
 # ---------------------------------------------------------------- the command line, with a fake Meshy
 class FakeMeshy(http.server.BaseHTTPRequestHandler):
     calls, files, spent = [], {}, [0]

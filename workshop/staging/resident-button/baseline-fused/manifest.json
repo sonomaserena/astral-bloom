@@ -1,0 +1,684 @@
+{
+  "asset": "resident-button",
+  "label": "Button (CH-03)",
+  "kind": "resident",
+  "family": null,
+  "status": "articulated",
+  "source": {
+    "sheet": {
+      "path": "docs/visual-references/characters/CH-03-Button.png",
+      "sha256": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8"
+    },
+    "crop_boxes": {
+      "front": [
+        34,
+        20,
+        296,
+        342
+      ],
+      "side": [
+        553,
+        20,
+        827,
+        342
+      ],
+      "back": [
+        861,
+        20,
+        1120,
+        342
+      ]
+    },
+    "crop_size": 768,
+    "crops_approved": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+      "boxes": {
+        "front": [
+          34,
+          20,
+          296,
+          342
+        ],
+        "side": [
+          553,
+          20,
+          827,
+          342
+        ],
+        "back": [
+          861,
+          20,
+          1120,
+          342
+        ]
+      },
+      "pixel_sha256": {
+        "front": "7627a84033eb473663c0bf3943ea1fedc13f3d7c19c6b7460031a184e7763666",
+        "side": "43fcdab84afac3a76c8cef47c0537848f004c430f256aa342d7afb0c33e1c451",
+        "back": "ba2018be0d1aa6bb55e5a33caf99be8ed701a8531321a997dd0e6c79b15b8ec0"
+      }
+    }
+  },
+  "meshy": {
+    "generate": {
+      "task": "01a222fd-a97e-771e-ab2a-7901b1dfda36",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 20,
+      "error": null
+    },
+    "remesh": {
+      "task": "01a222fe-2d69-76f0-947f-7ccbc2c32cf4",
+      "status": "SUCCEEDED",
+      "date": "2026-11-28",
+      "credits": 5,
+      "error": null
+    }
+  },
+  "credits_spent": 25,
+  "file": {
+    "path": "/home/user/astral-bloom/workshop/staging/resident-button/model.glb",
+    "sha256": "9d5c4160cc43bed93ac280d131dfbdf4d00a6fff1107913667b62c9151a1d515",
+    "bytes": 764332
+  },
+  "geometry": {
+    "triangles": 8349,
+    "vertices": 13680,
+    "bounds_min": [
+      -0.7506,
+      -0.9519,
+      -0.8597
+    ],
+    "bounds_max": [
+      0.7521,
+      0.9476,
+      0.8553
+    ],
+    "height": 1.8995,
+    "floor_y": -0.9519,
+    "facing": "probably +Z"
+  },
+  "rig": {
+    "skinned": true,
+    "bones": [
+      "body",
+      "chest",
+      "head",
+      "tuft.1",
+      "tuft.2",
+      "wing.L",
+      "wing.R",
+      "tail",
+      "foot.L",
+      "foot.R"
+    ],
+    "bone_count": 10,
+    "rotated_rest_bones": [],
+    "weights": true
+  },
+  "clean": {
+    "materials": 0,
+    "textures": 0,
+    "images": 0,
+    "vertex_colours": false,
+    "animations": 0,
+    "attributes": [
+      "JOINTS_0",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0",
+      "WEIGHTS_0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "triangles within 6000-10000",
+      "pass": true,
+      "detail": 8349
+    },
+    {
+      "check": "rigged with skin weights",
+      "pass": true
+    },
+    {
+      "check": "at least 10 bones",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "check": "bones rest unrotated (the game animates from identity)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "no textures or images (the game supplies all colour)",
+      "pass": true
+    },
+    {
+      "check": "no vertex colours",
+      "pass": true
+    },
+    {
+      "check": "file under 2500000 bytes",
+      "pass": true,
+      "detail": 764332
+    },
+    {
+      "check": "face appears to point +Z (confirm on the renders)",
+      "pass": true,
+      "detail": "probably +Z",
+      "warn": true
+    },
+    {
+      "check": "every bone named in spec.json game.bones exists in the rig",
+      "pass": true
+    },
+    {
+      "check": "every articulation joint exists in the model",
+      "pass": true
+    },
+    {
+      "check": "every skinned joint leads at least 20 vertices",
+      "pass": true
+    },
+    {
+      "check": "attach-only joints own no skin",
+      "pass": true
+    },
+    {
+      "check": "every bone a motion turns exists in the model",
+      "pass": true
+    },
+    {
+      "check": "all 22 motions keep the skin whole",
+      "pass": false,
+      "detail": {
+        "wing spread (flight)": [
+          "538 edges torn (max 25)"
+        ],
+        "flight": [
+          "539 edges torn (max 25)"
+        ]
+      }
+    },
+    {
+      "check": "all 7 transitions stay whole at every step",
+      "pass": false,
+      "detail": {
+        "rest -> flight": [
+          "step 3/4: 184 edges torn (max 25)",
+          "step 4/4: 539 edges torn (max 25)"
+        ],
+        "wing flutter -> flight": [
+          "step 2/3: 251 edges torn (max 25)",
+          "step 3/3: 539 edges torn (max 25)"
+        ],
+        "perch grip -> flight": [
+          "step 3/4: 184 edges torn (max 25)",
+          "step 4/4: 539 edges torn (max 25)"
+        ]
+      }
+    },
+    {
+      "check": "every socket sits on a real joint, within 0.2 of the surface",
+      "pass": true
+    },
+    {
+      "check": "every landmark ray hits the surface",
+      "pass": true
+    }
+  ],
+  "ok": false,
+  "landmarks": {},
+  "articulation": {
+    "date": "2026-11-29",
+    "base_sha256": "b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640",
+    "spec_sha256": "24e54112cc7224e86c087b22c99443344304fa94f92599995d95145dac1215ef",
+    "model_sha256": "9d5c4160cc43bed93ac280d131dfbdf4d00a6fff1107913667b62c9151a1d515",
+    "joints": [
+      "body",
+      "chest",
+      "head",
+      "tuft.1",
+      "tuft.2",
+      "wing.L",
+      "wing.R",
+      "tail",
+      "foot.L",
+      "foot.R"
+    ]
+  },
+  "motions": {
+    "motions": {
+      "head tilt left": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "head tilt right": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "head nod down": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "head look up": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "head turn": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "tuft sway": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": 0,
+        "pass": true,
+        "fails": []
+      },
+      "tuft droop": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": 0,
+        "pass": true,
+        "fails": []
+      },
+      "puff": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "wing flutter": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "wing spread (flight)": {
+        "stretched": 538,
+        "crushed": 1,
+        "leaked": null,
+        "pass": false,
+        "fails": [
+          "538 edges torn (max 25)"
+        ]
+      },
+      "wing wrap (sleep)": {
+        "stretched": 0,
+        "crushed": 1,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "wing clutch": {
+        "stretched": 0,
+        "crushed": 1,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "tail flick": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "foot step": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "foot tuck": {
+        "stretched": 1,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "scold": {
+        "stretched": 0,
+        "crushed": 1,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "sleep": {
+        "stretched": 0,
+        "crushed": 1,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "flight": {
+        "stretched": 539,
+        "crushed": 1,
+        "leaked": null,
+        "pass": false,
+        "fails": [
+          "539 edges torn (max 25)"
+        ]
+      },
+      "carry letter": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "guilty pebble": {
+        "stretched": 0,
+        "crushed": 2,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "perch grip": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      },
+      "hop crouch": {
+        "stretched": 0,
+        "crushed": 0,
+        "leaked": null,
+        "pass": true,
+        "fails": []
+      }
+    },
+    "transitions": {
+      "rest -> sleep": [
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 1,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "rest -> flight": [
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 1,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 184,
+          "crushed": 4,
+          "leaked": null,
+          "pass": false,
+          "fails": [
+            "184 edges torn (max 25)"
+          ]
+        },
+        {
+          "stretched": 539,
+          "crushed": 1,
+          "leaked": null,
+          "pass": false,
+          "fails": [
+            "539 edges torn (max 25)"
+          ]
+        }
+      ],
+      "wing flutter -> flight": [
+        {
+          "stretched": 4,
+          "crushed": 1,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 251,
+          "crushed": 3,
+          "leaked": null,
+          "pass": false,
+          "fails": [
+            "251 edges torn (max 25)"
+          ]
+        },
+        {
+          "stretched": 539,
+          "crushed": 1,
+          "leaked": null,
+          "pass": false,
+          "fails": [
+            "539 edges torn (max 25)"
+          ]
+        }
+      ],
+      "rest -> guilty pebble": [
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 2,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "scold -> rest": [
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "perch grip -> flight": [
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 1,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 184,
+          "crushed": 4,
+          "leaked": null,
+          "pass": false,
+          "fails": [
+            "184 edges torn (max 25)"
+          ]
+        },
+        {
+          "stretched": 539,
+          "crushed": 1,
+          "leaked": null,
+          "pass": false,
+          "fails": [
+            "539 edges torn (max 25)"
+          ]
+        }
+      ],
+      "hop crouch -> carry letter": [
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        },
+        {
+          "stretched": 0,
+          "crushed": 0,
+          "leaked": null,
+          "pass": true,
+          "fails": []
+        }
+      ]
+    },
+    "ownership": {
+      "body": 2493,
+      "chest": 3402,
+      "head": 3222,
+      "tuft.1": 461,
+      "tuft.2": 335,
+      "wing.L": 1008,
+      "wing.R": 989,
+      "tail": 837,
+      "foot.L": 481,
+      "foot.R": 452
+    }
+  },
+  "sockets": {
+    "beak": {
+      "joint": "head",
+      "at": [
+        0,
+        0.08,
+        0.84
+      ],
+      "purpose": "Where a sealed letter is held."
+    },
+    "clutch": {
+      "joint": "chest",
+      "at": [
+        0,
+        -0.37,
+        0.7
+      ],
+      "purpose": "Where the pebble sits, held between the wings."
+    }
+  },
+  "game": null,
+  "approvals": {
+    "crops": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
+      "boxes": {
+        "front": [
+          34,
+          20,
+          296,
+          342
+        ],
+        "side": [
+          553,
+          20,
+          827,
+          342
+        ],
+        "back": [
+          861,
+          20,
+          1120,
+          342
+        ]
+      },
+      "pixel_sha256": {
+        "front": "7627a84033eb473663c0bf3943ea1fedc13f3d7c19c6b7460031a184e7763666",
+        "side": "43fcdab84afac3a76c8cef47c0537848f004c430f256aa342d7afb0c33e1c451",
+        "back": "ba2018be0d1aa6bb55e5a33caf99be8ed701a8531321a997dd0e6c79b15b8ec0"
+      }
+    },
+    "animation": {
+      "by": "Serena",
+      "date": "2026-11-28",
+      "note": "I also approve custom procedural animation for Button instead of Meshy auto-rigging.",
+      "method": "custom procedural animation",
+      "meshy_auto_rig": false
+    }
+  },
+  "generated": "2026-11-29"
+}
