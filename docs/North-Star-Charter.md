@@ -67,4 +67,6 @@ Document outstanding issues and revisit them when they deliver meaningful player
 
 The Celestial Folkcraft refinement concluded with owner acceptance on November 27, 2026. This charter is now linked from [the development blueprint](Astral-Bloom-Refinement-Blueprint.md) and [AGENTS.md](../AGENTS.md) and applies to future milestone prioritization. Do not initiate or reorder milestones solely by creating this document.
 
+**Development continuity:** The owner-approved [Anchored Progress Protocol](Anchored-Progress-Protocol.md) governs pacing, orientation and constructive resistance to shortcuts or unnecessary perfectionism. It complements this charter without changing its priority order or acceptance requirements.
+
 Related sources: [Visual Production Specification](Celestial-Folkcraft-Visual-Production-Specification.md), [Celestial Folkcraft Reference Usage Protocol](visual-references/celestial-folkcraft/README.md).

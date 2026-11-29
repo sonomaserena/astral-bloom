@@ -14,6 +14,10 @@ Preserve local-first birth data and optional sharing; never transfer player deta
 
 For milestone prioritisation and art-versus-gameplay tradeoffs, apply the owner-approved [North Star Charter](docs/North-Star-Charter.md): emotional attachment first, compelling gameplay second, artistic excellence third. Its numerical weights remain provisional, a discussion aid only. Record remaining visual polish in a backlog rather than delaying higher-priority milestones.
 
+## Anchored Progress Protocol
+
+Apply the owner-approved [Anchored Progress Protocol](docs/Anchored-Progress-Protocol.md). When the owner expresses frustration, confusion, impatience or a desire to skip a prerequisite, provide a concise Development Anchor: current milestone, verified accomplishments, why the current work matters, one concrete next step, and the direction toward launch. Address the real blocker in plain language and recommend the shortest reliable path. Challenge unsafe shortcuts and unnecessary polish; preserve owner authority, existing approvals, resource policy and release safeguards. Do not turn the anchor into a new ceremony or infer an emotional state from tone alone. At ordinary completion, report the verified result and next step concisely.
+
 ## Opt-in autonomous development
 Read [the current client ledger](docs/Autonomous-Development-Ledger.json) and [handoff](docs/Autonomous-Development-Handoff.md) for an explicitly delegated autonomous session. Apply the pinned Foundry protocol linked there. Inactive grants authorize no scheduled product changes. The approved blueprint remains the authority; preserve every release gate and report manual acceptance separately.
 
