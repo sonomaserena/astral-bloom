@@ -69,7 +69,8 @@ The rules are stored in the mesh's extras under `correctives`, and `geometry.cor
 
 Both the transitions above and every pose sheet were computed this way.
 
-## For review
+## For review: what the numbers don't show
 
-- The caps are flat. They show only where the freed inner arm or the hip it rested on comes into view, and they could be rounded later if they read on the phone.
-- The correctives are proven against the tearing and crushing limits and on the pose sheets. Whether the folded hem reads well is a visual call, so judge it in `character-poses.png`.
+- **Flat closures show when an arm lifts.** Each opening left by freeing the arm is closed with a flat fan of triangles. At rest they're hidden against the body. When the arm lifts they show as flat, pleated patches on the inner sleeve and the torso side; see the raised-arm rows of `renders/character-poses.png`.
+- **Curved closures were tried and not adopted.** That version rebuilt each closure as a curved surface around the torso or arm axis, and it looks much cleaner (Mrs. Birdsong's sleeves especially). But its new surfaces have no real felt behind them, so they stretch as the arm moves, and it fails the unchanged tearing limits: 8 of the Angler's motions and 15 of Mrs. Birdsong's. The committed version passes every motion, so it stays. Rebuilding the missing inner sleeve and torso side as real, properly weighted felt is the remaining refinement.
+- **The seat folds rather than tears.** At a full seat the corrective relaxes the felt back to its natural lengths, so nothing tears, but the lap bunches into small irregular folds when seen from the front. Whether that reads acceptably on the phone is a visual call.
