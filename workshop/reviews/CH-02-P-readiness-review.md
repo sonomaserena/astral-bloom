@@ -57,3 +57,20 @@ All other checks stand as in the original review.
 - **Front and back:** lower the arms to about 40° from vertical, straight out to the sides with no forward reach, and keep the clear gap now achieved under each sleeve.
 - **Side:** show the same pose. In profile, an A-pose arm hangs down the side of the body with the hand at roughly hip level. The side view from the first candidate already did this and can be reused.
 - **Unchanged:** face, hair, sweater volume and legs.
+
+## Revision 3 — November 29, 2026 (registered candidate)
+
+Candidate: `docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png`, 3072 × 1536 RGB PNG, 3,943,120 bytes, SHA-256 `cc7cc5c947894b4679bcb9bd5c1e225ca0e340f64cf06120c241d837c096a638`. Added to the repository; the bytes match this hash.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| humanoid.a_pose | Pass | Arms are about 35° from vertical, measured from shoulder to hand centre, in the plane of the body. That is the low end of the 35–45° target. Elbows and wrists are relaxed and consistent. |
+| common.parts_not_fused | Pass | Background shows under each sleeve from just below the armpit (about y 750) all the way down, widening from about 5–18 px to 30 px by mid-sleeve, 45 px at the cuff and about 95 px at the hands. Back view matches. The gap is narrow just under the armpit; watch that join in the first mesh. |
+| common.views_crop_ready | Pass | Profile now faces left and shows the near arm hanging at her side with the hand over the hip: the same pose as front and back. Floor shadows are gone. Silver streaks and bun placement now agree across all three views. Each figure sits inside its own 1024-px third with at least 113 px side margins and no overlap between panels. |
+| humanoid.legs_separated | Pass | Continuous gap from crotch (about y 990, 3 px) widening to 50 px at the boots; boots fully separate. |
+| common.canonical_scope, common.plan_resolved, humanoid.cuffs_hems_clearance, humanoid.accessories_documented, humanoid.pose_tests_identified | Pass | As in the original review. Accessories are covered by CH-02-A1 and CH-02-A2. |
+| common.profile_checks_no_blockers | Pending | Owner approvals only. |
+
+Proposed crop boxes are the three exact thirds: front [0, 0, 1024, 1536], side [1024, 0, 2048, 1536], back [2048, 0, 3072, 1536]. Pixel SHA-256 of each box, in that order: `3abe3f45…087f6`, `ec1ab8f8…ffb3f`, `2ffd0f56…f7782`.
+
+**Decision: visual readiness passed.** Registered as the isolated candidate `resident-birdsong-p`; the integrated model, its approvals and the legacy pins are unchanged. Remaining: owner approval of this exact reference and plan, crop approval, and a separately authorized Meshy generation.

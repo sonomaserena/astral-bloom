@@ -1194,6 +1194,232 @@
         "note": "The normalised Meshy model before the hand-freeing correction, kept for recovery."
       }
     },
+    "resident-birdsong-p": {
+      "label": "Mrs. Birdsong replacement candidate (CH-02-P)",
+      "kind": "resident-candidate",
+      "resident": "birdsong",
+      "status": "planned",
+      "replaces": "resident-birdsong",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
+        "sha256": "cc7cc5c947894b4679bcb9bd5c1e225ca0e340f64cf06120c241d837c096a638",
+        "kind": "production turnaround",
+        "pixels": [
+          3072,
+          1536
+        ],
+        "bytes": 3943120
+      },
+      "concept_sheet": {
+        "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+        "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": {
+          "front": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "side": [
+            1024,
+            0,
+            2048,
+            1536
+          ],
+          "back": [
+            2048,
+            0,
+            3072,
+            1536
+          ]
+        },
+        "pixel_sha256": {
+          "front": "3abe3f45e30c7ac82e46b61786d9ab9f51b14abf1bb12471a47a68ddbdc087f6",
+          "side": "ec1ab8f899c99c5e86df75660a8272c6dc0342615c298c1f213f9db3eedffb3f",
+          "back": "2ffd0f569193960a9d67e96556e7ca9d3c4d430656ad7e1975e0329725ef7782"
+        },
+        "note": "Proposed exact thirds; owner crop approval pending."
+      },
+      "target_triangles": 12000,
+      "rig": "biped",
+      "history": [
+        "2026-11-29 CH-02-P revision 3 passed visual readiness after two reviewed revisions (sleeve fusion, then overraised and mismatched arms). Registered as an isolated candidate; the integrated resident-birdsong, its approvals and legacy pins are unchanged. Nothing generated."
+      ],
+      "accessory_references": {
+        "CH-02-A1": {
+          "label": "Seasonal hats (spring, summer, autumn, winter)",
+          "path": "docs/visual-references/characters/CH-02-A1-Mrs-Birdsong-Seasonal-Hats.png",
+          "sha256": "dea9504f3921b1775e6cd9f3d85bd4744261162b425d7dc83ab87577a5e4b013",
+          "pixels": [
+            1774,
+            887
+          ],
+          "bytes": 2851360,
+          "provenance": "Supplied by Serena 2026-11-29 with the Mrs. Birdsong replacement package. Labels on the plate are documentation only.",
+          "production_readiness": {
+            "profiles": [
+              "wearable"
+            ],
+            "method": "procedural",
+            "canonical": {
+              "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+              "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+              "approval": "docs/visual-references/characters/README.md (CH-02 owner approved)"
+            },
+            "reference": {
+              "path": "docs/visual-references/characters/CH-02-A1-Mrs-Birdsong-Seasonal-Hats.png",
+              "sha256": "dea9504f3921b1775e6cd9f3d85bd4744261162b425d7dc83ab87577a5e4b013"
+            },
+            "review": "workshop/reviews/CH-02-A1-readiness-review.md",
+            "date": "2026-11-29",
+            "reviewer": "Claude",
+            "blockers": [
+              "Replacement body mesh needed for fit and bun clearance",
+              "Button perch point defined on each hat",
+              "Owner approval of exact reference and plan"
+            ]
+          }
+        },
+        "CH-02-A2": {
+          "label": "Glasses, knitting kit, handheld telescope, teacup",
+          "path": "docs/visual-references/characters/CH-02-A2-Mrs-Birdsong-Personal-Accessories.png",
+          "sha256": "d58bb4f43f19a1f4affdeae8b891c2656b4586101f3cfa4ded400611043cae0e",
+          "pixels": [
+            1774,
+            887
+          ],
+          "bytes": 2278499,
+          "provenance": "Supplied by Serena 2026-11-29 with the Mrs. Birdsong replacement package. Labels on the plate are documentation only.",
+          "production_readiness": {
+            "profiles": [
+              "prop"
+            ],
+            "method": "procedural",
+            "canonical": {
+              "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+              "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+              "approval": "docs/visual-references/characters/README.md (CH-02 owner approved)"
+            },
+            "reference": {
+              "path": "docs/visual-references/characters/CH-02-A2-Mrs-Birdsong-Personal-Accessories.png",
+              "sha256": "d58bb4f43f19a1f4affdeae8b891c2656b4586101f3cfa4ded400611043cae0e"
+            },
+            "review": "workshop/reviews/CH-02-A2-readiness-review.md",
+            "date": "2026-11-29",
+            "reviewer": "Claude",
+            "blockers": [
+              "Glasses fit on replacement mesh",
+              "Owner scope decision: handheld telescope and teacup (deferred by canon)",
+              "Owner approval of exact reference and plan"
+            ]
+          }
+        }
+      },
+      "production_readiness": {
+        "profiles": [
+          "humanoid"
+        ],
+        "method": "meshy",
+        "canonical": {
+          "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+          "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+          "approval": "docs/visual-references/characters/README.md (CH-02 owner approved)"
+        },
+        "reference": {
+          "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
+          "sha256": "cc7cc5c947894b4679bcb9bd5c1e225ca0e340f64cf06120c241d837c096a638"
+        },
+        "checks": {
+          "common.canonical_scope": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "common.views_crop_ready": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "common.parts_not_fused": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "common.plan_resolved": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "humanoid.a_pose": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "humanoid.legs_separated": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "humanoid.cuffs_hems_clearance": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "humanoid.accessories_documented": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "humanoid.pose_tests_identified": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-02-P-readiness-review.md (revision 3)"
+          },
+          "common.profile_checks_no_blockers": {
+            "result": "pending",
+            "evidence": "owner approval, crop approval and generation authorization outstanding"
+          }
+        },
+        "plan": {
+          "rig": "biped",
+          "actions": [
+            "stand",
+            "walk",
+            "sit",
+            "arm raise/reach",
+            "peering",
+            "storytelling",
+            "laughing",
+            "looking over glasses"
+          ],
+          "components": [
+            {
+              "name": "seasonal hats",
+              "attachment": "Head bone; Button perch stand per hat",
+              "method": "procedural (CH-02-A1)"
+            },
+            {
+              "name": "round brass glasses",
+              "attachment": "Head bone",
+              "method": "existing procedural, refined (CH-02-A2)"
+            },
+            {
+              "name": "knitting kit",
+              "attachment": "chair",
+              "method": "existing procedural (CH-02-A2)"
+            },
+            {
+              "name": "hill telescope",
+              "attachment": "hill landmark",
+              "method": "unchanged"
+            }
+          ],
+          "scale": "match current integrated Mrs. Birdsong size and ground origin",
+          "collision": "unchanged"
+        },
+        "reviewer": "Claude",
+        "date": "2026-11-29",
+        "blockers": [
+          "Owner approval of exact CH-02-P reference and plan",
+          "Crop approval",
+          "Separately authorized Meshy generation"
+        ]
+      }
+    },
     "resident-button": {
       "label": "Button (CH-03)",
       "kind": "resident",
