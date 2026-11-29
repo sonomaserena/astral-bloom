@@ -681,6 +681,8 @@
         "2026-11-29 local edit (button_wings_press.py) on base: press the fused sculpted wings into the body for the procedural-wing fallback (owner approved November 29, 2026); positions and normals inside the two wing patches only; new sha256 6da39f957862; re-run articulate",
         "2026-11-29 articulated locally: 10 joints, model sha256 14867b1c7ec0",
         "2026-11-29 articulated locally: 10 joints, model sha256 14867b1c7ec0",
+        "2026-11-29 validated",
+        "2026-11-29 articulated locally: 10 joints, model sha256 7b48588e240f",
         "2026-11-29 validated"
       ],
       "approvals": {
@@ -746,14 +748,14 @@
       },
       "model": {
         "path": "workshop/staging/resident-button/model.glb",
-        "sha256": "14867b1c7ec05716b11896c8acfae49f2b3ab31b391c135d005b24cf24c10045",
+        "sha256": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea",
         "bytes": 764352
       },
       "articulation": {
         "date": "2026-11-29",
         "base_sha256": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
-        "spec_sha256": "7311fb74a9fb108ce1cc033db6f43b990812776a85bdf44da61d548bb82ff9d2",
-        "model_sha256": "14867b1c7ec05716b11896c8acfae49f2b3ab31b391c135d005b24cf24c10045",
+        "spec_sha256": "f25cb6cd0c91a6e5ae9ccb138fc5f417a50896f090f164b638143cd60c747e2e",
+        "model_sha256": "7b48588e240f5243741db0d4b9c83aafff8d6abf3361667d8cf287a900de64ea",
         "joints": [
           "body",
           "chest",
@@ -786,11 +788,11 @@
       "procedural": {
         "wings": {
           "path": "workshop/staging/resident-button/wings.glb",
-          "sha256": "b6445ff68aaa61730f0a1e5f9ac722f2d5bc628242d852705328cd7cf71457c4",
-          "bytes": 333632,
+          "sha256": "6b6c1558ee1be5b5cbfffdb6779fd2f5d26423dfa58a00b9dc759652f8d3f03e",
+          "bytes": 333628,
           "generator": "workshop/procedural_wings.py",
           "built_from_base": "6da39f957862e4f9ab76187bff31fe89f8d4bcf1df37631829d450fc650113dd",
-          "params_sha256": "bcca1f8d32727bb3cc7d6177131a2a4e4412a2e51ae65acd94f42205456c3522",
+          "params_sha256": "6633264488d45b09cb89177b5c1817fca9a2661989f335820b2555fc18b931a7",
           "parts": {
             "wing.L": {
               "vertices": 1370,
@@ -803,14 +805,14 @@
           },
           "roots": {
             "wing.L": [
-              0.60443,
-              -0.21569,
-              0.33993
+              0.58239,
+              -0.12589,
+              0.37911
             ],
             "wing.R": [
-              -0.60483,
-              -0.21563,
-              0.34009
+              -0.58258,
+              -0.12583,
+              0.3792
             ]
           }
         }

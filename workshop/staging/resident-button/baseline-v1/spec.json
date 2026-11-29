@@ -1,0 +1,576 @@
+{
+  "about": "First measured articulation proposal for resident-button, based on the four grey base renders supplied from d74fdbd (base SHA-256 b734476d0f4057ecb45ef268dc94382fccd401763749fc4a1bd174d049eb0640). Pivots/regions/sockets are estimates read from the model-space grids, not vertex measurements. Preserve template joint names, motions and transitions; tune regions after free local validation. +X is Button's own left; +Z is forward. Revision 2: adopts the empirically tested head and fused-wing blend tuning from ARTICULATION-RUN-1.md. Full flight still fails; this is a reproducible diagnostic baseline, not final validation. Await owner decision on procedural-wing fallback. Revision 3 (Claude Code, November 29, 2026): procedural-wing fallback. The sculpted wings are pressed into the base; the wing joints are attach-only, pivoting at the wing root [0.60443, -0.21569, 0.33993] (fused-wing pivot was [0.58, -0.1, 0.15]); procedural_wings defines the felt wings. The fused-wing spec is preserved in baseline-fused/spec.json. Joint names, hierarchy, motions, transitions and sockets unchanged. Wrapping motions (wing wrap (sleep), sleep, wing clutch, guilty pebble) now use the procedural wings' staged 'wrap' shape instead of the skinned-wing yaw angles, which can't bring a rigid wing hinged at its root to the chest; see ARTICULATION-RUN-2.md.",
+  "articulation": {
+    "orient_y": 0,
+    "joints": [
+      {
+        "name": "body",
+        "pivot": [
+          0,
+          -0.52,
+          0.03
+        ],
+        "purpose": "Root, at the hips. Owns the lower body. The game moves and scales this whole joint for hops, perching, landing squash and walking."
+      },
+      {
+        "name": "chest",
+        "parent": "body",
+        "pivot": [
+          0,
+          -0.23,
+          0.05
+        ],
+        "purpose": "Breast and upper body. The scolding puff (scale), leaning forward to hop, and the parent of head and wings.",
+        "region": {
+          "centre": [
+            0,
+            0.22,
+            0.08
+          ],
+          "radii": [
+            1.02,
+            1.32,
+            1.12
+          ],
+          "soft": 0.35,
+          "gates": [
+            [
+              "y",
+              -0.82,
+              -0.35
+            ]
+          ]
+        }
+      },
+      {
+        "name": "head",
+        "parent": "chest",
+        "pivot": [
+          0,
+          0.02,
+          0.12
+        ],
+        "purpose": "Quick tilts, nods, looking about, the guilty sideways look and tucking down to sleep. Carries the beak socket.",
+        "region": {
+          "centre": [
+            0,
+            0.36,
+            0.15
+          ],
+          "radii": [
+            0.72,
+            1,
+            0.92
+          ],
+          "soft": 0.36,
+          "gates": [
+            [
+              "y",
+              -0.35,
+              0.4
+            ]
+          ]
+        }
+      },
+      {
+        "name": "tuft.1",
+        "parent": "head",
+        "pivot": [
+          0,
+          0.51,
+          0.16
+        ],
+        "purpose": "Base of the tuft: sways, bristles when he scolds, droops forward in sleep.",
+        "region": {
+          "centre": [
+            0.05,
+            0.76,
+            0.17
+          ],
+          "radii": [
+            0.33,
+            0.32,
+            0.27
+          ],
+          "soft": 0.4,
+          "gates": [
+            [
+              "y",
+              0.49,
+              0.58
+            ]
+          ]
+        }
+      },
+      {
+        "name": "tuft.2",
+        "parent": "tuft.1",
+        "pivot": [
+          0.04,
+          0.73,
+          0.17
+        ],
+        "purpose": "Tip of the tuft, so it bends and flops instead of tipping over stiffly.",
+        "region": {
+          "centre": [
+            0.08,
+            0.85,
+            0.17
+          ],
+          "radii": [
+            0.25,
+            0.22,
+            0.23
+          ],
+          "soft": 0.45,
+          "gates": [
+            [
+              "y",
+              0.67,
+              0.79
+            ]
+          ]
+        }
+      },
+      {
+        "name": "wing",
+        "mirror": true,
+        "parent": "chest",
+        "pivot": [
+          0.60443,
+          -0.21569,
+          0.33993
+        ],
+        "purpose": "One per side, attach-only (owner approved the procedural-wing fallback, November 29, 2026): owns no skin; the procedural felt wing built from procedural_wings hangs on it, pivoting at the wing's root on the shoulder. Folding, fluttering, flight, scolding flares, wrapping over the chest to sleep and clutching the pebble.",
+        "skin": false
+      },
+      {
+        "name": "tail",
+        "parent": "body",
+        "pivot": [
+          0,
+          -0.53,
+          -0.4
+        ],
+        "purpose": "Tail flicks, balance on landing, lifting in flight.",
+        "region": {
+          "centre": [
+            0,
+            -0.57,
+            -0.68
+          ],
+          "radii": [
+            0.32,
+            0.29,
+            0.36
+          ],
+          "soft": 0.42,
+          "gates": [
+            [
+              "-z",
+              0.39,
+              0.57
+            ]
+          ]
+        }
+      },
+      {
+        "name": "foot",
+        "mirror": true,
+        "parent": "body",
+        "pivot": [
+          0.19,
+          -0.82,
+          0.22
+        ],
+        "purpose": "One per side. Little steps, tucking up on a hop or in flight, gripping a perch.",
+        "region": {
+          "centre": [
+            0.19,
+            -0.9,
+            0.24
+          ],
+          "radii": [
+            0.19,
+            0.16,
+            0.24
+          ],
+          "soft": 0.4,
+          "gates": [
+            [
+              "-y",
+              0.78,
+              0.87
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "sockets": {
+    "beak": {
+      "joint": "head",
+      "at": [
+        0,
+        0.08,
+        0.84
+      ],
+      "purpose": "Where a sealed letter is held."
+    },
+    "clutch": {
+      "joint": "chest",
+      "at": [
+        0,
+        -0.37,
+        0.7
+      ],
+      "purpose": "Where the pebble sits, held between the wings."
+    }
+  },
+  "motions": [
+    {
+      "name": "head tilt left",
+      "pose": {
+        "head": {
+          "z": 0.35
+        }
+      }
+    },
+    {
+      "name": "head tilt right",
+      "pose": {
+        "head": {
+          "z": -0.35
+        }
+      }
+    },
+    {
+      "name": "head nod down",
+      "pose": {
+        "head": {
+          "x": 0.3
+        }
+      }
+    },
+    {
+      "name": "head look up",
+      "pose": {
+        "head": {
+          "x": -0.25
+        }
+      }
+    },
+    {
+      "name": "head turn",
+      "pose": {
+        "head": {
+          "y": 0.6
+        }
+      }
+    },
+    {
+      "name": "tuft sway",
+      "pose": {
+        "tuft.1": {
+          "z": 0.3
+        },
+        "tuft.2": {
+          "z": 0.3
+        }
+      },
+      "leak": true
+    },
+    {
+      "name": "tuft droop",
+      "pose": {
+        "tuft.1": {
+          "x": 0.5
+        },
+        "tuft.2": {
+          "x": 0.6
+        }
+      },
+      "leak": true
+    },
+    {
+      "name": "puff",
+      "pose": {
+        "chest": {
+          "s": 1.12
+        }
+      }
+    },
+    {
+      "name": "wing flutter",
+      "pose": {
+        "wing.L": {
+          "z": 0.5
+        },
+        "wing.R": {
+          "z": -0.5
+        }
+      }
+    },
+    {
+      "name": "wing spread (flight)",
+      "pose": {
+        "wing.L": {
+          "z": 1.3
+        },
+        "wing.R": {
+          "z": -1.3
+        }
+      }
+    },
+    {
+      "name": "wing wrap (sleep)",
+      "pose": {
+        "wing.L": {
+          "wrap": 0.85
+        },
+        "wing.R": {
+          "wrap": 0.85
+        }
+      }
+    },
+    {
+      "name": "wing clutch",
+      "pose": {
+        "wing.L": {
+          "wrap": 1.0
+        },
+        "wing.R": {
+          "wrap": 1.0
+        }
+      }
+    },
+    {
+      "name": "tail flick",
+      "pose": {
+        "tail": {
+          "x": 0.4
+        }
+      }
+    },
+    {
+      "name": "foot step",
+      "pose": {
+        "foot.L": {
+          "x": 0.35
+        },
+        "foot.R": {
+          "x": -0.35
+        }
+      }
+    },
+    {
+      "name": "foot tuck",
+      "pose": {
+        "foot.L": {
+          "x": -0.5
+        },
+        "foot.R": {
+          "x": -0.5
+        }
+      }
+    },
+    {
+      "name": "scold",
+      "pose": {
+        "chest": {
+          "s": 1.1
+        },
+        "head": {
+          "x": -0.2
+        },
+        "tuft.1": {
+          "z": 0.2
+        },
+        "wing.L": {
+          "z": 0.4
+        },
+        "wing.R": {
+          "z": -0.4
+        }
+      }
+    },
+    {
+      "name": "sleep",
+      "pose": {
+        "head": {
+          "x": 0.35
+        },
+        "tuft.1": {
+          "x": 0.5
+        },
+        "tuft.2": {
+          "x": 0.6
+        },
+        "foot.L": {
+          "x": -0.3
+        },
+        "foot.R": {
+          "x": -0.3
+        },
+        "wing.L": {
+          "wrap": 0.85
+        },
+        "wing.R": {
+          "wrap": 0.85
+        }
+      }
+    },
+    {
+      "name": "flight",
+      "pose": {
+        "wing.L": {
+          "z": 1.3
+        },
+        "wing.R": {
+          "z": -1.3
+        },
+        "foot.L": {
+          "x": -0.5
+        },
+        "foot.R": {
+          "x": -0.5
+        },
+        "tail": {
+          "x": 0.25
+        },
+        "head": {
+          "x": -0.15
+        }
+      }
+    },
+    {
+      "name": "carry letter",
+      "pose": {
+        "head": {
+          "x": -0.1
+        },
+        "wing.L": {
+          "z": 0.15
+        },
+        "wing.R": {
+          "z": -0.15
+        }
+      }
+    },
+    {
+      "name": "guilty pebble",
+      "pose": {
+        "head": {
+          "y": 0.3,
+          "z": 0.15
+        },
+        "wing.L": {
+          "wrap": 1.0
+        },
+        "wing.R": {
+          "wrap": 1.0
+        }
+      }
+    },
+    {
+      "name": "perch grip",
+      "pose": {
+        "foot.L": {
+          "x": 0.3
+        },
+        "foot.R": {
+          "x": 0.3
+        },
+        "tail": {
+          "x": 0.2
+        }
+      }
+    },
+    {
+      "name": "hop crouch",
+      "pose": {
+        "chest": {
+          "x": 0.15
+        },
+        "foot.L": {
+          "x": 0.3
+        },
+        "foot.R": {
+          "x": 0.3
+        },
+        "tail": {
+          "x": 0.3
+        }
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "rest",
+      "to": "sleep",
+      "steps": 4
+    },
+    {
+      "from": "rest",
+      "to": "flight",
+      "steps": 4
+    },
+    {
+      "from": "wing flutter",
+      "to": "flight",
+      "steps": 3
+    },
+    {
+      "from": "rest",
+      "to": "guilty pebble",
+      "steps": 3
+    },
+    {
+      "from": "scold",
+      "to": "rest",
+      "steps": 3
+    },
+    {
+      "from": "perch grip",
+      "to": "flight",
+      "steps": 4
+    },
+    {
+      "from": "hop crouch",
+      "to": "carry letter",
+      "steps": 3
+    }
+  ],
+  "procedural_wings": {
+    "centre": [
+      0,
+      -0.3,
+      0.1
+    ],
+    "azimuth": 90,
+    "elevation": -8,
+    "half_azimuth": 40,
+    "half_elevation": 23,
+    "tilt": 30,
+    "taper": 0.65,
+    "scallops": 3,
+    "scallop_depth": 0.26,
+    "scallop_arc": [
+      255,
+      345
+    ],
+    "thickness": 0.11,
+    "gap": 0.004,
+    "flare": 0.12,
+    "root": [
+      -0.3,
+      0.85
+    ],
+    "rings": 10,
+    "segments": 72,
+    "purpose": "Felt wings built by workshop/procedural_wings.py over the patch where the sculpted wings stood (pressed by fixes/button_wings_press.py). Tune against CH-03; the wing joints' pivots sit at `root`.",
+    "wrap_azimuth": 36,
+    "wrap_elevation": -14,
+    "wrap_steps": 6
+  }
+}
