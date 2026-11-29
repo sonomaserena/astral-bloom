@@ -21,6 +21,8 @@ The [Reference Usage Protocol](../celestial-folkcraft/README.md) applies in full
 - The approved blueprint, the Visual Production Specification and the Resident Character Bible govern whenever a sheet introduces or contradicts a detail.
 - Sheets never fix where a destination sits on the globe.
 
+**Production gate:** [PRARP](../../../workshop/PRODUCTION-READINESS.md) applies to all new landmark, building, modular kit, prop and environmental production, including procedural work. These visual approvals do not themselves authorize production. Review the exact reference and component/scale/collision plan before building; create supplementary technical views only where needed. The existing Meshy authorization scope and milestone order remain unchanged.
+
 ## Roster and status
 
 | Order | Sheet | Covers | Kind | Milestone | Priority | Status |

@@ -28,6 +28,8 @@ There are two kinds of sheet here.
 - **Concept sheets** (CH-01, CH-02 and so on) are the canonical character designs. They settle how a character looks, what they wear and how they move. They are never replaced.
 - **Production turnarounds** carry a `-P` suffix (CH-01-P). Each is drawn from its concept sheet for one job only: giving Meshy clean front, side and back views of the body, with nothing held, overlapping or drawn alongside. A production turnaround changes no design decision. If it ever disagrees with its concept sheet, the concept sheet wins, and the turnaround is redrawn rather than the design changed.
 
+For new production and replacement models, [PRARP](../../../workshop/PRODUCTION-READINESS.md) requires a passing asset-type readiness review and separate owner approval of the exact production reference and plan. Concept approval alone does not clear this gate. In particular, humanoids require a rigging-friendly neutral A-pose with clear arm, hand and leg separation. CH-01-P2 and CH-02-P are proposed new turnarounds; no generation is authorized by this note. Existing canonical designs remain unchanged.
+
 When a character has a production turnaround, the Asset Workshop crops from it instead of the concept sheet. Every rule in the exception above applies to it just the same.
 
 | Production turnaround | Concept sheet | Why it exists | Approved |
