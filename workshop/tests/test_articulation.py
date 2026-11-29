@@ -230,6 +230,20 @@ class ProceduralWingTests(Scratch):
         self.assertGreater(reach[0], reach[1])
         self.assertGreater(reach[1], reach[2])
 
+    def test_held_props_are_checked_only_where_held_and_a_loose_pebble_is_caught(self):
+        spec = copy.deepcopy(self.spec)
+        spec['props'] = {'pebble': {'socket': 'clutch', 'shape': 'ellipsoid', 'radii': [0.08, 0.07, 0.07], 'offset': [0, 0, 0.45]}}
+        for m in spec['motions']:
+            if m['name'] == 'guilty pebble':
+                m['holds'] = ['pebble']
+        checks, detail = A.validate(self.path('model.glb'), spec, self.tmp)
+        held = next(c for c in checks if c['check'].startswith('held props'))
+        self.assertFalse(held['pass'], 'a pebble floating far in front of the chest touches nothing')
+        self.assertIn('props', detail['motions']['guilty pebble'])
+        self.assertNotIn('props', detail['motions']['flight'])
+        pos, tris = A.prop_mesh({'shape': 'box', 'size': [0.2, 0.1, 0.02]})
+        self.assertTrue(len(tris) > 0 and all(abs(p[0]) <= 0.1 + 1e-9 for p in pos))
+
     def test_a_sunken_wing_is_caught(self):
         import procedural_wings as P
         P.build(self.path('base.glb'), dict(WINGS, gap=-0.12), self.path('wings.glb'))
