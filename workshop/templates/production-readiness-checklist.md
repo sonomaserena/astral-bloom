@@ -10,17 +10,19 @@ Use [PRARP](../PRODUCTION-READINESS.md). Duplicate for each candidate or named c
 - Canonical approval reference:
 - Production reference path / SHA-256:
 - Production method (Meshy / procedural / manual):
+- Reference preparation (single plate or front-first matched views; if separate views, exact registered combined plate):
 - Rig / articulation strategy:
 - Intended dimensions and mobile scale:
 - Required motions / interactions:
-- Separate moving, wearable, held or modular parts and attachment points:
+- Separate moving, wearable, held or modular parts and attachment points (especially hats, glasses, ribbons and tools; note reusable/procedural pieces):
+- Geometry versus original runtime material detail; triangle budget, scale/origin or attachment pivot:
 - Collision / clearance plan:
 - Reviewer / date:
 
 ## Common checks (all required)
 
 - [ ] Canonical design and scope match.
-- [ ] Views are consistent, sufficient and crop-ready for the chosen method (front, true side, back for Meshy).
+- [ ] Views are consistent, sufficient and crop-ready for the chosen method (front, true side, back for Meshy); clear silhouette, margins, neutral background and even lighting; no overlapping objects or text in crops.
 - [ ] No required independent parts are visually fused or obscured.
 - [ ] Scale, production method, rig, components and required motions/interactions are resolved.
 - [ ] Relevant profile checks below are passed; no open blockers.
@@ -49,5 +51,7 @@ Record evidence per check (short observation or reference location). If an optio
 - Crop approval (if applicable, separate existing step):
 - Production expenditure authorized? (Separate decision; no automatic paid retry.)
 - Next step:
+
+Before final shape approval, verify independent limb movement, no major unwanted geometry, required action poses, scale/origin, GLB compatibility and materials at mobile scale using the existing workshop checks and review. These are downstream model checks, not claims about ungenerated geometry.
 
 A completed Markdown checklist alone does not bypass the registry/tooling gate. Production approval is not final model or release approval.

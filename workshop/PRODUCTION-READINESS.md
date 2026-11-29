@@ -18,6 +18,14 @@ Canonical CH/LM/CF sheets remain the visual authority under the existing referen
 
 All reference imagery remains documentation-only; only previously authorized mesh-only input exceptions apply. Never use concept pixels, crops, textures or overlays as runtime art.
 
+### Preparing cleaner production references
+
+For a difficult or previously fused character, prefer a front-first approach: establish a full-resolution neutral front view, review its pose and proportions, then derive matching true side and back views from that exact front reference and canonical concept. A single well-separated multi-view sheet remains sufficient when it passes the review; separate generations are optional, not a new universal requirement.
+
+Use orthographic-style full-body views with generous margins, plain solid neutral background, soft even diffuse lighting, no floor plane, cast shadows, labels or surrounding objects inside the crops, and a clearly readable silhouette. Retain the canonical handcrafted materials as visual guidance, but avoid excessive fibers or ornament that hide component boundaries. Visible negative space matters more than exact limb angle; preserve the original rounded proportions. Check consistency across all three views before submitting.
+
+If generating individual view images, assemble them at native resolution without stretching, with enough spacing to crop each cleanly, into a single registered production plate compatible with the existing workshop `sheet` and crop-box/hash approval path. Do not feed a whole concept sheet to Meshy or bypass the gate. Use the current CH/LM/CF identifiers and production revision suffixes.
+
 ### Common required checks
 
 - Identity, dimensions, scale and silhouettes match approved canon and the intended phone viewing distance. Resolve discrepancies in favor of approved written specifications; do not silently redesign.
@@ -38,6 +46,8 @@ Apply every relevant profile when an asset spans categories. Do not demand irrel
 - Sleeves/cuffs/hands and garment hems clearly identifiable. Loose clothing must have plausible movement clearance at shoulders, hips and knees. For clothes that cover the thighs or sit across moving joints, plan separate garment geometry or corrective shapes where needed; a clean A-pose alone cannot guarantee seated articulation.
 - Hats, glasses, hair, long ribbons and other attachments: specify which may be fused because they remain fixed, and which must be separate because they move, swap or obstruct motion. No held tools, rods, cups or needles fused to the body.
 - Identify essential movement tests before production: standing, walk, sit if applicable, arm raise, reach, and character-specific actions. Test at normal gameplay scale after rigging.
+
+For humanoid base generation, default to excluding removable hats, thin glasses, loose crossing ribbons and held objects when their inclusion could obscure geometry or complicate rigging. Preserve core clothing, hairstyle and identity. Document exceptions for fixed accessories that genuinely benefit from integral geometry. Prefer fitting existing or simple procedural accessories to named rig attachment points over generating unnecessary accessory meshes.
 
 ### Creature / hatchling / growth stage / wings
 
@@ -64,6 +74,12 @@ Apply every relevant profile when an asset spans categories. Do not demand irrel
 - Vegetation, terrain and decorative pieces need silhouettes and scale/placement constraints; separate animated or harvestable parts where gameplay requires. Preserve the approved world geography and navigation.
 - Prefer reusable production-friendly components. Follow the existing landmark rule favoring procedural construction; Meshy for any newly proposed landmark still requires the applicable owner authorization.
 
+### Geometry versus material detail
+
+Plan character and object detail according to its function at actual mobile scale. Use geometry for the overall body, garment silhouette, major folds, simplified curls/buns and silhouette-critical elements. Use modest geometry for buttons or prominent attachments when readable. For small knit ridges, stitches, felt nap, wool fibers, blush and other surface details, prefer original game-owned procedural materials, shading or normal detail where useful and supported, rather than dense geometry. Reserve geometry for raised details that materially affect silhouette or interaction. Do not add a new texture workflow or dependency merely for these refinements.
+
+The existing mesh-only Meshy restriction and reference-only rules remain unchanged: no concept-image pixels, Meshy-generated textures or baked reference artwork in shipped models. Any runtime material detail must be independently authored under the existing visual production rules. Check the existing triangle budget, scale, ground origin or attachment pivot, and GLB compatibility alongside articulation and normal mobile-scale review. Blender or other manual cleanup remains optional for a small, predictable issue; the resource policy governs whether it is worth doing.
+
 ## 4. Resource and visual acceptance policy
 
 Conserving the owner's Claude weekly usage takes precedence over minimizing Meshy expenditure during asset work, within the existing credit reserve and owner authorization rules. Select the shortest reliable production method, not the one with the smallest theoretical credit charge.
@@ -73,6 +89,16 @@ After first generation, inspect the neutral mesh for gross fusion and missing ge
 Classify issues: blocking (essential action fails or conspicuous mobile-scale defect), acceptable (functional and visually faithful at gameplay scale), or polish (defer). A small, predictable local correction is worthwhile; avoid repeated open-ended experiments. If a substantial reconstruction or repeated repair is likely, stop after a concise diagnosis and compare a fresh production-friendly generation against local repair. Recommend paid regeneration early when likely to save meaningful Claude usage, but obtain owner authorization for each paid replacement/retry and preserve the reserve. No automatic paid retries. Keep the current working model while a replacement is assessed.
 
 For the founding residents: CH-01-P2 and CH-02-P are proposed rigging-friendly production sheets, subject to review and owner approval. The canonical CH-01 and CH-02 designs remain unchanged. Button's existing model remains the baseline; no regeneration is requested absent a demonstrated need. This protocol does not itself authorize image generation, mesh production, integration or deployment.
+
+### Founding resident candidate plan
+
+- **CH-01-P2 — Angler:** clean hatless, empty-handed A-pose base retaining curls, cardigan, knit, trousers and shoes; visible open gaps at sleeves, hands and between legs/boots. Retain the straw hat and teal ribbon as separate head-mounted geometry (reuse or construct procedurally if suitable), and retain the separate rod, line and cork. The existing seated and fishing actions remain essential tests. A tackle box is separate if already within approved scope; do not introduce an interaction.
+- **CH-02-P — Mrs. Birdsong:** clean hatless, glasses-free A-pose base retaining honey-silver hair and buns, lavender sweater, sage trousers and boots. Maintain clear sleeve/torso and leg gaps. Fit independent round brass glasses and the four approved seasonal hats to the head. Telescope, knitting kit and cup stay independent where used by approved gameplay. Preserve the existing hill telescope and resident behavior.
+- **CH-03 — Button:** retain the existing articulated body and procedural wing architecture. If a future replacement is justified, use a species-appropriate neutral avian pose with readable feet and closed beak, and separate partially extended wing views only as needed for its chosen articulation strategy. Keep letter and stone as separate props; no regeneration or new routines authorized.
+
+These are reference and component planning decisions, not owner approval of any exact new production plate, paid generation, or release. Inspect the actual candidates through the existing readiness gate.
+
+**Source note:** This supplementary guidance adapts sections 1–7 of the owner-supplied *Character Art / Production Guide* (Character_Mesh_Production_Guide.docx, November 28, 2026). It preserves the repository's existing naming, Meshy input restrictions, approved scope and automated gates; it does not adopt the guide's suggested new naming convention or mandatory separate asset-generation stages.
 
 ## 5. Required tooling enforcement
 
