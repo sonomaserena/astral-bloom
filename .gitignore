@@ -4,3 +4,5 @@ node_modules/
 __pycache__/
 # Asset Workshop: crops are cut from the concept sheets on demand and never committed.
 workshop/staging/*/crops/
+# Raw pre-remesh Meshy output is tens of megabytes; its task ID and SHA-256 live in the registry.
+workshop/staging/*/generated.glb

@@ -831,7 +831,7 @@
       "label": "Angler replacement candidate (CH-01-P2)",
       "kind": "resident-candidate",
       "resident": "angler",
-      "status": "crops-approved",
+      "status": "generated",
       "replaces": "resident-angler",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
@@ -881,7 +881,8 @@
         "2026-11-29 isolated candidate registered from verified CH-01-P2 upload; the integrated resident-angler, its approvals and the legacy release pin are unchanged. Nothing generated.",
         "2026-11-29 production reference and plan approved by Serena",
         "2026-11-29 crops approved by Serena",
-        "2026-11-29 generate submitted (01a226f2)"
+        "2026-11-29 generate submitted (01a226f2)",
+        "2026-11-29 generate succeeded, 20 credits"
       ],
       "accessory_references": {
         "CH-01-A1": {
@@ -1091,10 +1092,24 @@
       "meshy": {
         "generate": {
           "task": "01a226f2-3dcf-7205-b863-81107c593319",
-          "status": "submitted",
+          "status": "SUCCEEDED",
           "date": "2026-11-29",
-          "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f"
+          "readiness_digest": "3209335e15a97fd488384e318ddd29d108d590fb7a8bf7a380efc1d04cd2681f",
+          "credits": 20,
+          "error": null
         }
+      },
+      "generated": {
+        "path": "workshop/staging/resident-angler-p2/generated.glb",
+        "sha256": "f3cf17d5d208a22bc959c8092ebc1afb6a9d9cf717cdef5e008aab0a47c288af",
+        "bytes": 23802756,
+        "task": "01a226f2-3dcf-7205-b863-81107c593319",
+        "note": "Meshy multi-image-to-3d output, mesh only, before remesh; downloaded promptly because Meshy deletes API models after three days."
+      },
+      "model": {
+        "path": "workshop/staging/resident-angler-p2/generated.glb",
+        "sha256": "f3cf17d5d208a22bc959c8092ebc1afb6a9d9cf717cdef5e008aab0a47c288af",
+        "bytes": 23802756
       }
     },
     "resident-birdsong": {
@@ -1253,7 +1268,7 @@
       "label": "Mrs. Birdsong replacement candidate (CH-02-P)",
       "kind": "resident-candidate",
       "resident": "birdsong",
-      "status": "crops-approved",
+      "status": "generated",
       "replaces": "resident-birdsong",
       "sheet": {
         "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
@@ -1303,7 +1318,9 @@
       "history": [
         "2026-11-29 CH-02-P revision 3 passed visual readiness after two reviewed revisions (sleeve fusion, then overraised and mismatched arms). Registered as an isolated candidate; the integrated resident-birdsong, its approvals and legacy pins are unchanged. Nothing generated.",
         "2026-11-29 production reference and plan approved by Serena",
-        "2026-11-29 crops approved by Serena"
+        "2026-11-29 crops approved by Serena",
+        "2026-11-29 generate submitted (01a226f2)",
+        "2026-11-29 generate succeeded, 20 credits"
       ],
       "accessory_references": {
         "CH-02-A1": {
@@ -1518,6 +1535,28 @@
             ]
           }
         }
+      },
+      "meshy": {
+        "generate": {
+          "task": "01a226f2-c209-7121-9ec9-ada63b8ec87e",
+          "status": "SUCCEEDED",
+          "date": "2026-11-29",
+          "readiness_digest": "d5f578f9beb1c059454cf7bd447d00ef143c222305ad3b8b9fcab4370223b998",
+          "credits": 20,
+          "error": null
+        }
+      },
+      "generated": {
+        "path": "workshop/staging/resident-birdsong-p/generated.glb",
+        "sha256": "86abdcd6394a8d1165cc2b1ec1bd72b4b2b31bd5d87226ea5050e677467fd0e2",
+        "bytes": 65484140,
+        "task": "01a226f2-c209-7121-9ec9-ada63b8ec87e",
+        "note": "Meshy multi-image-to-3d output, mesh only, before remesh; downloaded promptly because Meshy deletes API models after three days."
+      },
+      "model": {
+        "path": "workshop/staging/resident-birdsong-p/generated.glb",
+        "sha256": "86abdcd6394a8d1165cc2b1ec1bd72b4b2b31bd5d87226ea5050e677467fd0e2",
+        "bytes": 65484140
       }
     },
     "resident-button": {
