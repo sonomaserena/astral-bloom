@@ -3,7 +3,7 @@
   "label": "Angler replacement candidate (CH-01-P2)",
   "kind": "resident-candidate",
   "family": null,
-  "status": "rigged",
+  "status": "validated",
   "source": {
     "sheet": {
       "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
@@ -95,23 +95,23 @@
   "credits_spent": 30,
   "file": {
     "path": "/home/user/astral-bloom/workshop/staging/resident-angler-p2/model.glb",
-    "sha256": "5eb38ef92318a4a6ca00d163f1c63f48fae4e2fd6ad9c15a3118e19b439ccd98",
-    "bytes": 1345652
+    "sha256": "f7d24390b5f0277618391fae27c684e0453740b042ffa1fcf7264fb0a2462a39",
+    "bytes": 1654748
   },
   "geometry": {
-    "triangles": 12477,
-    "vertices": 17518,
+    "triangles": 12450,
+    "vertices": 17525,
     "bounds_min": [
-      -0.0056,
+      -0.5746,
       0.0,
-      -0.0034
+      -0.3417
     ],
     "bounds_max": [
-      0.0056,
-      0.017,
-      0.0034
+      0.5746,
+      1.7,
+      0.3417
     ],
-    "height": 0.017,
+    "height": 1.7,
     "floor_y": 0.0,
     "facing": "check: the +Z end sits lower than the -Z end"
   },
@@ -144,27 +144,7 @@
       "RightToeBase"
     ],
     "bone_count": 24,
-    "rotated_rest_bones": [
-      "Hips",
-      "Head",
-      "headfront",
-      "LeftShoulder",
-      "LeftArm",
-      "LeftForeArm",
-      "LeftHand",
-      "RightShoulder",
-      "RightArm",
-      "RightForeArm",
-      "RightHand",
-      "LeftUpLeg",
-      "LeftLeg",
-      "LeftFoot",
-      "LeftToeBase",
-      "RightUpLeg",
-      "RightLeg",
-      "RightFoot",
-      "RightToeBase"
-    ],
+    "rotated_rest_bones": [],
     "weights": true
   },
   "clean": {
@@ -172,7 +152,7 @@
     "textures": 0,
     "images": 0,
     "vertex_colours": false,
-    "animations": 1,
+    "animations": 0,
     "attributes": [
       "JOINTS_0",
       "NORMAL",
@@ -186,7 +166,7 @@
     {
       "check": "triangles within 8000-15000",
       "pass": true,
-      "detail": 12477
+      "detail": 12450
     },
     {
       "check": "rigged with skin weights",
@@ -199,15 +179,8 @@
     },
     {
       "check": "bones rest unrotated (the game animates from identity)",
-      "pass": false,
-      "detail": [
-        "Hips",
-        "Head",
-        "headfront",
-        "LeftShoulder",
-        "LeftArm",
-        "LeftForeArm"
-      ]
+      "pass": true,
+      "detail": []
     },
     {
       "check": "no textures or images (the game supplies all colour)",
@@ -220,7 +193,7 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 1345652
+      "detail": 1654748
     },
     {
       "check": "face appears to point +Z (confirm on the renders)",
@@ -237,7 +210,7 @@
       "pass": true
     }
   ],
-  "ok": false,
+  "ok": true,
   "landmarks": {},
   "articulation": null,
   "procedural": null,

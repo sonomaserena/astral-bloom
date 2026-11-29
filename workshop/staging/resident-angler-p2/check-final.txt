@@ -1,0 +1,34 @@
+motion                      torn crushed
+head turn                     15       0  ok
+head nod                       2       0  ok
+head tilt                      2       0  ok
+sideways glance                8       0  ok
+arm raise (shoulder)           3       0  ok
+arm forward (shoulder)         1       1  ok
+arm to body (shoulder)         0       0  ok
+elbow bend                     0       1  ok
+hip forward                    0       3  ok
+hip back                       3       0  ok
+hip out                        0       1  ok
+knee bend                      0       0  ok
+walk step                      0       0  ok
+wave                           5       0  ok
+lift rod (both hands)          2       0  ok
+sit on bench                   6       1  ok
+seated, hands on knees         8       1  ok
+fishing (seated, rod held out)    10       1  ok
+casting (overhead swing)       2       0  ok
+two-handed rod handling        2       0  ok
+untangling line                2       0  ok
+waving hello                   5       0  ok
+shifting along the bench       6       2  ok
+rest -> walk step                  0/0 | 0/0 | 0/0
+rest -> wave                       0/0 | 3/0 | 5/0
+rest -> sit on bench               0/0 | 9/0 | 6/0 | 6/1
+sit on bench -> seated, hands on knees 6/1 | 6/1 | 8/1
+rest -> fishing (seated, rod held out) 0/0 | 10/0 | 8/0 | 10/1
+two-handed rod handling -> casting (overhead swing) 2/0 | 1/0 | 2/0
+ok   every bone a motion turns exists in the model
+ok   all 23 motions keep the skin whole
+ok   all 6 transitions stay whole at every step
+{"motions": {"head turn": [15, 0, true], "head nod": [2, 0, true], "head tilt": [2, 0, true], "sideways glance": [8, 0, true], "arm raise (shoulder)": [3, 0, true], "arm forward (shoulder)": [1, 1, true], "arm to body (shoulder)": [0, 0, true], "elbow bend": [0, 1, true], "hip forward": [0, 3, true], "hip back": [3, 0, true], "hip out": [0, 1, true], "knee bend": [0, 0, true], "walk step": [0, 0, true], "wave": [5, 0, true], "lift rod (both hands)": [2, 0, true], "sit on bench": [6, 1, true], "seated, hands on knees": [8, 1, true], "fishing (seated, rod held out)": [10, 1, true], "casting (overhead swing)": [2, 0, true], "two-handed rod handling": [2, 0, true], "untangling line": [2, 0, true], "waving hello": [5, 0, true], "shifting along the bench": [6, 2, true]}, "transitions": {"rest -> walk step": [[0, 0, true], [0, 0, true], [0, 0, true]], "rest -> wave": [[0, 0, true], [3, 0, true], [5, 0, true]], "rest -> sit on bench": [[0, 0, true], [9, 0, true], [6, 0, true], [6, 1, true]], "sit on bench -> seated, hands on knees": [[6, 1, true], [6, 1, true], [8, 1, true]], "rest -> fishing (seated, rod held out)": [[0, 0, true], [10, 0, true], [8, 0, true], [10, 1, true]], "two-handed rod handling -> casting (overhead swing)": [[2, 0, true], [1, 0, true], [2, 0, true]]}, "ok": true}

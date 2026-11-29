@@ -831,7 +831,7 @@
       "label": "Angler replacement candidate (CH-01-P2)",
       "kind": "resident-candidate",
       "resident": "angler",
-      "status": "rigged",
+      "status": "validated",
       "replaces": "resident-angler",
       "sheet": {
         "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
@@ -888,7 +888,8 @@
         "2026-11-29 rig submitted (01a226fc)",
         "2026-11-29 rig succeeded, 5 credits",
         "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 2cc14604050d",
-        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 f4587e70ef01"
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 f4587e70ef01",
+        "2026-11-29 validated"
       ],
       "accessory_references": {
         "CH-01-A1": {
