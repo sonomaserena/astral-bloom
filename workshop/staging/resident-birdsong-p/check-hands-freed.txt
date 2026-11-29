@@ -1,0 +1,36 @@
+motion                      torn crushed
+head turn                     28       1  FAIL
+head nod                      11       2  ok
+head tilt                      2       1  ok
+sideways glance                8       1  ok
+arm raise (shoulder)          47       0  FAIL
+arm forward (shoulder)        23       0  ok
+arm to body (shoulder)         0       0  ok
+elbow bend                     4       0  ok
+hip forward                   72       0  FAIL
+hip back                       2       2  ok
+hip out                        5       0  ok
+knee bend                      0       0  ok
+walk step                     28       0  FAIL
+wave                          70       0  FAIL
+lift rod (both hands)         48       0  FAIL
+sit on bench                 744      24  FAIL
+seated, hands on knees       790      24  FAIL
+knitting                      35       1  FAIL
+raising a teacup              30       0  FAIL
+peering through the telescope    52       0  FAIL
+storytelling, finger raised    28       0  FAIL
+laughing, hands to chest      38       1  FAIL
+looking over her glasses      49       2  FAIL
+sitting at her chair         744      24  FAIL
+rest -> walk step                  2/0 | 10/1 | 28/0!
+rest -> wave                       6/0 | 23/0 | 70/0!
+rest -> sit on bench               64/0! | 323/5! | 558/8! | 744/24!
+sit on bench -> seated, hands on knees 753/24! | 764/25! | 790/24!
+rest -> knitting                   3/0 | 13/0 | 35/1!
+rest -> raising a teacup           5/0 | 6/0 | 30/0!
+rest -> sitting at her chair       64/0! | 323/5! | 558/8! | 744/24!
+ok   every bone a motion turns exists in the model
+FAIL all 24 motions keep the skin whole
+FAIL all 7 transitions stay whole at every step
+{"motions": {"head turn": [28, 1, false], "head nod": [11, 2, true], "head tilt": [2, 1, true], "sideways glance": [8, 1, true], "arm raise (shoulder)": [47, 0, false], "arm forward (shoulder)": [23, 0, true], "arm to body (shoulder)": [0, 0, true], "elbow bend": [4, 0, true], "hip forward": [72, 0, false], "hip back": [2, 2, true], "hip out": [5, 0, true], "knee bend": [0, 0, true], "walk step": [28, 0, false], "wave": [70, 0, false], "lift rod (both hands)": [48, 0, false], "sit on bench": [744, 24, false], "seated, hands on knees": [790, 24, false], "knitting": [35, 1, false], "raising a teacup": [30, 0, false], "peering through the telescope": [52, 0, false], "storytelling, finger raised": [28, 0, false], "laughing, hands to chest": [38, 1, false], "looking over her glasses": [49, 2, false], "sitting at her chair": [744, 24, false]}, "transitions": {"rest -> walk step": [[2, 0, true], [10, 1, true], [28, 0, false]], "rest -> wave": [[6, 0, true], [23, 0, true], [70, 0, false]], "rest -> sit on bench": [[64, 0, false], [323, 5, false], [558, 8, false], [744, 24, false]], "sit on bench -> seated, hands on knees": [[753, 24, false], [764, 25, false], [790, 24, false]], "rest -> knitting": [[3, 0, true], [13, 0, true], [35, 1, false]], "rest -> raising a teacup": [[5, 0, true], [6, 0, true], [30, 0, false]], "rest -> sitting at her chair": [[64, 0, false], [323, 5, false], [558, 8, false], [744, 24, false]]}, "ok": false}
