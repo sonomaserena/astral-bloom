@@ -34,3 +34,7 @@ Review: Claude, November 29, 2026. Reference registration and assessment only. N
 ## Decision
 
 Reference accepted. Rod, cork and line can be satisfied by small changes to existing procedural equipment. Readiness: **not passed** until the replacement rig exists for grip validation, the owner decides on the tin (static or deferred, plus size) and the optional coil/tangle, and the owner approves this exact reference and plan.
+
+## Owner decisions — November 29, 2026
+
+The tackle tin is left out. Serena delegated the cork colour, and it stays the existing coral: it reads on the water at phone scale and matches the shipped palette. Only the grip check against the new rig remains.

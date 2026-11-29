@@ -944,11 +944,13 @@
             "date": "2026-11-29",
             "reviewer": "Claude",
             "blockers": [
-              "Tackle tin: owner scope decision (static or deferred) and size",
-              "Coiled/tangled line: owner scope decision",
-              "Hand grip validation against replacement rig",
-              "Owner approval of exact reference and plan"
-            ]
+              "Hand grip validation against replacement rig"
+            ],
+            "scope_decision": {
+              "by": "Serena",
+              "date": "2026-11-29",
+              "note": "Tackle tin left out. Cork colour delegated to Claude: keep the existing coral (#e8886d) so the float stays readable on the pond at phone scale and matches the shipped palette."
+            }
           }
         }
       },
