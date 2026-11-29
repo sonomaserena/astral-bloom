@@ -887,7 +887,8 @@
         "2026-11-29 remesh succeeded, 5 credits",
         "2026-11-29 rig submitted (01a226fc)",
         "2026-11-29 rig succeeded, 5 credits",
-        "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 2cc14604050d"
+        "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 2cc14604050d",
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 f4587e70ef01"
       ],
       "accessory_references": {
         "CH-01-A1": {
@@ -1129,8 +1130,8 @@
       },
       "model": {
         "path": "workshop/staging/resident-angler-p2/model.glb",
-        "sha256": "2cc14604050d91ac21cef75fa47cdada65c8a014b16eae8874ea96e400aa9921",
-        "bytes": 1271252
+        "sha256": "f4587e70ef01bbe7c0f70a9125de39f173e13521e768c3929c773dfb01b28605",
+        "bytes": 1346160
       },
       "remeshed": {
         "path": "workshop/staging/resident-angler-p2/remeshed.glb",
@@ -1147,6 +1148,14 @@
           "target": "model",
           "from_sha256": "5eb38ef92318a4a6ca00d163f1c63f48fae4e2fd6ad9c15a3118e19b439ccd98",
           "to_sha256": "2cc14604050d91ac21cef75fa47cdada65c8a014b16eae8874ea96e400aa9921"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_free_hands.py",
+          "what": "free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh",
+          "target": "model",
+          "from_sha256": "2cc14604050d91ac21cef75fa47cdada65c8a014b16eae8874ea96e400aa9921",
+          "to_sha256": "f4587e70ef01bbe7c0f70a9125de39f173e13521e768c3929c773dfb01b28605"
         }
       ]
     },
@@ -1363,7 +1372,8 @@
         "2026-11-29 remesh succeeded, 5 credits",
         "2026-11-29 rig submitted (01a226fd)",
         "2026-11-29 rig succeeded, 5 credits",
-        "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 a287fd07e877"
+        "2026-11-29 local edit (humanoid_rest.py) on model: normalise Meshy's biped rig: 0.01 armature scale folded into bone positions, rest rotations removed, inverse bind matrices rebuilt, baked clip removed; mesh, weights and bone names unchanged; new sha256 a287fd07e877",
+        "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh; new sha256 0e490ead030d"
       ],
       "accessory_references": {
         "CH-02-A1": {
@@ -1614,8 +1624,8 @@
       },
       "model": {
         "path": "workshop/staging/resident-birdsong-p/model.glb",
-        "sha256": "a287fd07e877ead35d6df9f988b21f2e72a7e198577e81f4a63c6f7501c5290c",
-        "bytes": 1717740
+        "sha256": "0e490ead030d9ac0a883f8c992c966410053c171916d6e99f5532bb604952d65",
+        "bytes": 1790264
       },
       "remeshed": {
         "path": "workshop/staging/resident-birdsong-p/remeshed.glb",
@@ -1632,6 +1642,14 @@
           "target": "model",
           "from_sha256": "ab316770f9b344a988d85b30900ba1d855e19ee9b092a9386996828145e08035",
           "to_sha256": "a287fd07e877ead35d6df9f988b21f2e72a7e198577e81f4a63c6f7501c5290c"
+        },
+        {
+          "date": "2026-11-29",
+          "script": "workshop/fixes/humanoid_free_hands.py",
+          "what": "free the arms below the armpit: cut any shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015; re-derived from this mesh",
+          "target": "model",
+          "from_sha256": "a287fd07e877ead35d6df9f988b21f2e72a7e198577e81f4a63c6f7501c5290c",
+          "to_sha256": "0e490ead030d9ac0a883f8c992c966410053c171916d6e99f5532bb604952d65"
         }
       ]
     },
