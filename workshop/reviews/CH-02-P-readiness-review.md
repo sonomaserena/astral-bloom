@@ -1,0 +1,38 @@
+# CH-02-P — Mrs. Birdsong production turnaround: readiness review
+
+Review: Claude, November 29, 2026. Formal PRARP review of the body-only base. Accessories (glasses, seasonal hats, telescope, knitting kit, cup) are out of scope here and will be reviewed on their own sheet. Not owner approval; nothing generated.
+
+## Evidence
+
+- Candidate: `CH-02-P-Mrs-Birdsong-Production-Turnaround.png`, supplied by the owner November 29, 2026. 3072 × 1536 RGB PNG, 5,118,438 bytes, SHA-256 `0d501e0c8cb330faa21bd7f1df3289c5d65c2b901b0da5eb3eaf51ca65c58159`. Not yet in the repository.
+- Layout: three panels, 1024 px each (front, side facing right, back). Figure spans roughly y 52–1368 with side margins of about 90 px. Panel boundaries still need to be confirmed before proposing crop boxes.
+- Canon: CH-02 (`9e590a51…ff7f`). Plan of record: PRARP §3 founding residents, CH-02-P.
+- Live asset: `resident-birdsong` is integrated. Its Meshy model needed `humanoid_free_hands.py` because the sleeves were fused to the torso, plus seated correctives. Avoiding that repair is the main reason this sheet exists.
+- Measurements: background-difference mask, row by row, on the front and back panels at full resolution.
+
+## Checks
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| common.canonical_scope | Pass | Honey hair going silver, two yarn buns, pale skin, oversized lavender cable knit with lilac ribbing and turtleneck, sage felt trousers with stitched seams, brown felt boots. Hatless and glasses-free, as the CH-02-P plan requires. No added items. |
+| common.views_crop_ready | Pass with minor notes | Distinct front, true profile and back views at matching pose and scale, plain background, even light, no labels or props. Minor issues: soft cast shadows on the floor that merge with the soles. In the profile, the near bun sits further back on the crown than the front view implies. Neither one blocks the review. |
+| common.parts_not_fused | **Fail** | In both front and back views, the inner sleeve sits against the sweater body from the armpit down to the cuff. Negative space first appears only at the cuffs, about 10–30 px at full resolution, roughly 1–2% of figure height. Above that, sleeve and torso form a single silhouette. This is the condition that fused the live model. |
+| common.plan_resolved | Pass (proposed) | Meshy mesh-only base, biped rig. Hair and buns are fixed on the base, and the small ear tendrils can merge or drop. Glasses and the four seasonal hats are separate and fitted to the head bone. Telescope, knitting kit and cup stay independent. The existing hat anchors and Button's perch must transfer to the new head. Match current scale and ground origin. |
+| common.profile_checks_no_blockers | **Fail** | Blocked by the A-pose and fusion results. |
+| humanoid.a_pose | **Fail** | Arms are about 30° from vertical, below the 35–45° target. Elbows and hands are relaxed and consistent, but the sleeves do not read as separate from the torso. |
+| humanoid.legs_separated | Pass | The gap between the trouser legs is continuous from the crotch (about y 1010) to the boots. It is narrow at the top (7–12 px) and widens to 35–45 px at the boots. The boots are separate down to the floor shadow. |
+| humanoid.cuffs_hems_clearance | Pass for reference | Rolled cuffs, hands, hem rib and trouser hems are all distinct. The bulky sweater covers her hips. Seated folding remains a corrective risk, just as on the live model. |
+| humanoid.accessories_documented | Pass | This plate is deliberately body-only. The accessory sheet will cover the rest. |
+| humanoid.pose_tests_identified | Pass | Stand, walk, sit, arm raise and reach. Then the CH-02 gesture targets that stay in existing behavior: peering, storytelling with a raised finger, laughing, looking over her glasses. Also check hat-swap fit, glasses fit, and the existing hill telescope stance at mobile scale. No new routines. |
+
+## Decision
+
+**Not ready. One targeted revision.** Everything except the arms is ready. Redraw the front and back views with:
+
+- arms at about 40° from vertical;
+- a clear background gap under each sleeve from the armpit to the cuff;
+- identity, sweater volume and proportions unchanged.
+
+Ideally, also drop the floor shadow and keep the profile's bun placement consistent with the front view. Keep the side view unless the redraw changes it.
+
+Then add the revised plate to the repository with a verified hash, register it as an isolated candidate next to the live `resident-birdsong`, and send it for owner approval of the exact reference, plan and crops. The integrated model, its approvals and the legacy pins are untouched.
