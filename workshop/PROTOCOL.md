@@ -72,6 +72,13 @@ Two sockets hang carried objects: `beak` on the head (the sealed letter) and `cl
 
 **Full wing articulation is a requirement.** If the fused sculpt can't fly without tearing (the synthetic test bird can't: flight tears about 65 edges while every other gesture passes), the fallback keeps the same skeleton. The sculpted wings are pressed into the body with a local fix on the base. The wing joints become `"skin": false`, and the game hangs procedural felt wings on them, the way the hatchlings' wings are built. Serena chooses the fallback from the measurements, and the bone names the game drives don't change.
 
+**Procedural parts on attach-only joints.** When a spec has a `procedural_wings` block, `articulate` builds `wings.glb` with [`procedural_wings.py`](procedural_wings.py): one felt-pillow wing per side, laid over the patch where the sculpted wing stood, hinged at its root. The wing joint's pivot sits on that root. Each wing carries `wrap_1` … `wrap_N` morph targets: the same wing slid forward around the body in even stages. A pose's `"wrap"` (0 to 1) blends between neighbouring stages, which lets the wings hug the belly to clutch or sleep without cutting through it. The joint's turn applies on top. In every motion and every transition step, the manifest then checks two things about each wing:
+
+- Its root stays within 0.06 of the body.
+- At most 25 of its points lie deeper than 0.03 inside the body's outline, as seen from the wings' `centre`.
+
+It also records how close each wing comes to every socket. `renders/poses.png` draws the wings in place. The game builds the same wings from the same file: one mesh per wing hung on its joint, with the wrap stages as morph targets.
+
 **A beak for later.** Button's first beak is solid: his chirps and scolding come from head movement, the puff and his voice. An opening beak can come later as an eleventh joint, `beak`, a child of `head` with a region over the beak. Opening it cleanly may also need the lower beak separated from the head on the base. Adding it changes the model's hash, so it needs a fresh shape approval. It renames nothing, so game code written for the ten joints keeps working. The name `beak` is reserved for it.
 
 **Tests.** `python3 workshop/tests/test_articulation.py` (about a minute, no network, no credits) covers it end to end:
