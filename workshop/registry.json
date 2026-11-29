@@ -760,7 +760,7 @@
       },
       "candidate_reference": {
         "id": "CH-01-P2",
-        "state": "visual-review-passed-upload-and-approval-pending",
+        "state": "uploaded-hash-verified-approval-pending",
         "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
         "sha256": "a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c",
         "pixels": [
@@ -817,17 +817,229 @@
             "sha256": "e8bb84c5cb7e7a3f9f1a22608277fe8d24e931d766459fc100a0d06b8a2e71c0"
           }
         ],
-        "note": "Candidate metadata and visual review only. Image assembled losslessly; upload and formal gate approval pending. Do not replace the live sheet, model, approvals or legacy pin. No production authorized.",
+        "note": "Uploaded 2026-11-29; repository bytes match the registered sha256, size and 3258 x 1448 dimensions. Isolated as resident-angler-p2. Do not replace the live sheet, model, approvals or legacy pin. No production authorized.",
         "review": {
           "path": "workshop/reviews/CH-01-P2-readiness-review.md",
           "result": "visual-pass",
           "blockers": [
-            "Repository candidate image upload and SHA-256 verification",
-            "Isolate replacement candidate from current integrated asset",
             "Owner approval of exact production reference and plan; crop approval; authorized generation"
           ],
           "note": "Minor side-profile foot/depth variation accepted at illustration scale; no mesh or rig validation yet."
+        },
+        "isolated_as": "resident-angler-p2"
+      }
+    },
+    "resident-angler-p2": {
+      "label": "Angler replacement candidate (CH-01-P2)",
+      "kind": "resident-candidate",
+      "resident": "angler",
+      "status": "planned",
+      "replaces": "resident-angler",
+      "sheet": {
+        "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
+        "sha256": "a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c",
+        "kind": "production turnaround",
+        "pixels": [
+          3258,
+          1448
+        ]
+      },
+      "concept_sheet": {
+        "path": "docs/visual-references/characters/CH-01-The-Angler.png",
+        "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075"
+      },
+      "crops": {
+        "size": 768,
+        "boxes": {
+          "front": [
+            0,
+            0,
+            1086,
+            1448
+          ],
+          "side": [
+            1086,
+            0,
+            2172,
+            1448
+          ],
+          "back": [
+            2172,
+            0,
+            3258,
+            1448
+          ]
+        },
+        "note": "Proposed boxes from the assembled plate; owner crop approval pending."
+      },
+      "target_triangles": 12000,
+      "rig": "biped",
+      "history": [
+        "2026-11-29 isolated candidate registered from verified CH-01-P2 upload; the integrated resident-angler, its approvals and the legacy release pin are unchanged. Nothing generated."
+      ],
+      "accessory_references": {
+        "CH-01-A1": {
+          "label": "Straw hat and ribbon",
+          "path": "docs/visual-references/characters/CH-01-A1-The-Angler-Straw-Hat.png",
+          "sha256": "5473aee5bdf0cc07b95ff16c038d57b1802b13233f067de8710b61915fa9756f",
+          "pixels": [
+            1536,
+            1024
+          ],
+          "bytes": 3015079,
+          "provenance": "Supplied by Serena 2026-11-29 in the Angler replacement package. Drawn approval badge is decorative.",
+          "production_readiness": {
+            "profiles": [
+              "wearable"
+            ],
+            "method": "procedural",
+            "canonical": {
+              "path": "docs/visual-references/characters/CH-01-The-Angler.png",
+              "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075",
+              "approval": "docs/visual-references/characters/README.md (CH-01 owner approved)"
+            },
+            "reference": {
+              "path": "docs/visual-references/characters/CH-01-A1-The-Angler-Straw-Hat.png",
+              "sha256": "5473aee5bdf0cc07b95ff16c038d57b1802b13233f067de8710b61915fa9756f"
+            },
+            "review": "workshop/reviews/CH-01-A1-readiness-review.md",
+            "date": "2026-11-29",
+            "reviewer": "Claude",
+            "blockers": [
+              "Replacement body mesh needed for fit validation",
+              "Owner approval of exact reference and plan"
+            ]
+          }
+        },
+        "CH-01-A2": {
+          "label": "Fishing equipment",
+          "path": "docs/visual-references/characters/CH-01-A2-The-Angler-Fishing-Equipment.png",
+          "sha256": "3962e9151b03f309886eaabe7c3d1425d78ed1d58a833085d2cebe90852aa2e3",
+          "pixels": [
+            1536,
+            1024
+          ],
+          "bytes": 2517277,
+          "provenance": "Supplied by Serena 2026-11-29 in the Angler replacement package. Drawn approval badge and scale vignette are non-authoritative; canonical CH-01 proportions govern.",
+          "production_readiness": {
+            "profiles": [
+              "prop"
+            ],
+            "method": "procedural",
+            "canonical": {
+              "path": "docs/visual-references/characters/CH-01-The-Angler.png",
+              "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075",
+              "approval": "docs/visual-references/characters/README.md (CH-01 owner approved)"
+            },
+            "reference": {
+              "path": "docs/visual-references/characters/CH-01-A2-The-Angler-Fishing-Equipment.png",
+              "sha256": "3962e9151b03f309886eaabe7c3d1425d78ed1d58a833085d2cebe90852aa2e3"
+            },
+            "review": "workshop/reviews/CH-01-A2-readiness-review.md",
+            "date": "2026-11-29",
+            "reviewer": "Claude",
+            "blockers": [
+              "Tackle tin: owner scope decision (static or deferred) and size",
+              "Coiled/tangled line: owner scope decision",
+              "Hand grip validation against replacement rig",
+              "Owner approval of exact reference and plan"
+            ]
+          }
         }
+      },
+      "production_readiness": {
+        "profiles": [
+          "humanoid"
+        ],
+        "method": "meshy",
+        "canonical": {
+          "path": "docs/visual-references/characters/CH-01-The-Angler.png",
+          "sha256": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075",
+          "approval": "docs/visual-references/characters/README.md (CH-01 owner approved)"
+        },
+        "reference": {
+          "path": "docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png",
+          "sha256": "a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c"
+        },
+        "checks": {
+          "common.canonical_scope": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "common.views_crop_ready": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "common.parts_not_fused": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "common.plan_resolved": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "humanoid.a_pose": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "humanoid.legs_separated": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "humanoid.cuffs_hems_clearance": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "humanoid.accessories_documented": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "humanoid.pose_tests_identified": {
+            "result": "pass",
+            "evidence": "workshop/reviews/CH-01-P2-readiness-review.md"
+          },
+          "common.profile_checks_no_blockers": {
+            "result": "pending",
+            "evidence": "owner approval, crop approval and generation authorization outstanding"
+          }
+        },
+        "plan": {
+          "rig": "biped",
+          "actions": [
+            "stand",
+            "walk",
+            "sit",
+            "arm raise/reach",
+            "rod lift",
+            "bench shuffle"
+          ],
+          "components": [
+            {
+              "name": "straw hat and ribbon",
+              "attachment": "Head bone",
+              "method": "procedural (CH-01-A1)"
+            },
+            {
+              "name": "rod, line, cork",
+              "attachment": "LeftHand bone / pond",
+              "method": "existing procedural (CH-01-A2)"
+            },
+            {
+              "name": "bench",
+              "attachment": "dock",
+              "method": "LM-09 scope"
+            }
+          ],
+          "scale": "match current integrated Angler size and ground origin",
+          "collision": "unchanged"
+        },
+        "reviewer": "ChatGPT (visual), Claude (registration)",
+        "date": "2026-11-29",
+        "blockers": [
+          "Owner approval of exact CH-01-P2 reference and plan",
+          "Crop approval",
+          "Separately authorized Meshy generation"
+        ]
       }
     },
     "resident-birdsong": {

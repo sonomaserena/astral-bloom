@@ -4,7 +4,7 @@ Review: ChatGPT, November 28, 2026. Candidate only; not owner production approva
 
 ## Evidence
 
-Canonical design CH-01: docs/visual-references/characters/CH-01-The-Angler.png, SHA-256 ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075; approved character design, retained unchanged. Candidate: docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png, SHA-256 a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c, 3258 × 1448 RGB PNG, 4,845,801 bytes. All three 1086 × 1448 source views verified pixel-identical to their respective assembled crops (front, side, back, no stretching). Candidate bytes were inspected locally; repository upload is pending.
+Canonical design CH-01: docs/visual-references/characters/CH-01-The-Angler.png, SHA-256 ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075; approved character design, retained unchanged. Candidate: docs/visual-references/characters/CH-01-P2-The-Angler-Production-Turnaround.png, SHA-256 a1ab2b9c068f00ccfde11b57415d26e358f0fe7e3590ea93e45c8f07f7b75d9c, 3258 × 1448 RGB PNG, 4,845,801 bytes. All three 1086 × 1448 source views verified pixel-identical to their respective assembled crops (front, side, back, no stretching). Uploaded November 29, 2026; repository bytes verified identical to this hash, size and dimension (no discrepancy).
 
 ## Review against PRARP
 
@@ -27,4 +27,4 @@ Method: Meshy, mesh-only. Rig: biped. Inspect initial neutral mesh for unwanted 
 
 ## Decision
 
-Visual candidate accepted with the noted small profile discrepancy; no further reference revision recommended. Full production readiness remains BLOCKED pending repository image upload with exact hash, isolated candidate registry entry with approved review and crop record, owner approval of this exact reference/plan and separately authorized generation. This document does not change the integrated asset, its live model, its sheet, its approvals or the legacy release baseline. Do not promote this review into a passing automated record until pending requirements are resolved.
+Visual candidate accepted with the noted small profile discrepancy; no further reference revision recommended. Full production readiness remains BLOCKED pending isolated candidate registry entry with approved review and crop record, owner approval of this exact reference/plan and separately authorized generation. This document does not change the integrated asset, its live model, its sheet, its approvals or the legacy release baseline. Do not promote this review into a passing automated record until pending requirements are resolved.
