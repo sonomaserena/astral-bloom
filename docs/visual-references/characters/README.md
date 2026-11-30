@@ -28,7 +28,7 @@ There are two kinds of sheet here.
 - **Concept sheets** (CH-01, CH-02 and so on) are the canonical character designs. They settle how a character looks, what they wear and how they move. They are never replaced.
 - **Production turnarounds** carry a `-P` suffix (CH-01-P). Each is drawn from its concept sheet for one job only: giving Meshy clean front, side and back views of the body, with nothing held, overlapping or drawn alongside. A production turnaround changes no design decision. If it ever disagrees with its concept sheet, the concept sheet wins, and the turnaround is redrawn rather than the design changed.
 
-For new production and replacement models, [PRARP](../../../workshop/PRODUCTION-READINESS.md) requires a passing asset-type readiness review and separate owner approval of the exact production reference and plan. Concept approval alone does not clear this gate. In particular, humanoids require a rigging-friendly neutral A-pose with clear arm, hand and leg separation. CH-01-P2 and CH-02-P are proposed new turnarounds; no generation is authorized by this note. Existing canonical designs remain unchanged.
+For new production and replacement models, [PRARP](../../../workshop/PRODUCTION-READINESS.md) requires a passing asset-type readiness review and separate owner approval of the exact production reference and plan. Concept approval alone does not clear this gate. In particular, humanoids require a rigging-friendly neutral A-pose with clear arm, hand and leg separation. CH-01-P2 remains a proposed new turnaround in this index. CH-02's later reference work is tracked below; its exact production inputs are not yet registered and approved for the CharacterForge replacement. No generation is authorized by this note. Existing canonical designs remain unchanged.
 
 When a character has a production turnaround, the Asset Workshop crops from it instead of the concept sheet. Every rule in the exception above applies to it just the same.
 
@@ -64,6 +64,19 @@ When a character has a production turnaround, the Asset Workshop crops from it i
 - The four seasonal hats as the game's spring, summer, autumn and winter states: rose felt with a flower, honey straw with a green bow, a mulberry knit beret, and a slate-blue knit hat with a pompom.
 - The gesture row as animation and expression targets: peering, storytelling with a raised finger, laughing, knitting, raising a teacup, looking over her glasses.
 - Pink yarn and needles at her chair.
+
+#### CH-02 production-reference reconciliation · November 29, 2026
+
+The existing workshop registry and approved model retain their original CH-02 source, crop hashes, shape approval and model hash. Do not rewrite these historical records. The later design work in ChatGPT introduced the following supplemental references for a future replacement:
+
+| Reference | Intended scope | Registration status |
+| --- | --- | --- |
+| CH-02-P | Matching front, side and back production turnaround | Created in design conversation; exact final image, path and hash not verified in this repository |
+| CH-02-P2 | Simplified rig-friendly A-pose, increased sleeve clearance, shallower cable relief, removable glasses and hats | Exact final image(s), views, hash and approval record require verification |
+| CH-02-A1 | Four seasonal hats, fitted to her two-bun hairstyle | Design plan approved in conversation; exact final image and hash require registration |
+| CH-02-A2 | Separate brass glasses, telescope, pink-yarn knitting kit and teacup | Design plan approved in conversation; exact corrected image and hash require registration; glasses stay worn during knitting, tea and telescope use, with telescope aligned to one eye |
+
+These are documentation references, not runtime artwork. Register the original final PNGs without altering their pixels, record file SHA-256 and actual dimensions, check identity and component boundaries against canonical CH-02, and review the exact reference set against PRARP for the proposed CharacterForge modular construction method. The owner must approve the exact references and plan before production. Do not treat conversation-level design approval as that gate. See [CF-08 reconstruction plan](https://github.com/sonomaserena/character-forge/blob/main/library/birdsong-reconstruction-plan.md). No new reference generation, paid generation, replacement registry entry or integration is authorized by this reconciliation.
 
 ### CH-03 transfer details
 
