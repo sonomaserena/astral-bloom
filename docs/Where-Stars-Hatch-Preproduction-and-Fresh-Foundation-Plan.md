@@ -1,0 +1,169 @@
+# Where Stars Hatch — Preproduction & Fresh Foundation Plan
+
+**Strategic development plan · November 30, 2026**
+
+A practical roadmap for moving from a living research prototype to an independently conceived production game, informed by evidence, deliberate engineering and a clear creative vision.
+
+**Current decision:** begin with the full Astral Bloom audit. Preserve the existing game. Make technology and implementation decisions only after research and feasibility work.
+
+## Purpose
+
+Where Stars Hatch is a mobile-first cozy life simulation about two birth moments, a unique companion and a handcrafted miniature universe. The goal of preproduction is to establish a foundation capable of delivering that experience with compelling gameplay, a distinctive Celestial Folkcraft aesthetic, maintainable systems and reliable device performance.
+
+## Project roles
+
+| Project | Role |
+| --- | --- |
+| Astral Bloom | Living research prototype; playable experiments, development history and retrospective evidence. |
+| Where Stars Hatch | Future production project with its own design, architecture, terminology and milestones. |
+| CharacterForge | Reusable character engineering knowledge, tools and assets, subject to suitability and rights review. |
+| Software Foundry | Technical research, resource evaluation and reusable knowledge. |
+
+**Status:** planning direction approved in discussion. This document records the plan; it does not establish a new repository, authorize spending, choose an engine, or begin the full audit.
+
+*Repository copy of the November 30 Word document, with its content and section order preserved in Markdown. The owner subsequently authorized recording the plan here for cross-chat continuity. The original document's statement that no repository or deployment changes were part of its delivery refers to the original Word export. This archival copy does not change game implementation or deployment.*
+
+## 01 / Governing principle — Fresh Foundation Principle
+
+The production project must feel like a new game being deliberately developed for the first time. Research informs its decisions; the research prototype’s history remains in its own environment.
+
+### Knowledge transfer rules
+
+- Write original, standalone production specifications organized around current player needs, creative intent and verified engineering decisions.
+- Synthesize approved gameplay, characters, worldbuilding and art direction into a coherent new design corpus. Reevaluate each technical assumption, constraint and asset before adopting it.
+- Keep retrospective findings, old milestone numbers, discarded experiments, historical approvals and obsolete implementation details in Astral Bloom or a separate research archive.
+- Acknowledge Astral Bloom briefly as a research prototype in a project history or limited provenance register. Use source references when needed for verification, licensing, reproducibility or technical evidence.
+- Never bulk-import the existing blueprint, backlog, agent instructions, source tree or decision history as the production project’s default foundation.
+
+### Example of the intended writing standard
+
+| Historical framing (research archive) | Standalone production specification |
+| --- | --- |
+| “Astral Bloom used toon shading; we are replacing that system.” | “The material architecture supports authored textures, procedural surfaces and specialized fabric shading, with scalable mobile rendering.” |
+| “The old character pipeline had fused sleeves.” | “Garments are validated for clearance, deformation and intended motion before production acceptance.” |
+
+### Transfer acceptance test
+
+A developer unfamiliar with Astral Bloom must be able to understand the production specification, implement the relevant system and identify its acceptance criteria without reading the old project. Every imported component needs an explicit reason, provenance where applicable, compatibility evidence and appropriate approval.
+
+The specific rendering and garment examples above illustrate documentation style; they do not establish a selected engine, shader or mandatory modeling technique.
+
+## 02 / Delivery roadmap — Six phases of preproduction
+
+Proceed through evidence and decisions. Research can overlap when useful; production construction follows sufficient feasibility evidence. Avoid creating infrastructure for its own sake.
+
+| Phase | Work and deliverable | Decision / exit |
+| --- | --- | --- |
+| 1 · Retrospective | Full audit of Astral Bloom, related asset workflows and development experience. Evidence register, findings, successes, root-cause hypotheses and lessons. | Agree on the actual problems and priorities; separate measured facts from hypotheses. |
+| 2 · Industry research | Investigate professional game production, cozy/mobile design, graphics, character art, testing, tools and relevant production economics. | Produce actionable candidate methods and standards, with source and feasibility limits. |
+| 3 · Technology feasibility | Compare existing/restructured Three.js, Godot, Unity and other justified alternatives using representative experiments. | Choose a foundation based on actual quality, usability, performance, costs and delivery evidence. |
+| 4 · Production architecture | Create original system boundaries, data contracts, scene and asset workflows, platform and release strategy. | Review coherent architecture and risks; keep scope lean and decisions traceable. |
+| 5 · Production standards | Define art and asset benchmarks, engineering conventions, testing, privacy, accessibility, performance and approval processes. | Review actionable standards, flexible technical choices and practical acceptance criteria. |
+| 6 · Foundational playable build | Deliver a small, integrated playable experience validating the chosen foundation. | Assess actual gameplay, art, mobile performance and development workflow before committing to broader production. |
+
+### Activation and sequencing
+
+Phase 1 begins next, when the audit is requested. The subsequent phases are planned, not completed. A separate production repository can be created once useful for the approved preproduction work; its initial contents should be freshly authored. A separate Cloudflare site is an option for a web implementation, while native distribution may require different infrastructure.
+
+## 03 / Phase 1 assignment — Full retrospective & audit
+
+Purpose: establish what works, what has not worked, why it may have happened, and what the production foundation must address. The audit is read-only unless the owner explicitly authorizes a documentation or implementation change.
+
+### Evidence to inspect
+
+- Astral Bloom: latest main, README, AGENTS.md, refinement blueprint, North Star Charter, approved visual specifications, resident bibles, concept references, workshop protocols and readiness reports.
+- Actual source and tests: world.js, world HTML and supporting modules; chart calculations, save/share paths, server, build scripts, CI and deployment workflows. Trace dependencies and responsibilities rather than relying on file size alone.
+- Development history: relevant commits, issues and branches, release runs, regressions, prior decisions, corrective experiments and verified owner playtests. Record which evidence is historical, current or unavailable.
+- CharacterForge: master body, CF-08, hair and modular garment reports, asset formats, rig/weight/fit evidence, export and preview workflows. Software Foundry: applicable research and prior evaluations.
+- Existing deferred plans: visual fidelity, character artistry, and funding/publishing readiness. Examine actual process costs, repeated work, tool constraints and manual intervention when documented.
+
+### Audit method
+
+Pin repository revisions and build identities; inventory what is live, approved but unbuilt, experimental, superseded or unknown. Examine representative workflows end to end. For each finding record the evidence, observed impact, reproducibility, severity, probable cause, alternative explanations and the next discriminating test. Distinguish actual defects from intentional prototype shortcuts and future risks. Capture successful practices with the same rigor as failures.
+
+### Evidence handling
+
+Use synthetic chart fixtures for screenshots and testing. Keep real player birth records, credentials and invitation tokens out of findings. Distinguish code inspection, automated browser results, software-rendered graphics and actual device testing. Do not invent measurements or attribute failures to a cause without evidence. No paid experiments, production mutations or deployment during the audit without separate approval.
+
+## 04 / Phase 1 scope — Questions the audit must answer
+
+| Domain | Investigation |
+| --- | --- |
+| Architecture & maintainability | Where are system responsibilities coupled? How difficult is changing a material, resident behavior or interaction without affecting unrelated features? Which interfaces are missing? |
+| Rendering & environments | Inspect lighting, toon/outline paths, material overrides, authored textures, color handling, terrain, camera, culling and scaling. Determine which limits are demonstrated and which need experiments. |
+| Character production | Evaluate primitive player meshes, authored/modular assets, hair and garments, surface maps, rigging, skin weights, attachments, clipping and motion. Trace concept-to-runtime quality loss. |
+| Gameplay & experience | Map implemented vs planned loops, chart-linked meaning, onboarding, growth, discovery, resident activity, pacing and player attachment. Preserve successful interactions; identify usability and design gaps. |
+| Data & services | Review chart accuracy, persistence, save migration, optional sharing, security, privacy, offline behavior and server coupling. Determine reusable contracts and risks. |
+| Mobile & release | Review touch/HUD, load time, render budgets, device coverage, performance evidence, regression coverage and release integrity. Separate browser emulation from physical-device results. |
+| Production process | Review recurring rework, unclear approvals, asset readiness, handoffs, dependency decisions, tool/compute costs, documentation sprawl and strengths of existing practices. |
+| Commercial readiness | Review target platforms, funding readiness, asset provenance, AI disclosure and release model. Identify issues for later research without changing the approved business model. |
+
+Preliminary leads from the discussion: a concentrated world.js implementation, runtime material replacement, primitive player hair/clothes and CF-08’s texture-free export. These are leads to validate and contextualize, not a completed diagnosis or proof that the existing architecture must be abandoned.
+
+## 05 / Audit output — From findings to production knowledge
+
+### Phase 1 deliverables
+
+- Evidence inventory: pinned revisions, relevant files, release and playtest records, current capabilities and missing evidence.
+- Retrospective report: demonstrated successes, failures, bottlenecks, symptoms versus root causes, risk level and proposed follow-up tests.
+- Decision and reuse matrix: retain, adapt, replace, research further or discard. Include reasons, dependencies, rights and validation needs for each candidate.
+- Prioritized lessons and production requirements: convert evidence into practical outcomes; distinguish requirements from candidate solutions and optional methods.
+- Phase 2 research brief: explicit unresolved questions, credible starting sources and candidate technologies or professional workflows to investigate.
+
+### Finding record template
+
+| Field | Required content |
+| --- | --- |
+| Finding ID / domain | Concise identifier, issue or strength, affected workflow. |
+| Evidence | Exact revision, path, report, capture or test; observed / measured / reported / inferred / untested. |
+| Impact & cause | Player or production impact, severity, demonstrated cause or hypotheses, counterevidence. |
+| Lesson & next action | Production requirement or research question, proposed comparison, reuse decision and owner review where needed. |
+
+### Completion criteria
+
+Cover every audit domain; explain major tradeoffs and successful solutions; account for incomplete evidence; prioritize the issues by impact on gameplay, visual quality, delivery efficiency and player trust. The owner reviews the findings before advancing. Keep historical analysis in the research environment, then synthesize only relevant, validated knowledge into future production decisions.
+
+A successful audit may conclude that some existing systems are excellent, others need reconstruction, and others require a different technology. Rebuilding is a possible outcome, not an assumed conclusion.
+
+## 06 / Later phases — Research, architecture & standards
+
+### Phase 2 · Professional industry research
+
+Research production workflows for stylized cozy mobile games, art direction and visual benchmarks, modular characters, sculpted/card/strand/hybrid hair, garment fit and texture baking, interactive world systems, animation, lighting, audio and mobile optimization. Consult primary documentation, technical-art talks, postmortems, academic work, Research Architect and Software Foundry as appropriate. Check licensing, current versions, cost, platform fit and tool availability.
+
+### Phase 3 · Feasibility comparisons
+
+Compare existing and restructured web approaches against suitable native engines (including Godot and Unity where justified). Use the same small scene, appearance target, interactions and synthetic chart data. Evaluate visual fidelity, art and animation workflows, iteration effort, hardware/authoring requirements, AI-assisted development practicality, engine/export constraints, accessibility, mobile performance, distribution, ongoing costs and portability. Record negative results and unavailable test hardware. Choose the strongest practical foundation; engine migration is not presumed.
+
+### Phase 4 · Architecture
+
+Design standalone systems for gameplay, characters and wardrobe, world and resident behavior, chart calculations and personalization, interface/input/camera, audio, rendering/materials, persistence and optional networking. Establish clear data contracts, deterministic fixtures where useful, asset interchange and ownership of state. Prefer small cohesive modules and testable boundaries; introduce abstractions only when they solve a demonstrated need.
+
+### Phase 5 · Standards
+
+Define production art targets at normal play distance and close-up, asset fit and animation validation, material and import flexibility, device-specific performance budgets, accessible UI, save compatibility, data minimization, secure sharing, repeatable build/release and owner review. Keep existing approved gameplay principles, while allowing any technical method or prior restriction to be challenged by evidence. Review actual visual and playable output, not just implementation completion.
+
+### Decisions that remain open
+
+Engine, renderer, programming language, native/web distribution, asset authoring methods, shader design, reuse strategy, budget and schedule remain to be determined. No numeric performance threshold, tool purchase or staffing commitment is approved by this plan.
+
+## 07 / First build & continuity — Validate before expanding
+
+### Phase 6 · Foundational playable experience
+
+Construct one coherent, bounded experience: one expressive character, one hatchling, one miniature environment, one meaningful interaction and one functioning chart-driven personalization mechanic. Select the exact scenario during feasibility and architecture review. Include practical navigation, representative materials and lighting, and enough persistence to exercise the chosen foundation where relevant.
+
+Acceptance should establish that the experience is inviting and understandable, that the visual target is attainable, that the workflow supports efficient development, and that actual target devices can run the experience reliably. Measure against the agreed baseline and budget; distinguish owner acceptance from automated verification. If a candidate fails, adjust or revisit the foundation while preserving the research prototype.
+
+### Project boundaries and safeguards
+
+- Keep Astral Bloom intact and playable. Changes there remain separate research or existing approved development work; never silently treat it as the production repository.
+- Keep data stores, deployments and access controls isolated where appropriate. Do not share player data, secrets or production traffic by default. A future deployment requires its own approval and validation.
+- Maintain the independent and funded development pathways; the deferred funding plan remains available. Avoid delaying useful gameplay solely to meet an assumed pitch-quality requirement.
+- Use concise decision records and evidence registers. Keep production documentation current and standalone. Require meaningful gates for risk, rights, release and player experience; do not turn experimental methods into permanent constraints.
+
+### Next session: Phase 1 kickoff
+
+> Begin Phase 1 of the Where Stars Hatch Preproduction & Fresh Foundation Plan. Conduct the full read-only Astral Bloom retrospective, including relevant CharacterForge and Software Foundry evidence. Separate confirmed findings from hypotheses, identify successes and failures, and produce the audit deliverables and prioritized Phase 2 research brief. Do not create a new production repository, select an engine, or implement changes.
+
+Planning basis: the owner’s approved discussion of a separate research prototype, fresh production identity, retrospective-first approach, and six-phase preproduction sequence. This document organizes that discussion into an actionable plan and adds proposed audit records and review criteria for clarity.
