@@ -961,7 +961,7 @@ async function cf08Birdsong() {
     else if (/^hair/.test(name) || name === 'nose') cf08Line(o, .005);
   }
   const bones = Object.fromEntries(body.skeleton.bones.map(b => [originalNodeName(b), b]));
-  const r = {kind:'birdsong', cf08:true, model, body, bones, parts:{}, clips:gltf.animations, mixer:new T.AnimationMixer(model)};
+  const r = {kind:'birdsong', cf08:true, model, body, bones, meshes, parts:{}, clips:gltf.animations, mixer:new T.AnimationMixer(model)};
   r.face = ['eyeLeft','eyeRight','glintLeft','glintRight'].map(n => model.getObjectByName(n));
   if(r.face.some(m=>!m || m.morphTargetDictionary?.closed===undefined) || r.clips.length!==8)throw Error('CF-08 face or clips missing');
   r.blinkClock = -(2.5 + Math.random()*3.5); r.blinks = 0;
@@ -977,7 +977,7 @@ function updateCF08Face(r,dt) {
   if(t>.3){r.blinks++;r.blinkClock=-(2.5+Math.random()*3.5);}
 }
 function cf08State(r) {
-  const meshes=[];r.model.traverse(o=>{if(o.isMesh&&!o.userData.isOutline)meshes.push(o);});
+  const meshes=r.meshes; // original CF-08 primitives only; exclude the attached hat and Button.
   const perch=residentModels.button.rig?.model.parent;
   return {body:r.body.name,skinned:meshes.filter(m=>m.isSkinnedMesh).length,
     flatFelt:meshes.filter(m=>m.material.customProgramCacheKey()==='resident-felt-v1-flat').length,
