@@ -4,7 +4,7 @@
 
 A practical roadmap for moving from a living research prototype to an independently conceived production game, informed by evidence, deliberate engineering and a clear creative vision.
 
-**Current decision:** begin with the full Astral Bloom audit. Preserve the existing game. Make technology and implementation decisions only after research and feasibility work.
+**Current status (November 30, 2026): Phase 1 accepted and closed.** The [audit archive](../research/phase-1-audit/README.md) and [accepted closeout](../research/phase-1-audit/G-accepted-closeout.md) are the definitive retrospective record. Preserve the existing game. Next proposed action, when explicitly authorized: establish the separate production repository for Phase 2 research; engine and implementation choices remain open.
 
 ## Purpose
 
@@ -19,7 +19,7 @@ Where Stars Hatch is a mobile-first cozy life simulation about two birth moments
 | CharacterForge | Reusable character engineering knowledge, tools and assets, subject to suitability and rights review. |
 | Software Foundry | Technical research, resource evaluation and reusable knowledge. |
 
-**Status:** planning direction approved in discussion. This document records the plan; it does not establish a new repository, authorize spending, choose an engine, or begin the full audit.
+**Status:** planning direction approved in discussion. This document records the plan; it does not establish a new repository, authorize spending, choose an engine, or automatically activate subsequent work.
 
 *Repository copy of the November 30 Word document, originally adapted to Markdown; subsequently maintained as the current plan with owner-approved additions. The owner subsequently authorized recording the plan here for cross-chat continuity. The original document's statement that no repository or deployment changes were part of its delivery refers to the original Word export. This archival copy does not change game implementation or deployment.*
 
@@ -63,7 +63,7 @@ Proceed through evidence and decisions. Research can overlap when useful; produc
 
 ### Activation and sequencing
 
-Phase 1 begins next, when the audit is requested. The subsequent phases are planned, not completed. A separate production repository can be created once useful for the approved preproduction work; its initial contents should be freshly authored. A separate Cloudflare site is an option for a web implementation, while native distribution may require different infrastructure.
+Phase 1 is accepted; subsequent phases are planned, not completed. The independent-review qualifications and research additions in the accepted closeout govern transfer from the audit. A separate production repository can be created once useful for the approved preproduction work; its initial contents should be freshly authored. A separate Cloudflare site is an option for a web implementation, while native distribution may require different infrastructure.
 
 ## 03 / Phase 1 assignment — Full retrospective & audit
 
@@ -180,8 +180,8 @@ Acceptance should establish that the experience is inviting and understandable, 
 - Maintain the independent and funded development pathways; the deferred funding plan remains available. Avoid delaying useful gameplay solely to meet an assumed pitch-quality requirement.
 - Use concise decision records and evidence registers. Keep production documentation current and standalone. Require meaningful gates for risk, rights, release and player experience; do not turn experimental methods into permanent constraints.
 
-### Next session: Phase 1 kickoff
+### Next session: Phase 2 handoff
 
-> Begin Phase 1 of the Where Stars Hatch Preproduction & Fresh Foundation Plan. Conduct the full read-only Astral Bloom retrospective, including relevant CharacterForge and Software Foundry evidence and the development-environment audit in the infrastructure workstream. Separate confirmed findings from hypotheses, identify successes and failures, and produce the audit deliverables and prioritized Phase 2 research brief. Do not create a new production repository, select an engine, or implement changes.
+> Read the accepted Phase 1 closeout and Phase 2 research brief in the Astral Bloom research archive. Establish a fresh, standalone production research agenda when explicitly authorized. Investigate professional game-production methods, comparable games and modern technologies before selecting a foundation. Treat the original audit as research evidence, not a production specification. Preserve Astral Bloom and keep its history here. Do not select an engine, provision paid infrastructure, or begin game implementation without the subsequent feasibility and approval steps.
 
 Planning basis: the owner’s approved discussion of a separate research prototype, fresh production identity, retrospective-first approach, and six-phase preproduction sequence. This document organizes that discussion into an actionable plan and adds proposed audit records and review criteria for clarity.

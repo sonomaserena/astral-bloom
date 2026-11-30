@@ -2,7 +2,7 @@
 
 Where Stars Hatch preproduction, Phase 1, governed by the [Preproduction & Fresh Foundation Plan](../../docs/Where-Stars-Hatch-Preproduction-and-Fresh-Foundation-Plan.md). Research archive for the prototype; not a production specification. The production project should take only validated, standalone knowledge from here (deliverable D is written for that purpose).
 
-**Status: complete for review, 30 November 2026.** All six deliverables are written and cover all eight audit domains. Read-only audit: no game code, asset, test, workflow, approval or deployment was changed.
+**Status: accepted by the owner with independent-review qualifications, 30 November 2026. Phase 1 closed.** Read the [accepted closeout and qualifications](G-accepted-closeout.md) first; it governs how the original findings, preliminary requirements and research leads may be used. All six original deliverables cover all eight audit domains. Original audit snapshot: [`dc1dedf`](https://github.com/sonomaserena/astral-bloom/tree/dc1dedf01349448adf3a408e4b459d05e2674f47/research/phase-1-audit). The audit and closeout are documentation only.
 
 | | Deliverable | Contents |
 |---|---|---|
@@ -13,6 +13,7 @@ Where Stars Hatch preproduction, Phase 1, governed by the [Preproduction & Fresh
 | E | [Phase 2 research brief](E-phase-2-research-brief.md) | Ten prioritised research areas with questions, candidates, existing Foundry and CharacterForge knowledge, evidence gaps, and a suggested Phase 3 experiment |
 | F | [Executive handoff](F-executive-handoff.md) | Owner-facing summary, risks, questions, recommendations, coverage |
 | — | [Investigation log](00-investigation-log.md) | Raw verified facts in collection order; the checkpoint used during the audit |
+| G | [Accepted closeout and qualifications](G-accepted-closeout.md) | Owner acceptance, independent checks, binding interpretation of preliminary recommendations, and Phase 2 handoff |
 
 ## Pinned revisions
 
@@ -20,7 +21,7 @@ Astral Bloom `6ff6b5bacf962342ea804b0b74c3bd558e197b91`, CharacterForge `2c4d6d4
 
 ## Outstanding investigations
 
-These were out of reach for this session or deliberately left for later phases. None blocks owner review of the findings.
+These were out of reach for this session or deliberately left for later phases. None blocks the accepted Phase 1 closeout or entry into Phase 2; the closeout assigns them to subsequent work.
 
 1. Physical-device performance capture on the owner's iPhone (frame time, thermal behaviour, load time) using the existing `__world.renderScale()` and `folkBudget()` diagnostics. Needs the owner's device.
 2. Matched visual A/B captures (VF-01 design in blueprint §17) to rank the causes of the visual gap. Needs an authorised experiment.

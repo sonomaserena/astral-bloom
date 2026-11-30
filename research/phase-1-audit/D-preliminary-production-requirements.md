@@ -1,5 +1,7 @@
 # D · Preliminary production requirements
 
+> **Accepted-review note (November 30, 2026):** This is an original Phase 1 research deliverable, not a final production specification. Read [G · Accepted closeout and qualifications](G-accepted-closeout.md) before applying it. Where wording conflicts, the accepted closeout governs interpretation; proposed methods and thresholds require subsequent evidence and owner review.
+
 These requirements are written to stand on their own, following the plan's transfer acceptance test: a developer who has never seen the research prototype should understand each one and know when it is met. The "Basis" column is the only link back to the retrospective, for verification. Each requirement states an **outcome**; where a method is mentioned it is a **candidate**, not a choice. No engine, framework or tool is selected here.
 
 Levels: **Must** (a production foundation that fails this is not acceptable), **Should** (strong default; deviation needs a recorded reason), **Investigate** (the requirement depends on Phase 2–3 evidence).

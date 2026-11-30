@@ -1,5 +1,7 @@
 # E · Phase 2 research brief
 
+> **Accepted-review note (November 30, 2026):** This is an original Phase 1 research deliverable, not a final production specification. Read [G · Accepted closeout and qualifications](G-accepted-closeout.md) before applying it. Where wording conflicts, the accepted closeout governs interpretation; proposed methods and thresholds require subsequent evidence and owner review.
+
 Phase 2 is industry research; Phase 3 runs the comparative experiments. This brief lists what must be learned before an architecture can be chosen, in priority order, with the questions, the candidates worth examining, what Software Foundry and CharacterForge already hold, and where outside evidence is thin. Candidate technologies are research leads only. Prices, versions, licences and platform rules must be refreshed at activation; none were verified on the web during this audit.
 
 ## How to read the priorities
