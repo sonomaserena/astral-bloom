@@ -2,110 +2,76 @@
   "asset": "resident-birdsong",
   "label": "Mrs. Birdsong (CH-02)",
   "kind": "resident",
-  "family": null,
-  "status": "validated",
+  "status": "integrated",
   "source": {
-    "sheet": {
-      "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
-      "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
-    },
-    "crop_boxes": {
-      "front": [
-        212,
-        2,
-        448,
-        314
+    "characterforge": {
+      "case": "CF-08",
+      "repository": "sonomaserena/character-forge",
+      "commit": "3d2faca",
+      "source_path": "library/birdsong/birdsong.glb",
+      "model_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+      "evaluation_sha256": "7c2f750f27daef2a92bbd411f1785b303da3e559b5405d14fe713669d0b21a0f",
+      "replay_report": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b",
+      "client_revision": "4ef6a3095f365208345fa358f4ac4c450b7a6ae8",
+      "components": [
+        "master_body",
+        "faceAccents",
+        "hair",
+        "glasses",
+        "sweater",
+        "trousers",
+        "boots"
       ],
-      "side": [
-        786,
-        2,
-        1003,
-        314
-      ],
-      "back": [
-        1065,
-        2,
-        1306,
-        313
-      ]
+      "note": "Modular resident: no legacy seat/stride corrective morphs by design; the pinned full-suite replay on every visible triangle stands in for them."
     },
-    "crop_size": 768,
-    "crops_approved": {
-      "by": "Serena",
-      "date": "2026-11-28",
-      "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
-      "boxes": {
-        "front": [
-          212,
-          2,
-          448,
-          314
-        ],
-        "side": [
-          786,
-          2,
-          1003,
-          314
-        ],
-        "back": [
-          1065,
-          2,
-          1306,
-          313
-        ]
+    "evidence": {
+      "replay": {
+        "path": "workshop/staging/resident-birdsong/characterforge/replay.json",
+        "sha256": "9d80b39238443b93c4d1ad51e9b1f053c413fe6d74960dc88f931cb209d78107"
       },
-      "pixel_sha256": {
-        "front": "6c2b4057a266b1ff16b6ed48d3edd07e60962de38867162f93cf9a446247822e",
-        "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
-        "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
+      "manifest": {
+        "path": "workshop/staging/resident-birdsong/characterforge/manifest.json",
+        "sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6"
       }
     }
   },
-  "meshy": {
-    "generate": {
-      "task": "01a222fd-a98d-734c-bf4c-3c22fdeda157",
-      "status": "SUCCEEDED",
-      "date": "2026-11-28",
-      "credits": 20,
-      "error": null
-    },
-    "remesh": {
-      "task": "01a222fe-2eba-76e5-a8a8-85f92cf6cd89",
-      "status": "SUCCEEDED",
-      "date": "2026-11-28",
-      "credits": 5,
-      "error": null
-    },
-    "rig": {
-      "task": "01a222ff-22f6-7550-9a28-542ffb8a9a5b",
-      "status": "SUCCEEDED",
-      "date": "2026-11-28",
-      "credits": 5,
-      "error": null
-    }
-  },
-  "credits_spent": 30,
   "file": {
-    "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong/model.glb",
-    "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
-    "bytes": 2493276
+    "path": "/home/user/astral-bloom/prototype/world/models/resident-birdsong.glb",
+    "sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+    "bytes": 763688
   },
   "geometry": {
-    "triangles": 12522,
-    "vertices": 21244,
+    "triangles": 14659,
+    "vertices": 11467,
+    "per_mesh_triangles": {
+      "master_body": 3341,
+      "eyeRight": 60,
+      "eyeLeft": 60,
+      "glintRight": 60,
+      "glintLeft": 60,
+      "browRight": 60,
+      "browLeft": 60,
+      "mouth": 60,
+      "faceAccents": 476,
+      "hair": 3828,
+      "glasses": 850,
+      "sweater": 3440,
+      "trousers": 1384,
+      "boots": 920
+    },
+    "height": 1.6999,
+    "floor_y": 0.0,
     "bounds_min": [
-      -0.5615,
+      -0.5129,
       0.0,
-      -0.4433
+      -0.3476
     ],
     "bounds_max": [
-      0.5572,
-      1.7,
-      0.4433
+      0.5124,
+      1.6999,
+      0.3464
     ],
-    "height": 1.7,
-    "floor_y": 0.0,
-    "facing": "check: the +Z end sits lower than the -Z end"
+    "measured": "all mesh primitives of the modular character (visible body faces, CF-06B face, components)"
   },
   "rig": {
     "skinned": true,
@@ -137,28 +103,36 @@
     ],
     "bone_count": 24,
     "rotated_rest_bones": [],
+    "skinned_meshes": [
+      "master_body",
+      "sweater",
+      "trousers",
+      "boots"
+    ],
     "weights": true
   },
   "clean": {
-    "materials": 0,
+    "materials": 16,
     "textures": 0,
     "images": 0,
     "vertex_colours": false,
-    "animations": 0,
-    "attributes": [
-      "JOINTS_0",
-      "NORMAL",
-      "POSITION",
-      "TANGENT",
-      "TEXCOORD_0",
-      "WEIGHTS_0"
+    "animations": 8,
+    "clips": [
+      "Expression study",
+      "Blink",
+      "Wink",
+      "Neutral",
+      "Happy",
+      "Surprise",
+      "Curious",
+      "Sleepy"
     ]
   },
   "checks": [
     {
-      "check": "triangles within 8000-15000",
+      "check": "triangles within 8000-15000 across the whole modular character",
       "pass": true,
-      "detail": 12522
+      "detail": 14659
     },
     {
       "check": "rigged with skin weights",
@@ -175,7 +149,7 @@
       "detail": []
     },
     {
-      "check": "no textures or images (the game supplies all colour)",
+      "check": "no textures or images (the game supplies all finish)",
       "pass": true
     },
     {
@@ -185,30 +159,397 @@
     {
       "check": "file under 2500000 bytes",
       "pass": true,
-      "detail": 2493276
+      "detail": 763688
     },
     {
-      "check": "face appears to point +Z (confirm on the renders)",
-      "pass": false,
-      "detail": "check: the +Z end sits lower than the -Z end",
-      "warn": true
-    },
-    {
-      "check": "every bone named in spec.json game.bones exists in the rig",
+      "check": "every registered component mesh is present",
       "pass": true
     },
     {
-      "check": "every landmark ray hits the surface",
+      "check": "CF-06B face meshes present",
+      "pass": true
+    },
+    {
+      "check": "eight named facial clips present",
+      "pass": true,
+      "detail": [
+        "Expression study",
+        "Blink",
+        "Wink",
+        "Neutral",
+        "Happy",
+        "Surprise",
+        "Curious",
+        "Sleepy"
+      ]
+    },
+    {
+      "check": "CharacterForge replay and component evidence verified for this exact model",
       "pass": true
     }
   ],
   "ok": true,
-  "landmarks": {},
-  "articulation": null,
-  "procedural": null,
-  "motions": null,
-  "sockets": null,
-  "game": null,
+  "motions": {
+    "source": "CharacterForge pinned replay on the evaluation mesh of every visible triangle",
+    "report_id": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b",
+    "summary": {
+      "failed_motions": {},
+      "failed_transitions": [],
+      "motions": 24,
+      "ok": true,
+      "steps": 23,
+      "transitions": 7
+    },
+    "detail": {
+      "motions": {
+        "arm forward (shoulder)": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "arm raise (shoulder)": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "arm to body (shoulder)": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "elbow bend": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "head nod": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 1
+        },
+        "head tilt": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "head turn": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 4
+        },
+        "hip back": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "hip forward": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 1
+        },
+        "hip out": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "knee bend": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "knitting": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "laughing, hands to chest": {
+          "crushed": 1,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "lift rod (both hands)": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "looking over her glasses": {
+          "crushed": 2,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 1
+        },
+        "peering through the telescope": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "raising a teacup": {
+          "crushed": 1,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "seated, hands on knees": {
+          "crushed": 9,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 2
+        },
+        "sideways glance": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 1
+        },
+        "sit on bench": {
+          "crushed": 9,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 2
+        },
+        "sitting at her chair": {
+          "crushed": 9,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 2
+        },
+        "storytelling, finger raised": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        },
+        "walk step": {
+          "crushed": 0,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 1
+        },
+        "wave": {
+          "crushed": 2,
+          "fails": [],
+          "leaked": null,
+          "pass": true,
+          "stretched": 0
+        }
+      },
+      "transitions": {
+        "rest -> knitting": [
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          }
+        ],
+        "rest -> raising a teacup": [
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 1,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          }
+        ],
+        "rest -> sit on bench": [
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 1,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 2,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 1
+          },
+          {
+            "crushed": 9,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 2
+          }
+        ],
+        "rest -> sitting at her chair": [
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 1,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 2,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 1
+          },
+          {
+            "crushed": 9,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 2
+          }
+        ],
+        "rest -> walk step": [
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 1
+          },
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 1
+          }
+        ],
+        "rest -> wave": [
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 0,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          },
+          {
+            "crushed": 2,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 0
+          }
+        ],
+        "sit on bench -> seated, hands on knees": [
+          {
+            "crushed": 9,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 2
+          },
+          {
+            "crushed": 9,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 2
+          },
+          {
+            "crushed": 9,
+            "fails": [],
+            "leaked": null,
+            "pass": true,
+            "stretched": 2
+          }
+        ]
+      }
+    }
+  },
   "approvals": {
     "crops": {
       "by": "Serena",
@@ -239,7 +580,12 @@
         "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
         "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
       }
+    },
+    "shape": {
+      "by": "Serena",
+      "date": "2026-11-30",
+      "model_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+      "note": "After an iPhone playtest of the isolated CF-08 preview: \"Yes she can replace the live Mrs. Birdsong as she is, with the fabric and hair finish as a separate later pass.\""
     }
-  },
-  "generated": "2026-11-29"
+  }
 }

@@ -896,6 +896,7 @@ function morphStage(mesh,prefix,count,value) {
   if(lo<count)w[dict[prefix+'_'+(lo+1)]]=f;
 }
 function humanCorrectives(r) {
+  if(r.modular)return; // modular CharacterForge residents carry no seat/stride corrective morphs
   const l=clamp01(r.bones.LeftUpLeg.rotation.x/-1.35), rr=clamp01(r.bones.RightUpLeg.rotation.x/-1.35), seat=Math.min(l,rr);
   morphStage(r.body,'seat',4,seat);morphStage(r.body,'strideL',4,l-seat);morphStage(r.body,'strideR',4,rr-seat);
 }
@@ -930,8 +931,51 @@ function addResidentFace(r) {
   }
   probe.material.dispose();
 }
+// A modular CharacterForge resident (CF-08 Mrs. Birdsong): one skinned body plus separately skinned garments,
+// with hair, glasses and face pieces fixed to the head, its own face meshes and named facial clips.
+// Geometry is used exactly as approved; only the game's felt material and outline are assigned.
+const MODULAR_FELT = new Set(['skin','knit','rib','felt-sage','felt-brown','hair-honey','hair-silver','hair-honey-light']);
+const MODULAR_FACE = {eye:'#3c2219', stitch:'#522c1e'};
+const hexOf = c => '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+function modularFelt(hex) {
+  const m=residentFelt('birdsong');m.vertexColors=false;m.color.set(hex);m.customProgramCacheKey=()=>'resident-felt-v1-flat';return m;
+}
+function headOutline(src,w) {
+  const m=new T.MeshBasicMaterial({color:'#5b4660',side:T.BackSide});
+  m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\ntransformed += normalize(normal) * ${w.toFixed(4)};`);};
+  m.customProgramCacheKey=()=>'felt-line';
+  const o=new T.Mesh(src.geometry,m);o.userData.isOutline=true;o.raycast=()=>{};src.add(o);return o;
+}
+function makeModularResident(kind,gltf) {
+  const model=gltf.scene;let body=null;const meshes=[];
+  model.traverse(o=>{if(o.isMesh)meshes.push(o);if(o.isSkinnedMesh&&o.name==='master_body')body=o;});
+  for(const o of meshes){
+    const src=o.material,name=src.name,srgb=src.userData&&src.userData.srgb;
+    if(srgb&&MODULAR_FELT.has(name))o.material=modularFelt(hexOf(srgb));
+    else if(srgb)o.material=toon(hexOf(srgb));
+    else if(name==='glint')o.material=new T.MeshBasicMaterial({color:'#fff6e8'});
+    else o.material=toon(MODULAR_FACE[name]||'#522c1e');
+    src.dispose();o.castShadow=true;o.receiveShadow=false;
+    if(o.isSkinnedMesh){o.frustumCulled=false;if(name!=='stitch')o.parent.add(skinnedOutline(o,o===body?.007:.006));}
+    else if(/^hair/.test(name)||name==='nose')headOutline(o,.005);
+  }
+  const bones=Object.fromEntries(body.skeleton.bones.map(b=>[originalNodeName(b),b]));
+  const r={kind,model,body,bones,parts:{},modular:true,clips:gltf.animations,nextBlink:0};
+  r.face=['eyeLeft','eyeRight','glintLeft','glintRight'].map(n=>model.getObjectByName(n)).filter(Boolean);
+  setResidentPose(r,{});
+  return r;
+}
+function residentBlink(r) { // gentle idle blink on the modular face (eyes and glints share the 'closed' target)
+  if(!r.face.length||reduce)return;
+  if(!r.nextBlink)r.nextBlink=t+2.5+Math.random()*3.5;
+  const k=t-r.nextBlink,w=k<0?0:k<.09?k/.09:k<.13?1:k<.27?1-(k-.13)/.14:0;
+  for(const m of r.face)if(m.morphTargetInfluences)m.morphTargetInfluences[0]=w;
+  if(k>.3)r.nextBlink=0;
+}
 async function makeResident(kind) {
   const gltf=await residentGLTF(kind), model=gltf.scene;
+  let modular=false;model.traverse(o=>{if(o.isSkinnedMesh&&o.name==='master_body')modular=true;});
+  if(modular)return makeModularResident(kind,gltf);
   let body=null;model.traverse(o=>{if(o.isSkinnedMesh)body=o;});if(!body)throw Error(kind+' has no skinned mesh');
   const bones=Object.fromEntries(body.skeleton.bones.map(b=>[originalNodeName(b),b]));
   const r={kind,model,body,bones,parts:{}};
@@ -966,7 +1010,7 @@ function installHuman(r,legacy){
   const aim=new T.Group();aim.position.copy(head.worldToLocal(new T.Vector3(0,1.27,.12)));head.add(aim);
   Object.defineProperty(legacy,'head',{configurable:true,get:()=>aim});
   if(r.kind==='birdsong'){
-    const hat=new T.Group();hat.position.copy(head.worldToLocal(new T.Vector3(0,1.47,0)));hat.scale.setScalar(.84);head.add(hat);
+    const hat=new T.Group();hat.position.copy(r.modular?new T.Vector3(0,.45,-.03):head.worldToLocal(new T.Vector3(0,1.47,0)));hat.scale.setScalar(.84);head.add(hat);
     hat.add(birdHat,birdCap,birdHatTrim);r.hat=hat;
   }else{
     // The bench surface is at .705 in dock coordinates; align the seated pelvis.
@@ -998,7 +1042,7 @@ function startResidentModels(){
 }
 function residentState(){
   return Object.fromEntries(residentNames.map(n=>{const s=residentModels[n],r=s.rig;
-    return [n,{state:s.state,error:s.error,bones:r?Object.keys(r.bones).length:0,colored:!!r?.body.geometry.attributes.color,
+    return [n,{state:s.state,error:s.error,bones:r?Object.keys(r.bones).length:0,colored:!!r?.body.geometry.attributes.color||!!r?.modular,modular:!!r?.modular,clips:r?.clips?r.clips.map(c=>c.name):[],
       correctives:r&&n!=='button'?Object.keys(r.body.morphTargetDictionary||{}).length:0,wings:r?Object.keys(r.parts):[]}];}));
 }
 function residentPoseProbe(name,poseName){
@@ -1137,7 +1181,7 @@ function animateHill(){
   if(se!==birdSeason){birdSeason=se;const colors={winter:'#788ea8',spring:'#ae779c',summer:'#d0a364',autumn:'#925d72'};birdHat.material=folk(colors[se]||colors.autumn,'felt');birdCap.material=birdHat.material;}
   hillTube.rotation.z=-.92+night*.32;
   hillTube.rotation.y=reduce?0:Math.sin(t*.24)*.06;
-  if(residentModels.birdsong.rig)humanCorrectives(residentModels.birdsong.rig);
+  if(residentModels.birdsong.rig){humanCorrectives(residentModels.birdsong.rig);if(residentModels.birdsong.rig.modular)residentBlink(residentModels.birdsong.rig);}
   if(active==='out'&&player.root.position.distanceTo(hillStand)<2.2)hillKnown=true;
 }
 // Orchard: paired apple trees flank the existing return trail. Select the

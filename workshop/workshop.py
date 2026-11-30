@@ -35,6 +35,7 @@ import geometry  # noqa: E402
 import articulation  # noqa: E402
 import procedural_wings  # noqa: E402
 import readiness  # noqa: E402
+import characterforge  # noqa: E402
 
 # The WORKSHOP_* overrides exist for the automated tests, which run against a scratch registry, staging
 # folder and credit log. Real work never sets them.
@@ -424,6 +425,17 @@ def read_spec(name):
 def cmd_manifest(reg, name, args):
     a = asset(reg, name)
     path = model_path(a, name)
+    if characterforge.applies(a, sha_file(path)):  # modular CharacterForge resident: its own hash-bound evidence path
+        man = characterforge.manifest(a, name, path, ROOT)
+        out = os.path.join(STAGING, name, 'manifest.json')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        json.dump(man, open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+        print(f'{rel(out)}: {"all checks pass" if man["ok"] else "CHECKS FAILED"}')
+        for c in man['checks']:
+            print(('  ok   ' if c['pass'] else ('  warn ' if c.get('warn') else '  FAIL ')) + c['check'])
+        if not man['ok']:
+            sys.exit(1)
+        return
     spec = read_spec(name)
     info = geometry.inspect(path, a.get('limits'))
     bones = set(info['rig']['bones'])
@@ -539,6 +551,7 @@ def cmd_check(reg, name, args):
             problems.append(f'{p} is not in workshop/registry.json')
             continue
         n, a = by_path[p]
+        modular = characterforge.applies(a, h)  # only the exact model named by a characterforge record
         approval = a.get('approvals', {}).get('shape', {})
         if h != a['model']['sha256']:
             problems.append(f'{p} differs from the registered model ({n})')
@@ -554,13 +567,15 @@ def cmd_check(reg, name, args):
             if a.get('rig') == 'none':
                 if articulation.spec_hash(read_spec(n)) != approval.get('spec_sha256'):
                     problems.append(f'{p}: articulation spec differs from approval')
+            elif modular:
+                problems += [f'{p}: {x}' for x in characterforge.problems(a, ROOT, h)]
             else:
                 j = geometry.Glb(full).json
                 expected_targets = {f'{group}_{i}' for group in ('seat', 'strideL', 'strideR') for i in range(1, 5)}
                 targets = {k for m in j['meshes'] for k in m.get('extras', {}).get('targetNames', [])}
                 if not expected_targets <= targets:
                     problems.append(f'{p}: missing approved humanoid corrective morphs')
-        info = geometry.inspect(full, a.get('limits'))
+        info = characterforge.inspect(full, a.get('limits'), a['characterforge'].get('components', ())) if modular else geometry.inspect(full, a.get('limits'))
         problems += [f'{p}: {c["check"]}' for c in info['checks'] if not c['pass'] and not c.get('warn')]
         print(f'{p}: {n}, {info["geometry"]["triangles"]} triangles, {info["rig"]["bone_count"]} bones')
     if problems:

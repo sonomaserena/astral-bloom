@@ -881,7 +881,8 @@
         "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 28bebbd06d79",
         "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 a0693e6011a4",
         "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration.",
-        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines."
+        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines.",
+        "2026-11-30 production reference and plan approved by Serena"
       ],
       "approvals": {
         "crops": {
@@ -916,9 +917,9 @@
         },
         "shape": {
           "by": "Serena",
-          "date": "2026-11-28",
-          "model_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
-          "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes."
+          "date": "2026-11-30",
+          "model_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+          "note": "After an iPhone playtest of the isolated CF-08 preview: \"Yes she can replace the live Mrs. Birdsong as she is, with the fabric and hair finish as a separate later pass.\""
         }
       },
       "meshy": {
@@ -946,8 +947,8 @@
       },
       "model": {
         "path": "prototype/world/models/resident-birdsong.glb",
-        "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
-        "bytes": 2493276
+        "sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+        "bytes": 763688
       },
       "local_edits": [
         {
@@ -980,6 +981,176 @@
         "sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
         "bytes": 1524596,
         "note": "The normalised Meshy model before the hand-freeing correction, kept for recovery."
+      },
+      "superseded": [
+        {
+          "model": {
+            "path": "prototype/world/models/resident-birdsong.glb",
+            "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+            "bytes": 2493276
+          },
+          "shape_approval": {
+            "by": "Serena",
+            "date": "2026-11-28",
+            "model_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+            "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes."
+          },
+          "superseded": "2026-11-30",
+          "note": "Previous live Meshy-derived resident; kept recoverable in git history (models/resident-birdsong.glb before this change) and staging/resident-birdsong/model*.glb."
+        }
+      ],
+      "characterforge": {
+        "case": "CF-08",
+        "repository": "sonomaserena/character-forge",
+        "commit": "3d2faca",
+        "source_path": "library/birdsong/birdsong.glb",
+        "model_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+        "evaluation_sha256": "7c2f750f27daef2a92bbd411f1785b303da3e559b5405d14fe713669d0b21a0f",
+        "replay_report": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b",
+        "client_revision": "4ef6a3095f365208345fa358f4ac4c450b7a6ae8",
+        "components": [
+          "master_body",
+          "faceAccents",
+          "hair",
+          "glasses",
+          "sweater",
+          "trousers",
+          "boots"
+        ],
+        "evidence": {
+          "replay": {
+            "path": "workshop/staging/resident-birdsong/characterforge/replay.json",
+            "sha256": "9d80b39238443b93c4d1ad51e9b1f053c413fe6d74960dc88f931cb209d78107"
+          },
+          "manifest": {
+            "path": "workshop/staging/resident-birdsong/characterforge/manifest.json",
+            "sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6"
+          }
+        },
+        "note": "Modular resident: no legacy seat/stride corrective morphs by design; the pinned full-suite replay on every visible triangle stands in for them."
+      },
+      "production_readiness": {
+        "profiles": [
+          "humanoid"
+        ],
+        "method": "manual",
+        "canonical": {
+          "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+          "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+          "approval": "CH-02 canon sheet (registered; crops approved by Serena 2026-11-28); CF-08 plan library/birdsong-reconstruction-plan.md approved by the owner 2026-11-29"
+        },
+        "reference": {
+          "path": "docs/visual-references/characters/CH-02-P-Mrs-Birdsong-Production-Turnaround.png",
+          "sha256": "cc7cc5c947894b4679bcb9bd5c1e225ca0e340f64cf06120c241d837c096a638"
+        },
+        "checks": {
+          "common.canonical_scope": {
+            "result": "pass",
+            "evidence": "Honey/silver yarn hair in two buns, round brass glasses, oversized lavender cable knit with pale ribbing and turtleneck, sage trousers, brown felt boots, light skin; Mr. Birdsong unseen. CharacterForge library/birdsong (3d2faca): README.md, review.json, replay.json, manifest.json"
+          },
+          "common.views_crop_ready": {
+            "result": "pass",
+            "evidence": "Built from CH-02-P (sha cc7cc5c9…) front/profile/back views; no crops or Meshy generation used (original modular geometry). Matched Studio comparisons in CharacterForge library/birdsong/studio-comparison-rest.png."
+          },
+          "common.parts_not_fused": {
+            "result": "pass",
+            "evidence": "Hair, glasses, face accents fixed to Head as separate meshes; sweater, trousers, boots separately skinned; no fused arms or props. components/*.glb in CharacterForge."
+          },
+          "common.plan_resolved": {
+            "result": "pass",
+            "evidence": "Loader: prototype/world/world.js makeModularResident; release path: workshop/characterforge.py; plan below."
+          },
+          "common.profile_checks_no_blockers": {
+            "result": "pass",
+            "evidence": "Humanoid checks below pass; owner iPhone playtest 2026-11-30 accepted the build as is. Fabric/hair finish deferred by owner decision (blueprint, Characters)."
+          },
+          "humanoid.a_pose": {
+            "result": "pass",
+            "evidence": "C3 master body rest A-pose, identity rest rotations, 24-joint client rig."
+          },
+          "humanoid.legs_separated": {
+            "result": "pass",
+            "evidence": "Trouser legs separate with an inner gap; boots separate; replay walk/sit/hip motions pass."
+          },
+          "humanoid.cuffs_hems_clearance": {
+            "result": "pass",
+            "evidence": "Depth-based clipping and fitted alternates in CharacterForge review.json; residuals (folded-arm elbow overlap, soft collar on nod) disclosed and accepted by the owner after playtest."
+          },
+          "humanoid.accessories_documented": {
+            "result": "pass",
+            "evidence": "Glasses readiness (CH-02-A2) in review.json; seasonal hats reuse the existing procedural hat at Head-local anchor (0, .45, -.03); Button perches on it; telescope and teacup remain deferred."
+          },
+          "humanoid.pose_tests_identified": {
+            "result": "pass",
+            "evidence": "Unchanged pinned 24-motion/7-transition Birdsong suite passes on the evaluation mesh (report 000b4968…, worst 4 torn / 9 crushed); five wrist proxies recorded."
+          }
+        },
+        "plan": {
+          "rig": "biped",
+          "actions": [
+            "Ship the exact CF-08 bytes as resident-birdsong.glb",
+            "Load as a modular resident: game felt material and outline per material, own CF-06B face and clips with idle blink, no procedural face, no legacy corrective calls",
+            "Keep hat seasons, Button perch, talk and hill interactions unchanged"
+          ],
+          "components": [
+            {
+              "name": "hair",
+              "attachment": "Head",
+              "method": "CharacterForge CF-08 (head-fixed)"
+            },
+            {
+              "name": "round brass glasses",
+              "attachment": "Head",
+              "method": "CharacterForge CF-08 (head-fixed, separate)"
+            },
+            {
+              "name": "face accents",
+              "attachment": "Head",
+              "method": "CharacterForge CF-08"
+            },
+            {
+              "name": "sweater",
+              "attachment": "skin (C3 skeleton)",
+              "method": "CharacterForge CF-08"
+            },
+            {
+              "name": "trousers",
+              "attachment": "skin (C3 skeleton)",
+              "method": "CharacterForge CF-08"
+            },
+            {
+              "name": "boots",
+              "attachment": "skin (C3 skeleton)",
+              "method": "CharacterForge CF-08"
+            },
+            {
+              "name": "seasonal hats",
+              "attachment": "Head-local anchor (0, .45, -.03); Button perch stand",
+              "method": "existing procedural (CH-02-A1 fit pending)"
+            },
+            {
+              "name": "knitting kit",
+              "attachment": "chair",
+              "method": "existing procedural (CH-02-A2)"
+            },
+            {
+              "name": "hill telescope",
+              "attachment": "hill landmark",
+              "method": "unchanged"
+            }
+          ],
+          "scale": "C3 model units, height 1.70, same rig and placement as the previous resident",
+          "collision": "unchanged: the existing hill stand, interaction radius and tap picking"
+        },
+        "reviewer": "Claude",
+        "date": "2026-11-30",
+        "blockers": [],
+        "approval": {
+          "by": "Serena",
+          "date": "2026-11-30",
+          "note": "Owner approval 2026-11-30 after iPhone playtest: replace the live Mrs. Birdsong with CF-08 as is; fabric and hair finish later.",
+          "digest": "ec6978ffd734651a22719fe1c59e60987272a52a963a3a7e3c6d7d325e9d53b5"
+        }
       }
     },
     "resident-button": {

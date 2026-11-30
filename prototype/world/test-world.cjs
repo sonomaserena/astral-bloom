@@ -63,7 +63,10 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
         assert.equal(residents[n].bones,bones);assert(residents[n].colored,n+' must be colored');
       }
       assert.deepEqual(residents.button.wings.sort(),['wing.L','wing.R']);
-      for(const n of ['angler','birdsong']){
+      // Mrs. Birdsong is the modular CharacterForge CF-08 resident: no legacy correctives by design, her own face and clips.
+      assert.equal(residents.birdsong.modular,true);assert.equal(residents.birdsong.correctives,0);
+      assert.deepEqual(residents.birdsong.clips,['Expression study','Blink','Wink','Neutral','Happy','Surprise','Curious','Sleepy']);
+      for(const n of ['angler']){
         assert.equal(residents[n].correctives,12);
         const p=await page.evaluate(n=>__world.residentPoseProbe(n),n);
         assert(Math.abs(p.seat_1-1)<1e-6);assert(Math.abs(p.strideL_1-1)<1e-6);
@@ -73,7 +76,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
         const p=await page.evaluate(n=>__world.residentPoseProbe('button',n),pose);
         for(const name of ['wing.L','wing.R']){assert.equal(p[name].length,6);p[name].forEach((v,i)=>assert(Math.abs(v-expected[i])<1e-6,name+' '+pose+' stage '+i));}
       }
-      console.log('  founding residents: colored, approved rigs, corrective and wrap blending verified');
+      console.log('  founding residents: colored, approved rigs, modular Birdsong, corrective and wrap blending verified');
 
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       // The real creature hit path must produce a voice while preserving its bubble.
