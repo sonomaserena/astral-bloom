@@ -896,6 +896,7 @@ function morphStage(mesh,prefix,count,value) {
   if(lo<count)w[dict[prefix+'_'+(lo+1)]]=f;
 }
 function humanCorrectives(r) {
+  if(r.cf08)return; // Exact CF-08 modular rig: no legacy corrective targets.
   const l=clamp01(r.bones.LeftUpLeg.rotation.x/-1.35), rr=clamp01(r.bones.RightUpLeg.rotation.x/-1.35), seat=Math.min(l,rr);
   morphStage(r.body,'seat',4,seat);morphStage(r.body,'strideL',4,l-seat);morphStage(r.body,'strideR',4,rr-seat);
 }
@@ -930,6 +931,66 @@ function addResidentFace(r) {
   }
   probe.material.dispose();
 }
+const CF08_FACE = {eye:'#3c2219', stitch:'#522c1e'};
+const CF08_FELT = new Set(['skin','knit','rib','felt-sage','felt-brown','hair-honey','hair-silver','hair-honey-light']);
+const cf08Hex = c => '#' + c.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+function cf08Felt(hex) {
+  const m = residentFelt('birdsong'); m.vertexColors = false; m.color.set(hex);
+  m.customProgramCacheKey = () => 'resident-felt-v1-flat'; return m;
+}
+function cf08Line(src, w) { // the same warm storybook outline for the head-fixed pieces
+  const m = new T.MeshBasicMaterial({color:'#5b4660', side:T.BackSide});
+  m.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed += normalize(normal) * ${w.toFixed(4)};`); };
+  m.customProgramCacheKey = () => 'felt-line';
+  const o = new T.Mesh(src.geometry, m); o.userData.isOutline = true; o.raycast = () => {}; src.add(o); return o;
+}
+async function cf08Birdsong() {
+  const gltf = await residentGLTF('birdsong'), model = gltf.scene;
+  let body = null; const meshes = [];
+  model.traverse(o => { if (o.isMesh) meshes.push(o); if (o.isSkinnedMesh && o.name === 'master_body') body = o; });
+  if (!body) throw Error('CF-08 body missing');
+  const materialRefs=[];
+  for (const o of meshes) {
+    const src = o.material, name = src.name, srgb = src.userData && src.userData.srgb;
+    if (srgb && CF08_FELT.has(name)) o.material = cf08Felt(cf08Hex(srgb));
+    else if (srgb) o.material = toon(cf08Hex(srgb));
+    else if (name === 'glint') o.material = new T.MeshBasicMaterial({color:'#fff6e8'});
+    else o.material = toon(CF08_FACE[name] || '#522c1e');
+    if(srgb)materialRefs.push({mesh:o,expected:new T.Color(cf08Hex(srgb))});
+    src.dispose();
+    o.castShadow = true; o.receiveShadow = false;
+    if (o.isSkinnedMesh) { o.frustumCulled = false; if (name !== 'stitch') o.parent.add(skinnedOutline(o, o === body ? .007 : .006)); }
+    else if (/^hair/.test(name) || name === 'nose') cf08Line(o, .005);
+  }
+  const bones = Object.fromEntries(body.skeleton.bones.map(b => [originalNodeName(b), b]));
+  const r = {kind:'birdsong', cf08:true, model, body, bones, meshes, materialRefs, parts:{}, clips:gltf.animations, mixer:new T.AnimationMixer(model)};
+  r.face = ['eyeLeft','eyeRight','glintLeft','glintRight'].map(n => model.getObjectByName(n));
+  if(r.face.some(m=>!m || m.morphTargetDictionary?.closed===undefined) || r.clips.length!==8)throw Error('CF-08 face or clips missing');
+  r.blinkClock = -(2.5 + Math.random()*3.5); r.blinks = 0; r.blinkPeak = 0;
+  setResidentPose(r, {});
+  return r;
+}
+function updateCF08Face(r,dt) {
+  r.mixer.update(dt);
+  if(reduce)return;
+  r.blinkClock+=dt;
+  const t=r.blinkClock, w=t<0?0:t<.09?t/.09:t<.13?1:t<.27?1-(t-.13)/.14:0;
+  for(const m of r.face)m.morphTargetInfluences[m.morphTargetDictionary.closed]=w;
+  r.blinkPeak=Math.max(r.blinkPeak,Math.min(...r.face.map(m=>m.morphTargetInfluences[m.morphTargetDictionary.closed])));
+  if(t>.3){r.blinks++;r.blinkClock=-(2.5+Math.random()*3.5);}
+}
+function cf08State(r) {
+  const meshes=r.meshes; // original CF-08 primitives only; exclude the attached hat and Button.
+  const perch=residentModels.button.rig?.model.parent;
+  return {body:r.body.name,skinned:meshes.filter(m=>m.isSkinnedMesh).length,
+    flatFelt:meshes.filter(m=>m.material.customProgramCacheKey()==='resident-felt-v1-flat').length,
+    vertexColors:meshes.some(m=>m.geometry.attributes.color||m.material.vertexColors),
+    clips:r.clips.map(c=>c.name),face:r.face.map(m=>m.name),blinks:r.blinks,blinkPeak:r.blinkPeak,
+    srgbMaterials:r.materialRefs.length, srgbMatches:r.materialRefs.every(({mesh,expected})=>mesh.material.color.equals(expected)),
+    hat:r.hat?.position.toArray(),perched:!!(perch&&perch.parent===r.hat),
+    perch:perch?.position.toArray(),season:birdSeason};
+}
+
 async function makeResident(kind) {
   const gltf=await residentGLTF(kind), model=gltf.scene;
   let body=null;model.traverse(o=>{if(o.isSkinnedMesh)body=o;});if(!body)throw Error(kind+' has no skinned mesh');
@@ -966,7 +1027,7 @@ function installHuman(r,legacy){
   const aim=new T.Group();aim.position.copy(head.worldToLocal(new T.Vector3(0,1.27,.12)));head.add(aim);
   Object.defineProperty(legacy,'head',{configurable:true,get:()=>aim});
   if(r.kind==='birdsong'){
-    const hat=new T.Group();hat.position.copy(head.worldToLocal(new T.Vector3(0,1.47,0)));hat.scale.setScalar(.84);head.add(hat);
+    const hat=new T.Group();hat.position.copy(r.cf08?new T.Vector3(0,.45,-.03):head.worldToLocal(new T.Vector3(0,1.47,0)));hat.scale.setScalar(.84);head.add(hat);
     hat.add(birdHat,birdCap,birdHatTrim);r.hat=hat;
   }else{
     // The bench surface is at .705 in dock coordinates; align the seated pelvis.
@@ -985,7 +1046,7 @@ function installHuman(r,legacy){
 function startResidentModels(){
   function fail(n,e){residentModels[n]={state:'failed',error:String(e?.message||e)};console.warn('resident '+n,e);}
   makeResident('angler').then(r=>{installHuman(r,angler);residentModels.angler={state:'ready',rig:r};}).catch(e=>fail('angler',e));
-  makeResident('birdsong').then(r=>{
+  cf08Birdsong().then(r=>{
     installHuman(r,bird);residentModels.birdsong={state:'ready',rig:r};
     return makeResident('button').then(b=>{
       // Button has no previous live actor on this revision. His approved home is
@@ -999,7 +1060,7 @@ function startResidentModels(){
 function residentState(){
   return Object.fromEntries(residentNames.map(n=>{const s=residentModels[n],r=s.rig;
     return [n,{state:s.state,error:s.error,bones:r?Object.keys(r.bones).length:0,colored:!!r?.body.geometry.attributes.color,
-      correctives:r&&n!=='button'?Object.keys(r.body.morphTargetDictionary||{}).length:0,wings:r?Object.keys(r.parts):[]}];}));
+      correctives:r&&n!=='button'?Object.keys(r.body.morphTargetDictionary||{}).length:0,wings:r?Object.keys(r.parts):[],...(r?.cf08?{modular:cf08State(r)}:{})}];}));
 }
 function residentPoseProbe(name,poseName){
   const r=residentModels[name]?.rig;if(!r)return null;
@@ -1008,6 +1069,7 @@ function residentPoseProbe(name,poseName){
     const result=Object.fromEntries(Object.entries(r.parts).map(([n,p])=>[n,Array.from(p.morphTargetInfluences)]));
     setResidentPose(r,residentMotion['perch grip']);return result;
   }
+  if(r.cf08)return {}; // CF-08 is tested by the modular replay, not legacy morph weights.
   const a=r.body.morphTargetDictionary,w=r.body.morphTargetInfluences,read=()=>Object.fromEntries(Object.entries(a).map(([k,i])=>[k,w[i]]));
   const previous=Object.fromEntries(Object.entries(r.bones).map(([n,b])=>[n,{q:b.quaternion.clone(),s:b.scale.clone()}]));
   setResidentPose(r,{LeftUpLeg:{x:-.675},RightUpLeg:{x:-.3375}});const result=read();
@@ -1132,12 +1194,12 @@ hill.traverse(o=>{o.userData.hill=true;delete o.userData.player;});
 bird.root.traverse(o=>{o.userData.birdsong=true;});
 startResidentModels();
 let hillKnown=false,birdTalkCount=0,birdSeason='';
-function animateHill(){
+function animateHill(dt){
   const se=seasonNow();
   if(se!==birdSeason){birdSeason=se;const colors={winter:'#788ea8',spring:'#ae779c',summer:'#d0a364',autumn:'#925d72'};birdHat.material=folk(colors[se]||colors.autumn,'felt');birdCap.material=birdHat.material;}
   hillTube.rotation.z=-.92+night*.32;
   hillTube.rotation.y=reduce?0:Math.sin(t*.24)*.06;
-  if(residentModels.birdsong.rig)humanCorrectives(residentModels.birdsong.rig);
+  const r=residentModels.birdsong.rig;if(r){if(r.cf08)updateCF08Face(r,dt);else humanCorrectives(r);}
   if(active==='out'&&player.root.position.distanceTo(hillStand)<2.2)hillKnown=true;
 }
 // Orchard: paired apple trees flank the existing return trail. Select the
@@ -3077,7 +3139,7 @@ function tick() {
   if (active !== 'in') { const up = player.root.position.clone().normalize(), cur = UP.clone().applyQuaternion(player.root.quaternion); player.root.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(cur, up)); }
   player.update(t, reduce ? 0 : dt, moving);
   companionTick(t, reduce ? 0 : dt, active === 'in');
-  animateHill();updateOrchard();
+  animateHill(dt);updateOrchard();
   const k = nearby(); $('act').hidden = !k || fading || k === 'in' || k === 'out'; if (k) { $('act').textContent = ACT_LABEL[k]; $('act').dataset.kind = k; }
   updateChartControls(); updateMapButton();
   if (discoverT > 0) { discoverT -= dt; if (discoverT <= 0) $('discover').hidden = true; }

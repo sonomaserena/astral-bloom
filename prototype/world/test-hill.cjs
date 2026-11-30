@@ -24,7 +24,8 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
    const world=()=>p.evaluate(()=>__world.landscape());
    await wait(()=>Object.values(__world.residentState()).every(s=>s.state!=='loading'));
    const residents=await p.evaluate(()=>__world.residentState());
-   for(const n of ['angler','birdsong','button']){assert.equal(residents[n].state,'ready',n+': '+residents[n].error);assert(residents[n].colored);}
+   for(const n of ['angler','birdsong','button']){assert.equal(residents[n].state,'ready',n+': '+residents[n].error);if(n!=='birdsong')assert(residents[n].colored);}
+   const cf=residents.birdsong.modular;assert(cf);assert(!cf.vertexColors);assert.equal(cf.body,'master_body');assert.equal(cf.clips.length,8);assert(cf.perched);assert.deepEqual(cf.hat,[0,.45,-.03]);
    const hill=await p.evaluate(()=>__world.hillState());
    const map=()=>p.evaluate(()=>__world.mapState());
    assert.equal((await map()).markers.find(m=>m.id==='hill').name,'Unexplored hill');
@@ -72,6 +73,9 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
    await p.locator('#info').waitFor({state:'visible'});assert.equal(await p.locator('#info-title').innerText(),'Mrs. Birdsong');
    assert.equal(await p.evaluate(()=>__world.sound.voices),!n);
    if(!n)await wait(()=>__world.voice.last?.character==='birdsong');else assert.equal(await p.evaluate(()=>__world.voice.count),0);
+   const initialBlinks=await p.evaluate(()=>__world.residentState().birdsong.modular.blinks);
+   await wait(b=>__world.residentState().birdsong.modular.blinks>b,initialBlinks);
+   assert((await p.evaluate(()=>__world.residentState().birdsong.modular.blinkPeak))>.9,'all four CF-06B eye/glint morphs actually closed');
    await shot('resident');
    await tap('#info-close');await tap('#act');assert.equal(await p.locator('#info-title').innerText(),'Mrs. Birdsong');
    const before=await map(),state=await p.evaluate(()=>__world.state);

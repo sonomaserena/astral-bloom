@@ -881,7 +881,8 @@
         "2026-11-29 local edit (humanoid_free_hands.py) on model: free the arms from the fused clothing below the armpit: cut the shared skin, separate arm and body caps, arm-only weights on the freed arm, forearm and hand eased out by up to 0.015 (owner approved November 29, 2026); new sha256 28bebbd06d79",
         "2026-11-29 local edit (humanoid_seat_correctives.py) on model: seated corrective shapes: seat, strideL and strideR morph targets (four stages each) driven by hip flexion, so the garment folds at a seat or stride without tearing (owner approved November 29, 2026); new sha256 a0693e6011a4",
         "2026-11-28 owner authorized current passing shape for integration and iPhone playtest; model hash recorded before integration.",
-        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines."
+        "2026-11-28 integrated approved model into the existing world for checked iPhone playtest; no paid production or new routines.",
+        "2026-11-30 owner approved exact CF-08 after iPhone playtest; CharacterForge 3d2faca. Prepared for checked integration; previous approved live bytes remain in git history and legacy release baseline."
       ],
       "approvals": {
         "crops": {
@@ -916,9 +917,9 @@
         },
         "shape": {
           "by": "Serena",
-          "date": "2026-11-28",
-          "model_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
-          "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes."
+          "date": "2026-11-30",
+          "model_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+          "note": "Approved exact CF-08 as-is after isolated iPhone preview; blueprint Characters decision. Fabric and hair finish deferred."
         }
       },
       "meshy": {
@@ -946,8 +947,8 @@
       },
       "model": {
         "path": "prototype/world/models/resident-birdsong.glb",
-        "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
-        "bytes": 2493276
+        "sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+        "bytes": 763688
       },
       "local_edits": [
         {
@@ -980,6 +981,131 @@
         "sha256": "ab7e5fdf44c8e8b6a328e8b605c024617970aea3c1e2cce533a6094cc5c5e170",
         "bytes": 1524596,
         "note": "The normalised Meshy model before the hand-freeing correction, kept for recovery."
+      },
+      "previous_model": {
+        "path": "prototype/world/models/resident-birdsong.glb",
+        "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+        "bytes": 2493276,
+        "commit": "cd639c5089d71aa47d12a220c74e567a1af3c929",
+        "shape_approval": {
+          "by": "Serena",
+          "date": "2026-11-28",
+          "model_sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
+          "note": "Owner authorized integration of the current passing resident configurations for an iPhone playtest, then confirmed to proceed; no further geometry changes."
+        }
+      },
+      "characterforge": {
+        "repository": "sonomaserena/character-forge",
+        "commit": "3d2faca",
+        "assembled_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+        "evaluation_sha256": "7c2f750f27daef2a92bbd411f1785b303da3e559b5405d14fe713669d0b21a0f",
+        "report_id": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b",
+        "manifest_sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6",
+        "review_sha256": "b48d27300a2c95da33dc967382d587faf54fb078541b1db470a59cd51f02ab29",
+        "replay_sha256": "9d80b39238443b93c4d1ad51e9b1f053c413fe6d74960dc88f931cb209d78107",
+        "directory": "workshop/staging/resident-birdsong/cf08"
+      },
+      "production_readiness": {
+        "profiles": [
+          "humanoid"
+        ],
+        "method": "procedural",
+        "canonical": {
+          "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+          "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+          "approval": "docs/Astral-Bloom-Refinement-Blueprint.md, Characters, owner decisions November 30, 2026"
+        },
+        "reference": {
+          "path": "workshop/staging/resident-birdsong/cf08/manifest.json",
+          "sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6"
+        },
+        "checks": {
+          "common.canonical_scope": {
+            "result": "pass",
+            "evidence": "CH-02 reference hash verified in CF-08 review; owner accepted exact likeness on iPhone."
+          },
+          "common.views_crop_ready": {
+            "result": "pass",
+            "evidence": "CF-08 reference comparison and front, three-quarter, profile and phone-scale Studio/software evidence; no Meshy input."
+          },
+          "common.parts_not_fused": {
+            "result": "pass",
+            "evidence": "Reviewed manifest: garments skinned separately; hair, glasses and facial pieces attached to Head."
+          },
+          "common.plan_resolved": {
+            "result": "pass",
+            "evidence": "Exact reviewed modular model, 24-joint rig, 8 face clips; preview loader and hat attachment accepted."
+          },
+          "common.profile_checks_no_blockers": {
+            "result": "pass",
+            "evidence": "Owner explicitly accepted exact assembled model as-is after iPhone playtest; documented pose residuals and later finish pass remain, no unapproved changes."
+          },
+          "humanoid.a_pose": {
+            "result": "pass",
+            "evidence": "Preserved C3 master body and identity-rest rig; reviewed front and profile evidence and full replay."
+          },
+          "humanoid.legs_separated": {
+            "result": "pass",
+            "evidence": "Independent trouser legs and boots; validated weights and full walk and seated replay."
+          },
+          "humanoid.cuffs_hems_clearance": {
+            "result": "pass",
+            "evidence": "Review records residual folds and sleeve embedding within client thresholds; exact approved as-is model, no additional garment repairs."
+          },
+          "humanoid.accessories_documented": {
+            "result": "pass",
+            "evidence": "Manifest records Head-local glasses, hair, facial accents and existing separate seasonal hat; held props deferred."
+          },
+          "humanoid.pose_tests_identified": {
+            "result": "pass",
+            "evidence": "Full 24-motion/7-transition Workshop replay pinned to exact evaluation mesh and manifest."
+          }
+        },
+        "plan": {
+          "rig": "24-joint C3 biped; modular skinned garments, Head-rigid components and CF-06B face",
+          "actions": [
+            "stand",
+            "walk",
+            "sit",
+            "wave",
+            "knitting",
+            "tea",
+            "head movement",
+            "full pinned 24-motion/7-transition replay"
+          ],
+          "components": [
+            {
+              "name": "sweater, trousers, boots",
+              "attachment": "shared 24-joint skin",
+              "method": "procedural modular construction"
+            },
+            {
+              "name": "hair, glasses and face accents",
+              "attachment": "Head-local",
+              "method": "procedural rigid meshes"
+            },
+            {
+              "name": "CF-06B face",
+              "attachment": "Head-local morph meshes",
+              "method": "eight existing clips and idle blink"
+            },
+            {
+              "name": "seasonal hats and Button perch",
+              "attachment": "Head-local (0, .45, -.03)",
+              "method": "existing game pieces"
+            }
+          ],
+          "scale": "Preserve CF-08 approved preview scale and original hill interaction anchor.",
+          "collision": "Retain reviewed pose residuals accepted as-is; separate held objects remain deferred. No changes to hill collision or other residents."
+        },
+        "reviewer": "ChatGPT (source evidence and exact hash review; owner iPhone approval)",
+        "date": "2026-11-30",
+        "blockers": [],
+        "approval": {
+          "by": "Serena",
+          "date": "2026-11-30",
+          "digest": "1642683545146fc76fdcbd216fb8a89b512edea145a8daaa77c0ba9040ef3e73"
+        }
       }
     },
     "resident-button": {

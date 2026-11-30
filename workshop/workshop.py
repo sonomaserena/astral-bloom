@@ -492,6 +492,111 @@ def cmd_manifest(reg, name, args):
         sys.exit(1)
 
 
+def check_cf08_birdsong(full, a, reviewed):
+    """Hash-bound equivalent checks for the approved modular CF-08 only.
+
+    The legacy inspector measures a single primitive. For CF-08 the pinned
+    evaluation GLB combines all visible parts, preserving the replay surface.
+    No other asset can enter this path, and the legacy pins are untouched.
+    """
+    import math
+    expected = {
+        'repository': 'sonomaserena/character-forge', 'commit': '3d2faca',
+        'assembled_sha256': '117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9',
+        'evaluation_sha256': '7c2f750f27daef2a92bbd411f1785b303da3e559b5405d14fe713669d0b21a0f',
+        'report_id': '000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b',
+        'manifest_sha256': 'f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6',
+        'review_sha256': 'b48d27300a2c95da33dc967382d587faf54fb078541b1db470a59cd51f02ab29',
+        'replay_sha256': '9d80b39238443b93c4d1ad51e9b1f053c413fe6d74960dc88f931cb209d78107',
+        'directory': 'workshop/staging/resident-birdsong/cf08',
+    }
+    def require(condition, message):
+        if not condition:
+            raise ValueError(message)
+    require(a.get('characterforge') == expected and reviewed.get('characterforge') == expected,
+            'CF-08 evidence record differs from the reviewed pins')
+    require(sha_file(full) == expected['assembled_sha256'] and os.path.getsize(full) == 763688,
+            'CF-08 assembled bytes differ from owner approval')
+    d = os.path.join(ROOT, expected['directory'])
+    def read_pinned(name, key):
+        path = os.path.join(d, name)
+        require(sha_file(path) == expected[key], 'CF-08 evidence bytes differ: ' + name)
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    manifest = read_pinned('manifest.json', 'manifest_sha256')
+    review = read_pinned('review.json', 'review_sha256')
+    replay = read_pinned('replay.json', 'replay_sha256')
+    evaluation = os.path.join(d, 'birdsong-eval.glb')
+    require(sha_file(evaluation) == expected['evaluation_sha256'], 'CF-08 evaluation mesh differs')
+    require(manifest['assembled']['sha256'] == expected['assembled_sha256']
+            and manifest['evaluation']['sha256'] == expected['evaluation_sha256']
+            and review['candidate']['assembled'] == manifest['assembled']
+            and manifest['base']['facial_clips'] == 8
+            and all(review['reproducible_rebuild'].values())
+            and review['structure']['all_weights_valid']
+            and review['structure']['eight_clips_identical']
+            and review['structure']['skeleton_nodes_inverse_binds_identical']
+            and review['budget']['within_target'], 'CF-08 manifest/review incomplete or inconsistent')
+    require(replay['candidate_sha256'] == expected['evaluation_sha256']
+            and replay['report_id'] == expected['report_id']
+            and review['replay']['report_id'] == expected['report_id']
+            and replay['status'] == review['replay']['status'] == 'pass'
+            and review['replay']['exit_code'] == 0, 'CF-08 replay identity or status failed')
+    summary = replay['measurements']['summary']
+    detail = replay['measurements']['replay']['detail']
+    motions, transitions = detail['motions'], detail['transitions']
+    require(summary['ok'] and summary['motions'] == len(motions) == 24
+            and summary['transitions'] == len(transitions) == 7 and summary['steps'] == 23
+            and not summary['failed_motions'] and not summary['failed_transitions']
+            and set(motions) == set(review['replay']['motions'])
+            and set(transitions) == set(review['replay']['transitions'])
+            and all(m['pass'] is True for m in motions.values())
+            and all(steps and all(s['pass'] is True for s in steps) for steps in transitions.values())
+            and sum(map(len, transitions.values())) == 23
+            and all(c['pass'] is True for c in replay['measurements']['replay']['checks']),
+            'CF-08 full motion/transition evidence did not pass')
+    g = geometry.Glb(full)
+    j = g.json
+    nodes = j['nodes']
+    mesh_nodes = [n for n in nodes if 'mesh' in n]
+    skins = j['skins']
+    require(len(skins) == 1 and len(skins[0]['joints']) == 24, 'CF-08 skeleton differs')
+    require(all(nodes[i].get('rotation', [0, 0, 0, 1]) == [0, 0, 0, 1] for i in skins[0]['joints']),
+            'CF-08 rest rotation differs')
+    require({n.get('name') for n in mesh_nodes if 'skin' in n} == {'master_body', 'sweater', 'trousers', 'boots'},
+            'CF-08 skinned component set differs')
+    head = next(n for n in nodes if n.get('name') == 'Head')
+    require({'hair', 'glasses', 'faceAccents', 'eyeLeft', 'eyeRight', 'glintLeft', 'glintRight',
+             'browLeft', 'browRight', 'mouth'} <= {nodes[i].get('name') for i in head['children']},
+            'CF-08 head attachments differ')
+    require({x.get('name') for x in j['animations']} == {'Expression study', 'Blink', 'Wink', 'Neutral',
+            'Happy', 'Surprise', 'Curious', 'Sleepy'} and len(j['animations']) == 8,
+            'CF-08 facial clips differ')
+    require(not j.get('textures') and not j.get('images'), 'CF-08 unexpected texture/image')
+    triangles = 0
+    for n in mesh_nodes:
+        for prim in j['meshes'][n['mesh']]['primitives']:
+            attrs = prim['attributes']
+            require('COLOR_0' not in attrs and prim.get('mode', 4) == 4, 'CF-08 unexpected vertex colour or primitive mode')
+            require('material' in prim, 'CF-08 material missing')
+            count = j['accessors'][prim['indices']]['count']
+            require(count % 3 == 0, 'CF-08 invalid triangle indices')
+            triangles += count // 3
+            if 'skin' in n:
+                require('JOINTS_0' in attrs and 'WEIGHTS_0' in attrs, 'CF-08 missing skin attributes')
+                weights, joints = g.accessor(attrs['WEIGHTS_0']), g.accessor(attrs['JOINTS_0'])
+                require(len(weights) == len(joints) and all(
+                    all(math.isfinite(v) and v >= 0 for v in row) and abs(sum(row) - 1) < 1e-4
+                    and all(0 <= joint < 24 for joint in js) for row, js in zip(weights, joints)),
+                    'CF-08 invalid skin weights or joint indices')
+    require(triangles == manifest['assembled']['triangles'] == 14659,
+            'CF-08 assembled triangle total differs')
+    info = geometry.inspect(evaluation, a.get('limits'))
+    require(info['ok'] and info['geometry']['triangles'] == triangles,
+            'CF-08 full evaluation surface failed standard geometry checks')
+    return info
+
+
 def cmd_check(reg, name, args):
     """Release preflight: exact approved body and procedural assets, registered and passing."""
     problems = []
@@ -551,6 +656,14 @@ def cmd_check(reg, name, args):
                 reviewed = json.load(mf)
             if not reviewed.get('ok') or reviewed['file']['sha256'] != h:
                 problems.append(f'{p}: reviewed manifest does not match the approved model')
+            if n == 'resident-birdsong' and h == '117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9':
+                try:
+                    info = check_cf08_birdsong(full, a, reviewed)
+                except (OSError, ValueError, KeyError, TypeError, StopIteration) as e:
+                    problems.append(f'{p}: modular CharacterForge review failed: {e}')
+                    continue
+                print(f'{p}: {n}, {info["geometry"]["triangles"]} triangles, {info["rig"]["bone_count"]} bones, approved modular replay')
+                continue
             if a.get('rig') == 'none':
                 if articulation.spec_hash(read_spec(n)) != approval.get('spec_sha256'):
                     problems.append(f'{p}: articulation spec differs from approval')

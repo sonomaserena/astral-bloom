@@ -60,10 +60,15 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       const residents=await page.evaluate(()=>__world.residentState());
       for(const [n,bones] of [['angler',24],['birdsong',24],['button',10]]){
         assert.equal(residents[n].state,'ready',n+': '+residents[n].error);
-        assert.equal(residents[n].bones,bones);assert(residents[n].colored,n+' must be colored');
+        assert.equal(residents[n].bones,bones);if(n!=='birdsong')assert(residents[n].colored,n+' must be colored');
       }
       assert.deepEqual(residents.button.wings.sort(),['wing.L','wing.R']);
-      for(const n of ['angler','birdsong']){
+      const cf=residents.birdsong.modular;assert(cf,'CF-08 modular resident required');
+      assert.equal(residents.birdsong.correctives,0);assert.equal(residents.birdsong.colored,false);
+      assert.equal(cf.body,'master_body');assert.equal(cf.skinned,7);assert(cf.flatFelt>=8);assert.equal(cf.vertexColors,false);assert(cf.srgbMaterials>=12);assert(cf.srgbMatches,'CF-08 materials match authored sRGB');
+      assert.deepEqual(cf.clips.sort(),['Blink','Curious','Expression study','Happy','Neutral','Sleepy','Surprise','Wink']);
+      assert.deepEqual(cf.face.sort(),['eyeLeft','eyeRight','glintLeft','glintRight']);assert.deepEqual(cf.hat,[0,.45,-.03]);assert(cf.perched);assert.deepEqual(cf.perch,[-.035,.645,0]);
+      for(const n of ['angler']){
         assert.equal(residents[n].correctives,12);
         const p=await page.evaluate(n=>__world.residentPoseProbe(n),n);
         assert(Math.abs(p.seat_1-1)<1e-6);assert(Math.abs(p.strideL_1-1)<1e-6);
@@ -73,7 +78,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
         const p=await page.evaluate(n=>__world.residentPoseProbe('button',n),pose);
         for(const name of ['wing.L','wing.R']){assert.equal(p[name].length,6);p[name].forEach((v,i)=>assert(Math.abs(v-expected[i])<1e-6,name+' '+pose+' stage '+i));}
       }
-      console.log('  founding residents: colored, approved rigs, corrective and wrap blending verified');
+      console.log('  founding residents: CF-08 modular materials and face, legacy Angler corrective and Button wrap blending verified');
 
       assert.match(await page.locator('#book-btn').innerText(), /0\/22/);
       // The real creature hit path must produce a voice while preserving its bubble.
