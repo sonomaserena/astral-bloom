@@ -21,7 +21,7 @@ Where Stars Hatch is a mobile-first cozy life simulation about two birth moments
 
 **Status:** planning direction approved in discussion. This document records the plan; it does not establish a new repository, authorize spending, choose an engine, or begin the full audit.
 
-*Repository copy of the November 30 Word document, with its content and section order preserved in Markdown. The owner subsequently authorized recording the plan here for cross-chat continuity. The original document's statement that no repository or deployment changes were part of its delivery refers to the original Word export. This archival copy does not change game implementation or deployment.*
+*Repository copy of the November 30 Word document, originally adapted to Markdown; subsequently maintained as the current plan with owner-approved additions. The owner subsequently authorized recording the plan here for cross-chat continuity. The original document's statement that no repository or deployment changes were part of its delivery refers to the original Word export. This archival copy does not change game implementation or deployment.*
 
 ## 01 / Governing principle — Fresh Foundation Principle
 
@@ -54,12 +54,12 @@ Proceed through evidence and decisions. Research can overlap when useful; produc
 
 | Phase | Work and deliverable | Decision / exit |
 | --- | --- | --- |
-| 1 · Retrospective | Full audit of Astral Bloom, related asset workflows and development experience. Evidence register, findings, successes, root-cause hypotheses and lessons. | Agree on the actual problems and priorities; separate measured facts from hypotheses. |
-| 2 · Industry research | Investigate professional game production, cozy/mobile design, graphics, character art, testing, tools and relevant production economics. | Produce actionable candidate methods and standards, with source and feasibility limits. |
-| 3 · Technology feasibility | Compare existing/restructured Three.js, Godot, Unity and other justified alternatives using representative experiments. | Choose a foundation based on actual quality, usability, performance, costs and delivery evidence. |
-| 4 · Production architecture | Create original system boundaries, data contracts, scene and asset workflows, platform and release strategy. | Review coherent architecture and risks; keep scope lean and decisions traceable. |
-| 5 · Production standards | Define art and asset benchmarks, engineering conventions, testing, privacy, accessibility, performance and approval processes. | Review actionable standards, flexible technical choices and practical acceptance criteria. |
-| 6 · Foundational playable build | Deliver a small, integrated playable experience validating the chosen foundation. | Assess actual gameplay, art, mobile performance and development workflow before committing to broader production. |
+| 1 · Retrospective | Full audit of Astral Bloom, related asset workflows, development environments and development experience. Evidence register, findings, successes, root-cause hypotheses and lessons. | Agree on the actual problems and priorities; separate measured facts from hypotheses. |
+| 2 · Industry research | Investigate professional game production, cozy/mobile design, graphics, character art, testing, cloud development environments, tools and relevant production economics. | Produce actionable candidate methods and standards, with source and feasibility limits. |
+| 3 · Technology feasibility | Compare existing/restructured Three.js, Godot, Unity and other justified alternatives using representative experiments, including development-environment feasibility. | Choose a foundation based on actual quality, usability, performance, costs and delivery evidence. |
+| 4 · Production architecture | Create original system boundaries, data contracts, scene and asset workflows, development infrastructure, platform and release strategy. | Review coherent architecture and risks; keep scope lean and decisions traceable. |
+| 5 · Production standards | Define art and asset benchmarks, engineering conventions, reproducible development environments, testing, privacy, accessibility, performance and approval processes. | Review actionable standards, flexible technical choices and practical acceptance criteria. |
+| 6 · Foundational playable build | Deliver a small, integrated playable experience validating the chosen foundation and development workflow. | Assess actual gameplay, art, mobile performance and development workflow before committing to broader production. |
 
 ### Activation and sequencing
 
@@ -76,6 +76,7 @@ Purpose: establish what works, what has not worked, why it may have happened, an
 - Development history: relevant commits, issues and branches, release runs, regressions, prior decisions, corrective experiments and verified owner playtests. Record which evidence is historical, current or unavailable.
 - CharacterForge: master body, CF-08, hair and modular garment reports, asset formats, rig/weight/fit evidence, export and preview workflows. Software Foundry: applicable research and prior evaluations.
 - Existing deferred plans: visual fidelity, character artistry, and funding/publishing readiness. Examine actual process costs, repeated work, tool constraints and manual intervention when documented.
+- Development environments: inspect documented execution hosts, setup and dependency requirements, build/test tooling, CI and deployment boundaries, access available to ChatGPT/Claude/Codex, owner device constraints, and prior environment, preview or credential-related blockers. Separate missing evidence from confirmed limitations; do not inspect or disclose secret values.
 
 ### Audit method
 
@@ -95,7 +96,7 @@ Use synthetic chart fixtures for screenshots and testing. Keep real player birth
 | Gameplay & experience | Map implemented vs planned loops, chart-linked meaning, onboarding, growth, discovery, resident activity, pacing and player attachment. Preserve successful interactions; identify usability and design gaps. |
 | Data & services | Review chart accuracy, persistence, save migration, optional sharing, security, privacy, offline behavior and server coupling. Determine reusable contracts and risks. |
 | Mobile & release | Review touch/HUD, load time, render budgets, device coverage, performance evidence, regression coverage and release integrity. Separate browser emulation from physical-device results. |
-| Production process | Review recurring rework, unclear approvals, asset readiness, handoffs, dependency decisions, tool/compute costs, documentation sprawl and strengths of existing practices. |
+| Production process | Review recurring rework, unclear approvals, asset readiness, handoffs, dependency decisions, tool/compute costs, inconsistent execution environments, access and setup friction, documentation sprawl and strengths of existing practices. |
 | Commercial readiness | Review target platforms, funding readiness, asset provenance, AI disclosure and release model. Identify issues for later research without changing the approved business model. |
 
 Preliminary leads from the discussion: a concentrated world.js implementation, runtime material replacement, primitive player hair/clothes and CF-08’s texture-free export. These are leads to validate and contextualize, not a completed diagnosis or proof that the existing architecture must be abandoned.
@@ -143,9 +144,26 @@ Design standalone systems for gameplay, characters and wardrobe, world and resid
 
 Define production art targets at normal play distance and close-up, asset fit and animation validation, material and import flexibility, device-specific performance budgets, accessible UI, save compatibility, data minimization, secure sharing, repeatable build/release and owner review. Keep existing approved gameplay principles, while allowing any technical method or prior restriction to be challenged by evidence. Review actual visual and playable output, not just implementation completion.
 
+### Cross-phase workstream · Development environment & infrastructure
+
+**Owner-approved planning addition.** Evaluate GitHub Codespaces as a preferred candidate for the new production repository's reproducible cloud development environment, alongside suitable local and remote alternatives. The goal is practical, consistent development and review from the owner's available devices, including an iPhone, and across authorized AI-assisted workflows. Codespaces is a candidate, not a mandatory dependency, and does not determine the engine or distribution strategy. Provision a production environment only after feasibility and architecture decisions establish its role and the owner authorizes any required spending or configuration.
+
+| Phase | Development environment objective and evidence |
+| --- | --- |
+| 1 · Retrospective | Identify existing environment limitations, dependency/setup drift, inaccessible tools, device constraints, handoff problems, preview/deployment friction and successful workflows. Record evidence and unresolved questions in the retrospective. |
+| 2 · Industry research | Research GitHub Codespaces, Dev Containers, local development, remote graphical/GPU workstations, managed build runners and other viable alternatives. Refresh official pricing, included usage, machine availability, idle timeout, storage retention, access/security and engine/tool requirements. |
+| 3 · Technology feasibility | Compare a small representative build/test/preview workflow in suitable environments for each shortlisted engine. Measure setup and iteration time, reliability, editor/terminal usability, dependencies, storage/compute cost, asset workflow, preview access and actual AI-agent execution capabilities. Use graphical/GPU or macOS build options where necessary. Record missing hardware and untested capabilities. |
+| 4 · Production architecture | Define the selected development topology, responsibility boundaries and access model: GitHub for versioned code/assets/docs, reproducible development workspaces, GitHub Actions or another justified CI/build service, and separate approved distribution infrastructure (Cloudflare for web if selected; appropriate native build/signing and distribution for mobile apps). Avoid making the live site or personal workspace the source of truth. |
+| 5 · Production standards | Establish a lean, version-controlled development environment configuration (for Codespaces, a suitable .devcontainer/devcontainer.json and pinned compatible tooling), documented setup, dependency/cache strategy, commands for build/test/preview, secret/access controls, storage/asset policy, cost controls and fallback instructions. Require repeatable setup from a clean workspace and verified handoff across authorized hosts. |
+| 6 · Foundational playable build | Use the selected environment(s) for the representative experience. Demonstrate a fresh checkout, setup, asset import, tests, build and controlled preview; exercise the actual development and review workflow from supported devices. Distinguish cloud/browser checks from physical mobile performance and native-device acceptance. |
+
+**Practical limitations and decision criteria.** A Codespace is a persistent cloud workspace with a terminal and browser-based editor/port forwarding; it is not automatically a suitable interactive 3D workstation, GPU renderer or native iOS build host. Assess graphical DCC/editor and GPU needs separately; native iOS signing/builds ordinarily require an appropriate macOS/Xcode environment. A connected GitHub repository does not grant ChatGPT, Claude or Codex execution access to a Codespace: verify the actual authorized interface for each assistant, credential handling and least-privilege access. Test whether the owner can comfortably start, stop, inspect and preview work from an iPhone. Use private forwarded ports and sanitized test data by default; do not expose credentials, real player data, invite tokens or production services. Keep durable work in commits rather than relying on a running workspace; verify storage/retention and recovery behavior. Review current included usage and compute/storage billing before provisioning, set appropriate idle/cost limits where available, and obtain approval before incurring charges. A Codespace is for development, not permanent production hosting.
+
+**Research starting points (refresh at activation):** [GitHub Codespaces documentation](https://docs.github.com/en/codespaces), [development container specification](https://containers.dev/), [GitHub Actions documentation](https://docs.github.com/en/actions), [Apple Xcode](https://developer.apple.com/xcode/), official engine editor/export requirements, and current Cloudflare deployment documentation if a web architecture is selected. These are research leads; no environment has been provisioned or compatibility benchmark run by recording this entry. Prefer the simplest practical configuration supported by evidence and keep alternatives available if Codespaces cannot meet the selected workflow.
+
 ### Decisions that remain open
 
-Engine, renderer, programming language, native/web distribution, asset authoring methods, shader design, reuse strategy, budget and schedule remain to be determined. No numeric performance threshold, tool purchase or staffing commitment is approved by this plan.
+Engine, renderer, programming language, native/web distribution, asset authoring methods, shader design, reuse strategy, development environment and hosting providers, budget and schedule remain to be determined. No numeric performance threshold, tool purchase or staffing commitment is approved by this plan.
 
 ## 07 / First build & continuity — Validate before expanding
 
@@ -164,6 +182,6 @@ Acceptance should establish that the experience is inviting and understandable, 
 
 ### Next session: Phase 1 kickoff
 
-> Begin Phase 1 of the Where Stars Hatch Preproduction & Fresh Foundation Plan. Conduct the full read-only Astral Bloom retrospective, including relevant CharacterForge and Software Foundry evidence. Separate confirmed findings from hypotheses, identify successes and failures, and produce the audit deliverables and prioritized Phase 2 research brief. Do not create a new production repository, select an engine, or implement changes.
+> Begin Phase 1 of the Where Stars Hatch Preproduction & Fresh Foundation Plan. Conduct the full read-only Astral Bloom retrospective, including relevant CharacterForge and Software Foundry evidence and the development-environment audit in the infrastructure workstream. Separate confirmed findings from hypotheses, identify successes and failures, and produce the audit deliverables and prioritized Phase 2 research brief. Do not create a new production repository, select an engine, or implement changes.
 
 Planning basis: the owner’s approved discussion of a separate research prototype, fresh production identity, retrospective-first approach, and six-phase preproduction sequence. This document organizes that discussion into an actionable plan and adds proposed audit records and review criteria for clarity.
