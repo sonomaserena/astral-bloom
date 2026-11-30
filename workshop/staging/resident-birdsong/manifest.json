@@ -2,213 +2,55 @@
   "asset": "resident-birdsong",
   "label": "Mrs. Birdsong (CH-02)",
   "kind": "resident",
-  "family": null,
-  "status": "validated",
+  "status": "integrated",
   "source": {
-    "sheet": {
+    "canonical": {
       "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
       "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f"
     },
-    "crop_boxes": {
-      "front": [
-        212,
-        2,
-        448,
-        314
-      ],
-      "side": [
-        786,
-        2,
-        1003,
-        314
-      ],
-      "back": [
-        1065,
-        2,
-        1306,
-        313
-      ]
+    "characterforge": {
+      "repository": "sonomaserena/character-forge",
+      "commit": "3d2faca",
+      "assembled_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+      "evaluation_sha256": "7c2f750f27daef2a92bbd411f1785b303da3e559b5405d14fe713669d0b21a0f",
+      "report_id": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b",
+      "manifest_sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6",
+      "review_sha256": "b48d27300a2c95da33dc967382d587faf54fb078541b1db470a59cd51f02ab29",
+      "replay_sha256": "9d80b39238443b93c4d1ad51e9b1f053c413fe6d74960dc88f931cb209d78107",
+      "directory": "workshop/staging/resident-birdsong/cf08"
     },
-    "crop_size": 768,
-    "crops_approved": {
-      "by": "Serena",
-      "date": "2026-11-28",
-      "note": "I grant final crop approval for Mrs. Birdsong and Button using the verified pixel hashes.",
-      "boxes": {
-        "front": [
-          212,
-          2,
-          448,
-          314
-        ],
-        "side": [
-          786,
-          2,
-          1003,
-          314
-        ],
-        "back": [
-          1065,
-          2,
-          1306,
-          313
-        ]
-      },
-      "pixel_sha256": {
-        "front": "6c2b4057a266b1ff16b6ed48d3edd07e60962de38867162f93cf9a446247822e",
-        "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
-        "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
-      }
-    }
+    "previous_manifest_commit": "cd639c5089d71aa47d12a220c74e567a1af3c929"
   },
-  "meshy": {
-    "generate": {
-      "task": "01a222fd-a98d-734c-bf4c-3c22fdeda157",
-      "status": "SUCCEEDED",
-      "date": "2026-11-28",
-      "credits": 20,
-      "error": null
-    },
-    "remesh": {
-      "task": "01a222fe-2eba-76e5-a8a8-85f92cf6cd89",
-      "status": "SUCCEEDED",
-      "date": "2026-11-28",
-      "credits": 5,
-      "error": null
-    },
-    "rig": {
-      "task": "01a222ff-22f6-7550-9a28-542ffb8a9a5b",
-      "status": "SUCCEEDED",
-      "date": "2026-11-28",
-      "credits": 5,
-      "error": null
-    }
-  },
-  "credits_spent": 30,
   "file": {
-    "path": "/home/user/astral-bloom/workshop/staging/resident-birdsong/model.glb",
-    "sha256": "a0693e6011a4a23dcf9e26f37b9d50d223e4b905cc74c08109442ee8719b8178",
-    "bytes": 2493276
+    "path": "prototype/world/models/resident-birdsong.glb",
+    "sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+    "bytes": 763688
   },
   "geometry": {
-    "triangles": 12522,
-    "vertices": 21244,
-    "bounds_min": [
-      -0.5615,
-      0.0,
-      -0.4433
-    ],
-    "bounds_max": [
-      0.5572,
-      1.7,
-      0.4433
-    ],
-    "height": 1.7,
-    "floor_y": 0.0,
-    "facing": "check: the +Z end sits lower than the -Z end"
+    "triangles": 14659,
+    "height": 1.8361,
+    "floor_y": 0
   },
   "rig": {
     "skinned": true,
-    "bones": [
-      "Hips",
-      "Spine02",
-      "Spine01",
-      "Spine",
-      "neck",
-      "Head",
-      "head_end",
-      "headfront",
-      "LeftShoulder",
-      "LeftArm",
-      "LeftForeArm",
-      "LeftHand",
-      "RightShoulder",
-      "RightArm",
-      "RightForeArm",
-      "RightHand",
-      "LeftUpLeg",
-      "LeftLeg",
-      "LeftFoot",
-      "LeftToeBase",
-      "RightUpLeg",
-      "RightLeg",
-      "RightFoot",
-      "RightToeBase"
-    ],
     "bone_count": 24,
-    "rotated_rest_bones": [],
-    "weights": true
+    "weights": true,
+    "modular": true
   },
   "clean": {
-    "materials": 0,
     "textures": 0,
     "images": 0,
     "vertex_colours": false,
-    "animations": 0,
-    "attributes": [
-      "JOINTS_0",
-      "NORMAL",
-      "POSITION",
-      "TANGENT",
-      "TEXCOORD_0",
-      "WEIGHTS_0"
-    ]
+    "animations": 8
   },
   "checks": [
     {
-      "check": "triangles within 8000-15000",
+      "check": "CharacterForge exact model, manifest, review and full motion replay",
       "pass": true,
-      "detail": 12522
-    },
-    {
-      "check": "rigged with skin weights",
-      "pass": true
-    },
-    {
-      "check": "at least 20 bones",
-      "pass": true,
-      "detail": 24
-    },
-    {
-      "check": "bones rest unrotated (the game animates from identity)",
-      "pass": true,
-      "detail": []
-    },
-    {
-      "check": "no textures or images (the game supplies all colour)",
-      "pass": true
-    },
-    {
-      "check": "no vertex colours",
-      "pass": true
-    },
-    {
-      "check": "file under 2500000 bytes",
-      "pass": true,
-      "detail": 2493276
-    },
-    {
-      "check": "face appears to point +Z (confirm on the renders)",
-      "pass": false,
-      "detail": "check: the +Z end sits lower than the -Z end",
-      "warn": true
-    },
-    {
-      "check": "every bone named in spec.json game.bones exists in the rig",
-      "pass": true
-    },
-    {
-      "check": "every landmark ray hits the surface",
-      "pass": true
+      "detail": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b"
     }
   ],
   "ok": true,
-  "landmarks": {},
-  "articulation": null,
-  "procedural": null,
-  "motions": null,
-  "sockets": null,
-  "game": null,
   "approvals": {
     "crops": {
       "by": "Serena",
@@ -239,7 +81,127 @@
         "side": "8307438457f7ae2952dd2ecb1c3c87bf9d567596169e4a0f063a254b36d39578",
         "back": "3cc6fa869207828b940364b907ab578666d5ad5fb349126e9853a0c4c62da6ff"
       }
+    },
+    "shape": {
+      "by": "Serena",
+      "date": "2026-11-30",
+      "model_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+      "note": "Approved exact CF-08 as-is after isolated iPhone preview; blueprint Characters decision. Fabric and hair finish deferred."
     }
   },
-  "generated": "2026-11-29"
+  "production_readiness": {
+    "profiles": [
+      "humanoid"
+    ],
+    "method": "procedural",
+    "canonical": {
+      "path": "docs/visual-references/characters/CH-02-Mrs-Birdsong.png",
+      "sha256": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+      "approval": "docs/Astral-Bloom-Refinement-Blueprint.md, Characters, owner decisions November 30, 2026"
+    },
+    "reference": {
+      "path": "workshop/staging/resident-birdsong/cf08/manifest.json",
+      "sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6"
+    },
+    "checks": {
+      "common.canonical_scope": {
+        "result": "pass",
+        "evidence": "CH-02 reference hash verified in CF-08 review; owner accepted exact likeness on iPhone."
+      },
+      "common.views_crop_ready": {
+        "result": "pass",
+        "evidence": "CF-08 reference comparison and front, three-quarter, profile and phone-scale Studio/software evidence; no Meshy input."
+      },
+      "common.parts_not_fused": {
+        "result": "pass",
+        "evidence": "Reviewed manifest: garments skinned separately; hair, glasses and facial pieces attached to Head."
+      },
+      "common.plan_resolved": {
+        "result": "pass",
+        "evidence": "Exact reviewed modular model, 24-joint rig, 8 face clips; preview loader and hat attachment accepted."
+      },
+      "common.profile_checks_no_blockers": {
+        "result": "pass",
+        "evidence": "Owner explicitly accepted exact assembled model as-is after iPhone playtest; documented pose residuals and later finish pass remain, no unapproved changes."
+      },
+      "humanoid.a_pose": {
+        "result": "pass",
+        "evidence": "Preserved C3 master body and identity-rest rig; reviewed front and profile evidence and full replay."
+      },
+      "humanoid.legs_separated": {
+        "result": "pass",
+        "evidence": "Independent trouser legs and boots; validated weights and full walk and seated replay."
+      },
+      "humanoid.cuffs_hems_clearance": {
+        "result": "pass",
+        "evidence": "Review records residual folds and sleeve embedding within client thresholds; exact approved as-is model, no additional garment repairs."
+      },
+      "humanoid.accessories_documented": {
+        "result": "pass",
+        "evidence": "Manifest records Head-local glasses, hair, facial accents and existing separate seasonal hat; held props deferred."
+      },
+      "humanoid.pose_tests_identified": {
+        "result": "pass",
+        "evidence": "Full 24-motion/7-transition Workshop replay pinned to exact evaluation mesh and manifest."
+      }
+    },
+    "plan": {
+      "rig": "24-joint C3 biped; modular skinned garments, Head-rigid components and CF-06B face",
+      "actions": [
+        "stand",
+        "walk",
+        "sit",
+        "wave",
+        "knitting",
+        "tea",
+        "head movement",
+        "full pinned 24-motion/7-transition replay"
+      ],
+      "components": [
+        {
+          "name": "sweater, trousers, boots",
+          "attachment": "shared 24-joint skin",
+          "method": "procedural modular construction"
+        },
+        {
+          "name": "hair, glasses and face accents",
+          "attachment": "Head-local",
+          "method": "procedural rigid meshes"
+        },
+        {
+          "name": "CF-06B face",
+          "attachment": "Head-local morph meshes",
+          "method": "eight existing clips and idle blink"
+        },
+        {
+          "name": "seasonal hats and Button perch",
+          "attachment": "Head-local (0, .45, -.03)",
+          "method": "existing game pieces"
+        }
+      ],
+      "scale": "Preserve CF-08 approved preview scale and original hill interaction anchor.",
+      "collision": "Retain reviewed pose residuals accepted as-is; separate held objects remain deferred. No changes to hill collision or other residents."
+    },
+    "reviewer": "ChatGPT (source evidence and exact hash review; owner iPhone approval)",
+    "date": "2026-11-30",
+    "blockers": [],
+    "approval": {
+      "by": "Serena",
+      "date": "2026-11-30",
+      "digest": "1642683545146fc76fdcbd216fb8a89b512edea145a8daaa77c0ba9040ef3e73"
+    }
+  },
+  "characterforge": {
+    "repository": "sonomaserena/character-forge",
+    "commit": "3d2faca",
+    "assembled_sha256": "117a916ad15b5612799b42d81742ac490630066e664c68e6a295f07c956f91e9",
+    "evaluation_sha256": "7c2f750f27daef2a92bbd411f1785b303da3e559b5405d14fe713669d0b21a0f",
+    "report_id": "000b4968b5e1c3465fc03f72f722b4c44b5ceb949ba32aac7f92d98919d1417b",
+    "manifest_sha256": "f58d5c4c79c4737f4f1b12e1abfdd662be8c8a0e8171d12ec81fad1d339d33a6",
+    "review_sha256": "b48d27300a2c95da33dc967382d587faf54fb078541b1db470a59cd51f02ab29",
+    "replay_sha256": "9d80b39238443b93c4d1ad51e9b1f053c413fe6d74960dc88f931cb209d78107",
+    "directory": "workshop/staging/resident-birdsong/cf08"
+  },
+  "generated": "2026-11-30",
+  "note": "Historical imported review evidence only; current release/browser gates must pass separately. Legacy staging geometry and original manifest remain recoverable at previous commit."
 }
