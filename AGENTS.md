@@ -2,6 +2,10 @@
 
 Read [README.md](README.md), the [approved refinement blueprint](docs/Astral-Bloom-Refinement-Blueprint.md), current world implementation and relevant tests before changing anything. The approved product direction and the owner's current request govern all work. Verify actual repository state when milestone descriptions are outdated.
 
+## Where Stars Hatch preproduction
+
+For requests concerning the production game's fresh foundation or the retrospective, read the owner-approved [Preproduction & Fresh Foundation Plan](docs/Where-Stars-Hatch-Preproduction-and-Fresh-Foundation-Plan.md). Astral Bloom remains the playable research prototype. The next preproduction assignment is Phase 1, the full read-only retrospective, when explicitly requested. Keep historical findings in the research environment and synthesize validated knowledge into standalone production specifications. This plan does not authorize starting the audit automatically, selecting an engine, creating a production repository, spending, changing the game or deploying. Existing approved Astral Bloom work remains separate.
+
 ## Consult Software Foundry when useful
 
 The owner maintains a private shared resource catalog at [sonomaserena/software-foundry](https://github.com/sonomaserena/software-foundry). For technical discovery, procurement, troubleshooting, inspiration or optimization, consult its [agent entrypoint](https://github.com/sonomaserena/software-foundry/blob/main/AGENTS.md), [catalog](https://github.com/sonomaserena/software-foundry/blob/main/catalogs/index.json) and [Astral Bloom profile](https://github.com/sonomaserena/software-foundry/blob/main/project-profiles/astral-bloom.md) if authorized access is available. Refresh the profile against current source. Relevant references include spherical geometry, mobile touch and responsive HUD, rendering, astrology, audio, local persistence and testing.
