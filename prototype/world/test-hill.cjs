@@ -75,6 +75,7 @@ const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
    if(!n)await wait(()=>__world.voice.last?.character==='birdsong');else assert.equal(await p.evaluate(()=>__world.voice.count),0);
    const initialBlinks=await p.evaluate(()=>__world.residentState().birdsong.modular.blinks);
    await wait(b=>__world.residentState().birdsong.modular.blinks>b,initialBlinks);
+   assert((await p.evaluate(()=>__world.residentState().birdsong.modular.blinkPeak))>.9,'all four CF-06B eye/glint morphs actually closed');
    await shot('resident');
    await tap('#info-close');await tap('#act');assert.equal(await p.locator('#info-title').innerText(),'Mrs. Birdsong');
    const before=await map(),state=await p.evaluate(()=>__world.state);

@@ -949,22 +949,24 @@ async function cf08Birdsong() {
   let body = null; const meshes = [];
   model.traverse(o => { if (o.isMesh) meshes.push(o); if (o.isSkinnedMesh && o.name === 'master_body') body = o; });
   if (!body) throw Error('CF-08 body missing');
+  const materialRefs=[];
   for (const o of meshes) {
     const src = o.material, name = src.name, srgb = src.userData && src.userData.srgb;
     if (srgb && CF08_FELT.has(name)) o.material = cf08Felt(cf08Hex(srgb));
     else if (srgb) o.material = toon(cf08Hex(srgb));
     else if (name === 'glint') o.material = new T.MeshBasicMaterial({color:'#fff6e8'});
     else o.material = toon(CF08_FACE[name] || '#522c1e');
+    if(srgb)materialRefs.push({mesh:o,expected:new T.Color(cf08Hex(srgb))});
     src.dispose();
     o.castShadow = true; o.receiveShadow = false;
     if (o.isSkinnedMesh) { o.frustumCulled = false; if (name !== 'stitch') o.parent.add(skinnedOutline(o, o === body ? .007 : .006)); }
     else if (/^hair/.test(name) || name === 'nose') cf08Line(o, .005);
   }
   const bones = Object.fromEntries(body.skeleton.bones.map(b => [originalNodeName(b), b]));
-  const r = {kind:'birdsong', cf08:true, model, body, bones, meshes, parts:{}, clips:gltf.animations, mixer:new T.AnimationMixer(model)};
+  const r = {kind:'birdsong', cf08:true, model, body, bones, meshes, materialRefs, parts:{}, clips:gltf.animations, mixer:new T.AnimationMixer(model)};
   r.face = ['eyeLeft','eyeRight','glintLeft','glintRight'].map(n => model.getObjectByName(n));
   if(r.face.some(m=>!m || m.morphTargetDictionary?.closed===undefined) || r.clips.length!==8)throw Error('CF-08 face or clips missing');
-  r.blinkClock = -(2.5 + Math.random()*3.5); r.blinks = 0;
+  r.blinkClock = -(2.5 + Math.random()*3.5); r.blinks = 0; r.blinkPeak = 0;
   setResidentPose(r, {});
   return r;
 }
@@ -974,6 +976,7 @@ function updateCF08Face(r,dt) {
   r.blinkClock+=dt;
   const t=r.blinkClock, w=t<0?0:t<.09?t/.09:t<.13?1:t<.27?1-(t-.13)/.14:0;
   for(const m of r.face)m.morphTargetInfluences[m.morphTargetDictionary.closed]=w;
+  r.blinkPeak=Math.max(r.blinkPeak,Math.min(...r.face.map(m=>m.morphTargetInfluences[m.morphTargetDictionary.closed])));
   if(t>.3){r.blinks++;r.blinkClock=-(2.5+Math.random()*3.5);}
 }
 function cf08State(r) {
@@ -982,7 +985,8 @@ function cf08State(r) {
   return {body:r.body.name,skinned:meshes.filter(m=>m.isSkinnedMesh).length,
     flatFelt:meshes.filter(m=>m.material.customProgramCacheKey()==='resident-felt-v1-flat').length,
     vertexColors:meshes.some(m=>m.geometry.attributes.color||m.material.vertexColors),
-    clips:r.clips.map(c=>c.name),face:r.face.map(m=>m.name),blinks:r.blinks,
+    clips:r.clips.map(c=>c.name),face:r.face.map(m=>m.name),blinks:r.blinks,blinkPeak:r.blinkPeak,
+    srgbMaterials:r.materialRefs.length, srgbMatches:r.materialRefs.every(({mesh,expected})=>mesh.material.color.equals(expected)),
     hat:r.hat?.position.toArray(),perched:!!(perch&&perch.parent===r.hat),
     perch:perch?.position.toArray(),season:birdSeason};
 }

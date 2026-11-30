@@ -65,7 +65,7 @@ const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `$
       assert.deepEqual(residents.button.wings.sort(),['wing.L','wing.R']);
       const cf=residents.birdsong.modular;assert(cf,'CF-08 modular resident required');
       assert.equal(residents.birdsong.correctives,0);assert.equal(residents.birdsong.colored,false);
-      assert.equal(cf.body,'master_body');assert.equal(cf.skinned,7);assert(cf.flatFelt>=8);assert.equal(cf.vertexColors,false);
+      assert.equal(cf.body,'master_body');assert.equal(cf.skinned,7);assert(cf.flatFelt>=8);assert.equal(cf.vertexColors,false);assert(cf.srgbMaterials>=12);assert(cf.srgbMatches,'CF-08 materials match authored sRGB');
       assert.deepEqual(cf.clips.sort(),['Blink','Curious','Expression study','Happy','Neutral','Sleepy','Surprise','Wink']);
       assert.deepEqual(cf.face.sort(),['eyeLeft','eyeRight','glintLeft','glintRight']);assert.deepEqual(cf.hat,[0,.45,-.03]);assert(cf.perched);assert.deepEqual(cf.perch,[-.035,.645,0]);
       for(const n of ['angler']){
