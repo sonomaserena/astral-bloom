@@ -19,13 +19,14 @@ const URL = process.argv[2], shots = process.argv[3] || '';
     await wait(() => Object.values(__world.residentState()).every(s => s.state !== 'loading'));
     const res = await p.evaluate(() => __world.residentState());
     for (const n of ['angler', 'birdsong', 'button']) assert.equal(res[n].state, 'ready', n + ': ' + res[n].error);
-    await wait(() => __world.cf08().liveState !== 'loading');
+    await wait(() => __world.hatchling().sculpted || (__world.hatchling().model || {}).state === 'failed');
+    assert.equal((await p.evaluate(() => __world.hatchling())).sculpted, true, 'hatchling must be the sculpted model');
     let s = await p.evaluate(() => __world.cf08());
-    assert.equal(s.active, 'cf08'); assert.equal(s.liveState, 'ready'); assert.equal(s.hash.slice(0, 16), '117a916ad15b5612');
+    assert.equal(s.active, 'cf08'); assert(!/ready|loading/.test(s.liveState), 'live model must not load at startup: ' + s.liveState); assert.equal(s.hash.slice(0, 16), '117a916ad15b5612');
     assert.deepEqual(s.clips, ['Expression study', 'Blink', 'Wink', 'Neutral', 'Happy', 'Surprise', 'Curious', 'Sleepy']);
     const skinned = s.meshes.filter(m => m.skinned).map(m => m.name);
     assert(skinned.includes('master_body') && skinned.length >= 7, 'skinned garments: ' + skinned);
-    report.checks.loaded = {residents: res, meshes: s.meshes.length, skinned: skinned.length, clips: s.clips.length};
+    report.checks.loaded = {hatchling: await p.evaluate(() => __world.hatchling()), residents: res, meshes: s.meshes.length, skinned: skinned.length, clips: s.clips.length};
     // storage isolation and no production shared-garden traffic
     const store = await p.evaluate(() => Object.keys(localStorage));
     assert(store.every(k => k.startsWith('cf08preview.')), 'storage keys ' + store);
@@ -54,6 +55,7 @@ const URL = process.argv[2], shots = process.argv[3] || '';
     await p.evaluate(() => __world.cf08Pose('Rest'));
     // comparison with the live model, then back
     await p.evaluate(() => __world.cf08Use('live')); await p.waitForTimeout(500);
+    assert.equal((await p.evaluate(() => __world.hatchling())).sculpted, true, 'hatchling still sculpted after loading the live model');
     assert.equal((await p.evaluate(() => __world.cf08())).active, 'live'); await shot('05-live');
     await p.evaluate(() => __world.cf08Use('cf08')); await p.waitForTimeout(300);
     assert.equal((await p.evaluate(() => __world.cf08())).active, 'cf08');

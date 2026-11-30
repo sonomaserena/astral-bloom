@@ -57,16 +57,11 @@ async function cf08Birdsong() {
 function cf08Installed(r) {
   r.aim = bird.head; r.hat.position.copy(CF08_HAT);
   CF08.cf08 = CF08.active = r;
-  CF08.liveState = 'loading';
-  makeResident('birdsong').then(l => {
-    l.model.updateMatrixWorld(true);
-    const head = l.bones.Head;
-    l.aim = new T.Group(); l.aim.position.copy(head.worldToLocal(new T.Vector3(0, 1.27, .12))); head.add(l.aim);
-    l.hatPos = head.worldToLocal(new T.Vector3(0, 1.47, 0));
-    tagResident(l.model, 'birdsong');
-    CF08.live = l; CF08.liveState = 'ready'; cf08Render();
-  }).catch(e => { CF08.liveState = 'failed: ' + (e && e.message || e); cf08Render(); });
+  // The live comparison model loads only on request: loading it at startup on top of CF-08 raised peak
+  // memory above the live game's, and on iPhone that starved the sculpted hatchling into its fallback.
+  CF08.liveState = 'loads when you tap Live model';
   requestAnimationFrame(cf08Tick);
+  setInterval(cf08Status, 2000);
   cf08Render();
 }
 function cf08ApplyPose(r, pose) {
@@ -78,7 +73,22 @@ function cf08ApplyPose(r, pose) {
   }
   humanCorrectives(r); // live model: its own seat/stride morphs; CF-08: skipped
 }
-function cf08Use(which) {
+function cf08LoadLive() {
+  if (!CF08.liveLoad) {
+    CF08.liveState = 'loading'; cf08Render();
+    CF08.liveLoad = makeResident('birdsong').then(l => {
+      l.model.updateMatrixWorld(true);
+      const head = l.bones.Head;
+      l.aim = new T.Group(); l.aim.position.copy(head.worldToLocal(new T.Vector3(0, 1.27, .12))); head.add(l.aim);
+      l.hatPos = head.worldToLocal(new T.Vector3(0, 1.47, 0));
+      tagResident(l.model, 'birdsong');
+      CF08.live = l; CF08.liveState = 'ready'; return l;
+    }).catch(e => { CF08.liveState = 'failed: ' + (e && e.message || e); CF08.liveLoad = null; return null; });
+  }
+  return CF08.liveLoad;
+}
+async function cf08Use(which) {
+  if (which === 'live' && !CF08.live) { await cf08LoadLive(); if (!CF08.live) return cf08Render(); }
   const nxt = which === 'cf08' ? CF08.cf08 : CF08.live, cur = CF08.active;
   if (!nxt || nxt === cur) return;
   bird.root.remove(cur.model); bird.root.add(nxt.model);
@@ -144,12 +154,20 @@ function cf08Render() {
   const status = document.createElement('p'); status.className = 'cf08-status';
   status.textContent = CF08.error ? 'CF-08 failed to load: ' + CF08.error : !CF08.cf08 ? 'Loading CF-08…' :
     (isCF ? 'Showing CF-08 reconstruction · ' + hash.slice(0, 8) : 'Showing the live Mrs. Birdsong') + ' · live model ' + CF08.liveState;
-  box.replaceChildren(status,
+  const creature = document.createElement('p'); creature.className = 'cf08-status'; creature.id = 'cf08-creature';
+  status.id = 'cf08-status';
+  box.replaceChildren(status, creature,
     sec('Stargazing Hill', [row([cf08Btn('Go to the hill', cf08GoHill), cf08Btn('Walk & talk', () => { cf08Panel(false); if (active === 'out') visitHill(true); })])]),
     sec('Compare', [row([cf08Btn('CF-08', () => cf08Use('cf08'), isCF), cf08Btn('Live model', () => cf08Use('live'), !!CF08.active && !isCF)]),
                     row([cf08Btn(CF08.hat ? 'Seasonal hat: on' : 'Seasonal hat: off', () => cf08SetHat(!CF08.hat), CF08.hat)])]),
     sec('Face (CF-08)', [row([...CF08_HELD, ...CF08_ONCE].map(n => { const b = cf08Btn(n, () => cf08Face(n), CF08.held === n || (n === 'Neutral' && !CF08.held)); b.disabled = !isCF; return b; }))]),
     sec('Body pose', [row(Object.keys(CF08_POSES).map(n => cf08Btn(n, () => { CF08.pose = n; if (CF08.active) cf08ApplyPose(CF08.active, CF08_POSES[n]); cf08Render(); }, CF08.pose === n)))]));
+  cf08Status();
+}
+function cf08Status() { // refresh text only, so buttons never move under a finger
+  const el = $('cf08-creature'); if (!el) return;
+  const k = __world.hatchling();
+  el.textContent = 'Creature: ' + (k.sculpted ? 'sculpted model ✓' : k.model && k.model.state === 'failed' ? 'fallback (' + k.model.error + ')' : 'still loading the sculpted model…');
 }
 (function cf08UI() {
   const css = document.createElement('style');
